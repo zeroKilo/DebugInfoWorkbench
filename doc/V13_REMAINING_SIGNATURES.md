@@ -1,11 +1,9 @@
-> Historical technical contract retained for reference. Check the current runtime and profile before using it. Historical evidence archives are not distributed in this snapshot.
+> Historical profile reference. Check the current runtime before using it.
 
 # V13.245.438 — bounded remaining signature profile (STABLE)
 
 API_VERSION=1. The source-pinned ABI v1 envelope supports option 0x01 with independently complete return UDT for empty forward instance owners and complete/forward static owners. Option 0x02 forward constructors unchanged. Opt-in `pe_pdb_workbench.fresh_metadata.v17` / `msf7_codeview_pe_x64_bounded_signature_parameters` or detached counterpart enables cv-void pointer and direct fixed-arity callable pointer parameters. Explicit `variadic: true`, `variadic_evidence: [...]` admits 1–4096 fixed parameters with trailing T_NOTYPE and zero options. Parameter names refer only to fixed arguments. `opaque_underlying_evidence: {underlying, width, references}` permits direct opaque enum parameters and free returns; forward flag, integral type, zero count and no field list retained. Member enum returns, variadic callable pointers, multi-range and unsupported ABI combinations remain held. No fabricated layouts, enumerators or storage identities.
 
-v17 alone emits explicit empty field lists for complete empty enums and fixes the name hash three-byte tail (LLVM 19.1.7 Hash.cpp, hashStringV1). Earlier schema outputs remain intentionally unchanged, including inherited complete-empty enum/three-byte tail limitations. Native Clang witness, detached v17 and portable runner verified. Evidence references validate consistency, not authenticity. The full cumulative P05 overlay is nested in evidence/remaining_signature_p05_source_checkpoint.zip. Extract it separately to replay historical P02–P05 scripts, not over the release. New qualification test: `PYTHONPATH=.:tests LLVM_PDBUTIL=/path/to/llvm-pdbutil python -m pytest -q tests/test_remaining_signature*.py`.
+## Compatibility notes
 
-Full sealed release-candidate regression: 269 modules; 3,850 passed, 50 optional skips, 1,799 passing subtests, zero failures. Final promotion changes documentation, version ledger, test-only status labels and evidence, not runtime. Exact logs, inventories and versioned LLVM witnesses are in evidence/remaining_signature_final_regression.zip.
-
-Historical scope: the subsequent V13.245.440 candidate corrects name hashing in every fresh profile and indexed append. The empty-enum field-list correction remains v17-only.
+The v17 profile emits explicit empty field lists for complete empty enums. Since 13.245.440, corrected name hashing applies to all fresh profiles and indexed append. Evidence references validate consistency, not authenticity. The historical qualification included native Clang witnesses, detached v17 and the portable runner.

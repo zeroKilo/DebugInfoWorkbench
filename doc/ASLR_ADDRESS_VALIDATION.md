@@ -1,4 +1,4 @@
-> Historical technical contract retained for reference. Check the current runtime and profile before using it. Historical evidence archives are not distributed in this snapshot.
+> Historical profile reference. Check the current runtime before using it.
 
 # Read-only PE/PDB simulated load-base validation (V13.246.442)
 

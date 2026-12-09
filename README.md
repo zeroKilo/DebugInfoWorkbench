@@ -78,9 +78,7 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 Formerly known as PDB Workbench, the project has grown into a multi-format debug information toolkit. The current development baseline, V13.246.442 STABLE, passed 3,887 regression tests and 1,808 additional subtests, with zero failures and 50 optional skips. Supported generation paths are independently checked using LLVM and/or GNU tools.
 
-This public-source edition derives from that stable baseline. Its PE/PDB and ELF/DWARF implementation is unchanged; one unrelated experimental engine-specific reader is omitted pending provenance review. Its compatibility entry point reports that it is unavailable. Its smaller public test suite is not the full historical qualification suite. Historical evidence and private project fixtures remain in a separate development archive.
-
-**Publication status:** MIT license included; technical source and fixture review completed with the optional component held. Maintainer confirmation of redistribution rights and GitHub-hosted CI are still pending. See [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) before making the repository public.
+The current public edition retains the native PE/PDB and ELF/DWARF functionality of that baseline. An optional engine-specific reader is not available in this edition. The included test suite is a focused regression suite, not a replay of the full historical qualification. See [test results](PUBLIC_TEST_RESULTS.md) for the public suite and [source provenance](SOURCE_PROVENANCE.md) for fixture and dependency information.
 
 To run the included development smoke tests, install `pytest` in a virtual environment and run `python -m pytest tests -q`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the public contribution workflow.
 

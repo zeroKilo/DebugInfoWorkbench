@@ -1,6 +1,6 @@
 # Contributing to DebugInfo Workbench for AI
 
-Human and AI-assisted contributions are welcome once the maintainers open the repository for contributions. The project has selected the [MIT License](LICENSE). Read [README.md](README.md) and [AGENTS.md](AGENTS.md) before starting.
+Human and AI-assisted contributions are welcome. The project uses the [MIT License](LICENSE). Read [README.md](README.md) and [AGENTS.md](AGENTS.md) before starting.
 
 ## Report a problem or request a feature
 
@@ -19,8 +19,8 @@ python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
 
-The runtime has no third-party Python package requirement. Independent native verification uses LLVM or GNU tools, depending on the format. Record the verifier version, commands, actual results and relevant limitations. A passing public test subset does not substitute for the complete historical development regression or prove actual debugger behavior.
+The runtime has no third-party Python package requirement. Independent native verification uses LLVM or GNU tools, depending on the format. Record the verifier version, commands, actual results and relevant limitations. A passing public test subset does not substitute for broader format qualification or prove actual debugger behavior.
 
 ## Submit a proposed change
 
-Explain the problem, implementation, affected contracts, test results, compatibility impact and unresolved holds. Disclose AI assistance where useful, and review AI-generated code before submitting it. Do not include unverified claims about test results or authorship rights. Submit only material you have the right to contribute under the MIT license. Preserve applicable third-party notices and identify any separately licensed dependencies or fixtures. For now, keep contributions private until redistribution review is complete.
+Explain the problem, implementation, affected contracts, test results, compatibility impact and unresolved holds. Disclose AI assistance where useful, and review AI-generated code before submitting it. Do not include unverified claims about test results or authorship rights. Submit only material you have the right to contribute under the MIT license. Preserve applicable third-party notices and identify any separately licensed dependencies or fixtures.

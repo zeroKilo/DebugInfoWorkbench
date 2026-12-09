@@ -6,13 +6,13 @@ This repository provides a programmable Python toolkit for inspecting native bin
 
 Use these instructions both when working on the library itself and when using it to research a separate program. Respect the user's authorization, the surrounding environment's rules, and the provenance and permitted use of inputs. Do not execute target binaries merely to inspect them.
 
-The initial public documentation is based on **13.246.442 STABLE** (formerly PDB Workbench). Check the actual release and implementation available to you before assuming any capability. The public-facing rename does not change the existing Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
+The reference runtime is **13.246.442** (formerly PDB Workbench). Check the actual release and implementation available to you before assuming any capability. The public-facing rename does not change the existing Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
 
 ## Start here
 
 1. Read [README.md](README.md) for the human-facing overview.
 2. Read [the detailed AI starting guide](doc/CHATGPT_START_HERE.md), [API reference](doc/API_REFERENCE.md), and [unified task interface](doc/UNIFIED_TASK_INTERFACE.md).
-3. Check [the documentation index](doc/INDEX.md), [snapshot notes](doc/CHANGELOG.md), [version history](VERSION_HISTORY.json), and relevant source and tests for the installed release. Older guide headings may describe historical releases or experimental states; they do not establish current support.
+3. Check [the documentation index](doc/INDEX.md), [changelog](doc/CHANGELOG.md), [version history](VERSION_HISTORY.json), and relevant source and tests for the installed release. Older guide headings may describe historical releases or experimental states; they do not establish current support.
 4. Identify the input format, machine architecture, producer identity where available, and requested operation. Select an explicitly qualified metadata profile or reader, not merely a similarly named API.
 5. Inspect a minimal relevant example in `examples/` before writing a task. If a capability is absent or unqualified, record a hold or prepare a change request rather than inventing an API or bypassing validation.
 
@@ -88,13 +88,13 @@ In handoffs, report the actual work completed, output paths, validated counts, f
 
 Keep `workbench/`, `workbench.py`, generic tests and API documentation project-neutral. Application-specific addresses, names, layouts, evidence databases, debugger scripts and research acceptance policies belong in external tasks or clearly identified fixtures, not core invariants.
 
-For a change, reproduce the smallest case, use compiler-produced and negative fixtures when appropriate, preserve existing APIs and historical references, and add tests for the precise behavior. Run the included focused public regression during development. The complete historical suite remains in the private development distribution and must be run separately before claiming equivalent stable qualification:
+For a change, reproduce the smallest case, use compiler-produced and negative fixtures when appropriate, preserve existing APIs and historical references, and add tests for the precise behavior. Run the included focused regression during development. Passing these tests is not equivalent to full format or release qualification:
 
 ```sh
 python -m pytest tests -q
 ```
 
-For a formal release, use the full private development distribution and its release tools, or an explicitly qualified replacement release process. The public snapshot manifest is an inventory of this export, not the historical stable-release manifest. Update affected documentation and version ledgers; verify clean extraction and reproducible packaging. Do not delete accepted baselines or required dependency evidence, publish private inputs, or change licensing or release status without authorization.
+For a formal release, document the actual qualification scope and use a reproducible release process. The repository manifest inventories this source package; it is not a native debug-file acceptance report. Update affected documentation and version ledgers; verify clean extraction and reproducible packaging. Do not delete accepted baselines or required dependency evidence, publish private inputs, or change licensing or release status without authorization.
 
 ## Requesting a missing capability
 

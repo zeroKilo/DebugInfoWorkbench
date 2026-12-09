@@ -1,6 +1,6 @@
 # API starting reference — V13.246.442
 
-This is the public snapshot's starting reference, not the full historical API inventory. Exact signatures, supported profiles, record admission and error behavior are defined by the linked Python modules and the qualified guides. Read the source before authoring a new task.
+This is an introductory API reference, not an exhaustive inventory. Exact signatures, supported profiles, record admission and error behavior are defined by the linked Python modules and the qualified guides. Read the source before authoring a new task.
 
 | Operation | Python source / example |
 | --- | --- |
@@ -13,6 +13,6 @@ This is the public snapshot's starting reference, not the full historical API in
 | Detached ELF/DWARF | [reconstructed DWARF](../workbench/elf_reconstructed_dwarf.py), [task](../examples/elf_reconstructed_dwarf_task.py) |
 | Read-only simulated ASLR validation | [ASLR](../workbench/aslr.py), [guide](ASLR_ADDRESS_VALIDATION.md) |
 
-Use `python workbench.py input.zip task.py output.zip`. Define `main(ctx)`, use `ctx.input(name)` for file paths, and `ctx.emit.json`, `ctx.emit.bytes` or other documented emission APIs for outputs. Input names refer to archive members; the task is trusted Python, not sandboxed. The [unified task interface](UNIFIED_TASK_INTERFACE.md) contains more detailed examples and historical notes.
+Use `python workbench.py input.zip task.py output.zip`. Define `main(ctx)`, use `ctx.input(name)` for file paths, and `ctx.emit.json`, `ctx.emit.bytes` or other documented emission APIs for outputs. Input names refer to archive members; the task is trusted Python, not sandboxed. The [unified task interface](UNIFIED_TASK_INTERFACE.md) contains more detailed usage examples.
 
 All metadata must be evidence-backed, source-bound and admitted by the exact supported profile. A successful parse does not authorize editing, an accepted type does not establish a correct layout for an unrelated binary, and companion-only typing is not native typed data. See [AGENTS.md](../AGENTS.md) for validation and preservation rules.

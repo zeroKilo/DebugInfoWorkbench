@@ -1,4 +1,4 @@
-> Historical technical contract retained for reference. Check the current runtime and profile before using it. Historical evidence archives are not distributed in this snapshot.
+> Historical profile reference. Check the current runtime before using it.
 
 # PE/PDB Workbench change request — [short neutral title]
 

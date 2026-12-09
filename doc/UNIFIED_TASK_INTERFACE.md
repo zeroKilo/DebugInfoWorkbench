@@ -1,8 +1,8 @@
-> Historical technical contract retained for reference. Check the current runtime and profile before using it. Historical evidence archives are not distributed in this snapshot.
+> Historical profile reference. Check the current runtime before using it.
 
 ## Full indexed TPI candidate replacement (v1.58.99)
 
-`main(ctx)` scripts can now call `ctx.pdb.assess_namespace_replacement(...)` and `ctx.pdb.replace_type_namespace(...)` using files in `input.zip`. Use `ctx.set_mode('integrate')`. Mapping and evidence live inside the task or input archive; there are **no new CLI verbs or switches**. See `examples/replace_type_namespace.py` and `TYPE_NAMESPACE_REPLACEMENT_GUIDE.md`.
+`main(ctx)` scripts can now call `ctx.pdb.assess_namespace_replacement(...)` and `ctx.pdb.replace_type_namespace(...)` using files in `input.zip`. Use `ctx.set_mode('integrate')`. Mapping and evidence live inside the task or input archive; there are **no new CLI verbs or switches**. Consult the current `workbench/pdb.py` implementation and [API reference](API_REFERENCE.md) for the exact contract.
 
 # PE/PDB Workbench — unified task runner (v1.57.96)
 

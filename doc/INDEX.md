@@ -1,6 +1,6 @@
 # Documentation index
 
-Start with [README.md](../README.md) and [AGENTS.md](../AGENTS.md). Selected technical references are included; the complete private development history remains separate.
+Start with [README.md](../README.md) and [AGENTS.md](../AGENTS.md). The guides cover supported operations and historical metadata profiles.
 
 - [API REFERENCE](API_REFERENCE.md)
 - [ASLR ADDRESS VALIDATION](ASLR_ADDRESS_VALIDATION.md)

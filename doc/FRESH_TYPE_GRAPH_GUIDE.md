@@ -1,12 +1,12 @@
-> Historical technical contract retained for reference. Check the current runtime and profile before using it. Historical evidence archives are not distributed in this snapshot.
+> Historical profile reference. Check the current runtime before using it.
 
 ## Installing a fresh graph into an indexed PDB (v1.58.99)
 
-`FreshTypeGraph.build()` still returns a standalone TPI stream, not an importable PDB. You can now submit that stream to `pdb.assess_namespace_replacement()` and `pdb.replace_type_namespace()` **only** if the graph has precisely as many records as the destination existing TPI and you supply a proven one-to-one mapping for *all* original record indices. Named type identities, properties and sizes must match. This is not general namespace relocation or IPI rewriting; other graph shapes remain unsupported. See `TYPE_NAMESPACE_REPLACEMENT_GUIDE.md`.
+`FreshTypeGraph.build()` still returns a standalone TPI stream, not an importable PDB. You can now submit that stream to `pdb.assess_namespace_replacement()` and `pdb.replace_type_namespace()` **only** if the graph has precisely as many records as the destination existing TPI and you supply a proven one-to-one mapping for *all* original record indices. Named type identities, properties and sizes must match. This is not general namespace relocation or IPI rewriting; other graph shapes remain unsupported. Consult the current implementation for the supported replacement contract.
 
 ## v1.42.66 — Fresh type graph modifiers and references
 
-`graph.modifier(target, const=True)` and `graph.reference(referent, const=True, rvalue=False)` create LF_MODIFIER and LF_POINTER reference leaves; bounded `T&`/`const T&` strings and explicit `editing.Reference(...)` work in `graph.procedure` too. Standalone TPI remains a candidate, not an import-ready PDB. See `REFERENCE_TYPES_GUIDE.md`.
+`graph.modifier(target, const=True)` and `graph.reference(referent, const=True, rvalue=False)` create LF_MODIFIER and LF_POINTER reference leaves; bounded `T&`/`const T&` strings and explicit `editing.Reference(...)` work in `graph.procedure` too. Standalone TPI remains a candidate, not an import-ready PDB. See [API reference](API_REFERENCE.md).
 
 # Fresh CodeView graph — stage A (v1.33.48)
 
