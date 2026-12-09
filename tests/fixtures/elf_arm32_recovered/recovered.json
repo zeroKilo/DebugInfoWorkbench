@@ -1,0 +1,78 @@
+{
+  "schema": "workbench.elf_recovered_symbols.v1",
+  "profile": "elf32_arm_eabi5_link_time_symbols",
+  "address_space": "elf_link_time_va",
+  "source": {
+    "sha256": "1c595aae665b40e03af21d25a966bcea142a33f386da988a0b5f18c7bc3b791f",
+    "file_size": 1356,
+    "elf_class": 32,
+    "endianness": "little",
+    "elf_type": 3,
+    "machine": 40,
+    "abi_flags": 83886592,
+    "section_header_sha256": "949cbb21d812daa5afb0be77035665796f1a2fff2f67eb83b9a3394db0600fb6",
+    "program_header_sha256": "3bc56a7bab1cbb4f78a3abbea759ae7d4937fd6d6e478c9eb9585c92e7032288"
+  },
+  "recovered": [
+    {
+      "id": "recovered:hidden_arm",
+      "name": "hidden_arm",
+      "kind": "function",
+      "section_index": 6,
+      "address": 4568,
+      "raw_value": 4568,
+      "isa": "arm",
+      "size": 40,
+      "binding": 0,
+      "visibility": 0,
+      "evidence": [
+        "compiler witness SHA256 84d71e96a9b29fc1b96877c521bd5cd5dd12bbe58f03671425a055c83ee7750f .symtab[2]; stripped section .text"
+      ]
+    },
+    {
+      "id": "recovered:private_data",
+      "name": "private_data",
+      "kind": "object",
+      "section_index": 9,
+      "address": 12952,
+      "raw_value": 12952,
+      "isa": "data",
+      "size": 4,
+      "binding": 0,
+      "visibility": 0,
+      "evidence": [
+        "compiler witness SHA256 84d71e96a9b29fc1b96877c521bd5cd5dd12bbe58f03671425a055c83ee7750f .symtab[5]; stripped section .data"
+      ]
+    },
+    {
+      "id": "recovered:hidden_thumb",
+      "name": "hidden_thumb",
+      "kind": "function",
+      "section_index": 6,
+      "address": 4608,
+      "raw_value": 4609,
+      "isa": "thumb",
+      "size": 24,
+      "binding": 0,
+      "visibility": 0,
+      "evidence": [
+        "compiler witness SHA256 84d71e96a9b29fc1b96877c521bd5cd5dd12bbe58f03671425a055c83ee7750f .symtab[6]; stripped section .text"
+      ]
+    },
+    {
+      "id": "recovered:private_bss",
+      "name": "private_bss",
+      "kind": "object",
+      "section_index": 10,
+      "address": 12956,
+      "raw_value": 12956,
+      "isa": "data",
+      "size": 4,
+      "binding": 0,
+      "visibility": 0,
+      "evidence": [
+        "compiler witness SHA256 84d71e96a9b29fc1b96877c521bd5cd5dd12bbe58f03671425a055c83ee7750f .symtab[9]; stripped section .bss"
+      ]
+    }
+  ]
+}

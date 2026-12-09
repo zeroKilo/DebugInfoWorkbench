@@ -1,0 +1,37 @@
+{
+  "expected": {
+    "complete_enums": [
+      "ExampleState"
+    ],
+    "complete_udts": {
+      "ExampleRecord": 8
+    },
+    "entry_point_rva": 4128,
+    "image_base": 5368709120,
+    "machine": 34404,
+    "ordinary_imports": 0,
+    "pdb_age": 1,
+    "pdb_guid_bytes": "ec3ed1031aa3abb54c4c44205044422e",
+    "pe_kind": "PE32+",
+    "public_function_names": [
+      "main",
+      "?evaluate@@YAIAEBUExampleRecord@@@Z"
+    ],
+    "remarks": "No runtime or CRT dependencies; intended for static PE/PDB study, not execution.",
+    "rsds_embedded_path": "minimal.pdb"
+  },
+  "files_sha256": {
+    "minimal.cpp": "72d5dd59d16b67544c768339c02c4bf16982e9e91274bd3db926d7af020db85b",
+    "minimal.exe": "c5b6cb3dbcc911effe4bd8951a35bf12937e93b29977cdf3916e826a82bd5a73",
+    "minimal.obj": "1eb36c2f8b4e7d40485e95f0b670d88f4703b7eeee48cf5e5772cca1560e9495",
+    "minimal.pdb": "345f9dfc5eabef1d7aab22fc0d0458ec18ba31b9af59073b09e49e5dd7ff6671"
+  },
+  "schema": "workbench.minimal-pe-pdb-fixture.v1",
+  "scope": "synthetic/compiler-generated/read-only",
+  "source": "minimal.cpp",
+  "toolchain": {
+    "clang_cl": "17.0.0",
+    "lld_link": "17.0.0",
+    "target": "x86_64-pc-windows-msvc"
+  }
+}

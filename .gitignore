@@ -1,0 +1,34 @@
+# Local development
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+# Local research inputs and generated outputs
+*.zip
+*.pdb
+*.exe
+*.dll
+*.so
+*.obj
+*.debug
+*.idb
+*.i64
+*.sqlite
+*.dmp
+input/
+output/
+private/
+# Explicitly reviewed example artifacts
+!tests/fixtures/minimal_pe_pdb/minimal.exe
+!tests/fixtures/minimal_pe_pdb/minimal.pdb
+!tests/fixtures/minimal_pe_pdb/minimal.obj
+!tests/fixtures/elf_arm32/fixture.stripped.so
+!tests/fixtures/elf_arm32_recovered/witness.full.so
+!tests/fixtures/elf_arm32_recovered/witness.stripped.so

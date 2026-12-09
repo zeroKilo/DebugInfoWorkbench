@@ -1,0 +1,25 @@
+{
+  "baseline_regression": {
+    "failures": 0,
+    "passed": 3887,
+    "scope": "historical full private development distribution, not public test subset",
+    "skipped": 50,
+    "subtests_passed": 1808
+  },
+  "distribution_status": "public-source edition; one optional component excluded; not a new qualified stable release",
+  "history_scope": "Full historical ledger retained in the original private development archive.",
+  "license": "MIT",
+  "public_scope": {
+    "baseline_runtime_files_modified": [
+      "workbench/context.py"
+    ],
+    "baseline_runtime_files_omitted": [
+      "workbench/cooked_blueprint_calls.py"
+    ],
+    "baseline_runtime_files_unchanged": 165,
+    "baseline_runtime_ledger": "BASELINE_RUNTIME_HASHES.json",
+    "maintainer_rights_confirmation": "pending"
+  },
+  "source_baseline_sha256": "8174d71e004c523790bf753f0d88a062543a1712c6d38a6d15689536cf7a0a90",
+  "version": "13.246.442"
+}

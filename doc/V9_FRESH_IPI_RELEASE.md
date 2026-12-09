@@ -1,0 +1,21 @@
+> Historical technical contract retained for reference. Check the current runtime and profile before using it. Historical evidence archives are not distributed in this snapshot.
+
+# V9 fresh IPI — release scope and qualification
+
+Version 9.198.357; API_VERSION=1. V8.191.348 is the immutable rollback (SHA-256 `7b6c4e07041360a4bff15dc8c05a5a2c3b413a568798c54286d320bff67f8922`). V8 ELF/DWARF functionality is unchanged; broader ELF parity is deferred. No application-specific seed or original producer write authorization is implied.
+
+## API
+
+Use `ctx.pdb.preflight_fresh_ipi('ipi_metadata.json','image.exe')` and `ctx.pdb.build_fresh_pdb_ipi('ipi_metadata.json','image.exe')`. Call the returned candidate's `write(ctx.emit.path('candidate.pdb'))` once; its report contains the identity crosswalk. Use `python workbench.py input.zip examples/fresh_pdb_ipi_task.py output.zip` with the source PE and stamped envelope in input.zip. The optional schema `pe_pdb_workbench.fresh_ipi_metadata.v1`, profile `msf7_codeview_pe_x64_linked_direct_tpi_ipi`, wraps an independently supplied v16 catalog and explicit identity items; see `V9_FRESH_IPI_R01.md` through `V9_FRESH_IPI_R03.md` and the bundled synthetic fixtures. The unchanged legacy API `build_fresh_pdb_g3` retains its direct-TPI/empty-IPI defaults. Item names, scopes, original public associations and evidence must be supplied; no inference from names alone. Validate every association before emission.
+
+## Supported and held
+
+Fresh linked x64 MSF7 PDB; LF_FUNC_ID, LF_MFUNC_ID and LF_STRING_ID scopes under the admitted grammar, separate indexed IPI and hash streams. Linked S_GPROC32 procedures refer to TPI per compiler-linked witness. Free, overloaded instance (including const), static with complete owner, and nonstatic forward-only receiver owners. No arbitrary lexical scopes, static forward-only owners, ID-referencing linked procedures, fabricated build/source/local records or in-place editing. Legacy output semantics preserved. 262,144-item admission bound is not a stress qualification; synthetic tested capacity is 200,000 mixed functions, 100,000 free and 100,000 instance, 200,000 typed procedures and public symbols. External LLVM and independent raw audit confirm the saved relations; 10k portable ZIP determinism under two hash seeds, 200k direct-vs-portable PDB identity. Independent oracle has explicit held signature expression kinds, not a universal CodeView semantic verifier.
+
+## IDA 7.7 SP1 result
+
+Three automated sessions (legacy, IPI, original compiler PDB) with the same synthetic PE: all eight applied function signatures per session and all eight decompilations present. The missing IPI warning disappears, but legacy and IPI signatures and pseudocode remain identical; all three omit explicit typed receivers in stored method signatures and show return-type/receiver presentation differences in pseudocode. Enum unsigned presentation limitation also present in compiler control. No general improvement in type application asserted. Compiler control differs in some source/local records and complete receiver layout, so not an isolated IPI comparison. External LLVM demangling matches all five decorated C++ names; all 24 physical public/procedure/IDA name-address associations match. IDA's own demangling settings and real argument locations were not captured (exported argloc proxy strings are not register evidence). No changes to correct mangling or signatures to accommodate importer behavior. An optional IDA-only consumer helper is future work, not part of this release.
+
+## Reproducibility
+
+R01–R04C handoffs and saved evidence contain the independent fixtures, audits, hashes and scale logs. The 200k metadata is stored as `evidence/v9_r04c/metadata.json.gz` to satisfy the unchanged 64 MiB release-member limit. See `evidence/v9_r06/scale_storage.json` for original raw SHA and decompression; decompress to a disposable directory before replay. Original R04C checkpoint remains untouched. The two nested R05 evidence archives in `evidence/v9_r06/` contain re-runnable audits and original Windows outputs. See `evidence/v9_r06/HANDOFF.md` for final regression status. No further manual IDA runs required for this qualified scope.
