@@ -12,6 +12,50 @@ For example, you might know that a function takes a pointer to a structure, but 
 
 You do not need to be an expert in the PDB or DWARF file formats to start using it.
 
+## What does reconstructed debug information look like?
+
+Imagine opening a compiled program in a decompiler without its original debug symbols or type information. A function might look like this:
+
+```cpp
+int sub_140001000(__int64 a1)
+{
+    return *(int *)(a1 + 8);
+}
+```
+
+Once analysis has established the function name, parameter type and structure layout, the same code could be displayed as:
+
+```cpp
+int GetAge(const Person* person)
+{
+    return person->age;
+}
+```
+
+The second version is much easier to understand: the raw address-based access has become a named structure field. Workbench helps encode that recovered information into native debug records that a compatible debugger or decompiler can use. This is an illustrative example, not a screenshot or measured decompiler result; the exact display depends on the consuming tool. Workbench does not infer those names or types automatically.
+
+### Try a real reconstruction example
+
+The repository includes a small stripped ARM32 ELF shared library, its [original C source](tests/fixtures/elf_arm32_recovered/witness.c), and [prepared evidence-backed metadata](tests/fixtures/elf_arm32_recovered/reconstructed_typed.json). The supplied metadata was derived from a reference build. You can generate a separate DWARF debug companion without executing or modifying the library.
+
+From the repository root, run these two commands (using fresh input and output filenames):
+
+```bash
+python -c "from zipfile import ZipFile; z=ZipFile('demo-input.zip','w'); z.write('tests/fixtures/elf_arm32_recovered/witness.stripped.so','witness.stripped.so'); z.write('tests/fixtures/elf_arm32_recovered/reconstructed_typed.json','reconstructed.json'); z.close()"
+python workbench.py demo-input.zip examples/elf_reconstructed_dwarf_task.py demo-output.zip
+```
+
+Open `demo-output.zip` and extract `candidates/witness.so.debug` and `findings/reconstructed_dwarf.json`. Here is what the included example demonstrates:
+
+| Information | Stripped input | Generated debug companion |
+| --- | --- | --- |
+| Named, defined symbols | 1 | 5 |
+| Internal function names | Missing | `hidden_arm`, `hidden_thumb` |
+| Internal data names | Missing | `private_data`, `private_bss` |
+| DWARF function signatures | 0 | 3 |
+
+All three generated function signatures have an `int` return type and one named `int x` parameter. If GNU binutils is installed, inspect the extracted companion using `readelf -Ws candidates/witness.so.debug` and `readelf --debug-dump=info candidates/witness.so.debug`. These commands independently show the symbol names and DWARF type information. The original library remains stripped and unchanged; the companion must be associated with the binary separately in a compatible analysis tool.
+
 ## What can it do?
 
 - Inspect EXE, DLL and ELF files, existing PDB files and DWARF debug information.
