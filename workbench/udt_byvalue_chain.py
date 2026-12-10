@@ -16,8 +16,8 @@ from .udt_byvalue_chain_differential import (inspect_chain,
 
 
 def _fail(message):raise PdbError('UDT_BYVALUE_CHAIN_'+message)
-def _sha(p):return file_sha256(Path(p))
 
+def _sha(p):return file_sha256(Path(p))
 
 def inspect_udt_byvalue_chain(pdb,*,child_index,child_name,
                               parent_index,parent_name,grandparent_index,grandparent_name):
@@ -51,7 +51,6 @@ def inspect_udt_byvalue_chain(pdb,*,child_index,child_name,
                 owner_sizes=[shape['child_size'],shape['parent_size'],shape['grandparent_size']],
                 physical_inbound=inbound,write_authorized=False,
                 producer_stream_dependency_closure_certified=False,native_abi_certified=False)
-
 
 def publish_udt_byvalue_chain(source,output,*,expected_source_sha256,
        child_index,child_name,parent_index,parent_name,grandparent_index,grandparent_name,

@@ -22,7 +22,6 @@ def _bounded_int(value, name, limit):
     _require(type(value) is int and 1 <= value <= limit,
              'DEPENDENCY_' + name + '_BUDGET')
 
-
 def _intent_dependencies(intents):
     """Validate and order explicit new-type dependencies without guessing sizes."""
     producers = {x['intent_id'] for x in intents if x['kind'] in ('udt_add','enum_add')}
@@ -55,7 +54,6 @@ def _intent_dependencies(intents):
     for key in sorted(deps):visit(key)
     return order, sorted(geometry,key=lambda e:(e['intent_id'],e['depends_on'],e['relation']))
 
-
 def _census(pdb, targets, max_source_bytes, max_symbol_bytes,
             max_type_bytes, max_symbol_records, max_hits):
     """Independent producer census; all returned holds remain holds."""
@@ -64,7 +62,6 @@ def _census(pdb, targets, max_source_bytes, max_symbol_bytes,
         max_symbol_bytes=max_symbol_bytes,max_type_bytes=max_type_bytes,
         max_symbol_records=max_symbol_records,max_hits=max_hits,
         max_targets=max(1,len(targets)))
-
 
 def build_dependency_plan(pdb, *, expected_source_sha256, intents, source_evidence,
                           producer_profile=None, pe_path=None, expected_pe_sha256=None,

@@ -28,7 +28,6 @@ TYPE_CODES = {'int8':0x68,'uint8':0x69,'int16':0x72,'uint16':0x73,
 
 def _fail(reason): raise PdbError('GW12_EXACT_FIXTURE_' + reason)
 
-
 def fixture_catalog():
     types=[]
     for i in range(12):
@@ -58,11 +57,9 @@ def fixture_catalog():
             'source_evidence':EVIDENCE,'types':types,'enums':enums,
             'publics':publics,'methods':[]}
 
-
 def create_plan(pdb):
     return plan_catalog_edits(pdb,catalog=fixture_catalog(),
                 expected_source_sha256=SOURCE_SHA256,max_intents=50)
-
 
 def assess(source, *, plan, catalog, expected_source_sha256):
     """Only the exact catalog *and* a freshly rebuilt held plan are eligible."""
@@ -82,7 +79,6 @@ def assess(source, *, plan, catalog, expected_source_sha256):
             'intent_count':fresh['intent_count'],'catalog_sha256':fresh['catalog_sha256'],
             'writer_admission_via_plan':False,'original_producer_admitted':False,
             'profile':PROFILE}
-
 
 def publish_fixture(source,output,*,plan,catalog,expected_source_sha256):
     source=Path(source).resolve(strict=True)

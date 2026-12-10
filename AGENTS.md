@@ -6,15 +6,17 @@ This repository provides a programmable Python toolkit for inspecting native bin
 
 Use these instructions both when working on the library itself and when using it to research a separate program. Respect the user's authorization, the surrounding environment's rules, and the provenance and permitted use of inputs. Do not execute target binaries merely to inspect them.
 
-The reference runtime is **13.246.442** (formerly PDB Workbench). Check the actual release and implementation available to you before assuming any capability. The public-facing rename does not change the existing Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
+The reference runtime is **13.247.443** (formerly PDB Workbench). Check the actual release and implementation available to you before assuming any capability. The public-facing rename does not change the existing Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
 
 ## Start here
 
 1. Read [README.md](README.md) for the human-facing overview.
-2. Read [the detailed AI starting guide](doc/CHATGPT_START_HERE.md), [API reference](doc/API_REFERENCE.md), and [unified task interface](doc/UNIFIED_TASK_INTERFACE.md).
+2. Read [the detailed AI starting guide](doc/ai/INTEGRATION.md), [API reference](doc/API_REFERENCE.md), and [unified task interface](doc/guides/TASK_INTERFACE.md).
 3. Check [the documentation index](doc/INDEX.md), [changelog](doc/CHANGELOG.md), [version history](VERSION_HISTORY.json), and relevant source and tests for the installed release. Older guide headings may describe historical releases or experimental states; they do not establish current support.
 4. Identify the input format, machine architecture, producer identity where available, and requested operation. Select an explicitly qualified metadata profile or reader, not merely a similarly named API.
 5. Inspect a minimal relevant example in `examples/` before writing a task. If a capability is absent or unqualified, record a hold or prepare a change request rather than inventing an API or bypassing validation.
+
+Human reviewers can follow [your first task](doc/getting-started/FIRST_TASK.md), [troubleshooting](doc/getting-started/TROUBLESHOOTING.md) and the [tutorials](doc/tutorials/INDEX.md). Use the same [metadata contract index](doc/schemas/INDEX.md), [concept reference](doc/concepts/INDEX.md) and [external specifications](doc/references/INDEX.md) as human users.
 
 ## Running tasks
 
@@ -58,9 +60,9 @@ The output ZIP includes `results/manifest.json` and a report. Verify the archive
 | Fresh PDB with indexed types and IDs | `examples/fresh_pdb_ipi_task.py` |
 | ABI properties, scoped data and typed-address companions | `examples/fresh_combined_abi_task.py` |
 | Existing PDB update | `doc/API_REFERENCE.md` and the relevant guarded integration example |
-| ELF32 ARM inspection | `examples/elf_r01_inventory_task.py` |
+| ELF32 ARM inspection | `examples/elf_inventory_task.py` |
 | Detached ELF/DWARF generation | `examples/elf_reconstructed_dwarf_task.py` |
-| Offline ASLR address checks | `examples/aslr_address_validation_task.py` and [ASLR guide](doc/ASLR_ADDRESS_VALIDATION.md) |
+| Offline ASLR address checks | `examples/aslr_address_validation_task.py` and [ASLR guide](doc/guides/pe/ASLR_ADDRESS_VALIDATION.md) |
 
 Qualified architectures in the reference release: x86/x86-64 PE/PDB and ARM32 ELF/DWARF (including Thumb). Support is operation- and profile-specific. Do not assume ELF64, ARM64, arbitrary producers, remapped PDB sections, or every debug record family are supported. A reader accepting a record does not imply the writer supports it. A typed-address companion is not a native typed-data record.
 
@@ -101,3 +103,7 @@ For a formal release, document the actual qualification scope and use a reproduc
 If a research task exposes a genuine tooling limitation, consult [Workbench requests](doc/WORKBENCH_REQUESTS.md) and use the [WBCR-1 template](doc/WORKBENCH_CHANGE_REQUEST_TEMPLATE.md). Include the exact tested version, minimal reproduction, observed and expected outcomes, evidence status, proposed generic scope, and acceptance tests. Attach only the necessary, permitted fixture material. Keep unrelated project-specific work outside the request.
 
 The goal is not to produce the largest possible debug file. The goal is to produce **useful, evidence-backed, reproducible native debug information whose validity can be independently checked**.
+
+## API discovery
+
+Use the [categorized signature inventory](doc/api/INDEX.md), [global A–Z index](doc/api/A-Z.md) and [machine-readable API inventory](doc/api/inventory.json) to locate exact callable names and source declarations. Check the linked implementation and profile guides for semantic constraints; a listed signature is not proof of broad producer or architecture support.

@@ -14,6 +14,7 @@ class MSF:
         try: self._parse()
         except Exception:
             self._file.close(); raise
+
     def _read(self, offset, length):
         if offset < 0 or length < 0 or offset+length > self.file_size:
             raise PdbError('MSF read exceeds file boundary')
@@ -21,6 +22,7 @@ class MSF:
         data=self._file.read(length)
         if len(data)!=length: raise PdbError('Truncated MSF read')
         return data
+
     def _parse(self):
         self.file_size=self.path.stat().st_size
         h=self._read(0,56)
@@ -54,6 +56,7 @@ class MSF:
         if cursor != len(directory):
             # PDBs may pad directory bytes; nonzero unexpected extra data is suspicious.
             if any(directory[cursor:]): raise PdbError('Unexpected MSF stream directory data')
+
     def _contiguous_end(self, pages, start, max_pages):
         """Return end of an ascending physical-page run, capped by caller budget.
 
@@ -81,11 +84,13 @@ class MSF:
                                   (end - index) * self.block_size))
             index = end
         return bytes(out[:size])
+
     def read_stream(self, index):
         if index<0 or index>=len(self.streams): raise PdbError('Stream index out of range')
         entry=self.streams[index]
         if entry is None: return None
         return self._read_pages(entry[1],entry[0])
+
     def read_stream_range(self, index, offset, length):
         """Read one bounded logical-stream interval, without copying the whole stream.
 
@@ -132,11 +137,15 @@ class MSF:
     def stream_size(self,index):
         if index<0 or index>=len(self.streams): raise PdbError('Stream index out of range')
         return None if self.streams[index] is None else self.streams[index][0]
+
     def overview(self):
         return {'block_size':self.block_size,'block_count':self.block_count,
                 'stream_count':len(self.streams),'stream_sizes':[self.stream_size(i) for i in range(len(self.streams))]}
+
     def close(self): self._file.close()
+
     def __enter__(self):return self
+
     def __exit__(self,*_):self.close()
 
     def iter_stream_chunks(self,index,chunk_size=1<<20):
@@ -269,7 +278,6 @@ def rebuild(streams, output, block_size=4096):
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
     return output
-
 
 def clone_with_replacements(source, output, replacements=None):
     """Stream untouched logical streams from source without copying them into RAM.

@@ -96,15 +96,12 @@ _RESERVED = {'.symtab', '.strtab', '.shstrtab', '.debug_abbrev', '.debug_info', 
 def _fail(code, path='document'):
     raise DwarfMetadataError('ELF_R02_'+code+' '+path)
 
-
 def load_document(path):
     from .elf_capacity import load
     return load(path, reconstructed=True)
 
-
 def _canonical(doc):
     return canonical_utf8(doc)
-
 
 def _plan(document, source_path):
     schema = document.get('schema') if isinstance(document, dict) else None
@@ -518,7 +515,6 @@ def _plan(document, source_path):
         audit['symbol_capacity_profile']=admitted['profile']
     return vinv,d,internal,audit,note_payloads,scope_plan,entry_plan,cu_plan
 
-
 def _checked_plan(document, source_path, *, producer=None):
     try:
         inv,d,selected,report,note_payloads,scope_plan,entry_plan,cu_plan=_plan(document,source_path)
@@ -535,7 +531,6 @@ def _checked_plan(document, source_path, *, producer=None):
     except (KeyError, TypeError, ValueError, OverflowError, UnicodeError, RecursionError, struct.error) as exc:
         raise DwarfMetadataError('ELF_R02_MALFORMED_METADATA: '+type(exc).__name__) from exc
 
-
 def preflight(document,source_path):
     """Read-only validation; rejected plans publish no selected rows."""
     try:return _checked_plan(document,source_path)[-1]
@@ -544,7 +539,6 @@ def preflight(document,source_path):
         chosen = _schema_for(schema)
         return {'schema':chosen.schema,'profile':chosen.profile,'status':'REJECTED','issues':[str(exc)],
                 'symbols':[],'typed_functions':[]}
-
 
 def build(document,source_path, *, producer=None):
     """Return fresh companion bytes and report; no source or donor writes."""

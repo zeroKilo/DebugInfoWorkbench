@@ -25,16 +25,13 @@ BUDGET_MAX_INTENTS = 256
 def _fail(reason):
     raise PdbError('GENERIC_EDIT_' + reason)
 
-
 def _require(condition, reason):
     if not condition:
         _fail(reason)
 
-
 def _sha(value, label):
     _require(type(value) is str and SHA.fullmatch(value) is not None, label+'_SHA256_REQUIRED')
     return value
-
 
 def _name(value, label, max_bytes=512):
     _require(type(value) is str and value != '' and '\0' not in value, label+'_NAME_INVALID')
@@ -45,22 +42,18 @@ def _name(value, label, max_bytes=512):
     _require(len(data)<=max_bytes and not any(ord(c)<32 or ord(c)==127 for c in value), label+'_NAME_INVALID')
     return value
 
-
 def _integer(value, label, lo=0, hi=0xffffffff):
     _require(type(value) is int and lo<=value<=hi, label+'_INTEGER_INVALID')
     return value
-
 
 def _object(value, required, optional=(), label='ROW'):
     _require(type(value) is dict, label+'_OBJECT_REQUIRED')
     _require(set(required)<=set(value) and set(value)<=set(required)|set(optional), label+'_SHAPE_INVALID')
     return value
 
-
 def _list(value,label, lo=0,hi=64):
     _require(type(value) in (list,tuple) and lo<=len(value)<=hi,label+'_BUDGET')
     return value
-
 
 def _canonical(value):
     """Canonical, strict JSON. Prohibit floats, binary objects and non-string keys."""
@@ -88,7 +81,6 @@ def _canonical(value):
     return json.dumps(value,sort_keys=True,ensure_ascii=False,
                       separators=(',',':'),allow_nan=False).encode('utf-8')
 
-
 def _ref(value,label):
     """Typed TPI references or unresolved new intent IDs (never IPI as a TPI type)."""
     if type(value) is str:
@@ -104,7 +96,6 @@ def _ref(value,label):
     _require(value['namespace']=='TPI',label+'_CROSS_NAMESPACE_REF')
     _integer(value['index'],label+'_TYPE_INDEX',0x1000)
 
-
 def _fields(value,label='FIELDS'):
     for field in _list(value,label,lo=1,hi=64):
         _object(field,('name','offset','type'),('access',),label='FIELD')
@@ -117,7 +108,6 @@ def _fields(value,label='FIELDS'):
     folded=[f['name'].casefold() for f in value]
     _require(len(folded)==len(set(folded)),'FIELD_DUPLICATE_NAME')
 
-
 def _target(value):
     _object(value,('namespace','index','record_sha256','kind','name'),label='TARGET')
     _require(value['namespace']=='TPI','TARGET_CROSS_NAMESPACE_REF')
@@ -127,7 +117,6 @@ def _target(value):
              'TARGET_KIND_INVALID')
     _name(value['name'],'TARGET')
 
-
 def _identity(value):
     _object(value,('name','segment','offset','flags'),label='PUBLIC')
     _name(value['name'],'PUBLIC',max_bytes=1024)
@@ -135,7 +124,6 @@ def _identity(value):
     _integer(value['offset'],'PUBLIC_OFFSET')
     _integer(value['flags'],'PUBLIC_FLAGS')
     _require(value['flags'] & ~0x3 == 0,'PUBLIC_FLAGS_UNSUPPORTED')
-
 
 def _validate_kind(kind,data):
     if kind=='udt_add':

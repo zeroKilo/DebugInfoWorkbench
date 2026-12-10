@@ -34,7 +34,6 @@ def _validate_vtshape(record):
         raise PdbError('malformed_vtshape_padding:0x%x'%record.index)
     return {'index':record.index,'descriptor_count':count,'geometry':'not_encoded'}
 
-
 def _check_vtshape_uses(records,by):
     """Only LF_POINTER may point to a shape; VFUNCTAB points to that pointer.
 
@@ -74,7 +73,6 @@ def _check_vtshape_uses(records,by):
                 if member.kind==codeview.LF_VFUNCTAB and member.type_index in shape_pointers:
                     # Valid pointer-to-shape, but object/vtable geometry not encoded.
                     continue
-
 
 def dependency_users(records, target):
     """Enumerate direct/transitive by-value UDT users, fail on unknown leaves.
@@ -164,11 +162,9 @@ def dependency_users(records, target):
     return {'by_value_users':sorted(users,key=lambda x:(x['owner_index'],x['field'] or '',x['offset'] if x['offset'] is not None else -1)),
             'pointer_only_users':sorted(indirect,key=lambda x:(x['owner_index'],x['field'] or ''))}
 
-
 def require_evidence(evidence, fields):
     if not isinstance(evidence,dict) or any(not isinstance(evidence.get(k),str) or not evidence[k].strip() for k in fields):
         raise PdbError('missing_external_evidence:'+','.join(fields))
-
 
 def exact_owner_proof(users,owner_evidence,expected_width):
     """Compare ALL found direct by-value owners against explicit compiler/source geometry.

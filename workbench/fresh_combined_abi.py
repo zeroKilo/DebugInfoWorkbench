@@ -20,7 +20,6 @@ MAX_BYTES = 64 * 1024 * 1024
 def fail(code):
     raise PdbError('FRESH_COMBINED_ABI_' + code)
 
-
 def load_document(path):
     with Path(path).open('rb') as f:
         raw = f.read(MAX_BYTES + 1)
@@ -31,11 +30,9 @@ def load_document(path):
     except (UnicodeError, ValueError, RecursionError) as exc:
         raise PdbError('FRESH_COMBINED_ABI_INVALID_JSON') from exc
 
-
 def stamp(payload):
     fm._keys(payload, ('schema','profile','abi','typed_address'))
     return {**copy.deepcopy(payload), 'manifest': {'payload_sha256':abi.digest(payload)}}
-
 
 def build(document, pe_path, *, compiler=None):
     document = copy.deepcopy(document)
@@ -66,7 +63,6 @@ def build(document, pe_path, *, compiler=None):
                'abi_metadata_sha256':report['abi_metadata_sha256'],'abi_function_options':report['abi_function_options'],
                'abi_udt_properties':report['abi_udt_properties'],'typed_address_catalog':inner,'evidence_certified':False}
     return candidate,{**catalog,'manifest':{'payload_sha256':abi.digest(catalog)}}
-
 
 def verify_saved(document, pe_path, pdb_path, catalog, *, compiler=None):
     from .pdb import PDB

@@ -22,8 +22,8 @@ from .udt_tail_growth_differential import compare_candidate_udt_tail_growth
 
 
 def _fail(reason):raise PdbError('UDT_TAIL_GROWTH_'+reason)
-def _sha(p):return file_sha256(Path(p))
 
+def _sha(p):return file_sha256(Path(p))
 
 def publish_udt_tail_growth(source,output,*,expected_source_sha256,type_index,
                             name,new_field,evidence,allow_observed_pointer_only=False):

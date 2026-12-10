@@ -22,7 +22,6 @@ def _require(test, reason):
     if not test:
         raise PdbError('SYNTH_IPI_FORWARD_DIFF_' + reason)
 
-
 def _records(data):
     _require(data is not None and len(data)>=56, 'MISSING_TYPE_HEADER')
     version, head, first, end, length = struct.unpack_from('<5I', data)
@@ -37,7 +36,6 @@ def _records(data):
     _require(pos==len(data), 'TYPE_RECORD_TRAILING_BYTES')
     return records
 
-
 def _expected_forward(name, kind):
     _require(kind in (codeview.LF_CLASS,codeview.LF_STRUCTURE),'UNSUPPORTED_UDT_KIND')
     # Independent manual CodeView serialization, not editing._structure().
@@ -47,7 +45,6 @@ def _expected_forward(name, kind):
     pad=(-len(leaf)-2)%4
     leaf+=bytes(range(0xf0+pad,0xf0,-1))
     return struct.pack('<H',len(leaf))+leaf
-
 
 def _raw_indexed_hash(stream, hashes, records):
     _require(stream is not None and hashes is not None, 'MISSING_HASH_STREAM')
@@ -71,7 +68,6 @@ def _raw_indexed_hash(stream, hashes, records):
     _require(offsets==expected,'HASH_INDEX_OFFSETS')
     return hs,buckets,values
 
-
 def _profile(profile,source_sha256):
     _require(type(profile) is dict and set(profile)=={
         'name','source_sha256','ipi_udt_source_type_indices','compiler_fixture_provenance'},
@@ -86,7 +82,6 @@ def _profile(profile,source_sha256):
              all(type(i) is int and i>=0x1000 for i in locs),
              'IPI_SOURCE_LOCATION_PROFILE_REQUIRED')
     return locs
-
 
 def compare(source,candidate,*,targets,expected_source_sha256,producer_profile):
     """Exact changed-stream, indexed-hash and unchanged-IPI raw readback."""

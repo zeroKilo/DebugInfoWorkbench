@@ -63,13 +63,17 @@ class PE(PEImageMixin):
                 name=raw[:8].split(b'\0',1)[0].decode('ascii','replace')
                 vsize,rva,size,offset=struct.unpack_from('<IIII',raw,8)
                 self.sections.append({'name':name,'rva':rva,'virtual_size':vsize,'raw_size':size,'offset':offset,'characteristics':struct.unpack_from('<I',raw,36)[0]})
+
     def rva_to_offset(self,rva):
         for s in self.sections:
             if s['rva']<=rva<s['rva']+s['raw_size']:
                 return s['offset']+(rva-s['rva'])
         raise WorkbenchError('RVA not backed by raw file bytes: %x'%rva)
+
     def va_to_rva(self,va):return va-self.image_base
+
     def sections_by_name(self,name):return [s for s in self.sections if s['name']==name]
+
     def runtime_functions(self):
         """Read AMD64 RUNTIME_FUNCTION records from PE exception directory.
 
@@ -255,7 +259,6 @@ def audit_allowed_changes(original, candidate, **options):
     """Independently verify all disk PE changes against exact allowlist bytes."""
     from .pe_allowed_changes import audit_allowed_changes as audit
     return audit(original, candidate, **options)
-
 
 def audit_reserved_ranges(source, **options):
     """Read-only named PE file/RAM stub reservation collision audit."""

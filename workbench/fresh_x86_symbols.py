@@ -40,7 +40,6 @@ def _decode_records(data, start=0, end=None):
     if pos!=stop:_fail('SYMBOL_RECORD_TRAILER')
     return result
 
-
 def build(pe_path, graph, *, expected_pe_sha256, functions, module_name='x86_unit.obj',
           compiler=None, parameter_document=None):
     """Return validated unindexed module/global symbol streams, NOT a saved PDB.

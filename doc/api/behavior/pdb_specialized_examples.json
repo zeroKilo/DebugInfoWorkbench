@@ -1,0 +1,16 @@
+[
+  "ctx.pdb.compare_candidate_member_type_retarget",
+  "ctx.pdb.compare_candidate_pointer_referent_retarget",
+  "ctx.pdb.integrate_complete_udt_correction",
+  "ctx.pdb.integrate_member_type_retarget",
+  "ctx.pdb.integrate_pointer_referent_retarget",
+  "ctx.pdb.integrate_udt_member_rename",
+  "workbench.pdb.PDB.compare_candidate_complete_udt_correction",
+  "workbench.pdb.PDB.compare_candidate_member_type_retarget",
+  "workbench.pdb.PDB.compare_candidate_pointer_referent_retarget",
+  "workbench.pdb.PDB.compare_candidate_udt_member_rename",
+  "workbench.pdb.PDB.integrate_complete_udt_correction",
+  "workbench.pdb.PDB.integrate_member_type_retarget",
+  "workbench.pdb.PDB.integrate_pointer_referent_retarget",
+  "workbench.pdb.PDB.integrate_udt_member_rename"
+]

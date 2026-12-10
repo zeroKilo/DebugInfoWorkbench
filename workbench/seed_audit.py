@@ -36,7 +36,6 @@ def _ida_tsv_size(value):
     if not value or not re.fullmatch(r'[0-9a-fA-F]+',value):return None
     return int(value,16)
 
-
 def _import_export(path):
     if path is None:return None,[],{'format':'not_supplied','named_rows':0,'aliases':0,'size_unknown':0}
     content=Path(path).read_text(encoding='utf-8-sig')
@@ -76,11 +75,9 @@ def _import_export(path):
     return ({k:sorted(v) for k,v in sorted(rows.items())},sorted(aliases),
             {'format':fmt,'named_rows':len(rows),'aliases':len(aliases),'size_unknown':unknown})
 
-
 def _import_rows(path):
     """Backwards-compatible name-to-size inventory helper."""
     return _import_export(path)[0]
-
 
 def audit_seed_candidate(source_pdb,candidate_pdb,evidence_manifest=None,ida_types_export=None):
     """Generic report, not a release authorization.
@@ -165,7 +162,6 @@ def audit_seed_candidate(source_pdb,candidate_pdb,evidence_manifest=None,ida_typ
             'limitations':['CodeView stream validity is not source ABI proof',
               'GUI text export does not verify all member offsets or enum values',
               'No IDA database, raw MSF external reader, or evidence claims are modified']}
-
 
 def write_audit(report, json_path, markdown_path=None):
     for target in (json_path,markdown_path):

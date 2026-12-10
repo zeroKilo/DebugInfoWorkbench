@@ -6,7 +6,6 @@ from .elf_dwarf_scopes import simple
 def fail(code):
     raise DwarfMetadataError('ELF_R04B_'+code)
 
-
 def plan(document, doc, inv, symbols, scopes):
     rows=document['objects']
     if not isinstance(rows,list) or len(rows)>262144:fail('OBJECT_COLLECTION_INVALID')

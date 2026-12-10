@@ -21,6 +21,12 @@ python -m pytest tests -q
 
 The runtime has no third-party Python package requirement. Independent native verification uses LLVM or GNU tools, depending on the format. Record the verifier version, commands, actual results and relevant limitations. A passing public test subset does not substitute for broader format qualification or prove actual debugger behavior.
 
+For API or metadata changes, update the shared documentation and include a reproducible example. See [writing documentation](doc/contributing/DOCUMENTATION.md) for the reference entry format.
+
+## Python source spacing
+
+Use exactly one blank line between consecutive function or method definitions, including nested sibling definitions. Keep decorators attached; preserve intentional comment blocks and other statement boundaries. This compact repository convention intentionally differs from PEP 8 top-level spacing. The public suite includes `tests/test_function_spacing.py`. Regenerate the API, schema and returned-record inventories when source lines move; refresh authored implementation links as well.
+
 ## Submit a proposed change
 
 Explain the problem, implementation, affected contracts, test results, compatibility impact and unresolved holds. Disclose AI assistance where useful, and review AI-generated code before submitting it. Do not include unverified claims about test results or authorship rights. Submit only material you have the right to contribute under the MIT license. Preserve applicable third-party notices and identify any separately licensed dependencies or fixtures.

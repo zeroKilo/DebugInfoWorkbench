@@ -20,14 +20,12 @@ SCHEMA = 'pe_pdb_workbench.fresh_pdb_g3.v1'
 def _fail(code):
     raise PdbError('FRESH_G3_' + code)
 
-
 def _symbol(kind, payload):
     if not isinstance(payload, bytes) or len(payload) > 0xfff0:
         _fail('SYMBOL_SIZE')
     n = 2 + len(payload)
     payload += b'\0' * (-(n+2) % 4)
     return struct.pack('<HH', 2+len(payload), kind) + payload
-
 
 def _cname(name, *, public_long_name=False):
     if not isinstance(name,str) or not name or '\0' in name:
@@ -40,7 +38,6 @@ def _cname(name, *, public_long_name=False):
     if len(raw) > limit:
         _fail('NAME_BUDGET')
     return raw + b'\0'
-
 
 def _tpi_indexed(raw, stream_index=9, *, allow_abi_properties=False, exact_name_hash=True):
     parsed = codeview.parse_tpi(raw)
@@ -62,12 +59,10 @@ def _tpi_indexed(raw, stream_index=9, *, allow_abi_properties=False, exact_name_
     indexed_tpi.inspect(tpi,blob)
     return tpi,blob
 
-
 def _empty_ipi():
     header=bytearray(struct.pack('<5I',indexed_tpi.SUPPORTED_VERSION,56,0x1000,0x1000,0)+bytes(36))
     struct.pack_into('<HHII',header,20,0xffff,0xffff,4,0x3ffff)
     return bytes(header)
-
 
 def _info(rsds, names_stream):
     guid=bytes.fromhex(rsds['guid_bytes'])
@@ -85,12 +80,10 @@ def _info(rsds, names_stream):
     # This is newly serialized metadata, not a copied source-PDB suffix.
     return header+namemap+struct.pack('<I', 20140508)
 
-
 def _names_stream():
     # Standard /names string-table signature/version, with only the reserved
     # empty string and an empty one-bucket hash table (no source file names).
     return struct.pack('<III',0xeffeeffe,1,1)+b'\0'+struct.pack('<III',1,0,0)
-
 
 def _section_headers(sections, source_pe):
     """Copy verified IMAGE_SECTION_HEADER[40] bytes from the pinned PE.
@@ -123,13 +116,11 @@ def _section_headers(sections, source_pe):
         result.append(raw)
     return b''.join(result)
 
-
 def _seccontrib(info, imod):
     # Normal 28-byte SectionContrib v1 entry; module number is ZERO-based.
     # S_PROCREF uses one-based module indices and is deliberately separate.
     return struct.pack('<HHIIIHHII',info['segment'],0,info['offset'],
          info['length'],info['characteristics'],imod,0,0,0)
-
 
 def _section_map(sections):
     n=len(sections)
@@ -140,7 +131,6 @@ def _section_map(sections):
         result+=struct.pack('<HHHHHHII',flags,0,0,index,0xffff,0xffff,0,
                             max(sec['virtual_size'],sec['raw_size']))
     return result
-
 
 def _module_symbols(module_name, functions, signatures, *, strict_modules=False, compiler=None, parameter_names=None, compiler_cpu=compiler_identity.CV_CPU_AMD64):
     data=bytearray(struct.pack('<I',4))
@@ -180,7 +170,6 @@ def _module_symbols(module_name, functions, signatures, *, strict_modules=False,
         data.extend(struct.pack('<I',0))
     return bytes(data),references
 
-
 def _module_info(name, stream_index, symbols_size, contribution):
     header=bytearray(64)
     if contribution is not None:
@@ -189,7 +178,6 @@ def _module_info(name, stream_index, symbols_size, contribution):
     struct.pack_into('<I',header,36,symbols_size)
     data=bytes(header)+_cname(name)+_cname(name)
     return data+b'\0'*(-len(data)%4)
-
 
 def _file_info(module_count):
     """DBI FileInfo with every module represented and no asserted source paths.
@@ -204,7 +192,6 @@ def _file_info(module_count):
             (struct.pack('<%dH' % module_count, *range(module_count))
              if module_count else b'') +
             bytes(2 * module_count))
-
 
 def _dbi(age, modinfo, contribs, sections, module_count, *, strict_modules=False, target_machine=0x8664):
     if type(target_machine) is not int or target_machine not in (0x8664, 0x014c):
@@ -222,7 +209,6 @@ def _dbi(age, modinfo, contribs, sections, module_count, *, strict_modules=False
          len(section_map),len(file_info),0,0,len(debug_header),len(ec_names))
     struct.pack_into('<HHI',header,56,0,target_machine,0)
     return bytes(header)+modinfo+section_contrib+section_map+file_info+ec_names+debug_header
-
 
 def _globals(document, report, module_offsets, module_ordinals):
     result=bytearray(); public_rows=[]; public_crosswalk={}
@@ -247,7 +233,6 @@ def _globals(document, report, module_offsets, module_ordinals):
         body=struct.pack('<IIH',0,reference,imod)+_cname(row['name'])
         result.extend(_symbol(0x1125,body))
     return bytes(result),public_rows,dict(sorted(public_crosswalk.items()))
-
 
 def _public_psi(public_rows):
     # Reuse the existing implementation of the canonical V1 public hash and
@@ -288,7 +273,6 @@ def build(document, pe_path, *, compiler=None):
     admission=fresh_metadata.preflight(document,pe_path)
     graph=fresh_type_plan._build_admitted(document,pe_path,admission)
     return _assemble(document,pe_path,admission,graph,compiler=compiler)
-
 
 def _assemble(document,pe_path,admission,graph,*,ipi_plan=None,compiler=None,parameter_plan=None,_data_plan=None,_abi_plan=None):
     # Internal fresh-only assembly. The public builders allocate the graph

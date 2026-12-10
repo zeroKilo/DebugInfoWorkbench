@@ -23,10 +23,8 @@ def _require(ok, reason):
     if not ok:
         raise PdbError('ASLR_' + reason)
 
-
 def _extent(s):
     return max(s['virtual_size'], s['raw_size'])
-
 
 def _geometry(pe):
     """Reject ambiguous virtual/raw geometry before interpreting any symbols."""
@@ -49,7 +47,6 @@ def _geometry(pe):
         ranges.sort()
         _require(all(a[1] <= b[0] for a, b in zip(ranges, ranges[1:])),
                  'OVERLAPPING_PE_SECTIONS')
-
 
 def _pe_debug(pe):
     """Hold PE-side OMAP, and bound the whole debug-directory interval."""
@@ -74,7 +71,6 @@ def _pe_debug(pe):
             _require(any(s['rva'] <= a and a+n <= s['rva']+s['raw_size'] and
                          off == s['offset'] + a-s['rva'] for s in pe.sections),
                      'PE_CODEVIEW_GEOMETRY')
-
 
 def _direct_map(pe, db):
     d = db.msf.read_stream(3)
@@ -117,7 +113,6 @@ def _direct_map(pe, db):
         limits.append(length)
     return info, limits
 
-
 def _spans(raw, budget):
     # Reuse the same checked packed/aligned framing as the symbol readers.
     for alignment in (1, 4):
@@ -131,7 +126,6 @@ def _spans(raw, budget):
         except PdbError as exc:
             if alignment == 4 or str(exc) == 'ASLR_SYMBOL_RECORD_BUDGET':
                 raise
-
 
 def _records(db, info, max_records, max_symbol_bytes):
     scanned = total = 0
@@ -180,7 +174,6 @@ def _records(db, info, max_records, max_symbol_bytes):
                          'kind': kind, 'family': family, 'name': body[name_at:stop].decode('utf-8','replace'),
                          'segment': seg, 'offset': off, 'extent': length, 'type_index': typ})
     return rows, scanned, kinds
-
 
 def validate(pe_path, pdb_path, *, load_bases, expected_rvas=None,
              max_records=1000000, max_symbol_bytes=128*1024*1024,

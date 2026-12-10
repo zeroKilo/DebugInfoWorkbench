@@ -50,7 +50,6 @@ def _validated_rows(rows):
     clean.sort(key=lambda r:(r['section'],r['offset'],r['name'],r['module_index']))
     return clean
 
-
 def publish_procedure_batch_association(source, output, *, expected_source_sha256,
                                          associations, return_type, parameters=(),
                                          signature_evidence=()):

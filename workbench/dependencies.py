@@ -3,11 +3,13 @@ class Graph:
     def __init__(self,edges=()):
         self.edges={};self.reverse={}
         for a,b in edges:self.add(a,b)
+
     def add(self,a,b):
         self.edges.setdefault(a,set()).add(b)
         self.edges.setdefault(b,set())
         self.reverse.setdefault(b,set()).add(a)
         self.reverse.setdefault(a,set())
+
     def _walk(self,seeds,graph):
         seen=set();stack=list(seeds)
         while stack:
@@ -15,8 +17,11 @@ class Graph:
             if node in seen:continue
             seen.add(node);stack.extend(graph.get(node,())-seen)
         return seen
+
     def dependencies(self,node):return self._walk(self.edges.get(node,()),self.edges)-{node}
+
     def dependents(self,node):return self._walk(self.reverse.get(node,()),self.reverse)-{node}
+
     def unresolved(self,complete):
         """Find missing *transitive* dependencies of complete nodes.
 
@@ -37,6 +42,7 @@ class Graph:
                 gaps=self._walk(self.edges.get(owner,()),self.edges)-complete
                 if gaps:result[owner]=gaps
         return {node:sorted(gaps) for node,gaps in result.items()}
+
     def components(self):
         index=0;indices={};low={};stack=[];onstack=set();result=[]
         def walk(v):

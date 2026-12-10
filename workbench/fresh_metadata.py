@@ -140,13 +140,11 @@ _GUID = re.compile(r'^[0-9a-f]{32}$')
 def _fail(code):
     raise PdbError('FRESH_METADATA_' + code)
 
-
 def canonical_bytes(value):
     try:
         return canonical_utf8(value)
     except UnicodeEncodeError:
         _fail('INVALID_UTF8')
-
 
 def stamp(payload):
     """Return a manifest-pinned copy without modifying the caller's mapping."""
@@ -156,17 +154,14 @@ def stamp(payload):
     result['manifest'] = {'payload_sha256': hashlib.sha256(canonical_bytes(payload)).hexdigest()}
     return result
 
-
 def _keys(value, required, optional=()):
     if type(value) is not dict or not set(required) <= set(value) or not set(value) <= set(required) | set(optional):
         _fail('SCHEMA_KEYS')
-
 
 def _string(s):
     if type(s) is not str or not s.strip() or '\x00' in s or len(s) > 2048:
         _fail('INVALID_STRING')
     return s
-
 
 def _public_string(s):
     # Safe name relaxation applies solely to explicitly enabled large/public
@@ -187,25 +182,21 @@ def _public_string(s):
         _fail('PUBLIC_NAME_RECORD_OVERFLOW')
     return s
 
-
 def _rows(rows, *, limit=MAX_ROWS):
     if type(rows) is not list or len(rows) > limit:
         _fail('ROW_BUDGET')
     return rows
-
 
 def _number(x, *, low=0, high=0xffffffff):
     if type(x) is not int or not low <= x <= high:
         _fail('INVALID_INTEGER')
     return x
 
-
 def _evidence(e):
     if not 1 <= len(_rows(e)) <= 32:
         _fail('MISSING_EVIDENCE')
     for item in e:
         _string(item)
-
 
 def _identity(row, seen):
     identifier = _string(row['id'])
@@ -214,7 +205,6 @@ def _identity(row, seen):
     seen.add(identifier)
     _evidence(row['evidence'])
     return identifier
-
 
 def pe_identity(path, *, allow_no_rsds=False, allow_x86=False):
     """Read the PE identity and section map, without changing the source.
@@ -292,7 +282,6 @@ def pe_identity(path, *, allow_no_rsds=False, allow_x86=False):
     return {'sha256': file_sha256(source), 'machine': pe.machine,
             'rsds': rsds[0], 'sections': tuple(pe.sections)}
 
-
 def _ref(value, identities, *, context):
     _keys(value, (), ('builtin', 'identity', 'indirection', 'array_count'))
     count = value.get('array_count')
@@ -323,8 +312,6 @@ def _ref(value, identities, *, context):
         _fail('BY_VALUE_INCOMPLETE_TYPE')
     width = (8 if indirection == 'pointer' else info['size'])
     return (width * count if count is not None else width), (key if indirection == 'value' else None)
-
-
 
 def _expr_ref(value, identities, *, context, depth=0, indirect=False, allow_void=False, allow_arrays=False, alias_mode=False, v13_mode=False, callable_ids=None, exact_simple_pointer_mode=False, signature_mode=False):
     """Bounded v7 recursive CodeView type expression (size, by-value UDT edge).
@@ -462,7 +449,6 @@ def _expr_ref(value, identities, *, context, depth=0, indirect=False, allow_void
     # and width returned here is unused by the outer pointer node.
     return width*count, (key if not under_pointer else None)
 
-
 def _check_verified_overlaps(groups, fields, bitfields, bases):
     """Admit only explicitly declared, measured direct-member overlay groups.
 
@@ -524,7 +510,6 @@ def _check_verified_overlaps(groups, fields, bitfields, bases):
     # field, including those participating in a verified overlay.
     return allowed
 
-
 def _mapped_rva(pe, rva, *, executable):
     _number(rva, low=1)
     for idx, sec in enumerate(pe['sections'], 1):
@@ -533,7 +518,6 @@ def _mapped_rva(pe, rva, *, executable):
                 _fail('FUNCTION_RVA_NOT_EXECUTABLE')
             return {'segment': idx, 'offset': rva - sec['rva']}
     _fail('RVA_UNMAPPED')
-
 
 def preflight(document, pe_path, *, _forward_static_member=False):
     """Validate exact pinned facts and produce a read-only G1 allocation plan.
@@ -1260,7 +1244,6 @@ def preflight(document, pe_path, *, _forward_static_member=False):
                       detached_manual_load_required=True,
                       source_has_embedded_rsds=False)
     return report
-
 
 def load_document(path):
     """Load duplicate-key-safe JSON with a hard transport bound.

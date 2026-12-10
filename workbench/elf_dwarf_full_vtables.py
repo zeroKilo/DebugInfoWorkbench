@@ -10,7 +10,6 @@ from .elf_dwarf_metadata import DwarfMetadataError, _identifier, _evidence
 def fail(code):
     raise DwarfMetadataError('ELF_R06B_'+code)
 
-
 def plan(document, doc, tables, objects, symbols):
     rows = document['full_vtables']
     if not isinstance(rows, list) or len(rows) != len(tables):

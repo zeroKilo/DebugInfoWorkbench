@@ -21,12 +21,10 @@ PRIMITIVES={'int8':(0x68,1),'uint8':(0x69,1),'int16':(0x72,2),
 
 def _fail(message):raise PdbError('UDT_TAIL_GROWTH_DIFFERENTIAL_'+message)
 
-
 def _member(name,ti,off):
     b=struct.pack('<HHIH',LF_MEMBER,3,ti,off)+name.encode('utf-8')+b'\x00'
     pad=(-len(b))%4
     return b+bytes(range(0xf0+pad,0xf0,-1))
-
 
 def compare_candidate_udt_tail_growth(source,candidate,*,type_index,name,new_field,
                                       max_total_bytes=512*1024*1024):

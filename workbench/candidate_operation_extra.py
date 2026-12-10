@@ -18,7 +18,6 @@ def _pair_tpi(source, candidate, *, replaced=(), max_streams=4096,
         a,b,replaced=replaced,max_records=max_records)
     return a,b,changed,sha_a,sha_b,old,new,old_rows,new_rows,mode,hs
 
-
 def _base_report(scope, sha_a, sha_b, changed, mode, old_rows, new_rows):
     return dict(status='validated_operation_differential',scope=scope,
                 source_sha256=sha_a,candidate_sha256=sha_b,
@@ -28,7 +27,6 @@ def _base_report(scope, sha_a, sha_b, changed, mode, old_rows, new_rows):
                 semantic_and_abi_certified=False,full_reference_closure=False,
                 graph_write_authorized=False,seed_promotion_authorized=False,
                 rollback_verified=False)
-
 
 def compare_enum_forward_completion(source,candidate,*,type_index,enumerators,
                  max_streams=4096,max_type_bytes=64*1024*1024,
@@ -87,7 +85,6 @@ def compare_enum_forward_completion(source,candidate,*,type_index,enumerators,
                    'NO_GRAPH_WRITE_OR_ROLLBACK_CERTIFICATION'])
     return out
 
-
 def compare_direct_procedure_type_patch(source,candidate,*,name,section,offset,
                  type_index,max_streams=4096,max_type_bytes=64*1024*1024,
                  max_records=200000,max_total_bytes=512*1024*1024):
@@ -140,7 +137,6 @@ def compare_direct_procedure_type_patch(source,candidate,*,name,section,offset,
                                'NO_GRAPH_WRITE_OR_ROLLBACK_CERTIFICATION'])
     return out
 
-
 def compare_procedure_batch_association(source,candidate,*,associations,
                  max_streams=4096,max_type_bytes=64*1024*1024,
                  max_records=200000,max_total_bytes=512*1024*1024):
@@ -150,7 +146,7 @@ def compare_procedure_batch_association(source,candidate,*,associations,
     The independent expected stream appends are reconstructed without using the
     public-procedure batch writer. Existing stream bytes remain immutable.
     """
-    from . import pdb as pdb_module,procedures,module_symbols,gsi
+    from . import pdb as pdb_module,procedures,module_symbols,gsi,public_procedures
     _require(isinstance(associations,(list,tuple)) and 1<=len(associations)<=256,
              'INVALID_BATCH_COUNT')
     canonical=[];ids=set()
@@ -194,6 +190,7 @@ def compare_procedure_batch_association(source,candidate,*,associations,
             key=(p.name,p.segment,p.offset)
             pub_counts[key]=pub_counts.get(key,0)+1
         expected_modules={}
+        expected_trailers={}
         expected_globals=bytearray(a[global_id])
         appended=[];used_streams={}
         for identity,imod,typ,length in canonical:
@@ -210,7 +207,10 @@ def compare_procedure_batch_association(source,candidate,*,associations,
             if msid not in expected_modules:
                 _require(a[msid] is not None and len(a[msid])%4==0,
                          'BATCH_MODULE_STREAM_INVALID')
-                expected_modules[msid]=bytearray(a[msid])
+                desc=_differential_module_header(a[3],imod)
+                region,trailer,_=public_procedures._split_line_free_module(a[msid],*struct.unpack_from('<III',a[3],desc+36))
+                expected_modules[msid]=bytearray(region)
+                expected_trailers[msid]=trailer
             stream=expected_modules[msid]
             modoff=len(stream)
             rawname=name.encode('utf-8')+b'\0'
@@ -234,7 +234,7 @@ def compare_procedure_batch_association(source,candidate,*,associations,
         _require(b[3]==bytes(dbi),'BATCH_DBI_REBUILD_MISMATCH')
         _require(b[global_id]==bytes(expected_globals),'BATCH_GLOBAL_APPEND_MISMATCH')
         for msid,expected in expected_modules.items():
-            _require(b[msid]==bytes(expected),'BATCH_MODULE_APPEND_MISMATCH')
+            _require(b[msid]==bytes(expected)+expected_trailers[msid],'BATCH_MODULE_APPEND_MISMATCH')
         _require(b[gsi_id]==gsi.rebuild(bytes(expected_globals)),'BATCH_GSI_REBUILD_MISMATCH')
         old_refs=module_symbols.references(pre,require_public=False)
         new_refs=module_symbols.references(post,require_public=False)

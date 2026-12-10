@@ -30,7 +30,6 @@ def _registry(rows):
         entries[schema] = _Schema(schema, profile, capabilities, fields)
     return MappingProxyType(entries)
 
-
 def _resolve(registry, base, value):
     # Malformed JSON arrays and objects must retain the old diagnostic path.
     return registry.get(value, registry[base]) if isinstance(value, str) else registry[base]

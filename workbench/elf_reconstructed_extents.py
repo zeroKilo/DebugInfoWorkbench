@@ -13,7 +13,6 @@ MAX_EXTENSIONS = 4096
 def fail(code):
     raise DwarfMetadataError('ELF_R02C_'+code)
 
-
 def evidence_ok(e):
     return isinstance(e,list) and 1<=len(e)<=32 and all(_string(x,512) for x in e)
 

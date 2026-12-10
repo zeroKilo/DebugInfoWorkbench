@@ -11,7 +11,6 @@ def canonical_utf8(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'),
                       ensure_ascii=False, allow_nan=False).encode('utf-8', 'strict')
 
-
 def unique_object(pairs, reject_duplicate):
     """Build a JSON object without silently accepting repeated keys.
 

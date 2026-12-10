@@ -30,6 +30,7 @@ class FreshTypeGraphTests(unittest.TestCase):
         proto=procedures.decode_type(m,{r.index:r for r in parsed['records']})
         self.assertTrue(proto.member)
         self.assertEqual(len(proto.parameters),2)
+
     def test_pointer_forward_remains_incomplete_and_by_value_rejected(self):
         g=fresh.FreshTypeGraph()
         g.reserve('Unfinished')
@@ -40,6 +41,7 @@ class FreshTypeGraphTests(unittest.TestCase):
         result=g.build()
         self.assertEqual(result.forward_only,('Unfinished',))
         self.assertEqual(result.indices['Unfinished'],0x1000)
+
     def test_reject_unsupported_union_and_kind_mismatch(self):
         g=fresh.FreshTypeGraph()
         g.reserve('Pending',kind='class')

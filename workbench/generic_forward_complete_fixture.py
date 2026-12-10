@@ -24,7 +24,6 @@ POINTER_TI=0x100d
 
 def _fail(code):raise PdbError('GENERIC_FWD09_'+code)
 
-
 def publish_fixture(source,output,*,expected_source_sha256,profile,
                     expected_target_record_sha256):
     source=Path(source).resolve(strict=True);output=Path(output).absolute()

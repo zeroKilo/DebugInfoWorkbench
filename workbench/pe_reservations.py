@@ -52,7 +52,6 @@ def _normalize(pe, entries, kind, max_intervals, max_interval_bytes, known_names
                        'provenance': provenance, 'normalized': normal})
     return sorted(result, key=lambda d: (d['namespace'], d['normalized']['start'], d['name']))
 
-
 def _overlap(a, b):
     if a['namespace'] != b['namespace']:
         return None
@@ -61,7 +60,6 @@ def _overlap(a, b):
     if lo >= hi:
         return None
     return lo, hi
-
 
 def audit_reserved_ranges(source, *, expected_source_sha256, reservations,
                           occupied, candidates, max_intervals=1024,

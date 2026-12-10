@@ -33,7 +33,6 @@ def hash_string_v1(data, *, exact_tail=True):
     value^=value>>11
     return (value^(value>>16))&0xffffffff
 
-
 def record_hash(raw,buckets, *, allow_abi_properties=False, exact_name_hash=True):
     """Hash a complete CodeView record (length prefix included).
 
@@ -57,7 +56,6 @@ def record_hash(raw,buckets, *, allow_abi_properties=False, exact_name_hash=True
             raise PdbError('Unsupported UDT hash options for newly authored record')
     return (zlib.crc32(raw,0xffffffff)^0xffffffff)%buckets
 
-
 def record_offsets(records,first=0x1000):
     """Sparse entries at first record and every crossed 8 KiB boundary."""
     entries=[];pos=0
@@ -68,7 +66,6 @@ def record_offsets(records,first=0x1000):
             entries.append((first+i,pos))
         pos+=len(raw)
     return entries
-
 
 def inspect(tpi,hash_stream):
     """Strictly parse supported header and bounds, return independent metadata.
@@ -109,7 +106,6 @@ def inspect(tpi,hash_stream):
             'offsets':offsets,'records':records,'record_count':end-first,
             'header_size':head,'hash_aux_stream':aux}
 
-
 def build(original_tpi,original_hash,rows,replaced_indices=()):
     metadata=inspect(original_tpi,original_hash)
     old_count=metadata['record_count']
@@ -132,7 +128,6 @@ def build(original_tpi,original_hash,rows,replaced_indices=()):
     index_bytes=b''.join(struct.pack('<II',*x) for x in offsets)
     struct.pack_into('<6i',updated,32,0,len(hash_bytes),len(hash_bytes),len(index_bytes),len(hash_bytes),0)
     return bytes(updated)+blob,hash_bytes+index_bytes
-
 
 def inspect_sparse_readonly(tpi, hash_stream, *, max_type_bytes=64*1024*1024,
                             max_records=1_000_000):

@@ -20,14 +20,17 @@ class Catalog:
             if field is not None and field not in self.fields:
                 raise WorkbenchError('Column %s missing from %s' % (field,table))
         if table not in db.tables():raise WorkbenchError('Unknown catalog table: '+table)
+
     def _column(self,field):
         if field not in self.fields:raise WorkbenchError('Unknown catalog column: '+str(field))
         return _identifier(field)
+
     def get(self,key):
         sql='SELECT * FROM '+_identifier(self.table)+' WHERE '+self._column(self.key)+'=? LIMIT 2'
         rows=self.db.query(sql,(key,))
         if len(rows)>1:raise WorkbenchError('Catalog key is not unique: '+str(key))
         return rows[0] if rows else None
+
     def iter(self, *, status=None, limit=None):
         sql='SELECT * FROM '+_identifier(self.table)
         args=[]
@@ -39,10 +42,12 @@ class Catalog:
             if isinstance(limit,bool) or not isinstance(limit,int) or limit<0:raise WorkbenchError('Invalid limit')
             sql+=' LIMIT ?';args.append(limit)
         yield from self.db.iter_rows(sql,tuple(args))
+
     def counts(self):
         if self.status is None:return {'total':self.db.scalar('SELECT COUNT(*) FROM '+_identifier(self.table))}
         rows=self.db.query('SELECT '+self._column(self.status)+' AS state,COUNT(*) AS n FROM '+_identifier(self.table)+' GROUP BY '+self._column(self.status)+' ORDER BY state')
         return {str(r['state']):r['n'] for r in rows}
+
     def related(self,table,foreign_key,key,*,order_by=None):
         cols={c['name'] for c in self.db.columns(table)}
         if foreign_key not in cols:raise WorkbenchError('Relationship field missing: '+foreign_key)
@@ -69,12 +74,14 @@ class DependencyIndex:
     def __init__(self, dependencies=(), *, require_complete=('by_value','base','array_element')):
         self.forward={};self.reverse={};self.require_complete=set(require_complete)
         for dep in dependencies:self.add(dep)
+
     def add(self,dep):
         if not isinstance(dep,Dependency):raise WorkbenchError('Expected Dependency')
         self.forward.setdefault(dep.owner,[]).append(dep)
         self.forward.setdefault(dep.target,[])
         self.reverse.setdefault(dep.target,set()).add(dep.owner)
         self.reverse.setdefault(dep.owner,set())
+
     @classmethod
     def from_database(cls,db,table,owner,target,*,relationship=None,verified=None,source=None,require_complete=('by_value','base','array_element')):
         cols={x['name'] for x in db.columns(table)}
@@ -87,6 +94,7 @@ class DependencyIndex:
             if r[owner] is None or r[target] is None:continue
             index.add(Dependency(str(r[owner]),str(r[target]),str(r[relationship]) if relationship else 'by_value',bool(r[verified]) if verified else True,str(r[source] or '') if source else ''))
         return index
+
     def affected(self,changed):
         seen=set();stack=list(changed)
         while stack:
@@ -94,6 +102,7 @@ class DependencyIndex:
             if item in seen:continue
             seen.add(item);stack.extend(self.reverse.get(item,set())-seen)
         return seen
+
     def blockers(self,owner,complete):
         complete=complete if isinstance(complete,(set,frozenset)) else set(complete)
         blocked=[]
@@ -102,6 +111,7 @@ class DependencyIndex:
                 if not d.verified:blocked.append({'target':d.target,'reason':'UNVERIFIED_DEPENDENCY','relationship':d.relationship,'source':d.source})
                 elif d.target not in complete:blocked.append({'target':d.target,'reason':'INCOMPLETE_DEPENDENCY','relationship':d.relationship,'source':d.source})
         return sorted(blocked,key=lambda x:(x['target'],x['reason'],x['relationship']))
+
     def eligible_by_dependencies(self,complete,*,owners=None,holds=None,include_held=False):
         """Identify dependency-ready owners; NOT semantic or PDB certification.
 

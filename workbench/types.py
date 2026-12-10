@@ -8,11 +8,15 @@ class TypeIndex:
         self.by_name=defaultdict(list)
         for r in records:
             if r.name:self.by_name[r.name].append(r)
+
     @classmethod
     def from_pdb(cls,p):return cls(p.tpi()['records'])
+
     def find(self,name,include_forward=True):
         return [r for r in self.by_name.get(name,()) if include_forward or not r.forward]
+
     def get(self,index):return self.by_index.get(index)
+
     def members(self,record, *, allow_nested=True):
         """Return (members, complete). Unknown field-list kinds are not silently skipped."""
         if record.field_list is None:return [],False

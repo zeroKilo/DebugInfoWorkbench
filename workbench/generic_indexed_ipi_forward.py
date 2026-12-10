@@ -31,7 +31,6 @@ EVIDENCE = ('Fixture-specific synthetic producer assessment. Complete-to-forward
 def _reject(reason):
     raise PdbError('GW10_INDEXED_IPI_' + reason)
 
-
 def _validate(source, plan, expected_source_sha256):
     source = Path(source).resolve(strict=True)
     if type(expected_source_sha256) is not str or expected_source_sha256 != FIXTURE_SOURCE_SHA256:
@@ -80,7 +79,6 @@ def _validate(source, plan, expected_source_sha256):
         _reject('STALE_SOURCE_PIN')
     return source,sorted(chosen,key=lambda x:x['type_index']),snapshot['plan_sha256']
 
-
 def assess(source, *, plan, expected_source_sha256):
     """Verify fixture eligibility. Does NOT grant generic writer permission."""
     source,targets,digest=_validate(source,plan,expected_source_sha256)
@@ -94,7 +92,6 @@ def assess(source, *, plan, expected_source_sha256):
                 'IPI_HASH16_AND_SOURCE_LINE_REPAIR_UNSUPPORTED',
                 'INBOUND_BYVALUE_AND_ALIAS_REWRITES_UNSUPPORTED',
                 'WINDOWS_IDA_AND_NATIVE_ABI_NOT_CERTIFIED']}
-
 
 def publish_fixture(source, output, *, plan, expected_source_sha256):
     """One exact-fixture candidate using the original V5 transaction/oracle."""

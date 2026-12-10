@@ -17,7 +17,6 @@ INTEGRALS = {'int8':(0x68,1,True),'uint8':(0x69,1,False),
 def _fail(message):
     raise PdbError('GENERIC_FAMILY_CODEC_'+message)
 
-
 def enum_definition(name, underlying, enumerators, field_index):
     """Encode enum fieldlist and definition; check *underlying* integer width."""
     if type(underlying) is not str or underlying not in INTEGRALS:
@@ -39,14 +38,12 @@ def enum_definition(name, underlying, enumerators, field_index):
         names.add(label.casefold());entries.append(enum_entry(label,value))
     return fieldlist(entries),enum_udt(name,code,field_index,len(entries))
 
-
 def argument_list(indices):
     if type(indices) not in (tuple,list) or len(indices)>32:
         _fail('ARGUMENT_BUDGET')
     if any(type(x) is not int or not 0<=x<=0xffffffff for x in indices):
         _fail('ARGUMENT_INDEX_INVALID')
     return _record(0x1201,struct.pack('<I',len(indices))+b''.join(struct.pack('<I',x) for x in indices))
-
 
 def near64_member_function(return_index,owner_index,this_pointer_index,
                            argument_list_index,count):
@@ -61,7 +58,6 @@ def near64_member_function(return_index,owner_index,this_pointer_index,
     return _record(0x1009,struct.pack('<IIIBBHIi',return_index,owner_index,
                                      this_pointer_index,0,0,count,
                                      argument_list_index,0))
-
 
 def near64_procedure(return_index,argument_list_index,count):
     if (type(return_index) is not int or not 0<=return_index<=0xffffffff or

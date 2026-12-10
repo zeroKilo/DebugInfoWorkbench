@@ -46,7 +46,6 @@ def uleb(value):
         out.append(byte | (128 if value else 0))
         if not value:return bytes(out)
 
-
 def sleb(value):
     if type(value) is not int:raise DwarfMetadataError('DWARF_R03_SLEB_INVALID')
     out=bytearray()
@@ -56,7 +55,6 @@ def sleb(value):
         more=not ((value==0 and (byte&64)==0) or (value==-1 and (byte&64)!=0))
         out.append(byte | (128 if more else 0))
         if not more:return bytes(out)
-
 
 def _align(n,a):return (n+a-1)//a*a
 
@@ -437,7 +435,6 @@ def _compile_dwarf(doc,inventory, *, language=0x0004, callables=False, extended_
     if has_children:d.end()
     return d.finish(),counts
 
-
 def _pack_elf(inventory,doc,debug, *, selected_symbols=None, note_payloads=None):
     abbrev,info,debugstr=debug[:3]
     # Source alloc section identity/addresses are reproduced as NOBITS.
@@ -520,7 +517,6 @@ def _pack_elf(inventory,doc,debug, *, selected_symbols=None, note_payloads=None)
     struct.pack_into('<HHIIIIIHHHHHH',blob,16,3,40,1,0,0,shoff,
                      inventory.abi_flags,52,32,0,40,len(sections),shidx)
     return bytes(blob),len(chosen),len(original_to_output)
-
 
 def build(document,source_path, *, producer=None):
     """Build a source-pinned standalone .so.debug byte array and audit report.

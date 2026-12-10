@@ -26,7 +26,6 @@ def decode_enum_header(record):
             'underlying':underlying,'field_list':fields,'count':count,
             'forward':bool(props&0x80)}
 
-
 def audit_type_fields(records):
     """Report unresolved enum forwards in UDT fields and vfunctab references.
 

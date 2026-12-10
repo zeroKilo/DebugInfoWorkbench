@@ -117,7 +117,6 @@ def integrated_capabilities(operation=None):
                 producer_profile_grants_write_permission=False,
                 source_specific_eligibility_proven=False)
 
-
 def producer_readonly_capabilities(pdb, **limits):
     """Inspect real original bytes and report producer *read* scope, never writes.
 

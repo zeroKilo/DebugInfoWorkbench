@@ -19,10 +19,8 @@ MAX_BYTES = 64 * 1024 * 1024  # experimental envelope transport bound
 def _fail(code):
     raise PdbError('FRESH_ABI_' + code)
 
-
 def digest(value):
     return hashlib.sha256(fm.canonical_bytes(value)).hexdigest()
-
 
 def load_document(path):
     with Path(path).open('rb') as f:
@@ -34,11 +32,9 @@ def load_document(path):
     except (UnicodeError, ValueError, RecursionError) as exc:
         raise PdbError('FRESH_ABI_INVALID_JSON') from exc
 
-
 def stamp(payload):
     fm._keys(payload, ('schema','profile','ipi','functions','types'))
     return {**copy.deepcopy(payload), 'manifest': {'payload_sha256': digest(payload)}}
-
 
 def _preflight(document, pe_path):
     fm._keys(document, ('schema','profile','ipi','functions','types','manifest'))
@@ -133,7 +129,6 @@ def _preflight(document, pe_path):
                 _fail('CONSTRUCTOR_PROPERTY_CONTRADICTION')
     return result, ipi, pins
 
-
 def build(document, pe_path, *, compiler=None):
     """Produce experimental linked indexed candidate using exact admitted rows."""
     # Snapshot caller data before validation. Keep private plan same-call only.
@@ -145,7 +140,6 @@ def build(document, pe_path, *, compiler=None):
     candidate = fresh_pdb_g3._assemble(base,pe_path,pins,plan.graph,ipi_plan=plan,compiler=compiler,_abi_plan=abi)
     _annotate(candidate,document,abi,plan.graph.report)
     return candidate
-
 
 def _annotate(candidate,document,abi,graph_report):
     candidate.report.update(abi_schema=SCHEMA, abi_profile=PROFILE,

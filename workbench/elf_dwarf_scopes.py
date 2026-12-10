@@ -28,6 +28,7 @@ def plan(document, doc, *, function_contracts=None):
     def bounded_spelling(text):
         if len(text.encode('utf-8'))>65536:fail('TEMPLATE_SPELLING_LIMIT')
         return text
+
     def type_spelling(tid,trail=()):
         if tid in trail or len(trail)>32:fail('TEMPLATE_TYPE_RECURSION')
         t=types.get(tid)
@@ -58,6 +59,7 @@ def plan(document, doc, *, function_contracts=None):
             while leaf['kind'] in ('const','volatile'):leaf=types[leaf['target']]
             return bounded_spelling(target+' '+kind if leaf['kind']=='pointer' else kind+' '+target)
         fail('TEMPLATE_ARGUMENT_TYPE_UNSUPPORTED')
+
     def template_spelling(tid,trail):
         t=types[tid];spec=t['template'];parts=[];length=len(t['name'].encode('utf-8'))+2
         for a in spec['arguments']:
@@ -66,6 +68,7 @@ def plan(document, doc, *, function_contracts=None):
             if length>65536:fail('TEMPLATE_SPELLING_LIMIT')
             parts.append(part)
         return t['name']+'<'+', '.join(parts)+'>'
+
     def specialization_key(tid):
         t=types[tid];args=[]
         for a in t['template']['arguments']:

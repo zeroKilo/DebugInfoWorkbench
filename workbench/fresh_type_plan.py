@@ -37,7 +37,6 @@ def build(document, pe_path, *, _static_member=False, _forward_static_member=Fal
     return _allocate(document, admission, _static_member=_static_member,
                      _forward_static_member=_forward_static_member, _data_plan=_data_plan)
 
-
 def _build_admitted(document, pe_path, admission, *, _static_member=False,
                     _forward_static_member=False, _data_plan=None, _abi_plan=None):
     """Private same-call continuation, never a public cached-admission API.
@@ -56,7 +55,6 @@ def _build_admitted(document, pe_path, admission, *, _static_member=False,
         fresh_metadata._fail('PE_PIN_MISMATCH')
     return _allocate(document, admission, _static_member=_static_member,
                      _forward_static_member=_forward_static_member, _data_plan=_data_plan, _abi_plan=_abi_plan)
-
 
 def _allocate(document, admission, *, _static_member, _forward_static_member, _data_plan, _abi_plan=None):
     abi_types = _abi_plan["types"] if _abi_plan else {}
@@ -538,7 +536,6 @@ def _allocate(document, admission, *, _static_member, _forward_static_member, _d
         report['data_type_indices'] = data_types
         report['static_data_declarations'] = static_declarations
     return TypePlan(report, result.tpi_bytes)
-
 
 def resolve_lookup(ref, pointer_cache, crosswalk, array_cache=None, expression_cache=None):
     """Pure crosswalk readback; this function never allocates a new type."""

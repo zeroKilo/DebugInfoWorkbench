@@ -39,6 +39,7 @@ def load_document(path):
     if len(raw)>MAX_BYTES:_fail('BYTE_BUDGET')
     def unique(pairs):
         return unique_object(pairs, lambda _: _fail('DUPLICATE_JSON_KEY'))
+
     def invalid(_):_fail('INVALID_JSON_CONSTANT')
     try:
         return json.loads(raw.decode('utf-8'), object_pairs_hook=unique,
@@ -106,7 +107,6 @@ def _parts(declaration, function_name, *, variadic=False):
 
 def preflight(document, pe_path):
     return _preflight(document, pe_path)[0]
-
 
 def _preflight(document, pe_path):
     """Return the public report and same-call nested admissions privately."""

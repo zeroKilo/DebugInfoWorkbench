@@ -21,14 +21,12 @@ def _check(condition, code):
     if not condition:
         raise PdbError('CROSS_STREAM_SCOPED_' + code)
 
-
 def _sha(path):
     h = hashlib.sha256()
     with path.open('rb') as f:
         for chunk in iter(lambda: f.read(1024*1024), b''):
             h.update(chunk)
     return h.hexdigest()
-
 
 def _tpi_slots(kind, raw, by_index):
     """Only exact geometry already supported by reference_graph is inspected."""
@@ -46,7 +44,6 @@ def _tpi_slots(kind, raw, by_index):
         return [('array_element',4,struct.unpack_from('<I',raw,4)[0]),
                 ('array_index',8,struct.unpack_from('<I',raw,8)[0])], None
     return None, 'UNSUPPORTED_TYPE_LEAF'
-
 
 def inspect(pdb, *, target_type_indices, expected_source_sha256,
             include_tpi=True, include_ipi=True, include_global_symbols=False,

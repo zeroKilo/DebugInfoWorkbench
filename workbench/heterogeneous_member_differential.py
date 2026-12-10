@@ -13,7 +13,6 @@ def _check(predicate, reason):
     if not predicate:
         raise PdbError('HETEROGENEOUS_MEMBER_DIFFERENTIAL_'+reason)
 
-
 def compare(source, candidate, *, associations):
     if type(associations) not in (list,tuple) or not 1<=len(associations)<=4:
         _check(False,'ROW_COUNT')

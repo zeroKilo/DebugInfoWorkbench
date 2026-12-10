@@ -24,11 +24,9 @@ def hash_v1(name):
     result ^= result>>11
     return (result^(result>>16))&0xffffffff
 
-
 def _records(data):
     try: return procedures._raw_spans(data,1)
     except PdbError: return procedures._raw_spans(data,4)
-
 
 def globals_by_offset(data, *, allow_data=False):
     """Return indexed global names; data kinds are admitted only by explicit opt-in."""
@@ -45,7 +43,6 @@ def globals_by_offset(data, *, allow_data=False):
         if allow_data and (endname==10 or any(body[endname+1:])):raise PdbError('Invalid indexed symbol name or padding')
         result[start]=body[10:endname]
     return result
-
 
 def decode(data,global_data, *, allow_data=False):
     """Independently check each hash bucket against actual symbol names/offsets."""
@@ -78,7 +75,6 @@ def decode(data,global_data, *, allow_data=False):
         raise PdbError('GSI does not index every global symbol exactly once')
     return {'entries':len(seen),'buckets':len(nonempty)}
 
-
 def _encode_v1_index(rows, *, sort_key):
     """Common GSI/PSI wire framing; caller retains its producer sort policy."""
     buckets=defaultdict(list)
@@ -97,7 +93,6 @@ def _encode_v1_index(rows, *, sort_key):
     blob+=struct.pack('<%dI'%BITMAP_WORDS,*bitmap)
     blob+=struct.pack('<%dI'%len(starts),*starts) if starts else b''
     return blob
-
 
 def rebuild(global_data, *, allow_data=False):
     """Build indexed global symbols using CodeView V1 hash and bucket maps."""

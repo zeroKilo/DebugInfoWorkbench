@@ -19,13 +19,11 @@ _HASH=re.compile(r'^[0-9a-f]{64}$')
 def _fail(code):
     raise PdbError('TYPED_VMT_'+code)
 
-
 def _name(value):
     if (type(value) is not str or not value or '\0' in value or
             len(value.encode('utf-8'))>256):
         _fail('INVALID_NAME')
     return value
-
 
 def _normalize(tables):
     if type(tables) not in (tuple,list) or not 1<=len(tables)<=4:
@@ -71,7 +69,6 @@ def _normalize(tables):
                            'slots':safe,'evidence':{k:evidence[k] for k in sorted(evidence)}})
     return normalized
 
-
 def _check_original_signatures(tables,source_records,original_end):
     mapping={r.index:r for r in source_records}
     existing_names={r.name for r in source_records if r.name}
@@ -94,7 +91,6 @@ def _check_original_signatures(tables,source_records,original_end):
                 _fail('UNSUPPORTED_OR_INVALID_METHOD_SIGNATURE:'+str(exc))
             if not proto.member or proto.owner_forward or proto.owner_type!=table['owner_index']:
                 _fail('METHOD_RECEIVER_OWNER_MISMATCH')
-
 
 def publish_typed_vmt_batch(source,output,*,expected_source_sha256,tables):
     """Atomically publish a compiler-level typed VMT candidate or fail closed."""

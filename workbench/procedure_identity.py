@@ -22,7 +22,6 @@ def _hash_file(path):
             h.update(chunk)
     return h.hexdigest()
 
-
 def _physical_record(raw, at, *, expected_kind=None):
     if type(at) is not int or at < 0 or at + 4 > len(raw):
         raise PdbError('PROC_IDENTITY_BAD_PHYSICAL_RECORD_OFFSET')
@@ -35,7 +34,6 @@ def _physical_record(raw, at, *, expected_kind=None):
     return {'symbol_kind': kind, 'record_offset': at,
             'record_length': len(record),
             'record_sha256': hashlib.sha256(record).hexdigest()}
-
 
 def inspect(pdb, *, expected_source_sha256=None, max_source_bytes=256*1024*1024,
             max_global_symbol_bytes=64*1024*1024, max_publics=250000,

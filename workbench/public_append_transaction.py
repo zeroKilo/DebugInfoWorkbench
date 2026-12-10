@@ -21,7 +21,6 @@ _SHA = re.compile(r'[0-9a-f]{64}\Z')
 def _fail(reason):
     raise PdbError('PUBLIC_APPEND_WRITE_' + reason)
 
-
 def _new_record(item):
     name=item['name'].encode('ascii', 'strict')
     body=struct.pack('<IIH',item['flags'],item['offset'],item['segment'])+name+b'\0'
@@ -30,7 +29,6 @@ def _new_record(item):
     # internally 4-byte aligned. New public records follow the same framing.
     raw+=b'\0'*((-len(raw)-2)%4)
     return struct.pack('<H',len(raw))+raw
-
 
 def _psi_hash(publics):
     """Encode PSI name hash and sorted address index using pinned V1 geometry.
@@ -43,7 +41,6 @@ def _psi_hash(publics):
     addresses=sorted(publics,key=lambda x:(x[2],x[3],x[0]))
     addressblob=b''.join(struct.pack('<I',pos) for pos,_,_,_ in addresses)
     return struct.pack('<7I',len(hashblob),len(addressblob),0,0,0,0,0)+hashblob+addressblob
-
 
 def publish(source,output,*,expected_source_sha256,symbols,producer_profile,evidence):
     """Create 1-16 fully verified synthetic-profile append candidates or HOLD."""

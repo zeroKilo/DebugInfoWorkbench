@@ -31,10 +31,8 @@ VERSION_PATTERN = re.compile(r"^([1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$
 def _fail(reason):
     raise ReleaseIntegrityError(reason)
 
-
 def _json_bytes(value):
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=True) + '\n').encode('utf-8')
-
 
 def _strict_json(data, label):
     def distinct(items):
@@ -50,14 +48,12 @@ def _strict_json(data, label):
     except (UnicodeError, json.JSONDecodeError) as exc:
         _fail(f'{label}: invalid JSON: {exc}')
 
-
 def _safe_member(name):
     if (not isinstance(name, str) or not name or '\\' in name or '\x00' in name or
             name.startswith('/') or ':' in name.split('/')[0] or
             any(part in ('', '.', '..') for part in name.split('/'))):
         _fail(f'unsafe release member path: {name!r}')
     return name
-
 
 def check_release_tree(root, *, output=None):
     """Reject symlinks and unsafe/colliding source paths before a release build.
@@ -99,7 +95,6 @@ def check_release_tree(root, *, output=None):
         _fail('release source bytes exceed limit')
     return tuple(sorted(all_files))
 
-
 def _literal_assignment(tree, name):
     for statement in tree.body:
         if isinstance(statement, (ast.Assign, ast.AnnAssign)):
@@ -110,7 +105,6 @@ def _literal_assignment(tree, name):
                 except (ValueError, TypeError, SyntaxError, RecursionError):
                     _fail(f'{name}: expected literal assignment')
     _fail(f'missing literal version assignment {name}')
-
 
 def _packager_version(source):
     tree = ast.parse(source.decode('utf-8'), filename='build_release.py')
@@ -128,7 +122,6 @@ def _packager_version(source):
                     if isinstance(value, ast.Constant) and isinstance(value.value, str):
                         return value.value
     _fail('build_release.py has no auditable release version')
-
 
 def _identity(member_bytes):
     version_module = ast.parse(member_bytes['workbench/__init__.py'].decode('utf-8'),
@@ -155,7 +148,6 @@ def _identity(member_bytes):
     if type(api_version) is not int or api_version != 1:
         _fail('unsupported API_VERSION identity')
     return version, api_version
-
 
 def verify_release_archive(path, *, expected_version=None, require_canonical=True):
     """Read/re-hash every file and verify manifest, version, and ZIP geometry.
@@ -234,7 +226,6 @@ def verify_release_archive(path, *, expected_version=None, require_canonical=Tru
         'seed_promotion_authorized': False,
     }
     return result
-
 
 def compare_release_provenance(parent_path, candidate_path, *, expected_changes, expected_additions,
                                expected_removals=(), required_unchanged=()):

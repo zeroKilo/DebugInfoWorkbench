@@ -10,16 +10,20 @@ class PDB:
         self.path=Path(path)
         self.msf=MSF(path)
         self._tpi=None;self._publics=None;self._type_index=None;self._type_record_views={}
+
     def info(self):
         data=self.msf.read_stream(1)
         if data is None or len(data)<28:raise PdbError('PDB info stream missing')
         ver,signature,age=struct.unpack_from('<III',data)
         raw=data[12:28]
         return {'version':ver,'signature':signature,'age':age,'guid_bytes':raw.hex(),**self.msf.overview()}
+
     def tpi(self):
         if self._tpi is None:self._tpi=parse_tpi(self.msf.read_stream(2))
         return self._tpi
+
     def ipi(self):return parse_tpi(self.msf.read_stream(4))
+
     def plan_edit(self, *, expected_source_sha256, intents, source_evidence,
                   producer_profile=None, pe_path=None, expected_pe_sha256=None,
                   max_intents=64, max_source_bytes=256*1024*1024):
@@ -140,12 +144,14 @@ class PDB:
         if a[0]!=-1:raise PdbError('Unsupported DBI signature')
         return {'version':a[1],'age':a[2],'global_stream':a[3],
                 'public_stream':a[5],'symbol_stream':a[7]}
+
     def publics(self):
         if self._publics is None:
             idx=self.dbi()['symbol_stream']
             if idx==0xffff:raise PdbError('DBI has no symbol stream')
             self._publics=parse_symbols(self.msf.read_stream(idx))
         return self._publics[0]
+
     def inspect_public_symbol_counts(self, *, expected_source_sha256=None,
                                      max_source_bytes=256*1024*1024,
                                      max_symbol_bytes=128*1024*1024,
@@ -195,18 +201,22 @@ class PDB:
     def symbol_record_count(self):
         self.publics()
         return self._publics[1]
+
     def type_find(self,name,include_forward=True):
         """Lazily index type names once; preserve prior list-returning API."""
         if self._type_index is None:
             from .types import TypeIndex
             self._type_index=TypeIndex(self.tpi()['records'])
         return self._type_index.find(name,include_forward=include_forward)
+
     def modules(self):
         from .module_symbols import modules
         return modules(self)
+
     def procedure_references(self, *, require_public=False):
         from .module_symbols import references
         return references(self, require_public=require_public)
+
     def inspect_generic_producer_profiles(self, **options):
         """GW Pass05 source-pinned read-only physical producer profiles."""
         from .generic_producer_profiles import inspect
@@ -241,24 +251,29 @@ class PDB:
         """Read-only type-index and enum-forward dependency diagnostics."""
         from .enum_diagnostics import audit_type_fields
         return audit_type_fields(self.tpi()['records'])
+
     def native_layout_audit(self):
         """Read-only per-UDT field/base/enum/bitfield/virtual geometry holds."""
         from . import layout_audit
         return layout_audit.audit(self.tpi()['records'])
+
     def reference_graph_tpi(self, *, producer='unknown', provenance='workbench PDB input'):
         """Read-only evidence-bounded TPI graph; no PDB mutation or ABI claims."""
         from .reference_graph import build_tpi
         return build_tpi(self, producer=producer, provenance=provenance)
+
     def reference_graph_types(self, *, producer='unknown', provenance='workbench PDB input'):
         """Read-only joint TPI/IPI graph; producer-specific scope links held."""
         from .reference_graph import build_types
         return build_types(self, producer=producer, provenance=provenance)
+
     def reference_graph_symbols(self, *, producer='unknown',
                                 provenance='workbench PDB input', require_public=False):
         """Read-only TPI/IPI + source-backed DBI/module/global procedure graph."""
         from .reference_graph_symbols import build_symbols
         return build_symbols(self, producer=producer, provenance=provenance,
                              require_public=require_public)
+
     def inspect_public_symbol_append_plan(self, **options):
         """V5-06 source-pinned read-only new S_PUB32 planning; no writer admission."""
         from .public_append_preflight import inspect
@@ -324,10 +339,12 @@ class PDB:
         """Re-read and verify a source-pinned graph; never authorize PDB writes."""
         from .reference_validator import validate_snapshot
         return validate_snapshot(self, snapshot, require_complete=require_complete)
+
     def plan_reference_change(self, snapshot, changes, *, max_nodes=50000, max_edges=200000):
         """Source-backed bounded edit-impact report; never commits or writes."""
         from .reference_impact import plan_changes
         return plan_changes(self, snapshot, changes, max_nodes=max_nodes, max_edges=max_edges)
+
     def check_reference_transaction(self, snapshot, changes, *, index_maps=None,
                                     stream_rebuilds=None, draft_assignments=None,
                                     max_nodes=50000, max_edges=200000):
@@ -336,6 +353,7 @@ class PDB:
         return inspect_transaction(self, snapshot, changes, index_maps=index_maps,
                 stream_rebuilds=stream_rebuilds, draft_assignments=draft_assignments,
                 max_nodes=max_nodes, max_edges=max_edges)
+
     def integrate_tpi_append(self, output, *, expected_source_sha256, name, size, fields):
         """Pass 5a: pinned, validated, atomic publication of a bounded structure candidate."""
         from .candidate_transaction import publish_single_structure
@@ -363,21 +381,25 @@ class PDB:
         """Independent, bounded old/new MSF/TPI append differential; never promotes."""
         from .candidate_differential import compare_tpi_append
         return compare_tpi_append(self.path, candidate, **options)
+
     def compare_candidate_forward_completion(self, candidate, *, type_index, **options):
         """Independent same-index UDT-forward differential; no writer authorization."""
         from .candidate_differential import compare_forward_completion
         return compare_forward_completion(self.path, candidate, type_index=type_index, **options)
+
     def compare_candidate_procedure_association(self, candidate, *, name, section, offset,
                                                 module_index, type_index, length, **options):
         """Independent one-procedure association differential; never writes a PDB."""
         from .candidate_differential import compare_procedure_association
         return compare_procedure_association(self.path, candidate, name=name, section=section,
                offset=offset, module_index=module_index, type_index=type_index, length=length, **options)
+
     def compare_candidate_enum_forward_completion(self, candidate, *, type_index, enumerators, **options):
         """Read-only exact one-enum-forward candidate differential."""
         from .candidate_operation_extra import compare_enum_forward_completion
         return compare_enum_forward_completion(self.path,candidate,type_index=type_index,
                                                enumerators=enumerators,**options)
+
     def integrate_direct_procedure_type_patch(self, output, *, expected_source_sha256,
                                               name, section, offset, return_type,
                                               parameters=(), evidence=()):
@@ -394,6 +416,7 @@ class PDB:
         from .candidate_operation_extra import compare_direct_procedure_type_patch
         return compare_direct_procedure_type_patch(self.path,candidate,name=name,
                      section=section,offset=offset,type_index=type_index,**options)
+
     def integrate_procedure_batch_association(self, output, *, expected_source_sha256,
                                               associations, return_type, parameters=(),
                                               signature_evidence=()):
@@ -421,6 +444,7 @@ class PDB:
         from .candidate_operation_extra import compare_procedure_batch_association
         return compare_procedure_batch_association(self.path,candidate,
                                                    associations=associations,**options)
+
     def integrate_producer_module_slot_batch(self, output, *, expected_source_sha256,
                                             associations, return_type, parameters=(),
                                             signature_evidence=()):
@@ -505,8 +529,11 @@ class PDB:
         return inspect_profile(self, **options)
 
     def type_count(self):return len(self.tpi()['records'])
+
     def close(self):self.msf.close()
+
     def __enter__(self):return self
+
     def __exit__(self,*_):self.close()
 
     def integrate_member_type_retarget(self, output, *, expected_source_sha256,
@@ -788,7 +815,6 @@ class PDB:
 
 def open(path):return PDB(path)
 
-
 def edit(source):
     from .editing import Editor
     return Editor(source)
@@ -806,7 +832,6 @@ def edit_capabilities(source):
             'existing_indices_preserved':True,'enum_forward_completion':True,'hash_stream':editor.indexed_metadata['hash_stream_index'] if indexed else None,
             'fresh_namespace_replacement':False,'slot_preserving_namespace_replacement':indexed,'ipi_remapping':False,
             'same_index_complete_repair':True,'pointer_only_forward_downgrade':True,'unknown_enum_underlying_repair':True,'bitfield_authoring':True,'native_layout_audit':True,'seed_release_gate_report':True,'full_reference_graph_remapping':False,'mixed_procedure_link_transaction':False,'third_party_import_verified':False}
-
 
 def assess_namespace_replacement(source, graph_tpi, mapping, *, evidence):
     """Assess bounded complete indexed-TPI replacement with fixed external type slots."""

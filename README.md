@@ -112,17 +112,25 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Documentation
 
+- [Installation](doc/getting-started/INSTALLATION.md) — set up Python and the repository.
+- [Your first Python task](doc/getting-started/FIRST_TASK.md) — learn the task interface step by step.
+- [Troubleshooting and debugging](doc/getting-started/TROUBLESHOOTING.md) — understand errors and inspect AI-generated tasks.
+- [Tutorials](doc/tutorials/INDEX.md) — reproducible examples.
+- [Binary and debug-information concepts](doc/concepts/INDEX.md) — learn PE, PDB, ELF, DWARF, types, addresses and calling conventions.
+- [Glossary](doc/concepts/GLOSSARY.md) — find explanations of unfamiliar terms.
+- [External specifications](doc/references/INDEX.md) — official and independent format references.
+
 - [Documentation index](doc/INDEX.md) — find detailed guides.
 - [Python API reference](doc/API_REFERENCE.md) — write your own tasks.
-- [AI assistant starting guide](doc/CHATGPT_START_HERE.md) — detailed technical context for AI-driven research.
-- [Unified task interface](doc/UNIFIED_TASK_INTERFACE.md) — inputs, outputs and workflow.
-- [Examples](examples/) — practical scripts to build on.
+- [AI assistant starting guide](doc/ai/INTEGRATION.md) — detailed technical context for AI-driven research.
+- [Unified task interface](doc/guides/TASK_INTERFACE.md) — inputs, outputs and workflow.
+- [Examples](examples) — practical scripts to build on.
 
 ## Project status
 
 Formerly known as PDB Workbench, the project has grown into a multi-format debug information toolkit. The current development baseline, V13.246.442 STABLE, passed 3,887 regression tests and 1,808 additional subtests, with zero failures and 50 optional skips. Supported generation paths are independently checked using LLVM and/or GNU tools.
 
-The current public edition retains the native PE/PDB and ELF/DWARF functionality of that baseline. An optional engine-specific reader is not available in this edition. The included test suite is a focused regression suite, not a replay of the full historical qualification. See [test results](PUBLIC_TEST_RESULTS.md) for the public suite and [source provenance](SOURCE_PROVENANCE.md) for fixture and dependency information.
+The proposed public release candidate 13.247.443 includes the bounded association-framing correction and compact source formatting. It is not a promoted stable release. An optional engine-specific reader is not available in this edition. The included test suite is a focused regression suite, not a replay of the full historical qualification. See [test results](PUBLIC_TEST_RESULTS.md) for the public suite and [source provenance](SOURCE_PROVENANCE.md) for fixture and dependency information.
 
 To run the included development smoke tests, install `pytest` in a virtual environment and run `python -m pytest tests -q`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the public contribution workflow.
 

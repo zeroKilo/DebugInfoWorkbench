@@ -92,17 +92,14 @@ def _type_width(ref, identities, callables):
 def preflight(document, pe_path):
     return _preflight(document, pe_path)[0]
 
-
 def preflight_scope_v2(document, pe_path):
     """Explicit v2 admission. The v1 writer cannot consume this plan."""
     return _preflight(document, pe_path, _scope_v2=True)[0]
-
 
 def _namespace_spelling(scope_name):
     # Clang/MSVC CodeView display spelling, as observed in the WBCR4 witness.
     parts=scope_name.split('::')
     return all(p.isidentifier() or p=="`anonymous namespace'" for p in parts)
-
 
 def _preflight(document, pe_path, *, _scope_v2=False):
     """Return the public data admission and its private IPI continuation."""

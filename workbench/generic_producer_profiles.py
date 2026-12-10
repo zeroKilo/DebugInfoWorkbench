@@ -46,14 +46,12 @@ def _record_stream(pdb, namespace, index, max_type_bytes):
             'header_sha256':hashlib.sha256(raw[:head]).hexdigest(),
             'hash_stream':hs,'indexed_readback_verified':True}
 
-
 def _profile_row(name, operation, match, evidence, holds):
     return {'profile':name,'operation':operation,'physical_shape_observed':bool(match),
             'observation_status':'OBSERVED_READ_ONLY' if match else 'HELD_GEOMETRY',
             'evidence':evidence,'explicit_holds':sorted(set(holds)),
             'writer_admission':False,'candidate_publication_authorized':False,
             'original_producer_certified':False}
-
 
 def inspect(pdb, *, expected_source_sha256, plan=None, max_source_bytes=256*1024*1024,
             max_type_bytes=64*1024*1024, max_symbol_bytes=64*1024*1024,

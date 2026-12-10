@@ -1,0 +1,9 @@
+[
+  "ctx.pdb.integrate_typed_vmt_batch",
+  "workbench.fresh_x86_pdb.build",
+  "workbench.msf.StreamSource",
+  "workbench.msf.clone_with_replacements",
+  "workbench.msf.rebuild",
+  "workbench.pdb.PDB.compare_candidate_typed_vmt_batch",
+  "workbench.pdb.PDB.integrate_typed_vmt_batch"
+]

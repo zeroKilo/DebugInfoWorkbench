@@ -48,13 +48,11 @@ def decode_imod(raw_imod, module_count):
         raise PdbError('S_PROCREF one-based imod out of range')
     return raw_imod - 1
 
-
 def encode_imod(module_index):
     """Encode a normalized zero-based API module ordinal as CodeView imod."""
     if type(module_index) is not int or not 0 <= module_index < 0xffff:
         raise PdbError('S_PROCREF normalized module index out of 16-bit range')
     return module_index + 1
-
 
 def _cstring(data, offset, end):
     if offset >= end:
@@ -63,7 +61,6 @@ def _cstring(data, offset, end):
     if term < 0:
         raise PdbError('Unterminated DBI module string')
     return data[offset:term].decode('utf-8', 'replace'), term + 1
-
 
 def modules(pdb):
     """Read DBI modules with zero-based Python/API ordinals."""
@@ -101,7 +98,6 @@ def modules(pdb):
         raise PdbError('DBI module info length mismatch')
     return result
 
-
 def _record_at(module_data, ref_offset, symbol_bytes):
     """Read an existing, fully framed module symbol at its exact offset."""
     limit = 4 + symbol_bytes
@@ -130,7 +126,6 @@ def _record_at(module_data, ref_offset, symbol_bytes):
         raise PdbError('Unterminated module procedure name')
     name = body[35:name_end].decode('utf-8', 'replace')
     return name, section, offs, proc_len, ty, ref_offset + 4 + 24, kind, scope_end
-
 
 def references(pdb, *, require_public=False):
     """Resolve S_PROCREF to the existing module S_[GL]PROC32 and exact public.
@@ -180,7 +175,6 @@ def references(pdb, *, require_public=False):
                                          rec_kind, scope_end))
     return result
 
-
 def association_candidates(pdb, identity=None):
     """Return reference-backed procedure evidence without modifying the PDB."""
     refs = references(pdb, require_public=True)
@@ -188,7 +182,6 @@ def association_candidates(pdb, identity=None):
         return refs
     name, section, offset = identity
     return [r for r in refs if (r.name, r.section, r.offset) == identity]
-
 
 def patch_module_type(stream, reference, new_type):
     """Replace only an existing untyped module procedure type field."""

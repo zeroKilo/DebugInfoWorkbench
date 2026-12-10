@@ -16,7 +16,6 @@ PRIMITIVES={'int8':0x68,'uint8':0x69,'int16':0x72,'uint16':0x73,
 def _need(condition,reason):
     if not condition:raise PdbError('GW12_CATALOG_ORACLE_'+reason)
 
-
 def verify_saved_catalog(source,candidate,*,expected_source_sha256,catalog):
     _need(Path(source).resolve()!=Path(candidate).resolve(),'SAME_FILE')
     _need(file_sha256(source)==expected_source_sha256,'SOURCE_PIN_CHANGED')

@@ -1,4 +1,4 @@
-"""V10-R01 read-only source-pinned recovered symbol admission."""
+"""Read-only source-pinned recovered symbol admission."""
 def main(ctx):
     report = ctx.elf.preflight_recovered_symbols('recovered.json','witness.stripped.so')
     ctx.emit.json('findings/recovered_symbols.json', report)

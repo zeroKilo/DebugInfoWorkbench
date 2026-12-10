@@ -21,7 +21,6 @@ from .complete_udt_correction_differential import compare_complete_udt_correctio
 def _fail(reason):
     raise PdbError('COMPLETE_UDT_CORRECTION_' + reason)
 
-
 def _normalized(corrections):
     if type(corrections) not in (list,tuple) or not 1<=len(corrections)<=8:
         _fail('CORRECTION_COUNT_BUDGET')
@@ -40,7 +39,6 @@ def _normalized(corrections):
             _fail('REPLACEMENT_MUST_CHANGE_TYPE_WITH_EQUAL_WIDTH')
         used.add(label);result.append((label,off,oldti,newti,old,new))
     return tuple(sorted(result,key=lambda r:(r[1],r[0])))
-
 
 def _members_exact(raw):
     """Read the complete LF_MEMBER-only fieldlist and identify physical slots."""
@@ -63,7 +61,6 @@ def _members_exact(raw):
         found.append((name,off,typ,pos+8))  # complete-record TypeIndex slot
         pos=term+1+pad
     return found
-
 
 def publish_complete_udt_correction(source,output,*,expected_source_sha256,
                                     type_index,name,corrections,evidence):

@@ -47,7 +47,6 @@ def compare_pdb(left,right):
                                     'right_sha256':None if y is None else sha256(y)})
         return {'identical_streams':not streams,'changed_streams':streams,'left_count':len(a.msf.streams),'right_count':len(b.msf.streams)}
 
-
 def validate_type_candidate(source,candidate,allow_changed_indices=(),allowed_symbol_patches=(),allowed_module_patches=(),allowed_repairs=None):
     """Read-back guard for candidate-only TPI changes.
 
@@ -300,7 +299,6 @@ def certified_type_regression(source,candidate,type_names,*,expected_publics=Non
     return {'passed':not errors,'errors':errors,'checked_certified_types':checks,
             'public_records_preserved':not any('public' in x.lower() for x in errors)}
 
-
 def validate_procedure_candidate(source,candidate,*,allow_changed_indices=(),direct_links=(),module_links=(),allowed_repairs=None):
     """Validate original bytes and all newly authored CodeView procedure records.
 
@@ -311,7 +309,6 @@ def validate_procedure_candidate(source,candidate,*,allow_changed_indices=(),dir
         allow_changed_indices=allow_changed_indices,
         allowed_symbol_patches=direct_links,allowed_module_patches=module_links,allowed_repairs=allowed_repairs)
 
-
 def validate_public_procedure_candidate(source,candidate,link):
     """Candidate-only structural check with independent MSF/CodeView read-back.
 
@@ -320,7 +317,7 @@ def validate_public_procedure_candidate(source,candidate,link):
     procedure-type round trip. Does not establish external ABI or IDA import.
     """
     import struct
-    from . import module_symbols,procedures,gsi
+    from . import module_symbols,procedures,gsi,public_procedures
     errors=[];information={}
     try:
         with pdb.open(source) as old,pdb.open(candidate) as new:
@@ -329,6 +326,8 @@ def validate_public_procedure_candidate(source,candidate,link):
                 if a[key]!=b[key]:errors.append('Changed PDB identity: '+key)
             if len(old.msf.streams)!=len(new.msf.streams):errors.append('Changed MSF stream count')
             expected={2,3,link['module_stream'],link['symbol_stream'],link['gsi_stream']}
+            source_hash_index=struct.unpack_from('<H',old.msf.read_stream(2),20)[0]
+            if source_hash_index!=0xffff:expected.add(source_hash_index)
             changed=[i for i in range(min(len(old.msf.streams),len(new.msf.streams)))
                      if old.msf.read_stream(i)!=new.msf.read_stream(i)]
             if set(changed)!=expected:errors.append('Unexpected changed logical streams: '+str(changed))
@@ -366,7 +365,12 @@ def validate_public_procedure_candidate(source,candidate,link):
                     errors.append('Appended module procedure/reference failed structural round-trip')
             oldmod=old.msf.read_stream(link['module_stream'])
             newmod=new.msf.read_stream(link['module_stream'])
-            if not newmod.startswith(oldmod):errors.append('Modified existing module symbol bytes')
+            before_desc=public_procedures._module_header_offset(old.msf.read_stream(3),link['module_index'])
+            after_desc=public_procedures._module_header_offset(new.msf.read_stream(3),link['module_index'])
+            oldregion,oldtail,_=public_procedures._split_line_free_module(oldmod,*struct.unpack_from('<III',old.msf.read_stream(3),before_desc+36))
+            newregion,newtail,_=public_procedures._split_line_free_module(newmod,*struct.unpack_from('<III',new.msf.read_stream(3),after_desc+36))
+            if not newregion.startswith(oldregion) or oldtail!=newtail:errors.append('Modified existing module symbol bytes or trailer')
+            if link['module_offset']!=len(oldregion) or link['scope_end']+4!=len(newregion):errors.append('Incorrect appended module symbol boundaries')
             if len(newmod)-len(oldmod)!=link['appended_module_bytes']:
                 errors.append('Module symbol region size mismatch')
             oldglob=old.msf.read_stream(link['symbol_stream'])
@@ -394,7 +398,6 @@ def validate_public_procedure_candidate(source,candidate,link):
                          'index_entries':after_index['entries'],'candidate_only':True}
     except Exception as exc:errors.append(type(exc).__name__+': '+str(exc))
     return {'passed':not errors,'errors':errors,'info':information}
-
 
 def validate_public_procedure_batch_candidate(source, candidate, links, *, allowed_repairs=None):
     """Independent structural read-back for all newly linked public procedures.
@@ -483,27 +486,32 @@ def validate_public_procedure_batch_candidate(source, candidate, links, *, allow
             for mod_stream in module_streams:
                 specific=[r for r in links if r['module_stream']==mod_stream]
                 oldmod=old.msf.read_stream(mod_stream);newmod=new.msf.read_stream(mod_stream)
-                if not newmod.startswith(oldmod):errors.append('Original module symbol bytes changed')
+                desc=public_procedures._module_header_offset(olddbi,specific[0]['module_index'])
+                newdesc=public_procedures._module_header_offset(newdbi,specific[0]['module_index'])
+                oldregion,oldtail,_=public_procedures._split_line_free_module(oldmod,*struct.unpack_from('<III',olddbi,desc+36))
+                newregion,newtail,_=public_procedures._split_line_free_module(newmod,*struct.unpack_from('<III',newdbi,newdesc+36))
+                if not newregion.startswith(oldregion) or oldtail!=newtail:errors.append('Original module symbol bytes or trailer changed')
                 delta=sum(r['appended_module_bytes'] for r in specific)
                 if len(newmod)-len(oldmod)!=delta:errors.append('Module append byte count mismatch')
-                mpos=specific[0]['module_metadata_offset']+36
+                mpos=desc+36
+                if any(r['module_metadata_offset']!=desc for r in specific):errors.append('Incorrect module descriptor offset')
                 original_size=struct.unpack_from('<I',predicted_dbi,mpos)[0]
                 if original_size+delta>0xffffffff:errors.append('DBI byte count overflow')
                 else:struct.pack_into('<I',predicted_dbi,mpos,original_size+delta)
                 # Verify exact appended framed records using independent symbol parser.
-                cursor=len(oldmod)
+                cursor=len(oldregion)
                 for row in specific:
                     if row['module_offset']!=cursor:errors.append('Incorrect module append offset')
-                    if cursor+4>len(newmod):errors.append('Truncated appended module procedure');continue
+                    if cursor+4>len(newregion):errors.append('Truncated appended module procedure');continue
                     reclen,kind=struct.unpack_from('<HH',newmod,cursor)
-                    if kind!=procedures.S_GPROC32 or reclen<2 or cursor+reclen+2>len(newmod):
+                    if kind!=procedures.S_GPROC32 or reclen<2 or cursor+reclen+2>len(newregion):
                         errors.append('Invalid appended S_GPROC32 framing');continue
                     end=cursor+reclen+2
                     if end!=row['scope_end']:errors.append('Incorrect scope end offset')
-                    if end+4>len(newmod) or struct.unpack_from('<HH',newmod,end)!=(2,public_procedures.S_END):
+                    if end+4>len(newregion) or struct.unpack_from('<HH',newmod,end)!=(2,public_procedures.S_END):
                         errors.append('Missing S_END scope record')
                     cursor=end+4
-                if cursor!=len(newmod):errors.append('Unexpected trailing module symbol data')
+                if cursor!=len(newregion):errors.append('Unexpected trailing module symbol data')
             if bytes(predicted_dbi)!=newdbi:errors.append('Unexpected DBI modifications')
             # Check the individual global records at exactly reported offsets.
             for row in links:

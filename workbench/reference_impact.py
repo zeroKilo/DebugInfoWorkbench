@@ -17,7 +17,6 @@ _MAX_EDGES = 200000
 def _error(reason):
     raise PdbError('REFERENCE_IMPACT_' + reason)
 
-
 def plan_changes(pdb, snapshot, changes, *, max_nodes=_MAX_NODES,
                  max_edges=_MAX_EDGES):
     """Return deterministic source-backed impact/closure diagnostics.

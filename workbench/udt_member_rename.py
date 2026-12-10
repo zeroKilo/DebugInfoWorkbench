@@ -21,9 +21,7 @@ from .udt_member_rename_differential import compare_candidate_udt_member_rename
 
 def _reject(reason):raise PdbError('UDT_MEMBER_RENAME_'+reason)
 
-
 def _sha(path):return file_sha256(Path(path))
-
 
 def _rename_params(renames):
     if type(renames) not in (list,tuple) or not 1<=len(renames)<=8:
@@ -40,7 +38,6 @@ def _rename_params(renames):
         if (old,off) in mapped or new in new_names:_reject('DUPLICATE_RENAME')
         mapped[(old,off)]=new;new_names.add(new)
     return mapped
-
 
 def _serialize_fieldlist(original,changes):
     rows=_members_exact(original)
@@ -64,7 +61,6 @@ def _serialize_fieldlist(original,changes):
     body=struct.pack('<H',0x1203)+b''.join(pieces)
     if len(body)+2>0xffff or (len(body)+2)%4:_reject('NEW_RECORD_LENGTH_INVALID')
     return struct.pack('<H',len(body))+body
-
 
 def publish_udt_member_rename(source,output,*,expected_source_sha256,type_index,name,renames,evidence):
     if type(expected_source_sha256) is not str or not _HASH.fullmatch(expected_source_sha256):

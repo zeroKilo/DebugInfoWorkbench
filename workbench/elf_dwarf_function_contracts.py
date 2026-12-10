@@ -6,7 +6,6 @@ from .elf_dwarf_scopes import simple
 def fail(code):
     raise DwarfMetadataError('ELF_R03D_'+code)
 
-
 def plan(document, doc, *, methods=False, forward_static_entry_ids=frozenset()):
     rows=document['function_contracts']
     functions={f['id']:f for f in doc['functions'] if f['state']!='HOLD'}

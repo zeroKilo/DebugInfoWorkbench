@@ -21,8 +21,8 @@ from .udt_byvalue_fanout_differential import (compare_candidate_udt_byvalue_fano
 
 
 def _fail(reason):raise PdbError('UDT_BYVALUE_FANOUT_'+reason)
-def _sha(path):return file_sha256(Path(path))
 
+def _sha(path):return file_sha256(Path(path))
 
 def inspect_udt_byvalue_fanout(pdb,*,child_index,child_name,parents):
     """Read-only observed physical fanout. Never grants write permission."""
@@ -47,7 +47,6 @@ def inspect_udt_byvalue_fanout(pdb,*,child_index,child_name,parents):
                 requested_parents=[dict(index=i,name=n) for i,n in validate_parent_specs(parents)],
                 node_inbound=direct,write_authorized=False,
                 producer_stream_dependency_closure_certified=False,native_abi_certified=False)
-
 
 def publish_udt_byvalue_fanout(source,output,*,expected_source_sha256,child_index,child_name,parents,new_field,evidence):
     if type(expected_source_sha256) is not str or not _HASH.fullmatch(expected_source_sha256):_fail('BAD_SOURCE_HASH_PIN')

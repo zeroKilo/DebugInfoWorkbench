@@ -29,7 +29,6 @@ _X86_PRIMITIVES = (frozenset(v[0] for k,v in editing.BUILTINS.items()
 def _fail(reason):
     raise PdbError('FRESH_X86_' + reason)
 
-
 def pointer_attributes(*, mode=0, const=False):
     """LF_POINTER bit geometry: kind=near32, length=4, optional reference mode.
 
@@ -42,12 +41,10 @@ def pointer_attributes(*, mode=0, const=False):
         _fail('POINTER_QUALIFIER_INVALID')
     return (CV_SIZE32 << 13) | CV_NEAR32 | (mode << 5) | (0x400 if const else 0)
 
-
 def _valid_index(index):
     if type(index) is not int or not 0 <= index <= 0xffffffff:
         _fail('TYPE_INDEX_INVALID')
     return index
-
 
 def pointer_record(referent_index, *, mode=0, const=False):
     """Create native LF_POINTER in the same record framing as the x64 writer."""
@@ -56,7 +53,6 @@ def pointer_record(referent_index, *, mode=0, const=False):
         _fail('POINTER_PRIMITIVE_UNSUPPORTED')
     return editing.encode_record(editing.LF_POINTER, struct.pack('<II',referent_index,
                                   pointer_attributes(mode=mode,const=const)))
-
 
 def read_pointer(record, *, accepted_modes=(0, 1, 4)):
     """Strict decoding of an x86 pointer/referent from an actual TPI record."""
@@ -69,7 +65,6 @@ def read_pointer(record, *, accepted_modes=(0, 1, 4)):
         attr != pointer_attributes(mode=mode, const=is_const if mode==0 else False)):
         _fail('POINTER_ATTRIBUTES_UNSUPPORTED')
     return ref, mode, is_const
-
 
 def simple_near32_pointer(builtin):
     """Bounded native CV simple TypeIndex for primitive 32-bit pointers.

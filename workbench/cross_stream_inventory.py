@@ -46,7 +46,6 @@ def _require(value, reason):
     if not value:
         raise PdbError('CROSS_STREAM_INVENTORY_' + reason)
 
-
 def _sha(path):
     digest = hashlib.sha256()
     with path.open('rb') as source:
@@ -54,13 +53,11 @@ def _sha(path):
             digest.update(part)
     return digest.hexdigest()
 
-
 def _spans(data):
     try:
         return procedures._raw_spans(data,1)
     except PdbError:
         return procedures._raw_spans(data,4)
-
 
 def _spans_with_single_linker_separator(data):
     """Narrow *read-only* Clang/LLD linker-module framing compatibility.
@@ -106,7 +103,6 @@ def _spans_with_single_linker_separator(data):
              'trailing_procedure_unterminated':remainder[-1][2]==procedures.S_GPROC32,
              'procedure_count':(len(remainder)+1)//2})
 
-
 def _typed_slot(raw, kind):
     """Return (family, field offset, width) or None; reject malformed known kind.
 
@@ -139,7 +135,6 @@ def _typed_slot(raw, kind):
     elif kind == _S_LOCAL:
         _require(len(body)>=7 and b'\x00' in body[6:], 'BAD_LOCAL_NAME')
     return known
-
 
 def inspect(pdb, *, target_type_indices=(), max_source_bytes=256*1024*1024,
             max_symbol_bytes=64*1024*1024, max_symbol_records=200000,

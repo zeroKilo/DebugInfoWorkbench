@@ -11,24 +11,35 @@ from .util import json_bytes,sha256
 
 class Files:
     def __init__(self,archive,stage):self.archive=archive;self.stage=stage
+
     def list(self):return self.archive.names()
+
     def exists(self,name):return self.archive.has(name)
+
     def open(self,name):return self.archive.open(name)
+
     def read(self,name,max_bytes=64*1024*1024):return self.archive.read(name,max_bytes=max_bytes)
+
     def text(self,name):return self.read(name).decode('utf-8-sig')
+
     def json(self,name):return json.loads(self.text(name))
+
     def ndjson(self,name):
         with self.open(name) as f:
             for raw in f:
                 if raw.strip():yield json.loads(raw)
+
     def tsv(self,name):
         with self.open(name) as f:
             yield from csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig',newline=''),delimiter='\t')
+
     def extract(self,name):return self.archive.extract_one(name,self.stage)
+
     def nested(self,name,verify=True):return Archive(self.extract(name),verify=verify)
 
 class Emitter:
     def __init__(self,root):self.root=Path(root);self.entries={}
+
     def path(self,name):
         name=safe_name(name)
         if name.casefold() in (x.casefold() for x in self.entries) and name not in self.entries:
@@ -37,10 +48,14 @@ class Emitter:
         target.parent.mkdir(parents=True,exist_ok=True)
         self.entries[name]=target
         return target
+
     def bytes(self,name,data):
         p=self.path(name);p.write_bytes(data);return p
+
     def text(self,name,value):return self.bytes(name,value.encode('utf-8'))
+
     def json(self,name,value):return self.bytes(name,json_bytes(value))
+
     def json_stream(self,name,value):
         """Write byte-identical JSON incrementally; publish only after success."""
         import tempfile
@@ -60,6 +75,7 @@ class Emitter:
             return p
         finally:
             if tmp is not None:tmp.unlink(missing_ok=True)
+
     def tsv(self,name,rows,fieldnames=None):
         rows=list(rows)
         if fieldnames is None:
@@ -69,6 +85,7 @@ class Emitter:
         writer=csv.DictWriter(stream,fieldnames=fieldnames,delimiter='\t',lineterminator='\n',extrasaction='raise')
         writer.writeheader();writer.writerows(rows)
         return self.text(name,stream.getvalue())
+
     def add_file(self,name,source):
         import shutil
         p=self.path(name);source=Path(source)
@@ -77,10 +94,13 @@ class Emitter:
 
 class Report:
     def __init__(self):self.metrics={};self.notes=[]
+
     def metric(self,name,value):
         if not isinstance(value,(str,int,float,bool)) and value is not None:raise WorkbenchError('Metric must be scalar')
         self.metrics[name]=value
+
     def note(self,msg):self.notes.append(str(msg))
+
     def markdown(self,status,inputs):
         lines=['# Workbench task result','','Status: **'+status+'**','','## Inputs','']
         lines.extend('- `'+name+'`: `'+value+'`' for name,value in sorted(inputs.items()))
@@ -92,24 +112,30 @@ class Report:
 
 class Progress:
     def __init__(self):self.phases={}
+
     def phase(self,name,total,completed=0):
         if total<0 or completed<0 or completed>total:raise WorkbenchError('Invalid progress fraction')
         self.phases[name]={'total':total,'completed':completed}
         return self
+
     def advance(self,name,amount=1):
         p=self.phases[name];p['completed']+=amount
         if p['completed']>p['total']:raise WorkbenchError('Progress exceeds total')
+
     def snapshots(self):return {k:dict(v) for k,v in sorted(self.phases.items())}
 
 class Cache:
     def __init__(self,root,input_hash):self.root=Path(root);self.input_hash=input_hash
+
     def _key(self,namespace,parameters):
         safe_name(namespace)
         from . import __version__,API_VERSION
         return sha256(json_bytes({'namespace':namespace,'input_sha256':self.input_hash,'parameters':parameters,'tool_version':__version__,'api_version':API_VERSION}))
+
     def get_json(self,namespace,parameters=None):
         p=self.root/(self._key(namespace,parameters)+'.json')
         return json.loads(p.read_text('utf-8')) if p.is_file() else None
+
     def put_json(self,namespace,value,parameters=None):
         p=self.root/(self._key(namespace,parameters)+'.json')
         self.root.mkdir(parents=True,exist_ok=True)
@@ -173,10 +199,12 @@ class ELFService:
 
 class PDBService:
     def __init__(self,ctx):self.ctx=ctx
+
     def open(self,name):
         path=Path(name)
         if not path.is_absolute():path=self.ctx.input(name)
         return pdb_module.open(path)
+
     def preflight_fresh_metadata(self, metadata_name, pe_name):
         """V6 G1: inspect pinned fresh-creation facts; never emit a PDB.
 
@@ -1178,7 +1206,6 @@ class PEService:
         return audit_allowed_changes(self.ctx.input(original_name),
                                      self.ctx.input(candidate_name), **options)
 
-
     def audit_reserved_ranges(self, source_name, **options):
         """Source-pinned named PE file and separately declared RAM reservations."""
         from .pe import audit_reserved_ranges
@@ -1187,6 +1214,7 @@ class PEService:
 
 class DatabaseService:
     def __init__(self,ctx):self.ctx=ctx
+
     def open(self,name,read_only=True):
         if not read_only:raise WorkbenchError('Research databases are read-only; writing is not implemented')
         return database_module.open(self.ctx.input(name), read_only=True, cache=self.ctx.cache,
@@ -1194,6 +1222,7 @@ class DatabaseService:
 
 class JournalService:
     def __init__(self,ctx):self.ctx=ctx
+
     def open(self,name='research/journal.sqlite',**kwargs):
         from .journal import Journal
         return Journal(self.ctx.output(name),source_sha256=self.ctx._archive_hash(),**kwargs)
@@ -1216,6 +1245,7 @@ class Context:
         self.journal=JournalService(self)
         self.source_manifest=self._archive.manifest
         self.source_manifest_path=self._archive.manifest_path
+
     def inspect_cooked_blueprint_calls(self, uasset_name, uexp_name, *,
                                        engine_profile='UE4.18.1', target_function_names=(),
                                        max_exports=4096, max_script_bytes=8_000_000,
@@ -1236,7 +1266,9 @@ class Context:
     def _archive_hash(self):
         from .util import file_sha256
         return file_sha256(self._archive.path)
+
     def input(self,name):return self.files.extract(name)
+
     def output(self,name):return self.emit.path(name)
 
     def require_source(self, **fields):
@@ -1248,6 +1280,7 @@ class Context:
             if actual != expected:
                 raise WorkbenchError('Source identity mismatch for %s: expected %r, got %r' % (name,expected,actual))
         return True
+
     def require_file(self,name,sha256=None,size=None):
         """Assert a named source member's SHA-256 and/or size from verified ZIP bytes."""
         if not self.files.exists(name):raise WorkbenchError('Required input file is missing: '+name)

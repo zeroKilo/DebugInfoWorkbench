@@ -21,7 +21,6 @@ def symbol(kind, body):
     body += bytes((-n)%4)
     return struct.pack('<HH', len(body)+2, kind)+body
 
-
 def make_pair(root, bits=64, *, segment=1, offset=0x234, proc_length=0x30,
               bad_headers=False, bad_map=False, remap=False, pe_omap=False,
               bad_identity=False, bad_machine=False, overlap=False, data_offset=0x400,
@@ -77,7 +76,6 @@ def make_pair(root, bits=64, *, segment=1, offset=0x234, proc_length=0x30,
     msf.rebuild([b'',info,b'',bytes(header)+smap+dbg,b'',pub+proc+data,headers,b''],pdb)
     return pe,pdb,base,((5,0),(5,len(pub)),(5,len(pub)+len(proc)))
 
-
 @pytest.mark.parametrize('bits',[32,64])
 def test_exact_oracle_and_conservation(tmp_path,bits):
     pe,pdb,base,keys=make_pair(tmp_path,bits)
@@ -97,7 +95,6 @@ def test_exact_oracle_and_conservation(tmp_path,bits):
     assert (pe.read_bytes(),pdb.read_bytes())==before
     assert not r['loader_verified'] and not r['promotion_authorized']
 
-
 @pytest.mark.parametrize('kwargs,reason',[
     ({'bad_headers':True},'PE_PDB_SECTION_HEADER_MISMATCH'),
     ({'bad_map':True},'UNSUPPORTED_SECTION_MAP_DESCRIPTOR'),
@@ -115,7 +112,6 @@ def test_invalid_mapping(tmp_path,kwargs,reason):
     with pytest.raises(WorkbenchError,match=reason): validate(pe,pdb,load_bases=[base])
     assert before==(file_sha256(pe),file_sha256(pdb))
 
-
 @pytest.mark.parametrize('kwargs,which,reason',[
     ({'segment':0},0,'INVALID_SECTION_INDEX'),
     ({'segment':4,'absolute':True},0,'INVALID_SECTION_INDEX'),
@@ -130,7 +126,6 @@ def test_invalid_record(tmp_path,kwargs,which,reason):
     assert r['records'][which]['issues']==[reason]
     assert r['records'][which]['rva'] is None
 
-
 @pytest.mark.parametrize('bits',[32,64])
 def test_width_and_expected_controls(tmp_path,bits):
     pe,pdb,base,keys=make_pair(tmp_path,bits)
@@ -143,7 +138,6 @@ def test_width_and_expected_controls(tmp_path,bits):
     with pytest.raises(WorkbenchError,match='SYMBOL_RECORD_BUDGET'):
         validate(pe,pdb,load_bases=[base],max_records=1)
 
-
 @pytest.mark.parametrize('name,counts',[
     ('minimal_pe_pdb/minimal.exe',{'public':2,'procedure':2,'typed_data':0}),
 ])
@@ -152,7 +146,6 @@ def test_native_compiler_pairs(name,counts):
     report=validate(pe,pdb,load_bases=[0x140000000,0x180000000])
     assert report['status']=='resolved' and report['counts']==counts
     assert any(r['module_index'] is not None and r['family']=='procedure' for r in report['records'])
-
 
 def test_runner(tmp_path):
     pe,pdb,base,_=make_pair(tmp_path)
@@ -168,7 +161,6 @@ def test_runner(tmp_path):
         out.append(dest.read_bytes())
     assert out[0]==out[1] and before==file_sha256(src)
 
-
 def test_detached_requires_both_pins(tmp_path):
     pe,pdb,base,_=make_pair(tmp_path)
     raw=bytearray(pe.read_bytes()); struct.pack_into('<II',raw,0x98+112+6*8,0,0); pe.write_bytes(raw)
@@ -180,7 +172,6 @@ def test_detached_requires_both_pins(tmp_path):
     assert r['identity']['association']=='detached_explicit_source_pins_only'
     with pytest.raises(WorkbenchError,match='SOURCE_PIN_MISMATCH'):
         validate(pe,pdb,load_bases=[base],**{**pins,'expected_pe_sha256':'0'*64})
-
 
 def test_pins_cannot_override_rsds_mismatch(tmp_path):
     pe,pdb,base,_=make_pair(tmp_path,bad_identity=True)

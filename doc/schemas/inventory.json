@@ -1,0 +1,3418 @@
+{
+  "dataclasses": [
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "index"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "kind"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "payload"
+        },
+        {
+          "annotation": "str | None",
+          "default": "None",
+          "name": "name"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "size"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "forward"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "field_list"
+        }
+      ],
+      "internal": false,
+      "line": 10,
+      "name": "codeview.Record",
+      "source": "workbench/codeview.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "kind"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "segment"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "flags"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "record_offset"
+        }
+      ],
+      "internal": false,
+      "line": 20,
+      "name": "codeview.Public",
+      "source": "workbench/codeview.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "kind"
+        },
+        {
+          "annotation": "str | None",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int | None",
+          "default": null,
+          "name": "type_index"
+        },
+        {
+          "annotation": "int | None",
+          "default": null,
+          "name": "offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "attributes"
+        },
+        {
+          "annotation": "dict | None",
+          "default": "None",
+          "name": "details"
+        }
+      ],
+      "internal": false,
+      "line": 188,
+      "name": "codeview.Member",
+      "source": "workbench/codeview.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int | str",
+          "default": null,
+          "name": "type"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "offset"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "size"
+        },
+        {
+          "annotation": "str",
+          "default": "'public'",
+          "name": "access"
+        }
+      ],
+      "internal": false,
+      "line": 47,
+      "name": "editing.Field",
+      "source": "workbench/editing.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int | str",
+          "default": null,
+          "name": "underlying_type"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "storage_offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "bit_length"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "bit_position"
+        },
+        {
+          "annotation": "str",
+          "default": "'public'",
+          "name": "access"
+        }
+      ],
+      "internal": false,
+      "line": 55,
+      "name": "editing.BitField",
+      "source": "workbench/editing.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int | str",
+          "default": null,
+          "name": "target"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "const"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "rvalue"
+        }
+      ],
+      "internal": false,
+      "line": 65,
+      "name": "editing.Reference",
+      "source": "workbench/editing.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int | str",
+          "default": null,
+          "name": "type"
+        },
+        {
+          "annotation": "int",
+          "default": "0",
+          "name": "offset"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "size"
+        },
+        {
+          "annotation": "str",
+          "default": "'public'",
+          "name": "access"
+        }
+      ],
+      "internal": false,
+      "line": 76,
+      "name": "editing.Base",
+      "source": "workbench/editing.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "sha256"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "file_size"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "machine"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "abi_flags"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "elf_type"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "sections"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "segments"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "symbols"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "section_header_sha256"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "program_header_sha256"
+        }
+      ],
+      "internal": false,
+      "line": 40,
+      "name": "elf.ElfInventory",
+      "source": "workbench/elf.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "schema"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "profile"
+        },
+        {
+          "annotation": "frozenset",
+          "default": null,
+          "name": "capabilities"
+        },
+        {
+          "annotation": "frozenset",
+          "default": null,
+          "name": "fields"
+        }
+      ],
+      "internal": true,
+      "line": 11,
+      "name": "elf_dwarf_schema._Schema",
+      "source": "workbench/elf_dwarf_schema.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "tpi_bytes"
+        },
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "indices"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "forward_only"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "record_count"
+        },
+        {
+          "annotation": "bool",
+          "default": "True",
+          "name": "candidate_only"
+        }
+      ],
+      "internal": false,
+      "line": 15,
+      "name": "fresh.GraphResult",
+      "source": "workbench/fresh.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "ipi_bytes"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "hash_bytes"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "tpi_bytes"
+        },
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "report"
+        },
+        {
+          "annotation": "object",
+          "default": "None",
+          "name": "graph"
+        }
+      ],
+      "internal": false,
+      "line": 17,
+      "name": "fresh_ipi_plan.IpiPlan",
+      "source": "workbench/fresh_ipi_plan.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "report"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "streams"
+        }
+      ],
+      "internal": false,
+      "line": 246,
+      "name": "fresh_pdb_g3.Candidate",
+      "source": "workbench/fresh_pdb_g3.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "report"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "tpi_bytes"
+        }
+      ],
+      "internal": false,
+      "line": 22,
+      "name": "fresh_type_plan.TypePlan",
+      "source": "workbench/fresh_type_plan.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "ipi_stream"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "hash_stream"
+        },
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "report"
+        }
+      ],
+      "internal": false,
+      "line": 31,
+      "name": "fresh_x86_ipi.X86IpiPlan",
+      "source": "workbench/fresh_x86_ipi.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "report"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "module_stream"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "global_stream"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "public_positions"
+        }
+      ],
+      "internal": false,
+      "line": 24,
+      "name": "fresh_x86_symbols.X86Symbols",
+      "source": "workbench/fresh_x86_symbols.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "intent_id"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "kind"
+        },
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "_data"
+        }
+      ],
+      "internal": false,
+      "line": 190,
+      "name": "generic_edit_plan.EditIntent",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "_body"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "plan_sha256"
+        }
+      ],
+      "internal": false,
+      "line": 212,
+      "name": "generic_edit_plan.EditPlan",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "bytes",
+          "default": null,
+          "name": "_profile_json"
+        }
+      ],
+      "internal": false,
+      "line": 236,
+      "name": "generic_edit_plan.ProducerRegistry",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pdb_sha256"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "producer"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "provenance"
+        },
+        {
+          "annotation": "str | None",
+          "default": "None",
+          "name": "pe_sha256"
+        }
+      ],
+      "internal": false,
+      "line": 46,
+      "name": "graph_contract.Source",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "source_id"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "space"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "stream"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "type_index"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "record_offset"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "module"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "ordinal"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "segment"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "section_offset"
+        }
+      ],
+      "internal": false,
+      "line": 62,
+      "name": "graph_contract.Location",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "source_id"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "claim"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "record_sha256"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "record_byte_start"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "record_byte_width"
+        },
+        {
+          "annotation": "str",
+          "default": "'raw_record'",
+          "name": "byte_origin"
+        },
+        {
+          "annotation": "str | None",
+          "default": "None",
+          "name": "record_locator"
+        }
+      ],
+      "internal": false,
+      "line": 121,
+      "name": "graph_contract.Evidence",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "source_id"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "kind"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "subject_id"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "reason"
+        },
+        {
+          "annotation": "tuple[str, ...]",
+          "default": "()",
+          "name": "evidence_ids"
+        }
+      ],
+      "internal": false,
+      "line": 146,
+      "name": "graph_contract.Hold",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "Location",
+          "default": null,
+          "name": "location"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "record_kind"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "state"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "raw_sha256"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "raw_size"
+        },
+        {
+          "annotation": "tuple[str, ...]",
+          "default": null,
+          "name": "evidence_ids"
+        },
+        {
+          "annotation": "str | None",
+          "default": "None",
+          "name": "hold_id"
+        }
+      ],
+      "internal": false,
+      "line": 163,
+      "name": "graph_contract.Node",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "source_node"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "relation"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "target_space"
+        },
+        {
+          "annotation": "str | None",
+          "default": null,
+          "name": "target_node"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "state"
+        },
+        {
+          "annotation": "tuple[str, ...]",
+          "default": null,
+          "name": "evidence_ids"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "field_offset"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "field_width"
+        },
+        {
+          "annotation": "str | None",
+          "default": "None",
+          "name": "byte_origin"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "semantic_only"
+        },
+        {
+          "annotation": "str | None",
+          "default": "None",
+          "name": "hold_id"
+        },
+        {
+          "annotation": "int",
+          "default": "0",
+          "name": "occurrence"
+        }
+      ],
+      "internal": false,
+      "line": 188,
+      "name": "graph_contract.Edge",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "tuple[Source, ...]",
+          "default": null,
+          "name": "sources"
+        },
+        {
+          "annotation": "tuple[Evidence, ...]",
+          "default": null,
+          "name": "evidence"
+        },
+        {
+          "annotation": "tuple[Hold, ...]",
+          "default": null,
+          "name": "holds"
+        },
+        {
+          "annotation": "tuple[Node, ...]",
+          "default": null,
+          "name": "nodes"
+        },
+        {
+          "annotation": "tuple[Edge, ...]",
+          "default": null,
+          "name": "edges"
+        }
+      ],
+      "internal": false,
+      "line": 234,
+      "name": "graph_contract.Snapshot",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "operation"
+        },
+        {
+          "annotation": "str | None",
+          "default": null,
+          "name": "subject_id"
+        },
+        {
+          "annotation": "str | None",
+          "default": null,
+          "name": "expected_revision"
+        },
+        {
+          "annotation": "tuple[str, ...]",
+          "default": null,
+          "name": "evidence_ids"
+        },
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "payload"
+        }
+      ],
+      "internal": false,
+      "line": 301,
+      "name": "graph_contract.EditIntent",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "snapshot_id"
+        },
+        {
+          "annotation": "tuple[EditIntent, ...]",
+          "default": null,
+          "name": "intents"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "reason"
+        }
+      ],
+      "internal": false,
+      "line": 323,
+      "name": "graph_contract.ChangeSet",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "changeset_id"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "base_snapshot_id"
+        },
+        {
+          "annotation": "bool",
+          "default": null,
+          "name": "valid_for_graph_planning"
+        },
+        {
+          "annotation": "bool",
+          "default": null,
+          "name": "emission_authorized"
+        },
+        {
+          "annotation": "tuple[str, ...]",
+          "default": null,
+          "name": "reasons"
+        },
+        {
+          "annotation": "tuple[int, ...]",
+          "default": null,
+          "name": "affected_streams"
+        },
+        {
+          "annotation": "tuple[str, ...]",
+          "default": null,
+          "name": "invalidation_domains"
+        },
+        {
+          "annotation": "tuple[str, ...]",
+          "default": null,
+          "name": "draft_node_ids"
+        },
+        {
+          "annotation": "bool",
+          "default": "True",
+          "name": "rollback_required"
+        }
+      ],
+      "internal": false,
+      "line": 338,
+      "name": "graph_contract.Preflight",
+      "source": "workbench/graph_contract.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "size"
+        }
+      ],
+      "internal": false,
+      "line": 5,
+      "name": "layout.Span",
+      "source": "workbench/layout.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "index"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "stream"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "symbol_bytes"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "object_name"
+        }
+      ],
+      "internal": false,
+      "line": 17,
+      "name": "module_symbols.ModuleInfo",
+      "source": "workbench/module_symbols.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "module_index"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "module_stream"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "module_offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "reference_offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "section"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "length"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "type_index"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "type_field_offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "record_kind"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "record_end"
+        }
+      ],
+      "internal": false,
+      "line": 25,
+      "name": "module_symbols.ProcedureReference",
+      "source": "workbench/module_symbols.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "machine"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pe_kind"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "pointer_size"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "cv_near_pointer_kind"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "cv_compiler_cpu"
+        },
+        {
+          "annotation": "tuple[int, ...]",
+          "default": null,
+          "name": "cv_calling_conventions"
+        }
+      ],
+      "internal": false,
+      "line": 13,
+      "name": "pe_target_profile.PETargetProfile",
+      "source": "workbench/pe_target_profile.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "type_index"
+        },
+        {
+          "annotation": "bool",
+          "default": null,
+          "name": "member"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "return_type"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "parameters"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "call"
+        },
+        {
+          "annotation": "int | None",
+          "default": null,
+          "name": "owner_type"
+        },
+        {
+          "annotation": "int | None",
+          "default": null,
+          "name": "this_type"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "this_adjust"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "receiver_const"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "owner_forward"
+        },
+        {
+          "annotation": "int",
+          "default": "0",
+          "name": "function_options"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "variadic"
+        }
+      ],
+      "internal": false,
+      "line": 21,
+      "name": "procedures.Prototype",
+      "source": "workbench/procedures.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "segment"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "type_index"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "record_start"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "type_field_offset"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "kind"
+        }
+      ],
+      "internal": false,
+      "line": 36,
+      "name": "procedures.DirectProcedure",
+      "source": "workbench/procedures.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "type_index"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "referent_type"
+        },
+        {
+          "annotation": "bool",
+          "default": null,
+          "name": "is_const"
+        },
+        {
+          "annotation": "bool",
+          "default": null,
+          "name": "rvalue"
+        },
+        {
+          "annotation": "bool",
+          "default": "False",
+          "name": "is_volatile"
+        }
+      ],
+      "internal": false,
+      "line": 54,
+      "name": "procedures.ReferenceType",
+      "source": "workbench/procedures.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "owner"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "target"
+        },
+        {
+          "annotation": "str",
+          "default": "'by_value'",
+          "name": "relationship"
+        },
+        {
+          "annotation": "bool",
+          "default": "True",
+          "name": "verified"
+        },
+        {
+          "annotation": "str",
+          "default": "''",
+          "name": "source"
+        }
+      ],
+      "internal": false,
+      "line": 61,
+      "name": "research.Dependency",
+      "source": "workbench/research.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "decorated"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "owner"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "return_type"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "parameters"
+        },
+        {
+          "annotation": "bool",
+          "default": null,
+          "name": "receiver_const"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "access"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "method_type"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "prototype"
+        },
+        {
+          "annotation": "str",
+          "default": "'windows_x64_member_this_rcx'",
+          "name": "abi"
+        },
+        {
+          "annotation": "tuple",
+          "default": "()",
+          "name": "argument_locations"
+        },
+        {
+          "annotation": "str",
+          "default": "''",
+          "name": "return_location"
+        },
+        {
+          "annotation": "tuple",
+          "default": "()",
+          "name": "indirect_types"
+        }
+      ],
+      "internal": false,
+      "line": 17,
+      "name": "signatures.Signature",
+      "source": "workbench/signatures.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "line"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "byte_offset"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "text"
+        },
+        {
+          "annotation": "tuple",
+          "default": null,
+          "name": "captures"
+        }
+      ],
+      "internal": false,
+      "line": 6,
+      "name": "textscan.LineHit",
+      "source": "workbench/textscan.py"
+    }
+  ],
+  "fixture_schema_occurrences": [
+    {
+      "file": "tests/fixtures/elf_arm32/elf_dwarf_metadata.json",
+      "path": "/",
+      "profile": "elf32_arm_eabi5_dwarf4_detached",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_symbols.json",
+      "path": "/",
+      "profile": "elf32_arm_eabi5_dwarf4_detached_recovered",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_symbols.json",
+      "path": "/symbols",
+      "profile": "elf32_arm_eabi5_link_time_symbols",
+      "schema": "workbench.elf_recovered_symbols.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_typed.json",
+      "path": "/",
+      "profile": "elf32_arm_eabi5_dwarf4_detached_recovered",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_typed.json",
+      "path": "/symbols",
+      "profile": "elf32_arm_eabi5_link_time_symbols",
+      "schema": "workbench.elf_recovered_symbols.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_typed.json",
+      "path": "/dwarf",
+      "profile": "elf32_arm_eabi5_dwarf4_detached_verified_forward_kinds",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v7"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_recovered/recovered.json",
+      "path": "/",
+      "profile": "elf32_arm_eabi5_link_time_symbols",
+      "schema": "workbench.elf_recovered_symbols.v1"
+    },
+    {
+      "file": "tests/fixtures/minimal_pe_pdb/fixture_manifest.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.minimal-pe-pdb-fixture.v1"
+    },
+    {
+      "file": "tests/fixtures/minimal_pe_pdb/fresh_metadata_v1.json",
+      "path": "/",
+      "profile": "msf7_codeview_pe_x64",
+      "schema": "pe_pdb_workbench.fresh_metadata.v1"
+    }
+  ],
+  "runtime_version": "13.247.443",
+  "schemas": [
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 16,
+          "source": "workbench/fresh_combined_abi.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.combined_abi_catalog.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 189,
+          "source": "workbench/complete_to_forward_plan.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.complete_to_forward_impact.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 20,
+          "source": "workbench/disposable_forward_format.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.disposable_same_size_forward.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": "fresh_abi_metadata._preflight (internal)",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 14,
+          "source": "workbench/fresh_abi_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "x64_indexed_ipi_bounded_abi_v1"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_abi_metadata.v1",
+      "writer_or_use": "fresh_abi_metadata.build"
+    },
+    {
+      "admission": "inline in build; nested validators",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 14,
+          "source": "workbench/fresh_combined_abi.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "x64_indexed_abi_scoped_companion_v1"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_combined_abi.v1",
+      "writer_or_use": "fresh_combined_abi.build"
+    },
+    {
+      "admission": "fresh_data_metadata.preflight / preflight_scope_v2",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 13,
+          "source": "workbench/fresh_data_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "x64_non_tls_objects_v1"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_data_metadata.v1",
+      "writer_or_use": "fresh_pdb_data.build / build_scope_v2"
+    },
+    {
+      "admission": "fresh_data_metadata.preflight / preflight_scope_v2",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 15,
+          "source": "workbench/fresh_data_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "x64_non_tls_scoped_objects_v2"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_data_metadata.v2",
+      "writer_or_use": "fresh_pdb_data.build / build_scope_v2"
+    },
+    {
+      "admission": "fresh_ipi_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 14,
+          "source": "workbench/fresh_ipi_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_linked_direct_tpi_ipi"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_ipi_metadata.v1",
+      "writer_or_use": "fresh_pdb_ipi.build"
+    },
+    {
+      "admission": "fresh_ipi_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 15,
+          "source": "workbench/fresh_ipi_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_linked_direct_tpi_ipi"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_ipi_metadata.v2",
+      "writer_or_use": "fresh_pdb_ipi.build"
+    },
+    {
+      "admission": "fresh_ipi_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 16,
+          "source": "workbench/fresh_ipi_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_linked_direct_tpi_ipi"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_ipi_metadata.v3",
+      "writer_or_use": "fresh_pdb_ipi.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 17,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v1",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 52,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_rich_member_declarations",
+        "msf7_codeview_pe_x64_rich_member_declarations"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v10",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 57,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_module_streams",
+        "msf7_codeview_pe_x64_module_streams"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v11",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 61,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_primitive_aliases",
+        "msf7_codeview_pe_x64_primitive_aliases"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v12",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 65,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_exact_cv_roles",
+        "msf7_codeview_pe_x64_exact_cv_roles"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v13",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 69,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_verified_overlays",
+        "msf7_codeview_pe_x64_verified_overlays"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v14",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 73,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_exact_simple_pointer_fields",
+        "msf7_codeview_pe_x64_exact_simple_pointer_fields"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v15",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 77,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_250k_functions",
+        "msf7_codeview_pe_x64_detached_250k_functions"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v16",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 80,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_bounded_signature_parameters",
+        "msf7_codeview_pe_x64_detached_bounded_signature_parameters"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v17",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 20,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v2",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 23,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_publics",
+        "msf7_codeview_pe_x64_publics"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v3",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 28,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_large_publics",
+        "msf7_codeview_pe_x64_large_publics"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v4",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 32,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_member_functions",
+        "msf7_codeview_pe_x64_member_functions"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v5",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 36,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_forward_method_owners",
+        "msf7_codeview_pe_x64_forward_method_owners"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v6",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 40,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_recursive_type_expressions",
+        "msf7_codeview_pe_x64_recursive_type_expressions"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v7",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 44,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_arrays_enum_forwards",
+        "msf7_codeview_pe_x64_detached_arrays_enum_forwards"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v8",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": "fresh_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "PDB base",
+      "occurrences": [
+        {
+          "line": 48,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_detached_native_layouts",
+        "msf7_codeview_pe_x64_native_layouts"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_metadata.v9",
+      "writer_or_use": "fresh_type_plan.build; fresh_pdb_g3.build"
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 1203,
+          "source": "workbench/fresh_metadata.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.fresh_metadata_preflight.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": "fresh_parameter_names.preflight",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 16,
+          "source": "workbench/fresh_parameter_names.py"
+        },
+        {
+          "line": 437,
+          "source": "workbench/fresh_pdb_g3.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "msf7_codeview_pe_x64_name_only_s_local"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_parameter_names.v1",
+      "writer_or_use": "fresh_pdb_parameters.build"
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 17,
+          "source": "workbench/fresh_pdb_g3.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.fresh_pdb_g3.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 14,
+          "source": "workbench/fresh_type_plan.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.fresh_tpi_plan.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": "fresh_typed_address._preflight (internal)",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 15,
+          "source": "workbench/fresh_typed_address.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "x64_neutral_typed_companion_v1"
+      ],
+      "role": "input",
+      "schema": "pe_pdb_workbench.fresh_typed_address.v1",
+      "writer_or_use": "fresh_typed_address.build"
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 17,
+          "source": "workbench/generic_candidate_host.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.generic_candidate_host.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": "generic_catalog_import.normalize",
+      "experimental_identifier": false,
+      "group": "Planning",
+      "occurrences": [
+        {
+          "line": 13,
+          "source": "workbench/generic_catalog_import.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "input",
+      "schema": "pe_pdb_workbench.generic_catalog.v1",
+      "writer_or_use": "read-only plan; exact fixture adapter separately bounded"
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 14,
+          "source": "workbench/generic_catalog_import.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.generic_catalog_plan.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 16,
+          "source": "workbench/generic_dependency_plan.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.generic_dependency_impact.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 16,
+          "source": "workbench/generic_edit_plan.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.generic_edit_plan.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 17,
+          "source": "workbench/generic_producer_profiles.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.generic_producer_profiles.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 18,
+          "source": "workbench/generic_indexed_ipi_forward.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 14,
+          "source": "workbench/capability_matrix.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.integrated_capabilities.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 14,
+          "source": "workbench/producer_partial.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.partial_producer_v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 162,
+          "source": "workbench/procedure_identity.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.procedure_identity_reconciliation.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 138,
+          "source": "workbench/capability_matrix.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.producer_capabilities.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 221,
+          "source": "workbench/public_append_preflight.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.public_append_preflight.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 191,
+          "source": "workbench/pdb.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.public_symbol_counts.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 124,
+          "source": "workbench/module_reference_compat.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.readonly_producer_module_reference_compat.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 15,
+          "source": "workbench/type_record_views.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.type_record_views.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 17,
+          "source": "workbench/fresh_typed_address.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "pe_pdb_workbench.typed_address_catalog.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": "fresh_x86_parameter_names.preflight",
+      "experimental_identifier": false,
+      "group": "PDB extensions",
+      "occurrences": [
+        {
+          "line": 11,
+          "source": "workbench/fresh_x86_parameter_names.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "input",
+      "schema": "pe_pdb_workbench.x86_parameter_names.v1",
+      "writer_or_use": "fresh_x86_symbols.build (parameter_document); fresh_x86_pdb.build"
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 265,
+          "source": "workbench/aslr.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.aslr_address_validation.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": "elf_dwarf_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 17,
+          "source": "workbench/elf_dwarf_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached"
+      ],
+      "registry_capabilities": [],
+      "registry_fields": [],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v1",
+      "writer_or_use": "elf_dwarf_writer.build"
+    },
+    {
+      "admission": "elf_dwarf_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 19,
+          "source": "workbench/elf_dwarf_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_access_bases"
+      ],
+      "registry_capabilities": [
+        "r04a"
+      ],
+      "registry_fields": [],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v2",
+      "writer_or_use": "elf_dwarf_writer.build"
+    },
+    {
+      "admission": "elf_dwarf_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 21,
+          "source": "workbench/elf_dwarf_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_access_bases_bitfields"
+      ],
+      "registry_capabilities": [
+        "r04a",
+        "r04b"
+      ],
+      "registry_fields": [],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v3",
+      "writer_or_use": "elf_dwarf_writer.build"
+    },
+    {
+      "admission": "elf_dwarf_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 23,
+          "source": "workbench/elf_dwarf_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_cxx_methods"
+      ],
+      "registry_capabilities": [
+        "r04a",
+        "r04b",
+        "r04c"
+      ],
+      "registry_fields": [],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v4",
+      "writer_or_use": "elf_dwarf_writer.build"
+    },
+    {
+      "admission": "elf_dwarf_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 25,
+          "source": "workbench/elf_dwarf_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_cxx_virtual_slots"
+      ],
+      "registry_capabilities": [
+        "r04a",
+        "r04b",
+        "r04c",
+        "r04c2"
+      ],
+      "registry_fields": [],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v5",
+      "writer_or_use": "elf_dwarf_writer.build"
+    },
+    {
+      "admission": "elf_dwarf_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 27,
+          "source": "workbench/elf_dwarf_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_exact_enum_identity"
+      ],
+      "registry_capabilities": [
+        "r04a",
+        "r04b",
+        "r04c",
+        "r04c2",
+        "r05b"
+      ],
+      "registry_fields": [],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v6",
+      "writer_or_use": "elf_dwarf_writer.build"
+    },
+    {
+      "admission": "elf_dwarf_metadata.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 29,
+          "source": "workbench/elf_dwarf_metadata.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_verified_forward_kinds"
+      ],
+      "registry_capabilities": [
+        "r04a",
+        "r04b",
+        "r04c",
+        "r04c2",
+        "r05b",
+        "r06b"
+      ],
+      "registry_fields": [],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.fresh_metadata.v7",
+      "writer_or_use": "elf_dwarf_writer.build"
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 227,
+          "source": "workbench/elf_dwarf_catalog.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.elf_dwarf.native_catalog.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 185,
+          "source": "workbench/elf_dwarf_reader.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.elf_dwarf.physical_graph.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 156,
+          "source": "workbench/elf_dwarf_program_catalog.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.elf_dwarf.program_catalog.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": true,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 94,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 52,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_typed_entry_experimental"
+      ],
+      "registry_capabilities": [
+        "base_overlaps",
+        "callables",
+        "entry_enabled",
+        "extended",
+        "extended_types",
+        "full_vtables",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "typed_entry_enabled",
+        "union_bitfields",
+        "vtables_enabled"
+      ],
+      "registry_fields": [
+        "aliases",
+        "cu_metadata",
+        "dwarf",
+        "entry_identities",
+        "extent_supplements",
+        "full_vtables",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols",
+        "typed_entry_only",
+        "vtables"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v1",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": true,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 94,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 99,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 162,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 56,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_typed_entry_anonymous_experimental"
+      ],
+      "registry_capabilities": [
+        "anonymous_enabled",
+        "base_overlaps",
+        "callables",
+        "entry_enabled",
+        "extended",
+        "extended_types",
+        "full_vtables",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "typed_entry_enabled",
+        "union_bitfields",
+        "vtables_enabled"
+      ],
+      "registry_fields": [
+        "aliases",
+        "cu_metadata",
+        "dwarf",
+        "entry_identities",
+        "extent_supplements",
+        "full_vtables",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols",
+        "typed_entry_only",
+        "vtables"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v2",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": true,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 24,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 94,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 99,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 162,
+          "source": "workbench/elf_dwarf_scopes.py"
+        },
+        {
+          "line": 60,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_typed_entry_templates_experimental"
+      ],
+      "registry_capabilities": [
+        "anonymous_enabled",
+        "base_overlaps",
+        "callables",
+        "entry_enabled",
+        "extended",
+        "extended_types",
+        "full_vtables",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "template_enabled",
+        "typed_entry_enabled",
+        "union_bitfields",
+        "vtables_enabled"
+      ],
+      "registry_fields": [
+        "aliases",
+        "cu_metadata",
+        "dwarf",
+        "entry_identities",
+        "extent_supplements",
+        "full_vtables",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols",
+        "typed_entry_only",
+        "vtables"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v3",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 21,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered"
+      ],
+      "registry_capabilities": [],
+      "registry_fields": [
+        "dwarf",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v1",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 39,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_packed_bitfields"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended",
+        "extended_types",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v10",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 41,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_union_bitfields"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended",
+        "extended_types",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "union_bitfields"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v11",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 43,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_base_overlaps"
+      ],
+      "registry_capabilities": [
+        "base_overlaps",
+        "callables",
+        "extended",
+        "extended_types",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "union_bitfields"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v12",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 45,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_typed_vptrs"
+      ],
+      "registry_capabilities": [
+        "base_overlaps",
+        "callables",
+        "extended",
+        "extended_types",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "union_bitfields",
+        "vtables_enabled"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols",
+        "vtables"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v13",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 47,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_full_vtables"
+      ],
+      "registry_capabilities": [
+        "base_overlaps",
+        "callables",
+        "extended",
+        "extended_types",
+        "full_vtables",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "union_bitfields",
+        "vtables_enabled"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "full_vtables",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols",
+        "vtables"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v14",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 49,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_entry_identities"
+      ],
+      "registry_capabilities": [
+        "base_overlaps",
+        "callables",
+        "entry_enabled",
+        "extended",
+        "extended_types",
+        "full_vtables",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "packed_bitfields",
+        "scoped",
+        "union_bitfields",
+        "vtables_enabled"
+      ],
+      "registry_fields": [
+        "aliases",
+        "cu_metadata",
+        "dwarf",
+        "entry_identities",
+        "extent_supplements",
+        "full_vtables",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols",
+        "vtables"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v15",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 23,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_alias_extents"
+      ],
+      "registry_capabilities": [
+        "extended"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v2",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 25,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_alias_extents_build_id"
+      ],
+      "registry_capabilities": [
+        "extended"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "gnu_build_id",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v3",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 27,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_callables"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "gnu_build_id",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v4",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 29,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_extended_types"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended",
+        "extended_types"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "gnu_build_id",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v5",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 31,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_scoped_types"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended",
+        "extended_types",
+        "scoped"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "gnu_build_id",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v6",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 33,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_function_contracts"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended",
+        "extended_types",
+        "function_contracts",
+        "scoped"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v7",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 35,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_methods"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended",
+        "extended_types",
+        "function_contracts",
+        "methods",
+        "scoped"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v8",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_reconstructed_dwarf.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 37,
+          "source": "workbench/elf_reconstructed_dwarf.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_dwarf4_detached_recovered_globals"
+      ],
+      "registry_capabilities": [
+        "callables",
+        "extended",
+        "extended_types",
+        "function_contracts",
+        "globals_enabled",
+        "methods",
+        "scoped"
+      ],
+      "registry_fields": [
+        "aliases",
+        "dwarf",
+        "extent_supplements",
+        "function_contracts",
+        "gnu_build_id",
+        "language",
+        "objects",
+        "original_ids",
+        "profile",
+        "schema",
+        "scopes",
+        "symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_dwarf.reconstructed_metadata.v9",
+      "writer_or_use": "elf_reconstructed_dwarf.build"
+    },
+    {
+      "admission": "elf_recovered_symbols.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 19,
+          "source": "workbench/elf_recovered_symbols.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_link_time_symbols"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_recovered_symbols.v1",
+      "writer_or_use": "nested in elf_reconstructed_dwarf.build; no standalone writer"
+    },
+    {
+      "admission": "elf_recovered_symbols.preflight",
+      "experimental_identifier": false,
+      "group": "ELF/DWARF",
+      "occurrences": [
+        {
+          "line": 10,
+          "source": "workbench/elf_capacity.py"
+        }
+      ],
+      "profile_declared": true,
+      "profiles": [
+        "elf32_arm_eabi5_link_time_symbols_large"
+      ],
+      "role": "input",
+      "schema": "workbench.elf_recovered_symbols.v2",
+      "writer_or_use": "nested in elf_reconstructed_dwarf.build; no standalone writer"
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 60,
+          "source": "workbench/layout_audit.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.layout_audit.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 191,
+          "source": "workbench/reference_preconditions.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.reference_transaction_preconditions.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 94,
+          "source": "workbench/resource_envelope.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.resource_envelope.v1",
+      "writer_or_use": null
+    },
+    {
+      "admission": null,
+      "experimental_identifier": false,
+      "group": "Returned records",
+      "occurrences": [
+        {
+          "line": 154,
+          "source": "workbench/seed_audit.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "output",
+      "schema": "workbench.seed_audit.v1",
+      "writer_or_use": null
+    }
+  ],
+  "scope": "Literal versioned Workbench schema identifiers in immediate runtime modules; explicit input profile pairs; top-level annotated dataclasses. Nonversioned mapping shapes and semantic field contracts are tracked separately."
+}

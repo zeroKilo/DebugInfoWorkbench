@@ -23,14 +23,12 @@ def _require(ok, code):
     if not ok:
         raise PdbError('CROSS_STREAM_WITNESS_' + code)
 
-
 def _digest(path):
     h = hashlib.sha256()
     with path.open('rb') as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b''):
             h.update(chunk)
     return h.hexdigest()
-
 
 def _record(stream, offset, *, type_stream=False):
     _require(type(offset) is int and offset >= (56 if type_stream else 0),
@@ -41,10 +39,8 @@ def _record(stream, offset, *, type_stream=False):
              'RECORD_TRUNCATED')
     return stream[offset:offset+length+2], kind
 
-
 def _identity(raw, claimed_sha, code):
     _require(hashlib.sha256(raw).hexdigest() == claimed_sha, code)
-
 
 def inspect(pdb, *, target_type_indices, expected_source_sha256,
             max_hits=512, max_source_bytes=256*1024*1024,

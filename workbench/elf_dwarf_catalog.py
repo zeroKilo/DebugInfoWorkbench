@@ -27,7 +27,6 @@ def _graph_index(graph):
         attrs[d['offset']] = {a['name']: a for a in d['attributes']}
     return by, children, attrs
 
-
 def project(graph):
     """Project a graph returned by the independent physical reader.
 
@@ -35,7 +34,6 @@ def project(graph):
     merging, expression evaluation, recursive size guessing or code association.
     """
     return _project(graph, _graph_index(graph))
-
 
 def _project(graph, index):
     ds = graph['dies']
@@ -234,7 +232,6 @@ def _project(graph, index):
                      'function_and_global_catalog':'NOT_PROJECTED', 'expression_semantics':'NOT_EVALUATED',
                      'unknown_tag_codes': list(graph['held']['unknown_tag_codes']),
                      'unknown_attribute_codes': list(graph['held']['unknown_attribute_codes'])}}
-
 
 def read_catalog(path, *, expected_sha256=None, max_dies=1_000_000):
     return project(read(path, expected_sha256=expected_sha256, max_dies=max_dies))

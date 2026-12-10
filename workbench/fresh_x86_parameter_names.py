@@ -14,7 +14,6 @@ SCHEMA='pe_pdb_workbench.x86_parameter_names.v1'
 def _fail(message):
     raise PdbError('FRESH_X86_PARAMETER_'+message)
 
-
 def preflight(document, functions, graph):
     """Admit an exact source-text/argument-index name plan for x86 functions."""
     if type(document) is not dict or set(document) != {'schema','sources','functions'}:

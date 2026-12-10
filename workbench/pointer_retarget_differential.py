@@ -14,14 +14,12 @@ from .errors import PdbError
 def _fail(code):
     raise PdbError('POINTER_RETARGET_DIFFERENTIAL_' + code)
 
-
 def _digest(path):
     h=hashlib.sha256()
     with open(path,'rb') as f:
         for piece in iter(lambda:f.read(1<<20),b''):
             h.update(piece)
     return h.hexdigest()
-
 
 def _rows(raw, budget=200000):
     if raw is None or len(raw)<56:
@@ -37,7 +35,6 @@ def _rows(raw, budget=200000):
         rows[idx]=(pos,kind,raw[pos:pos+length+2]);pos+=length+2
     if pos!=len(raw):_fail('TRAILING_TPI_BYTES')
     return rows
-
 
 def compare_pointer_retarget(source,candidate,*,pointer_index,old_target_index,new_target_index,
                              max_streams=4096,max_total_bytes=512*1024*1024):

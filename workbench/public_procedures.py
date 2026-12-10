@@ -18,22 +18,21 @@ def _record(kind,body):
     full+=b'\0'*((-len(full))%4)
     return struct.pack('<H',len(full)-2)+full[2:]
 
-
-def existing_procedure_ranges(module_data,symbol_bytes):
-    limit=4+symbol_bytes
-    if module_data[:4]!=b'\x04\0\0\0' or limit>len(module_data):
+def _procedure_ranges(module_data,limit,*,allow_sentinel):
+    if module_data[:4]!=b'\x04\0\0\0' or not 4<=limit<=len(module_data) or limit%4:
         raise PdbError('Unsupported module signature/symbol region')
-    pos=4;ranges=[]
+    pos=4;ranges=[];scope_ends=[];record_kinds={}
     while pos<limit:
         if pos+4>limit:raise PdbError('Truncated module record')
         length,kind=struct.unpack_from('<HH',module_data,pos)
-        if not length and not kind:
+        if not length and not kind and allow_sentinel:
             # Some linker streams have one documented zero sentinel separating
             # compiler records from function procedures. It must be zero-filled.
             pos+=4;continue
         end=pos+length+2
         if length<2 or end>limit or end%4:
             raise PdbError('Invalid/unaligned module record framing')
+        record_kinds[pos]=kind
         if kind in (procedures.S_GPROC32,procedures.S_LPROC32):
             if end-pos<40:raise PdbError('Truncated module procedure')
             plen=struct.unpack_from('<I',module_data,pos+16)[0]
@@ -43,9 +42,39 @@ def existing_procedure_ranges(module_data,symbol_bytes):
             if not plen or not sec or off+plen>0x100000000 or scope_end<=pos or scope_end+4>limit or struct.unpack_from('<HH',module_data,scope_end)!=(2,S_END):
                 raise PdbError('Invalid existing module procedure range/scope')
             ranges.append((sec,off,off+plen))
+            scope_ends.append(scope_end)
         pos=end
+    if any(record_kinds.get(end)!=S_END for end in scope_ends):
+        raise PdbError('Procedure scope end is not a framed S_END')
     return ranges
 
+def _split_line_free_module(module_data, symbol_bytes, c11=0, c13=0):
+    """Return (signature-inclusive symbol region, preserved trailer, ranges).
+
+    Modern DBI counts include the signature and exclude GlobalRefsSize.
+    Only an empty global-reference substream is supported. Historical counts
+    exclude the signature and have no trailer. Validate record boundaries and
+    scopes before choosing either interpretation; never treat a modern trailer
+    as a record. Nonzero global references and line data are held.
+    """
+    if c11 or c13 or len(module_data)!=4+symbol_bytes or symbol_bytes%4:
+        raise PdbError('module_contains_line_or_extra_substreams')
+    if symbol_bytes>=4:
+        try:
+            modern_ranges=_procedure_ranges(module_data,symbol_bytes,allow_sentinel=False)
+        except PdbError:
+            modern_ranges=None
+        if modern_ranges is not None:
+            if module_data[symbol_bytes:]!=b'\0'*4:
+                raise PdbError('unsupported_nonzero_module_global_refs_trailer')
+            return module_data[:symbol_bytes],module_data[symbol_bytes:],modern_ranges
+        if module_data[symbol_bytes:]==b'\0'*4:
+            raise PdbError('invalid_modern_module_symbol_region')
+    ranges=_procedure_ranges(module_data,len(module_data),allow_sentinel=True)
+    return module_data,b'',ranges
+
+def existing_procedure_ranges(module_data,symbol_bytes):
+    return _split_line_free_module(module_data,symbol_bytes)[2]
 
 def _module_header_offset(dbi, index):
     if len(dbi)<64:raise PdbError('Missing DBI header')
@@ -61,7 +90,6 @@ def _module_header_offset(dbi, index):
         pos=(cursor+3)&~3
         if pos>end or any(dbi[cursor:pos]):raise PdbError('Invalid module info alignment')
     return head
-
 
 def prepare(pdb,identity,typ,length,module_index,evidence,cache=None):
     name,section,offset=identity
@@ -97,10 +125,9 @@ def prepare(pdb,identity,typ,length,module_index,evidence,cache=None):
         mpos=_module_header_offset(dbi,module_index)
         sym_count,c11,c13=struct.unpack_from('<III',dbi,mpos+36)
         if sym_count!=mod.symbol_bytes:return {'status':'unsupported','reason':'module_metadata_inconsistent'}
-        if c11 or c13 or len(raw)!=4+sym_count:return {'status':'unsupported','reason':'module_contains_line_or_extra_substreams'}
-        key=('ranges',mod.stream)
-        if key not in cache:cache[key]=existing_procedure_ranges(raw,sym_count)
-        ranges=cache[key]
+        key=('module_frame',mod.stream,sym_count,c11,c13)
+        if key not in cache:cache[key]=_split_line_free_module(raw,sym_count,c11,c13)
+        region,trailer,ranges=cache[key]
         if any(sec==section and offset<end and start<offset+length for sec,start,end in ranges):
             return {'status':'ambiguous','reason':'overlapping_module_procedure_range'}
         global_index=pdb.dbi()['global_stream'];symbol_index=pdb.dbi()['symbol_stream'];public_index=pdb.dbi()['public_stream']
@@ -120,23 +147,22 @@ def prepare(pdb,identity,typ,length,module_index,evidence,cache=None):
             gsi.decode(original_gsi,original_globals)
             cache['gsi_checked']=True
         return {'status':'ready_to_link','module':mod,'module_metadata_offset':mpos,
-                'module_data':raw,'dbi':dbi,'global_data':original_globals,
+                'module_data':raw,'module_region':region,'module_trailer':trailer,'dbi':dbi,'global_data':original_globals,
                 'gsi_data':original_gsi,'global_stream':global_index,
                 'symbol_stream':symbol_index,'public_stream':public_index}
     except PdbError as exc:
         return {'status':'unsupported','reason':str(exc)}
 
-
 def build(existing,identity,typ,length,module_index):
     name,section,offset=identity
     rawname=name.encode('utf-8')+b'\0'
-    oldmod=existing['module_data'];modoffset=len(oldmod)
+    oldmod=existing['module_data'];region=existing['module_region'];trailer=existing['module_trailer'];modoffset=len(region)
     if modoffset%4 or modoffset>0xffffffff:raise PdbError('Unaligned module symbol append')
     # parent=0, end=exact CodeView S_END symbol offset, next=0
     temp=_record(procedures.S_GPROC32,struct.pack('<6I',0,0,0,length,0,length)+struct.pack('<IIHB',typ,offset,section,0)+rawname)
     scope_end=modoffset+len(temp)
     proc=_record(procedures.S_GPROC32,struct.pack('<6I',0,scope_end,0,length,0,length)+struct.pack('<IIHB',typ,offset,section,0)+rawname)
-    module_data=oldmod+proc+_record(S_END,b'')
+    module_data=region+proc+_record(S_END,b'')+trailer
     dbi=bytearray(existing['dbi'])
     pos=existing['module_metadata_offset']+36
     old_len=struct.unpack_from('<I',dbi,pos)[0]
@@ -154,7 +180,6 @@ def build(existing,identity,typ,length,module_index):
             'identity':identity,'module_index':module_index,'module_metadata_offset':existing['module_metadata_offset'],'length':length,
             'appended_module_bytes':len(module_data)-len(oldmod),'appended_symbol_bytes':len(reference)}
 
-
 def build_batch(existing, rows):
     """Build all module/global appends once, in canonical identity order.
 
@@ -165,7 +190,7 @@ def build_batch(existing, rows):
     dbi=bytearray(existing['dbi'])
     globals_data=bytearray(existing['global_data'])
     modules={}
-    originals={}
+    trailers={}
     updates=[]
     used_streams={}
     for identity,typ,length,imod,prepared in rows:
@@ -177,8 +202,8 @@ def build_batch(existing, rows):
         if stream in (2,3,existing['global_stream'],existing['symbol_stream'],existing['public_stream']):
             raise PdbError('Conflicting module and global PDB streams')
         if stream not in modules:
-            modules[stream]=bytearray(prepared['module_data'])
-            originals[stream]=len(modules[stream])
+            modules[stream]=bytearray(prepared['module_region'])
+            trailers[stream]=prepared['module_trailer']
         mod=modules[stream]
         modoff=len(mod)
         if modoff>0xffffffff or modoff%4:
@@ -211,5 +236,5 @@ def build_batch(existing, rows):
     global_result=bytes(globals_data)
     index=gsi.rebuild(global_result)
     updated_streams={3:bytes(dbi),existing['symbol_stream']:global_result,existing['global_stream']:index}
-    updated_streams.update({k:bytes(v) for k,v in modules.items()})
+    updated_streams.update({k:bytes(v)+trailers[k] for k,v in modules.items()})
     return updated_streams,updates

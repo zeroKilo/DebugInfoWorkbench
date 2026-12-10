@@ -22,7 +22,6 @@ SOURCE_EVIDENCE='Synthetic compiler-style source with one original public and an
 
 def _fail(msg):raise PdbError('GW11_FAMILY_FIXTURE_'+msg)
 
-
 def fixture_intents():
     return [dict(intent_id='enum_mode',kind='enum_add',data={
                 'name':'GW11Mode','underlying':'int16',
@@ -32,13 +31,11 @@ def fixture_intents():
                 'module_index':0,'receiver':{'namespace':'TPI','index':0x1001},
                 'return_type':'uint32','arguments':['int32']})]
 
-
 def create_plan(p):
     return p.plan_edit(expected_source_sha256=SOURCE_SHA256,
           intents=fixture_intents(),source_evidence=SOURCE_EVIDENCE,
           producer_profile={'family':PROFILE,'source_sha256':SOURCE_SHA256,
                             'operations':['enum_add','method_associate']})
-
 
 def _validate(source,plan,expected_source_sha256):
     source=Path(source).resolve(strict=True)
@@ -75,7 +72,6 @@ def _validate(source,plan,expected_source_sha256):
         _fail('CODEC_PREFLIGHT')
     return source,snapshot['plan_sha256']
 
-
 def assess(source,*,plan,expected_source_sha256):
     _,digest=_validate(source,plan,expected_source_sha256)
     return {'status':'HELD_GENERIC_WRITING_EXACT_FIXTURE_ELIGIBLE',
@@ -85,7 +81,6 @@ def assess(source,*,plan,expected_source_sha256):
             'explicit_holds':['ONLY_EXACT_SYNTHETIC_FIXTURE_ADMITTED',
                  'NO_ORIGINAL_PDB_OR_NATIVE_ABI_OR_IDA_CERTIFICATION',
                  'METHOD_ALIASES_NONCANONICAL_PRODUCER_GEOMETRY_UNSUPPORTED']}
-
 
 def publish_fixture(source,output,*,plan,expected_source_sha256):
     source,digest=_validate(source,plan,expected_source_sha256)

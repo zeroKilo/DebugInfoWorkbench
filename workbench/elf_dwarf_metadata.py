@@ -65,7 +65,6 @@ def _object_no_duplicates(pairs):
         raise DwarfMetadataError('DWARF_R02_DUPLICATE_JSON_KEY: ' + key)
     return unique_object(pairs, reject)
 
-
 def load_document(path):
     path = Path(path)
     if path.stat().st_size > MAX_METADATA:
@@ -77,14 +76,11 @@ def load_document(path):
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise DwarfMetadataError('DWARF_R02_INVALID_JSON: ' + str(exc)) from exc
 
-
 def _positive(x):
     return type(x) is int and x > 0
 
-
 def _nonnegative(x):
     return type(x) is int and x >= 0
-
 
 def _identifier(x):
     return isinstance(x, str) and 0 < len(x) <= 160 and not any(ch.isspace() for ch in x)
@@ -97,16 +93,13 @@ _LONG_NAME_CONTROLS = re.compile(r"[\x00-\x1f\x7f]")
 def _name(x):
     return isinstance(x,str) and 0 < len(x.strip()) <= 255 and not (_NAME_CONTROLS.search(x) if type(x) is str else any(ord(c)<32 for c in x))
 
-
 def _long_name(x):
     return (isinstance(x,str) and bool(x.strip()) and
             not (_LONG_NAME_CONTROLS.search(x) if type(x) is str else any(ord(c)<32 or ord(c)==127 for c in x)) and
             len(x.encode('utf-8', 'strict'))<=4096)
 
-
 def _evidence(x):
     return isinstance(x, list) and len(x) > 0 and all(isinstance(v, str) and v.strip() and len(v) <= 512 for v in x)
-
 
 def preflight(document, source_path):
     """Produce a deterministic read-only crosswalk and all detected metadata errors.
@@ -116,7 +109,6 @@ def preflight(document, source_path):
     inspected as original bytes and is not modified.
     """
     return _preflight_inventory(document, inspect(source_path))
-
 
 def _preflight_inventory(document, inv, *, symbol_tables=('.dynsym', '.symtab'), callables=False, extended_types=False, receiver_only=False, packed_bitfields=False, union_bitfields=False, base_overlaps=False, typed_entry_keys=frozenset(),anonymous_aggregates=False,template_types=False):
     """Internal validator shared with the opt-in R02 reconstructed registry."""

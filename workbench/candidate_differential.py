@@ -17,14 +17,12 @@ def _require(ok, code):
     if not ok:
         raise PdbError('CANDIDATE_DIFFERENTIAL_' + code)
 
-
 def _hashfile(path):
     digest=hashlib.sha256()
     with open(path,'rb') as f:
         for data in iter(lambda:f.read(1024*1024),b''):
             digest.update(data)
     return digest.hexdigest()
-
 
 def _stream_hash(msf, index):
     if msf.stream_size(index) is None:
@@ -33,7 +31,6 @@ def _stream_hash(msf, index):
     for data in msf.iter_stream_chunks(index):
         digest.update(data)
     return digest.hexdigest()
-
 
 def _raw_rows(raw, max_records):
     parsed=parse_tpi(raw)
@@ -48,7 +45,6 @@ def _raw_rows(raw, max_records):
     _require(pos==struct.unpack_from('<I',raw,4)[0]+struct.unpack_from('<I',raw,16)[0],
              'RECORD_SPAN_MISMATCH')
     return parsed, rows
-
 
 def compare_tpi_append(source, candidate, *, require_changes=True, max_streams=4096,
                        max_type_bytes=64*1024*1024, max_records=200000):
@@ -153,7 +149,6 @@ def compare_tpi_append(source, candidate, *, require_changes=True, max_streams=4
         ],
     }
 
-
 def _pair(source, candidate, max_streams, max_type_bytes, max_records, max_total_bytes=512*1024*1024):
     """Read logical MSF streams once; keep the source/candidate comparison bounded."""
     if Path(source).resolve()==Path(candidate).resolve():
@@ -180,7 +175,6 @@ def _pair(source, candidate, max_streams, max_type_bytes, max_records, max_total
     _require(_hashfile(source)==source_hash,'SOURCE_CHANGED_DURING_CHECK')
     _require(_hashfile(candidate)==candidate_hash,'CANDIDATE_CHANGED_DURING_CHECK')
     return streams_a,streams_b,changed,source_hash,candidate_hash
-
 
 def _tpi_append_or_replacement(a,b,*,replaced=(),max_records=200000):
     """Exact raw-record preservation and indexed V80 hash/sparse-offset rebuild.
@@ -215,7 +209,6 @@ def _tpi_append_or_replacement(a,b,*,replaced=(),max_records=200000):
         _require(b[2]==bytes(header)+b''.join(new_rows),'HASHLESS_TPI_REBUILD_MISMATCH')
         hash_mode='hashless';hash_stream=None
     return old,new,old_rows,new_rows,changed_existing,hash_mode,hash_stream
-
 
 def compare_forward_completion(source,candidate,*,type_index,max_streams=4096,
                                max_type_bytes=64*1024*1024,max_records=200000,
@@ -276,14 +269,12 @@ def compare_forward_completion(source,candidate,*,type_index,max_streams=4096,
             'explicit_holds':['UDT_LAYOUT_ABI_UNCERTIFIED','FIELDLIST_SEMANTICS_NOT_INDEPENDENTLY_CERTIFIED',
                 'CROSS_STREAM_REFERENCES_UNMODELED','NO_GRAPH_WRITE_OR_ROLLBACK_AUTHORIZATION']}
 
-
 def _differential_symbol_record(kind, payload):
     """Independent symbol-frame reconstruction; not the writer's encoder."""
     full=struct.pack('<HH',len(payload)+2,kind)+payload
     full+=b'\0'*((-len(full))%4)
     _require(len(full)<=65535,'SYMBOL_RECORD_TOO_LARGE')
     return struct.pack('<H',len(full)-2)+full[2:]
-
 
 def _differential_module_header(dbi, ordinal):
     """Locate a DBI module descriptor without using the writer's cursor helper."""
@@ -302,7 +293,6 @@ def _differential_module_header(dbi, ordinal):
         _require(pos<=stop and not any(dbi[cursor:pos]),'DBI_MODULE_PADDING_INVALID')
     return header
 
-
 def compare_procedure_association(source,candidate,*,name,section,offset,module_index,
                                   type_index,length,max_streams=4096,
                                   max_type_bytes=64*1024*1024,max_records=200000,
@@ -312,7 +302,7 @@ def compare_procedure_association(source,candidate,*,name,section,offset,module_
     Inputs are independent caller expectations. The writer's staged bytes/links
     are *not* trusted. Existing public identities and PSI must remain unchanged.
     """
-    from . import module_symbols,procedures,gsi,pdb as pdb_module
+    from . import module_symbols,procedures,gsi,pdb as pdb_module,public_procedures
     _require(isinstance(name,str) and bool(name) and '\0' not in name and
              type(section)==int and 0<section<=0xffff and
              type(offset)==int and 0<=offset<=0xffffffff and
@@ -346,23 +336,27 @@ def compare_procedure_association(source,candidate,*,name,section,offset,module_
         _require(pre.publics()==post.publics() and
                  len([r for r in pre.publics() if (r.name,r.segment,r.offset)==(name,section,offset)])==1,
                  'PUBLIC_IDENTITY_CHANGED_OR_AMBIGUOUS')
+        descriptor=_differential_module_header(a[3],module_index)
+        region,trailer,_=public_procedures._split_line_free_module(a[msid],*struct.unpack_from('<III',a[3],descriptor+36))
+        new_descriptor=_differential_module_header(b[3],module_index)
+        new_region,new_trailer,_=public_procedures._split_line_free_module(b[msid],*struct.unpack_from('<III',b[3],new_descriptor+36))
         _require(b[global_stream].startswith(a[global_stream]) and
-                 b[msid].startswith(a[msid]),'EXISTING_SYMBOL_BYTES_CHANGED')
+                 new_region.startswith(region) and new_trailer==trailer,'EXISTING_SYMBOL_BYTES_OR_TRAILER_CHANGED')
         added_ref=b[global_stream][len(a[global_stream]):]
-        added_mod=b[msid][len(a[msid]):]
+        added_mod=new_region[len(region):]
         _require(len(added_ref)>=14 and len(added_mod)>=44,
                  'MISSING_APPENDED_PROCEDURE_RECORD')
         # Independently reconstruct the exact two S_GPROC32/S_END frames and
         # S_PROCREF byte records, including one-based wire imod and scope end.
         expected_proc=_differential_symbol_record(procedures.S_GPROC32,
-            struct.pack('<6I',0,len(a[msid])+len(_differential_symbol_record(
+            struct.pack('<6I',0,len(region)+len(_differential_symbol_record(
                 procedures.S_GPROC32,struct.pack('<6I',0,0,0,length,0,length)+
                 struct.pack('<IIHB',type_index,offset,section,0)+name.encode()+b'\0')),0,
                 length,0,length)+struct.pack('<IIHB',type_index,offset,section,0)+name.encode()+b'\0')
         _require(added_mod==expected_proc+_differential_symbol_record(6,b''),
                  'APPENDED_MODULE_PROCEDURE_NOT_EXACT')
         expected_ref=_differential_symbol_record(module_symbols.S_PROCREF,
-            struct.pack('<IIH',0,len(a[msid]),module_symbols.encode_imod(module_index))+name.encode()+b'\0')
+            struct.pack('<IIH',0,len(region),module_symbols.encode_imod(module_index))+name.encode()+b'\0')
         _require(added_ref==expected_ref,'APPENDED_GLOBAL_PROCREF_NOT_EXACT')
         dbi_old=a[3];dbi_after=bytearray(dbi_old)
         descriptor=_differential_module_header(dbi_old,module_index)
@@ -379,7 +373,7 @@ def compare_procedure_association(source,candidate,*,name,section,offset,module_
         _require((appended.name,appended.section,appended.offset,appended.module_index,
                   appended.module_stream,appended.module_offset,appended.reference_offset,
                   appended.type_index,appended.length)==
-                 (name,section,offset,module_index,msid,len(a[msid]),len(a[global_stream]),
+                 (name,section,offset,module_index,msid,len(region),len(a[global_stream]),
                   type_index,length),'PROCEDURE_ASSOCIATION_READBACK_MISMATCH')
     return {'status':'validated_procedure_association_differential',
             'scope':'SINGLE_PUBLIC_TO_MODULE_PROCEDURE_ASSOCIATION',

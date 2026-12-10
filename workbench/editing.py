@@ -229,8 +229,10 @@ class Editor:
         self.public_links=[];self._public_updates={};self._assessed_public=None
         self._original_count=len(self.records)
         self._first_index=self.header['first_index']
+
     @property
     def next_index(self):return self.header['end_index']+len(self.appends)
+
     def _add(self,encoded):
         idx=self.next_index
         kind=struct.unpack_from('<H',encoded,2)[0]
@@ -239,9 +241,11 @@ class Editor:
         self.by_index[idx]=r
         if r.name:self.by_name.setdefault(r.name,[]).append(r)
         return idx
+
     def _unique(self,name):
         _text(name)
         if self.by_name.get(name):raise PdbError('Type name already exists: '+name)
+
     def _resolve(self,value,*,allow_forward=False):
         if isinstance(value,bool):raise PdbError('Invalid type index')
         if isinstance(value,str):
@@ -276,6 +280,7 @@ class Editor:
             return value,size
         if r.forward and not allow_forward:raise PdbError('Cannot embed incomplete forward type by value')
         return value,r.size
+
     def _is_cv_void(self, idx):
         seen=set()
         while idx >= 0x1000 and idx not in seen:
@@ -293,6 +298,7 @@ class Editor:
         result=self._add(encode_record(LF_POINTER,struct.pack('<II',idx,attr)))
         self.operations.append({'action':'add_pointer','index':result,'to':idx})
         return result
+
     def add_callable_pointer(self, signature_index: int, *, pointer_width: int = 8) -> int:
         """Append a canonical x64 near64 pointer to a validated callable signature.
 
@@ -416,6 +422,7 @@ class Editor:
         new_idx=self._add(encode_record(LF_ARRAY,struct.pack('<II',idx,key)+numeric(width*count)+b'\x00'))
         self.operations.append({'action':'add_array','index':new_idx,'element':idx,'count':count,'size':width*count})
         return new_idx
+
     def add_forward(self,name,*,kind='struct'):
         self._unique(name)
         kinds={'struct':codeview.LF_STRUCTURE,'class':codeview.LF_CLASS,'union':codeview.LF_UNION,'enum':codeview.LF_ENUM}
@@ -425,6 +432,7 @@ class Editor:
         idx=self._add(raw)
         self.operations.append({'action':'add_forward','name':name,'index':idx})
         return idx
+
     def _prepare_fields(self,fields,bases,size,allow_gaps,base_index=None,overlap_pairs=None):
         """Pure preflight; returns serialized entries, layout and pending bitfield leaves."""
         from .layout import Span,check_spans
@@ -541,6 +549,7 @@ class Editor:
         if property_evidence:
             self.operations[-1].update(udt_properties=options,property_evidence=sorted(set(property_evidence)))
         return idx
+
     def complete_forward(self,name,size,fields=(),*,bases=(),allow_gaps=False,overlap_pairs=None,udt_properties=0,property_evidence=()):
         if not isinstance(size,int) or isinstance(size,bool) or size<=0:
             raise PdbError('Complete structures must have a positive native size')
@@ -582,6 +591,7 @@ class Editor:
         if property_evidence:
             self.operations[-1].update(udt_properties=explicit,property_evidence=sorted(set(property_evidence)))
         return existing.index
+
     @staticmethod
     def _enum_primitive(underlying, exact_cv):
         legacy = {'int8','uint8','int16','uint16','int32','uint32','int64','uint64'}
@@ -621,6 +631,7 @@ class Editor:
                                 'field_list':fidx,'count':len(encoded),
                                 'unique_name':unique_name})
         return new_idx
+
     def complete_enum_forward(self, name, enumerators, underlying, evidence):
         """Complete exactly one existing LF_ENUM forward in place, candidate-only.
 
@@ -1231,6 +1242,7 @@ class Editor:
         struct.pack_into('<I',header,12,end+len(self.appends))
         struct.pack_into('<I',header,16,len(blob))
         return bytes(header)+blob
+
     def save(self,output):
         """Write candidate, verify untouched streams, original indices and new records."""
         from .validation import validate_type_candidate, validate_procedure_candidate, validate_public_procedure_candidate, validate_public_procedure_batch_candidate
@@ -1281,6 +1293,7 @@ class Editor:
             output.unlink(missing_ok=True)
             raise
         return report
+
     def _records_in_candidate(self,path):
         from .pdb import PDB
         with PDB(path) as obj:return obj.tpi()['records']

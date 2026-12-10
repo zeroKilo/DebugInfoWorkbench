@@ -23,7 +23,6 @@ from .udt_byvalue_growth_differential import _v1_name_hash
 def _fail(message):
     raise PdbError('UDT_BRANCH_CHAIN_DIFFERENTIAL_'+message)
 
-
 def inspect_branch_chain(parsed, rows, *, child_index, child_name, parents,
                          chain_parent_index, grandparent_index, grandparent_name):
     specs=validate_parent_specs(parents)
@@ -49,7 +48,6 @@ def inspect_branch_chain(parsed, rows, *, child_index, child_name, parents,
                 field_indices=field_indices,child_size=pairs[0]['child_size'],
                 child_field_index=pairs[0]['child_field_index'],
                 child_count=pairs[0]['child_count'])
-
 
 def _alignment(shape, rows, new_field):
     width_idx,width=BUILTINS[new_field['type']]
@@ -83,7 +81,6 @@ def _alignment(shape, rows, new_field):
     if old%child_align or (old+width)%child_align:
         _fail('CHILD_IMPLICIT_PADDING_HOLD')
     return width_idx,width
-
 
 def compare_candidate_udt_byvalue_branch_chain(source,candidate,*,child_index,child_name,
          parents,chain_parent_index,grandparent_index,grandparent_name,new_field,

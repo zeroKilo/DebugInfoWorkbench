@@ -19,9 +19,7 @@ from .types import TypeIndex
 
 def _bad(code):raise PdbError('COMPLETE_UDT_DIFFERENTIAL_'+code)
 
-
 def _sha(path):return file_sha256(Path(path))
-
 
 def _rows(tpi):
     parsed=parse_tpi(tpi)
@@ -34,7 +32,6 @@ def _rows(tpi):
         records[index]=tpi[pos:pos+size];pos+=size
     if pos!=len(tpi):_bad('TRAILING_TYPE_BYTES')
     return records, parsed
-
 
 def _read_fieldlist(raw):
     if len(raw)<12 or struct.unpack_from('<H',raw,2)[0]!=LF_FIELDLIST:
@@ -57,7 +54,6 @@ def _read_fieldlist(raw):
         pos=end+1+pad
     return members
 
-
 def _correction_types(corrections):
     if type(corrections) not in (tuple,list) or not 1<=len(corrections)<=8:
         _bad('CORRECTION_COUNT')
@@ -78,7 +74,6 @@ def _correction_types(corrections):
             _bad('DUPLICATE_OR_INVALID_CORRECTION')
         result[(label,off)]=(oldidx,newidx)
     return result
-
 
 def compare_complete_udt_correction(source,candidate,*,type_index,name,corrections,
                                     max_streams=4096,max_total_bytes=512*1024*1024):

@@ -25,12 +25,10 @@ class IpiPlan:
 def _fail(code):
     raise PdbError('FRESH_IPI_PLAN_' + code)
 
-
 def _record(leaf, a, name, *, signature=None):
     data=struct.pack('<I',a)
     if signature is not None: data+=struct.pack('<I',signature)
     return editing.encode_record(leaf,data+name.encode('utf-8')+b'\0')
-
 
 def build(document, pe_path, *, hash_stream_index, static_members=False, _data_plan=None):
     """Allocate item indices independently of type indices, from fresh metadata.
@@ -43,7 +41,6 @@ def build(document, pe_path, *, hash_stream_index, static_members=False, _data_p
     admission,pins=fresh_ipi_metadata._preflight(document,pe_path)
     return _build_admitted(document,pe_path,admission,pins,
         hash_stream_index=hash_stream_index,static_members=static_members,_data_plan=_data_plan)
-
 
 def _build_admitted(document,pe_path,admission,pins,*,hash_stream_index,static_members=False,_data_plan=None,_abi_plan=None):
     """Private same-call continuation, with envelope and PE/base pin rechecks."""

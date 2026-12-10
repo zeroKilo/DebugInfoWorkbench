@@ -15,13 +15,11 @@ from . import module_symbols
 
 def _fail(message):raise PdbError('GW11_FAMILY_ORACLE_'+message)
 
-
 def _record_kind(raw,expected):
     if type(raw) is not bytes or len(raw)<4 or struct.unpack_from('<H',raw)[0]+2!=len(raw):
         _fail('MALFORMED_RECORD')
     if struct.unpack_from('<H',raw,2)[0]!=expected:_fail('RECORD_KIND_CHANGED')
     return raw[4:]
-
 
 def _name(b,start):
     end=b.find(b'\0',start)
@@ -29,7 +27,6 @@ def _name(b,start):
     try:text=b[start:end].decode('utf8','strict')
     except UnicodeError:_fail('BAD_UTF8_NAME')
     return text,end+1
-
 
 def _numeric(b,at):
     if at+2>len(b):_fail('NUMERIC_TRUNCATED')
@@ -42,13 +39,11 @@ def _numeric(b,at):
     if at+size>len(b):_fail('NUMERIC_TRUNCATED')
     return struct.unpack_from('<'+fmt,b,at)[0],at+size
 
-
 def _pad(b,at):
     count=(-at)%4
     if b[at:at+count]!=bytes(range(0xf0+count,0xf0,-1)):
         _fail('FIELD_PADDING_INCORRECT')
     return at+count
-
 
 def decode_enumerators(raw, expected_count):
     p=_record_kind(raw,0x1203);pos=0;found=[]
@@ -62,7 +57,6 @@ def decode_enumerators(raw, expected_count):
         pos=_pad(p,pos)
     if pos!=len(p):_fail('ENUMERATOR_EXTRA_BYTES')
     return found
-
 
 def verify_fixture(source,candidate,*,source_sha256,enum_name,enum_underlying,
                    enumerators,owner_index,method_name,method_section,

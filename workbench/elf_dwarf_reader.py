@@ -51,10 +51,13 @@ class _Cursor:
     def __init__(self, data, start=0, end=None):
         self.data=data; self.pos=start; self.end=len(data) if end is None else end
         _need(0<=start<=self.end<=len(data),'CURSOR_BOUNDS')
+
     def take(self,n):
         _need(0<=n<=self.end-self.pos,'TRUNCATED'); p=self.pos;self.pos+=n
         return self.data[p:p+n]
+
     def uint(self,n):return int.from_bytes(self.take(n),'little')
+
     def leb(self,signed=False):
         value=0
         for i in range(10):
@@ -64,6 +67,7 @@ class _Cursor:
                 _need(-(1<<63)<=value<(1<<63) if signed else 0<=value<(1<<64),'LEB_OVERFLOW')
                 return value
         raise DwarfReadError('DWARF_R07_LEB_OVERFLOW')
+
     def string(self):
         e=self.data.find(b'\0',self.pos,min(self.end,self.pos+MAX_STRING+1))
         _need(e>=0,'STRING_UNTERMINATED_OR_LIMIT')

@@ -17,12 +17,10 @@ from .graph_contract import Snapshot, snapshot_of
 def _fail(code):
     raise PdbError('REFERENCE_VALIDATOR_' + code)
 
-
 def _kind(raw):
     if len(raw) < 4 or struct.unpack_from('<H', raw, 0)[0] != len(raw) - 2:
         _fail('BAD_RECORD_FRAMING')
     return struct.unpack_from('<H', raw, 2)[0]
-
 
 def validate_snapshot(pdb, graph, *, require_complete=False):
     """Revalidate the *supplied* graph against immutable input PDB bytes.
@@ -320,7 +318,6 @@ def validate_snapshot(pdb, graph, *, require_complete=False):
         'write_authorized':False,
         'scope':'read-only source-byte-backed graph integrity; not semantic ABI, index rebuilding or PDB emission'
     }
-
 
 def _module_offset(pdb, module_index):
     from .public_procedures import _module_header_offset

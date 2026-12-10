@@ -59,23 +59,19 @@ def canonical_enums(enums):
         result.append((name,underlying,tuple(enumerators),_evidence(raw["evidence"])))
     return tuple(sorted(result,key=lambda x:x[0]))
 
-
 def _fail(code):
     raise PdbError('DEPENDENCY_BATCH_'+code)
-
 
 def _name(value):
     if type(value) is not str or not value or '\0' in value or len(value.encode('utf-8'))>256:
         _fail('INVALID_NAME')
     return value
 
-
 def _evidence(v):
     if not isinstance(v,(tuple,list)) or not 1<=len(v)<=8 or any(
         type(x) is not str or not x.strip() or len(x.encode('utf-8'))>2048 for x in v):
         _fail('EXTERNAL_LAYOUT_EVIDENCE_REQUIRED')
     return tuple(v)
-
 
 def _element(raw):
     """Validate one array element without silently converting references."""
@@ -92,7 +88,6 @@ def _element(raw):
             _fail('UNSUPPORTED_ARRAY_ELEMENT_REFERENCE')
         return (mode,_name(target))
     _fail('INVALID_ARRAY_ELEMENT')
-
 
 def _declaration(raw):
     if type(raw) is str:
@@ -128,14 +123,12 @@ def _declaration(raw):
         return ('bitfield',(primitive,length,position))
     _fail('UNSUPPORTED_FIELD_TYPE')
 
-
 def _references(declaration):
     mode,target=declaration
     if mode in ('pointer_to','by_value','enum','source_by_value'):
         yield mode,target
     elif mode=='array':
         yield target[0]
-
 
 def canonical_specs(structures, enums=()):
     """Validated, canonical immutable declarations (independent of request order)."""
@@ -207,7 +200,6 @@ def canonical_specs(structures, enums=()):
                 _fail('UNION_CANNOT_BE_BASE')
     return tuple(result)
 
-
 def _canonical_access_matrix(structures):
     """Access sidecar keyed by canonical UDT/member/base identity.
 
@@ -230,7 +222,6 @@ def _spec_references(spec):
     for _,decl in spec[5]:
         yield decl
 
-
 def _order_for_by_value(specs):
     pending={s[0]:s for s in specs}
     order=[];done=set()
@@ -241,7 +232,6 @@ def _order_for_by_value(specs):
         if not eligible:_fail('BY_VALUE_DEPENDENCY_CYCLE')
         name=eligible[0];order.append(name);done.add(name);del pending[name]
     return order
-
 
 def publish_dependency_batch(source,output,*,expected_source_sha256,structures,enums=(),
                              allow_transitive_source_udts=False,source_forward_mappings=None,

@@ -20,7 +20,6 @@ from .udt_member_rename_differential import _records, _members
 def _fail(reason):
     raise PdbError('UDT_BYVALUE_FANOUT_DIFFERENTIAL_' + reason)
 
-
 def validate_parent_specs(parents):
     if type(parents) not in (tuple,list) or not 2<=len(parents)<=4:
         _fail('PARENT_COUNT_2_TO_4')
@@ -36,7 +35,6 @@ def validate_parent_specs(parents):
         _fail('DUPLICATE_PARENT_IDENTITY')
     return sorted(checked)
 
-
 def inspect_fanout_pairs(records, rows, *, child_index, child_name, parents):
     result=[]
     for index,name in validate_parent_specs(parents):
@@ -48,7 +46,6 @@ def inspect_fanout_pairs(records, rows, *, child_index, child_name, parents):
     if len({p['child_field_index'] for p in result})!=1:
         _fail('CHILD_FIELDLIST_IDENTITY')
     return result
-
 
 def compare_candidate_udt_byvalue_fanout(source,candidate,*,child_index,child_name,parents,new_field,max_total_bytes=512*1024*1024):
     if (type(child_index) is not int or child_index<0x1000 or

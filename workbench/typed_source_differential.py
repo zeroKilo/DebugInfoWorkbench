@@ -13,7 +13,6 @@ from .types import TypeIndex
 def _fail(message):
     raise PdbError('TYPED_SOURCE_DIFFERENTIAL_' + message)
 
-
 def inspect_source_udt(records, index):
     """Only an unambiguous, complete, plain scalar-member UDT is admitted.
 
@@ -101,7 +100,6 @@ def inspect_source_udt(records, index):
             'record_payload_sha256':hashlib.sha256(row.payload).hexdigest(),
             'field_list_payload_sha256':hashlib.sha256(fields.payload).hexdigest(),
             'source_member_count':len(members)}
-
 
 def compare_typed_source_append(source,candidate,*,name,size,fields,expected_new_index,
                                 expected_source_udts):

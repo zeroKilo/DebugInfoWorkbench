@@ -25,14 +25,12 @@ _PROFILES = {'growth':1, 'fanout':(2,4), 'chain':1, 'branch_chain':2}
 def _fail(reason):
     raise PdbError('UDT_DEPENDENCY_DAG_' + reason)
 
-
 def _identity(index, name):
     if (type(index) is not int or index < 0x1000 or
             type(name) is not str or not name or '\0' in name or
             len(name.encode('utf-8')) > 128):
         _fail('INVALID_TYPE_IDENTITY')
     return index, name
-
 
 def _parents(profile, parents):
     if type(parents) not in (list, tuple):
@@ -48,7 +46,6 @@ def _parents(profile, parents):
     if profile == 'branch_chain' and len(specs) != 2:
         _fail('BRANCH_CHAIN_EXACTLY_TWO_PARENTS')
     return specs
-
 
 def inspect_udt_dependency_dag(pdb, *, expected_source_sha256, profile,
                                child_index, child_name, parents, new_field,

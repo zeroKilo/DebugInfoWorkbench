@@ -48,7 +48,6 @@ def _category(edge, source_node, raw_records):
         return 'signature_unproven'
     return 'unresolved'
 
-
 def inspect_udt_resize_dependency_paths(pdb, *, type_index, name,
                                         max_nodes=50000, max_edges=200000,
                                         max_states=20000, max_depth=20,

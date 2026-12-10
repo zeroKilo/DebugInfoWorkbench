@@ -21,7 +21,6 @@ def _require(condition,code):
     if not condition:
         raise PdbError('PRODUCER_GSI_'+code)
 
-
 def _name(body,offset):
     _require(0<=offset<len(body),'TRUNCATED_NAME')
     end=body.find(b'\0',offset)
@@ -32,7 +31,6 @@ def _name(body,offset):
              (not tail or (4+end+1+len(tail)) % 4 == 0),
              'NONZERO_RECORD_PADDING')
     return body[offset:end]
-
 
 def _symbol_names(stream,max_symbols):
     # Recognize both packed and four-byte-aligned global symbol records.
@@ -68,7 +66,6 @@ def _symbol_names(stream,max_symbols):
         counts[_INDEXED_KINDS[kind]]+=1
     return names,dict(sorted(counts.items())),pub_count,len(spans)
 
-
 def _hash_v1(name):
     # Independent implementation of the CodeView case-insensitive V1 hash.
     acc=0
@@ -83,7 +80,6 @@ def _hash_v1(name):
     acc|=0x20202020
     acc^=acc>>11
     return (acc^(acc>>16))&0xffffffff
-
 
 def _inspect_gsi(index,names,max_entries):
     _require(index is not None and len(index)>=16+_BITMAP_WORDS*4,
@@ -117,7 +113,6 @@ def _inspect_gsi(index,names,max_entries):
             seen.add(offset)
     _require(seen=={offset+1 for offset in names},'INCOMPLETE_INDEX_COVERAGE')
     return count,len(buckets)
-
 
 def inspect(pdb,max_global_bytes=64*1024*1024,max_gsi_bytes=64*1024*1024,
             max_entries=50000,max_symbols=100000):
@@ -154,7 +149,6 @@ def inspect(pdb,max_global_bytes=64*1024*1024,max_gsi_bytes=64*1024*1024,
                'OTHER_PRODUCER_GSI_LAYOUTS_NOT_CERTIFIED',
                'PSI_AND_UNMODELED_GLOBAL_SYMBOLS_NOT_COVERED',
                'NO_CANDIDATE_REBUILD_OR_ROLLBACK_AUTHORIZATION']}
-
 
 def inspect_profile(pdb, *, max_type_bytes=64*1024*1024,
                     max_modules=100000, **budgets):

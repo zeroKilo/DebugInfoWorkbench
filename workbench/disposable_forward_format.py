@@ -24,16 +24,13 @@ HEX = set('0123456789abcdef')
 def _reject(reason):
     raise PdbError('FORMAT_ONLY_' + reason)
 
-
 def _sha(value):
     return hashlib.sha256(value).hexdigest()
-
 
 def _pinned_hash(v, label):
     if not isinstance(v, str) or len(v) != 64 or set(v) - HEX:
         _reject(label + '_SHA_INVALID')
     return v
-
 
 def plan_sha256(plan):
     if type(plan) is not dict:
@@ -45,12 +42,10 @@ def plan_sha256(plan):
         _reject('PLAN_NOT_CANONICAL_JSON')
     return _sha(data)
 
-
 def _positive(n, label, maximum):
     if type(n) is not int or not 0 < n <= maximum:
         _reject(label + '_INVALID')
     return n
-
 
 def _exact_plan(plan, expected_plan_sha256):
     _pinned_hash(expected_plan_sha256, 'PLAN')
@@ -88,7 +83,6 @@ def _exact_plan(plan, expected_plan_sha256):
         _reject('PHYSICAL_ALLOWLIST_INVALID')
     return plan_sha256(plan)
 
-
 def _hash_name(raw):
     acc = 0
     n = len(raw) & ~3
@@ -98,7 +92,6 @@ def _hash_name(raw):
     acc |= 0x20202020
     acc ^= acc >> 11
     return (acc ^ (acc >> 16)) & 0xffffffff
-
 
 def _decode_rows(tpi):
     if len(tpi) < 56:
@@ -121,7 +114,6 @@ def _decode_rows(tpi):
     if cur != len(tpi):
         _reject('TPI_TRAILING_BYTES')
     return rows
-
 
 def _verify_and_project(source, plan):
     source = Path(source)
@@ -218,7 +210,6 @@ def _verify_and_project(source, plan):
     if _sha(candidate) != plan['candidate_sha256']:
         _reject('CANDIDATE_PIN_MISMATCH')
     return candidate, differences
-
 
 def publish_format_only(source, output, *, plan, expected_plan_sha256, explicit_format_only_opt_in):
     """Create one disposable format-only PDB, never certify original producer.

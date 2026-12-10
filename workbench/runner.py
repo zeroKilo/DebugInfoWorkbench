@@ -87,7 +87,6 @@ def run(input_zip,script,output_zip,workspace=None,cache=None,mode='standard'):
     finally:
         if temp is not None:temp.cleanup()
 
-
 def main(argv=None):
     """Exactly input.zip task.py output.zip. Task parameters live in Python."""
     parser=argparse.ArgumentParser(

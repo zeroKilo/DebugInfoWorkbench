@@ -18,14 +18,12 @@ def _require(cond, msg):
     if not cond:
         raise PdbError('PRODUCER_PSI_' + msg)
 
-
 def _source_hash(path):
     h=hashlib.sha256()
     with path.open('rb') as source:
         for chunk in iter(lambda:source.read(1<<20),b''):
             h.update(chunk)
     return h.hexdigest()
-
 
 def inspect(pdb, *, max_psi_bytes=64*1024*1024,
             max_symbol_bytes=64*1024*1024, max_publics=200000,

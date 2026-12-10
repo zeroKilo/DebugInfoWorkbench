@@ -16,7 +16,6 @@ def _check(value,reason):
     if not value:
         raise PdbError('PUBLIC_APPEND_DIFFERENTIAL_'+reason)
 
-
 def compare(source,candidate,*,symbols,expected_source_sha256=None):
     original=file_sha256(source)
     if expected_source_sha256 is not None:

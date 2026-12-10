@@ -19,7 +19,6 @@ def _positive(name, value, cap):
         raise PdbError('TYPE_VIEW_INVALID_BUDGET:' + name)
     return value
 
-
 def _pin(value):
     if (type(value) is not str or len(value) != 64 or
             any(x not in '0123456789abcdef' for x in value)):

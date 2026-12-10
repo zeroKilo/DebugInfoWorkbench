@@ -16,7 +16,6 @@ MAX_METADATA_LARGE = 256 * 1024 * 1024
 def is_large(symbols):
     return isinstance(symbols, dict) and (symbols.get('schema'), symbols.get('profile')) == (RECOVERED_SCHEMA, RECOVERED_PROFILE)
 
-
 def load(path, *, reconstructed=False):
     from .elf_dwarf_metadata import MAX_METADATA, DwarfMetadataError, _object_no_duplicates
     path = Path(path)
@@ -40,7 +39,6 @@ def load(path, *, reconstructed=False):
         raise DwarfMetadataError('DWARF_R02_METADATA_TOO_LARGE')
     return doc
 
-
 def canonical_digest(doc):
     """Hash byte-for-byte the old canonical encoding without a full JSON copy."""
     enc = json.JSONEncoder(sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
@@ -51,7 +49,6 @@ def canonical_digest(doc):
             h.update(''.join(parts).encode('utf-8', 'strict')); parts.clear(); size = 0
     if parts: h.update(''.join(parts).encode('utf-8', 'strict'))
     return h.hexdigest()
-
 
 def _admitted_catalog_digest(doc):
     """Canonical digest of an admitted reconstructed catalog, with bounded row encoding.

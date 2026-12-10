@@ -18,17 +18,14 @@ KINDS = ('types', 'enums', 'publics', 'methods')
 def _fail(code):
     raise PdbError('GW12_CATALOG_' + code)
 
-
 def _shape(value, required, optional=()):
     if type(value) is not dict or not set(required) <= set(value) or not set(value) <= set(required) | set(optional):
         _fail('INVALID_SCHEMA')
-
 
 def _items(rows, maximum):
     if type(rows) is not list or len(rows) > maximum:
         _fail('ITEM_BUDGET')
     return rows
-
 
 def _reference(value):
     if type(value) is dict and set(value) == {'catalog_id'}:
@@ -37,7 +34,6 @@ def _reference(value):
             _fail('INVALID_CATALOG_REFERENCE')
         return {'intent_id': identifier}
     return value
-
 
 def normalize(catalog, *, expected_source_sha256, max_intents=50, max_catalog_bytes=512*1024):
     """Validate and normalize entries independent of their arrival order.
@@ -126,7 +122,6 @@ def normalize(catalog, *, expected_source_sha256, max_intents=50, max_catalog_by
                            for kind in ('udt_add','enum_add','public_append','method_associate')},
             'authorizes_writing':False}
 
-
 def decode_json_file(path, *, max_catalog_bytes=512*1024):
     path=Path(path)
     if path.stat().st_size>max_catalog_bytes:
@@ -143,7 +138,6 @@ def decode_json_file(path, *, max_catalog_bytes=512*1024):
     except (UnicodeError,ValueError) as exc:
         _fail('INVALID_JSON')
     return document
-
 
 def plan_catalog_edits(pdb, *, catalog, expected_source_sha256, max_intents=50,
                        max_catalog_bytes=512*1024, max_source_bytes=256*1024*1024,

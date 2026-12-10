@@ -52,7 +52,6 @@ def decode_member(name):
                      'virtual' if access in ('U','M') else 'member',proto,
                      argument_locations=tuple(places),return_location=retplace)
 
-
 def _parse_indirect(code, pos):
     """A limited complete MSVC type token: simple pointers and references only."""
     for prefix,decorator in (('PEAV','*'),('PEAU','*'),('PEBV','const *'),('PEBU','const *'),
@@ -153,7 +152,6 @@ def classify(publics, certified_owners, existing_addresses=(), *, name='name', a
                         'status':status,'reasons':sorted(reasons),
                         'signature':asdict(parsed) if parsed else None})
     return results,stats
-
 
 def review_decompiler(signature, inferred_prototype):
     """Return conservative *review flags*; a decompiler is not ABI authority.

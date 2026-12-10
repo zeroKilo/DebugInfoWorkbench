@@ -43,7 +43,6 @@ def _vtshape_descriptors(raw):
         raise PdbError('TPI_GRAPH_VTSHAPE_INVALID_PADDING')
     return count
 
-
 def _fieldlist_slots(payload, *, allow_nested=True):
     """Return (relation, raw-record byte offset, target) and optional hold.
 
@@ -217,7 +216,6 @@ def _signature_slots(kind, raw, record_by_index):
         raise PdbError('TPI_GRAPH_SIGNATURE_ARGCOUNT_MISMATCH')
     return slots, count
 
-
 def _raw_rows(data, parsed):
     """Pair existing CodeView decoding with the original record framing/offsets."""
     if data is None or len(data) < 56:
@@ -244,7 +242,6 @@ def _raw_rows(data, parsed):
         raise PdbError('TPI_GRAPH_RECORD_EXTENT_MISMATCH')
     return result
 
-
 def _udt_name(raw, kind, decoded):
     """Identity only: never mistake an undecodable name for a verified UDT."""
     minimum = 12 if kind == 0x1507 else 8 if kind == 0x1506 else 16
@@ -266,7 +263,6 @@ def _udt_name(raw, kind, decoded):
     if not actual or actual != decoded.name:
         raise PdbError('TPI_GRAPH_NAME_DECODER_MISMATCH')
     return actual
-
 
 def build_tpi(pdb, *, producer='unknown', provenance='workbench PDB input'):
     """Return (Snapshot, summary) for *TPI stream 2 only*.
@@ -460,7 +456,6 @@ def _ipi_padding(tail):
     """Accept only standard CodeView descending padding, not arbitrary bytes."""
     return tail in (b'', b'\xf1', b'\xf2\xf1', b'\xf3\xf2\xf1')
 
-
 def _ipi_name(payload, start):
     """Verify terminated string and strict padding; name is not ABI evidence."""
     if start >= len(payload):
@@ -475,7 +470,6 @@ def _ipi_name(payload, start):
     except UnicodeError as exc:
         raise PdbError('IPI_GRAPH_INVALID_NAME_ENCODING') from exc
     return name
-
 
 def _ipi_slots(kind, raw):
     """Return bounded (relation, byte offset, target space, index, scope hold).
@@ -517,7 +511,6 @@ def _ipi_slots(kind, raw):
         _ipi_name(payload, 4)
         return [('string_parent', 4, 'ipi', parent, False)] if parent else []
     return None
-
 
 def build_types(pdb, *, producer='unknown', provenance='workbench PDB input'):
     """Return a combined TPI + IPI source-backed, non-writable graph.

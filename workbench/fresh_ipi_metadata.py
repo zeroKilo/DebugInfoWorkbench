@@ -26,11 +26,9 @@ _SCOPE = re.compile(r'[A-Za-z_][A-Za-z_0-9]*(?:::[A-Za-z_][A-Za-z_0-9]*)*\Z')
 def _fail(code):
     raise PdbError('FRESH_IPI_' + code)
 
-
 def _keys(row, required):
     if type(row) is not dict or set(row) != set(required):
         _fail('SCHEMA_KEYS')
-
 
 def stamp(payload):
     if type(payload) is not dict:
@@ -44,7 +42,6 @@ def stamp(payload):
         _keys(payload, ('schema', 'profile', 'metadata', 'items'))
     return {**payload, 'manifest': {'payload_sha256': hashlib.sha256(fm.canonical_bytes(payload)).hexdigest()}}
 
-
 def load_document(path):
     """Separate bounded transport; never relax the legacy metadata reader."""
     p = Path(path)
@@ -54,6 +51,7 @@ def load_document(path):
         _fail('BYTE_BUDGET')
     def unique(pairs):
         return unique_object(pairs, lambda _: _fail('DUPLICATE_JSON_KEY'))
+
     def invalid(_):
         _fail('INVALID_JSON_CONSTANT')
     try:
@@ -61,10 +59,8 @@ def load_document(path):
     except (UnicodeError, ValueError, RecursionError) as exc:
         raise PdbError('FRESH_IPI_INVALID_JSON') from exc
 
-
 def preflight(document, pe_path):
     return _preflight(document, pe_path)[0]
-
 
 def _preflight(document, pe_path):
     """Private same-call continuation: return the IPI and base admissions."""

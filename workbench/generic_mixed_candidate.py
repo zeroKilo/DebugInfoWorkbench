@@ -26,7 +26,6 @@ _FIXTURES = {
 def _fail(reason):
     raise PdbError('GENERIC_MIXED_PASS08_'+reason)
 
-
 def build_new_types(next_type_index):
     """Six records: root/middle/final fieldlist and UDT, no guessed padding."""
     if type(next_type_index) is not int or not 0x1000<=next_type_index<0xfffffff9:
@@ -40,7 +39,6 @@ def build_new_types(next_type_index):
                       member('by_value_root',next_type_index+1,8,'public')])
     final=udt('GW08Final',12,next_type_index+4,2,'class')
     return [field0,root,field1,middle,field2,final]
-
 
 def publish_fixture(source,output,*,expected_source_sha256,profile):
     """Fixture-specific *real saved* single-clone mixed candidate with oracle.

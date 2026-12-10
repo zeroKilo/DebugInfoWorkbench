@@ -16,7 +16,6 @@ from .util import file_sha256
 def _fail(reason):
     raise PdbError('UDT_DEPENDENCY_ADAPTER_' + reason)
 
-
 def _profile_dispatch(profile):
     # Late imports avoid changing the legacy writer imports or permissions.
     if profile == 'growth':
@@ -35,7 +34,6 @@ def _profile_dispatch(profile):
         _fail('UNSUPPORTED_PROFILE')
     return publish, compare
 
-
 def _writer_fields(profile, child_index, child_name, parents, new_field,
                    chain_parent_index, grandparent_index, grandparent_name):
     # Every historical integration call receives exactly its old documented keys.
@@ -52,14 +50,12 @@ def _writer_fields(profile, child_index, child_name, parents, new_field,
         fields['chain_parent_index'] = chain_parent_index
     return fields
 
-
 def _same_inode(a, b):
     try:
         left, right = a.stat(follow_symlinks=False), b.stat(follow_symlinks=False)
     except FileNotFoundError:
         return False
     return left.st_dev == right.st_dev and left.st_ino == right.st_ino
-
 
 def coordinate_udt_dependency_dag_candidate(source, output, *, expected_source_sha256,
         profile, child_index, child_name, parents, new_field, evidence,

@@ -24,14 +24,12 @@ def _require(value, reason):
     if not value:
         raise PdbError('RESOURCE_ENVELOPE_' + reason)
 
-
 def _hash(path):
     h = hashlib.sha256()
     with path.open('rb') as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             h.update(chunk)
     return h.hexdigest()
-
 
 def inspect_source(path, *, include_producer=False, **budgets):
     """Check file/superblock/stream budgets *before* producer type decoding.

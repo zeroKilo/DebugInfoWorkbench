@@ -22,8 +22,8 @@ from .udt_byvalue_branch_chain_differential import (
 
 
 def _fail(reason):raise PdbError('UDT_BRANCH_CHAIN_'+reason)
-def _sha(path):return file_sha256(Path(path))
 
+def _sha(path):return file_sha256(Path(path))
 
 def _raw_rows(pdb):
     raw=pdb.msf.read_stream(2)
@@ -42,7 +42,6 @@ def _raw_rows(pdb):
             if n<4 or n%4 or pos+n>len(raw):_fail('HASHLESS_FRAMING')
             rows.append(raw[pos:pos+n]);pos+=n
     return raw,hs,hraw,rows
-
 
 def inspect_udt_byvalue_branch_chain(pdb,*,child_index,child_name,parents,
                             chain_parent_index,grandparent_index,grandparent_name):
@@ -63,7 +62,6 @@ def inspect_udt_byvalue_branch_chain(pdb,*,child_index,child_name,parents,
                 owner_indices=shape['owner_indices'],physical_inbound=observed,
                 indexed_hash_stream=hs if hs!=0xffff else None,write_authorized=False,
                 producer_stream_dependency_closure_certified=False,native_abi_certified=False)
-
 
 def publish_udt_byvalue_branch_chain(source,output,*,expected_source_sha256,
                             child_index,child_name,parents,chain_parent_index,

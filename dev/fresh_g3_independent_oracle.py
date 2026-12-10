@@ -14,9 +14,7 @@ class OracleError(ValueError): pass
 def need(ok, message):
     if not ok: raise OracleError(message)
 
-
 def u32(data, pos):return struct.unpack_from('<I',data,pos)[0]
-
 
 def hash_name(name):
     val=0
@@ -26,7 +24,6 @@ def hash_name(name):
     if len(tail)%2:val^=tail[-1]
     val|=0x20202020;val^=val>>11
     return (val^(val>>16))&0xffffffff
-
 
 def raw_sections_from_pe(path):
     data=Path(path).read_bytes()
@@ -42,7 +39,6 @@ def raw_sections_from_pe(path):
          40*n<=len(data)-pos,'PE section-table bounds')
     return [data[pos+40*i:pos+40*(i+1)] for i in range(n)]
 
-
 def sections_from_pe(path):
     """Retain the historical six-field interface for semantic readback."""
     rows=[]
@@ -51,7 +47,6 @@ def sections_from_pe(path):
             struct.unpack('<8sIIIIIIHHI', raw)
         rows.append((name, vsize, rva, rawsize, offset, bits))
     return rows
-
 
 def debug_identity_from_pe(path, sections):
     data=Path(path).read_bytes()
@@ -77,7 +72,6 @@ def debug_identity_from_pe(path, sections):
         identities.append((raw[4:20],u32(raw,20),raw[24:-1]))
     need(identities and all(r==identities[0] for r in identities),'PE RSDS identity')
     return identities[0]
-
 
 def msf_raw(path):
     data=Path(path).read_bytes()
@@ -105,7 +99,6 @@ def msf_raw(path):
     need(start==len(directory),'directory tail')
     return streams
 
-
 def symbol_spans(blob):
     pos=0;rows=[]
     while pos<len(blob):
@@ -114,7 +107,6 @@ def symbol_spans(blob):
         need(n>=2 and (n+2)%4==0 and pos+n+2<=len(blob),'symbol record size/alignment')
         rows.append((pos,kind,blob[pos+4:pos+n+2]));pos+=n+2
     return rows
-
 
 def parse_hash_index(blob, symbols, *, public=False):
     need(len(blob)>=532,'symbol index too small')
@@ -138,7 +130,6 @@ def parse_hash_index(blob, symbols, *, public=False):
             seen.add(offset)
     need(seen=={p+1 for p in symbols},'index must cover records')
     return len(seen)
-
 
 def detached_identity_from_pe(path, identity):
     """Read-only detached identity witness; not an automatic PE/PDB match.
@@ -167,7 +158,6 @@ def detached_identity_from_pe(path, identity):
          type(identity['path']) is str and bool(identity['path']),
          'detached identity fields')
     return guid,identity['age']
-
 
 def check(path, pe_path, *, detached_identity=None):
     streams=msf_raw(path)

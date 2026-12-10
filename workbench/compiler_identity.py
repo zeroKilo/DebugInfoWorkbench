@@ -31,17 +31,14 @@ def checked_producer(producer):
         raise DwarfMetadataError('DWARF_PRODUCER_SIZE')
     return producer
 
-
 def _fail(reason):
     raise PdbError('FRESH_COMPILER_' + reason)
-
 
 def _version(value, field):
     if (type(value) not in (list, tuple) or len(value) != 4 or
             any(type(v) is not int or v < 0 or v > 65535 for v in value)):
         _fail(field.upper() + '_VERSION')
     return tuple(value)
-
 
 def _identity(spec):
     if type(spec) is not dict or set(spec) - {'name','language','frontend_version','backend_version','flags'}:
@@ -72,7 +69,6 @@ def _identity(spec):
     return {'name':name, 'language':lang, 'frontend_version':frontend,
             'backend_version':backend, 'flags':flags | LANGUAGES[lang]}
 
-
 def prepare_pdb_compiler(compiler, module_ids):
     """Return per-module normalized metadata; absent option emits no record.
 
@@ -99,7 +95,6 @@ def prepare_pdb_compiler(compiler, module_ids):
         return result
     normalized = _identity(compiler)
     return {mid:dict(normalized) for mid in ids}
-
 
 def compile3_payload(identity, *, cpu_type=CV_CPU_AMD64):
     """CodeView S_COMPILE3 body with explicitly admitted target CPU type.

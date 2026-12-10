@@ -76,7 +76,6 @@ def decode_modifier(type_index,type_map):
         raise PdbError('Dangling LF_MODIFIER referent')
     return target,bool(flags&1),bool(flags&2)
 
-
 def decode_reference(type_index,type_map):
     """Decode an explicit CodeView LF_POINTER T&/T&& (or return None).
 
@@ -103,7 +102,6 @@ def decode_reference(type_index,type_map):
     if referent==3:
         raise PdbError('Reference to void is unsupported')
     return ReferenceType(type_index,referent,const,mode==PTR_MODE_RVALUE,volatile)
-
 
 def _checked_forward_owner(index, type_map, *, verified_unique=False):
     """Validate one *named* LF_CLASS/LF_STRUCTURE forward, not its ABI/layout.
@@ -154,7 +152,6 @@ def _checked_forward_owner(index, type_map, *, verified_unique=False):
             raise PdbError('Ambiguous duplicate forward method owner identity')
     return True
 
-
 def _check_function_options(options, type_map, *, member, return_type, owner,
                             receiver_const, is_static, adjustment):
     """Strict shape contract for the new standalone x64 near-C profile.
@@ -187,7 +184,6 @@ def _check_function_options(options, type_map, *, member, return_type, owner,
         if (rec is None or rec.forward or rec.kind not in (codeview.LF_CLASS,codeview.LF_STRUCTURE)
                 or type(rec.size) is not int or rec.size <= 0):
             raise PdbError('CxxReturnUdt requires complete class or structure return type')
-
 
 def decode_type(index, type_map, *, verified_unique_forward=False, allow_static_member=False,
                 allow_forward_static_member=False, allow_function_options=False, allow_variadic=False):
@@ -270,7 +266,6 @@ def decode_type(index, type_map, *, verified_unique_forward=False, allow_static_
                             receiver_const=receiver_const,is_static=False,adjustment=adjust)
     return Prototype(index,member,ret,tuple(params),cc,owner,this,adjust,receiver_const,owner_forward,attributes,variadic)
 
-
 def _raw_spans(data, alignment):
     pos=0;result=[]
     while pos<len(data):
@@ -288,7 +283,6 @@ def _raw_spans(data, alignment):
             pos=aligned
         else:pos=end
     return result
-
 
 def direct_records(data):
     """Return existing inline S_[GL]PROC32 records; no inferred PROCREF resolution."""
@@ -309,7 +303,6 @@ def direct_records(data):
         name=body[name_start:terminator].decode('utf-8','replace')
         records.append(DirectProcedure(name,seg,offset,typ,pos,pos+4+24,kind))
     return records
-
 
 def patch_direct_type(stream, identity, new_index):
     """Patch exactly one existing, explicitly untyped S_[GL]PROC32 type slot."""

@@ -157,6 +157,5 @@ def project(graph):
     catalog['held'].update(function_and_global_catalog='PROJECTED_SUBSET',specification_origin_resolution='BOUNDED_EXPLICIT_LINKS',expression_semantics='SINGLE_DW_OP_ADDR_ONLY',symbol_association='NOT_VERIFIED',location_lists='NOT_EVALUATED',range_lists='NOT_EVALUATED',parameter_inheritance='NOT_PERFORMED',inlined_instances='NOT_PROJECTED')
     return catalog
 
-
 def read_catalog(path, *, expected_sha256=None, max_dies=1_000_000):
     return project(read(path,expected_sha256=expected_sha256,max_dies=max_dies))

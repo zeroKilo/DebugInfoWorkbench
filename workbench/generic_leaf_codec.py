@@ -15,11 +15,9 @@ ACCESS={'private':1,'protected':2,'public':3}
 
 def _fail(reason):raise PdbError('GENERIC_CODEC_'+reason)
 
-
 def _uint(value,maxval,label):
     if type(value) is not int or not 0<=value<=maxval:_fail(label+'_INVALID')
     return value
-
 
 def _name(value):
     if type(value) is not str or not value or '\0' in value:_fail('NAME_INVALID')
@@ -28,11 +26,9 @@ def _name(value):
     if len(raw)>1024 or any(x<32 or x==127 for x in raw):_fail('NAME_INVALID')
     return raw+b'\0'
 
-
 def _access(value):
     if type(value) is not str or value not in ACCESS:_fail('ACCESS_INVALID')
     return ACCESS[value]
-
 
 def _numeric(value):
     # Unsigned offsets and positive UDT sizes only; no guessed negative offsets.
@@ -42,11 +38,9 @@ def _numeric(value):
     if value<=0xffffffff:return struct.pack('<HI',0x8004,value)
     return struct.pack('<HQ',0x800a,value)
 
-
 def _padding(n):
     needed=(-n)%4
     return bytes(range(0xf0+needed,0xf0,-1))
-
 
 def _record(kind,payload):
     _uint(kind,0xffff,'LEAF')
@@ -55,17 +49,14 @@ def _record(kind,payload):
     if len(raw)>0xffff:_fail('RECORD_BUDGET')
     return struct.pack('<H',len(raw))+raw
 
-
 def member(name,type_index,offset,access='public'):
     _uint(type_index,0xffffffff,'TYPE_INDEX');_uint(offset,0xffffffffffffffff,'OFFSET')
     return struct.pack('<HHI',LF_MEMBER,_access(access),type_index)+_numeric(offset)+_name(name)
-
 
 def base(type_index,offset,access='public'):
     _uint(type_index,0xffffffff,'TYPE_INDEX');_uint(offset,0xffffffffffffffff,'OFFSET')
     if type_index<0x1000:_fail('BASE_TYPE_NOT_UDT')
     return struct.pack('<HHI',LF_BCLASS,_access(access),type_index)+_numeric(offset)
-
 
 def fieldlist(entries):
     if type(entries) not in (tuple,list) or not 1<=len(entries)<=64:_fail('FIELD_COUNT_BUDGET')
@@ -74,7 +65,6 @@ def fieldlist(entries):
         if type(entry) is not bytes or len(entry)<8:_fail('FIELD_BYTES_INVALID')
         result+=entry+_padding(len(result)+len(entry))
     return _record(FIELDLIST,result)
-
 
 def udt(name,size,fieldlist_index,count,kind='structure'):
     if kind not in ('structure','class') or type(kind) is not str:_fail('UDT_KIND_INVALID')
@@ -85,7 +75,6 @@ def udt(name,size,fieldlist_index,count,kind='structure'):
     payload=struct.pack('<HHIII',count,0,fieldlist_index,0,0)+_numeric(size)+_name(name)
     return _record(leaf,payload)
 
-
 def public(name,segment,offset,flags=0):
     _uint(segment,65535,'SEGMENT');_uint(offset,0xffffffff,'OFFSET')
     _uint(flags,3,'FLAGS')
@@ -94,7 +83,6 @@ def public(name,segment,offset,flags=0):
     raw=struct.pack('<H',PUBLIC)+payload
     raw+=b'\0'*((-len(raw)-2)%4)  # canonical packed S_PUB32 record geometry
     return struct.pack('<H',len(raw))+raw
-
 
 def enum_entry(name,value):
     if type(value) is not int or not -(1<<63)<=value<1<<64:_fail('ENUM_VALUE_INVALID')
@@ -107,14 +95,12 @@ def enum_entry(name,value):
     else:numeric=_numeric(value)
     return struct.pack('<HH',ENUMERATE,3)+numeric+_name(name)
 
-
 def enum_udt(name,underlying_index,fieldlist_index,count):
     _uint(underlying_index,0xffffffff,'UNDERLYING_TYPE')
     _uint(fieldlist_index,0xffffffff,'FIELDLIST_INDEX');_uint(count,65535,'COUNT')
     if count==0 or fieldlist_index<0x1000:_fail('ENUM_INCOMPLETE')
     payload=struct.pack('<HHII',count,0,underlying_index,fieldlist_index)+_name(name)
     return _record(LF_ENUM,payload)
-
 
 def indexed_tpi_append(original_tpi, original_hash, new_records, *, max_new_records=64):
     """Pure byte composer for already verified canonical indexed TPI V80 shape.

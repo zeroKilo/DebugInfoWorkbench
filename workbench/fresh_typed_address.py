@@ -21,10 +21,8 @@ MAX_BYTES = 64 * 1024 * 1024
 def fail(code):
     raise PdbError('FRESH_TYPED_ADDRESS_' + code)
 
-
 def digest(value):
     return hashlib.sha256(fm.canonical_bytes(value)).hexdigest()
-
 
 def load_document(path):
     with Path(path).open('rb') as f:
@@ -36,11 +34,9 @@ def load_document(path):
     except (UnicodeError, ValueError, RecursionError) as exc:
         raise PdbError('FRESH_TYPED_ADDRESS_INVALID_JSON') from exc
 
-
 def stamp(payload):
     fm._keys(payload, ('schema','profile','data','assertions'))
     return {**copy.deepcopy(payload), 'manifest': {'payload_sha256': digest(payload)}}
-
 
 def _preflight(document, pe_path):
     fm._keys(document, ('schema','profile','data','assertions','manifest'))
@@ -81,7 +77,6 @@ def _preflight(document, pe_path):
         admitted[ident] = copy.deepcopy(a)
     return plan, admitted
 
-
 def _catalog(document, plan, assertions, report):
     records = []
     alias_index = {}
@@ -119,14 +114,12 @@ def _catalog(document, plan, assertions, report):
            'evidence_certified':False}
     return {**out,'manifest':{'payload_sha256':digest(out)}}
 
-
 def build(document, pe_path, *, compiler=None):
     """Return (unchanged scope-v2 PDB candidate, independently pinned catalog)."""
     document = copy.deepcopy(document)
     plan, assertions = _preflight(document, pe_path)
     candidate = dw.build_scope_v2(document['data'], pe_path, compiler=compiler)
     return candidate, _catalog(document, plan, assertions, candidate.report)
-
 
 def verify_saved(document, pe_path, pdb_path, catalog, *, compiler=None):
     """Re-admit the pinned input, compare the catalog and audit actual saved PDB streams."""

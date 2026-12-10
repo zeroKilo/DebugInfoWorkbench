@@ -32,11 +32,9 @@ def _digest(path):
             h.update(chunk)
     return h.hexdigest()
 
-
 def _held(code, *, details=None):
     return {'status': 'HELD', 'reason': code,
             **({'observations': details} if details is not None else {})}
-
 
 def _inspect_type(pdb, stream_id, budget):
     """Physical type records and source-declared hash are separate checks."""
@@ -91,7 +89,6 @@ def _inspect_type(pdb, stream_id, budget):
             'hash_stream': hash_id, 'sparse_offset_entries': len(indexed['offsets']),
             **summary}
 
-
 def _inspect_dbi(pdb, max_modules):
     dbi = pdb.dbi()
     modules = pdb.modules()
@@ -105,7 +102,6 @@ def _inspect_dbi(pdb, max_modules):
             'psi_stream': dbi['public_stream'],
             'dbi_header_version': dbi['version']}
 
-
 def _component(fn):
     """Only known producer decoding errors become HELD; bugs still surface."""
     try:
@@ -113,7 +109,6 @@ def _component(fn):
     except PdbError as exc:
         return _held('UNSUPPORTED_OR_INVALID_PRODUCER_COMPONENT',
                      details={'diagnostic': str(exc)})
-
 
 def inspect(pdb, **limits):
     """Return source-pinned PASS/HELD evidence per producer component.

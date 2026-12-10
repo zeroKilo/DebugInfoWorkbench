@@ -23,7 +23,6 @@ def _sha(path):
             h.update(part)
     return h.hexdigest()
 
-
 def publish_single_structure(source, output, *, expected_source_sha256, name, size, fields):
     """Create, verify and atomically publish an append-only structure candidate.
 

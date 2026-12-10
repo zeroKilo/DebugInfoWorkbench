@@ -20,15 +20,12 @@ def _require(condition, code):
     if not condition:
         raise PdbError('PUBLIC_APPEND_' + code)
 
-
 def _pin(value, name):
     _require(type(value) is str and _SHA.fullmatch(value) is not None,
              'INVALID_' + name + '_SHA256')
 
-
 def _positive(value, limit, name):
     _require(type(value) is int and 1 <= value <= limit, 'INVALID_' + name)
-
 
 def _entry(row, use_pe):
     allowed = {'name', 'segment', 'offset', 'flags'}
@@ -60,7 +57,6 @@ def _entry(row, use_pe):
                      'INVALID_PE_VA')
     return row
 
-
 def _source_component(component):
     """Read-only source profile: never equate PASS with permission to rebuild."""
     if component['status'] == 'PASS':
@@ -71,7 +67,6 @@ def _source_component(component):
                 'writer_admission': False}
     return {'status': 'HELD', 'reason': component.get('reason', 'UNKNOWN_PRODUCER'),
             'observations': component.get('observations'), 'writer_admission': False}
-
 
 def inspect(pdb, *, expected_source_sha256, symbols, pe_path=None,
             expected_pe_sha256=None, max_source_bytes=256*1024*1024,

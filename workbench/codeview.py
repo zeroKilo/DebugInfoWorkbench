@@ -103,7 +103,6 @@ def _symbol_framing(data, alignment):
         else:
             pos=end
 
-
 def _parse_symbol_records(data, alignment):
     """Parse one framing into original Public objects, preserving offsets."""
     publics=[];record_count=0
@@ -117,7 +116,6 @@ def _parse_symbol_records(data, alignment):
             publics.append(Public(kind,name,segment,offset,flags,pos))
         record_count+=1
     return publics,record_count
-
 
 def _count_symbol_records(data, alignment, *, max_symbols, max_publics):
     """Count physically framed symbols without Public/name allocations."""
@@ -143,7 +141,6 @@ def _count_symbol_records(data, alignment, *, max_symbols, max_publics):
             'unique_sections':len(by_section),
             'zero_section_publics':by_section.get(0,0)}
 
-
 def count_symbols(data, *, max_symbols=1000000, max_publics=1000000):
     """Strict packed/aligned S_PUB32 census; no decoded Public objects.
 
@@ -168,7 +165,6 @@ def count_symbols(data, *, max_symbols=1000000, max_publics=1000000):
         except PdbError as aligned_error:
             raise PdbError('Invalid symbol stream (packed: %s; aligned: %s)'%
                            (packed_error,aligned_error)) from aligned_error
-
 
 def parse_symbols(data):
     """Decode S_PUB32 in packed or 4-byte-aligned CodeView symbol streams.
@@ -228,7 +224,6 @@ def _nested_type_entry(payload, pos):
     if end < len(payload) and payload[end] >= 0xf0:
         raise PdbError('FIELDLIST_NESTTYPE_EXCESS_PADDING')
     return typ, name, end
-
 
 def parse_fieldlist(payload, *, allow_nested=True):
     """Decode common CodeView member, base, enum and static member records.
@@ -344,7 +339,6 @@ def parse_fieldlist(payload, *, allow_nested=True):
         else:
             complete=False;break
     return members,complete
-
 
 def parse_methodlist(payload):
     """Strict LF_METHODLIST record body decoder; all padding must be CodeView pad.

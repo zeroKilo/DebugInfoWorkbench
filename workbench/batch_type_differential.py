@@ -19,7 +19,6 @@ LF_BITFIELD=0x1205
 def _fail(label):
     raise PdbError('DEPENDENCY_BATCH_DIFFERENTIAL_'+label)
 
-
 def _size_of(mode,target,specmap,enum_sizes,source_sizes):
     if mode=='primitive':return BUILTINS[target][1]
     if mode=='pointer_to':return 8
@@ -29,7 +28,6 @@ def _size_of(mode,target,specmap,enum_sizes,source_sizes):
         if target not in source_sizes:_fail('SOURCE_UDT_SIZE_NOT_IN_ORIGINAL')
         return source_sizes[target]
     _fail('UNSUPPORTED_SIZE_MODE')
-
 
 def _verify_spans(size, fields, specmap, enum_sizes, source_sizes, *,kind, bases):
     spans=[];storage={}
@@ -65,13 +63,11 @@ def _verify_spans(size, fields, specmap, enum_sizes, source_sizes, *,kind, bases
         at=end
     if at!=size:_fail('LAYOUT_NOT_COMPLETE')
 
-
 def _checked_canonical_padding(raw, pos):
     count=(-pos)%4
     if raw[pos:pos+count]!=bytes(range(0xf0+count,0xf0,-1)):
         _fail('NONCANONICAL_FIELDLIST_PADDING')
     return pos+count
-
 
 def _check_raw_udt_and_fieldlist(record, fieldlist, name, kind, size, bases, fields,
                                  expected_indices, expected_pointers, expected_enums, specmap, *,
@@ -134,7 +130,6 @@ def _check_raw_udt_and_fieldlist(record, fieldlist, name, kind, size, bases, fie
         pos=_checked_canonical_padding(raw,end+1)
     if pos!=len(raw):
         _fail('RAW_FIELDLIST_UNDECLARED_TRAILING_ENTRIES')
-
 
 def _independent_access_expectations(structures):
     """Expected raw access attributes directly from external declarations.

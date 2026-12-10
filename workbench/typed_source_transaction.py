@@ -17,14 +17,12 @@ from .typed_source_differential import inspect_source_udt,compare_typed_source_a
 def _fail(code):
     raise PdbError('TYPED_SOURCE_APPEND_'+code)
 
-
 def _evidence(evidence):
     if type(evidence) is not dict or set(evidence)!={'declaration','layout'} or any(
             type(value) is not str or not value.strip() or len(value.encode('utf-8'))>2048
             for value in evidence.values()):
         _fail('EXTERNAL_DECLARATION_AND_LAYOUT_EVIDENCE_REQUIRED')
     return {key:evidence[key] for key in sorted(evidence)}
-
 
 def publish_typed_source_append(source,output,*,expected_source_sha256,name,size,fields,evidence):
     """Publish a fully verified disposable candidate; failures cannot overwrite output."""

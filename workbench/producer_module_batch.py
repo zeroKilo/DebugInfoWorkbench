@@ -38,7 +38,6 @@ def _rows(associations):
                             r['module_index'],r['reference_offset']))
     return clean
 
-
 def publish(source, output, *, expected_source_sha256, associations,
             return_type, parameters=(), signature_evidence=()):
     source=Path(source).resolve(strict=True)

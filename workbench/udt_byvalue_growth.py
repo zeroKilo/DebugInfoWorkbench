@@ -23,10 +23,8 @@ from .udt_byvalue_growth_differential import compare_candidate_udt_byvalue_growt
 def _fail(reason):
     raise PdbError('UDT_BYVALUE_GROWTH_' + reason)
 
-
 def _sha(path):
     return file_sha256(Path(path))
-
 
 def publish_udt_byvalue_growth(source, output, *, expected_source_sha256,
                                 child_index, child_name, parent_index, parent_name,

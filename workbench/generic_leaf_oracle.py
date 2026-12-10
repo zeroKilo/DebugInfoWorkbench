@@ -5,7 +5,6 @@ from .errors import PdbError
 
 def _fail(reason):raise PdbError('GENERIC_LEAF_ORACLE_'+reason)
 
-
 def _number(b,pos):
     if pos+2>len(b):_fail('NUMERIC_TRUNCATED')
     kind=struct.unpack_from('<H',b,pos)[0];pos+=2
@@ -16,7 +15,6 @@ def _number(b,pos):
     if pos+size>len(b):_fail('NUMERIC_TRUNCATED')
     return struct.unpack_from('<'+fmt,b,pos)[0],pos+size
 
-
 def _name(b,pos):
     end=b.find(b'\0',pos)
     if end<=pos:_fail('NAME_MISSING')
@@ -24,19 +22,16 @@ def _name(b,pos):
     except UnicodeError:_fail('NAME_UTF8')
     return name,end+1
 
-
 def _aligned(b,pos):
     need=(-pos)%4
     if b[pos:pos+need]!=bytes(range(0xf0+need,0xf0,-1)):_fail('ALIGNMENT')
     return pos+need
-
 
 def raw_record(data):
     if type(data) is not bytes or len(data)<4:_fail('TRUNCATED_RECORD')
     length,kind=struct.unpack_from('<HH',data)
     if length+2!=len(data):_fail('RECORD_LENGTH')
     return kind,data[4:]
-
 
 def read_fieldlist(data):
     kind,payload=raw_record(data)
@@ -57,7 +52,6 @@ def read_fieldlist(data):
         pos=_aligned(payload,end)
     return rows
 
-
 def read_udt(data):
     kind,p=raw_record(data)
     if kind not in (0x1504,0x1505):_fail('UDT_KIND')
@@ -70,7 +64,6 @@ def read_udt(data):
     return {'kind':'class' if kind==0x1504 else 'structure','name':name,'size':size,
             'fieldlist_index':index,'count':count}
 
-
 def read_public(data):
     if type(data) is not bytes or len(data)<16:_fail('PUBLIC_TRUNCATED')
     declared,kind=struct.unpack_from('<HH',data)
@@ -80,7 +73,6 @@ def read_public(data):
     name,pos=_name(data,14)
     if data[pos:]!=b'\0'*(len(data)-pos) or len(data)%4:_fail('PUBLIC_PADDING')
     return {'name':name,'segment':segment,'offset':offset,'flags':flags}
-
 
 def compare_indexed_append(original_tpi,original_hash,candidate_tpi,candidate_hash,
                            *, expected_records):

@@ -20,7 +20,6 @@ LF_FIELDLIST = 0x1203
 def _fail(reason):
     raise PdbError('UDT_MEMBER_RENAME_DIFFERENTIAL_' + reason)
 
-
 def _records(tpi):
     if len(tpi)<56 or struct.unpack_from('<I',tpi,4)[0]!=56:
         _fail('UNSUPPORTED_TPI_HEADER')
@@ -35,7 +34,6 @@ def _records(tpi):
         rows.append(tpi[pos:pos+n]);pos+=n
     if pos!=len(tpi):_fail('TRAILING_RECORD_BYTES')
     return rows,info
-
 
 def _members(record):
     if len(record)<12 or struct.unpack_from('<H',record)[0]+2!=len(record) or struct.unpack_from('<H',record,2)[0]!=LF_FIELDLIST:
@@ -60,7 +58,6 @@ def _members(record):
     if not rows:_fail('EMPTY_FIELDLIST')
     return rows
 
-
 def _changes(renames):
     if type(renames) not in (tuple,list) or not 1<=len(renames)<=8:
         _fail('RENAME_COUNT')
@@ -76,7 +73,6 @@ def _changes(renames):
         if (old,off) in result or label in new:_fail('DUPLICATE_RENAME')
         result[(old,off)]=label;new.add(label)
     return result
-
 
 def _encoded(original, renames):
     before=_members(original)
@@ -98,7 +94,6 @@ def _encoded(original, renames):
     if len(data)+2>0xffff or (len(data)+2)%4:
         _fail('REPLACEMENT_LENGTH_INVALID')
     return struct.pack('<H',len(data))+data,before
-
 
 def compare_candidate_udt_member_rename(source,candidate,*,type_index,name,renames,
                                         max_total_bytes=512*1024*1024):

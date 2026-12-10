@@ -14,7 +14,6 @@ MAX_NOTE_TOTAL = 4 << 20
 def fail(code):
     raise DwarfMetadataError('ELF_R02D_'+code)
 
-
 def notes(raw, offset):
     pos=0
     while pos<len(raw):
@@ -24,7 +23,6 @@ def notes(raw, offset):
         if end>len(raw):fail('NOTE_RECORD_TRUNCATED')
         yield (offset+pos,raw[name_start:name_start+namesz],kind,raw[desc_start:desc_start+descsz],raw[pos:end])
         pos=end
-
 
 def preserve(source_path,inv,expected):
     if not isinstance(expected,str) or not re.fullmatch(r'(?:[0-9a-f]{2}){1,64}',expected):

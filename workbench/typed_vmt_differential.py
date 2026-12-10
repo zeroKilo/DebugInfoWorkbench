@@ -13,7 +13,6 @@ from .msf import MSF
 def _fail(code):
     raise PdbError('TYPED_VMT_DIFFERENTIAL_' + code)
 
-
 def _rows(path):
     with MSF(path) as msf:
         raw = msf.read_stream(2)
@@ -38,7 +37,6 @@ def _rows(path):
         _fail('UNDECLARED_TPI_BYTES')
     return result
 
-
 def _numeric(raw, pos):
     if pos+2>len(raw):
         _fail('TRUNCATED_NUMERIC')
@@ -46,7 +44,6 @@ def _numeric(raw, pos):
     if value>=0x8000:
         _fail('UNSUPPORTED_NUMERIC_LEAF')
     return value,pos+2
-
 
 def _name(raw,pos):
     end=raw.find(b'\0',pos)
@@ -58,13 +55,11 @@ def _name(raw,pos):
         _fail('INVALID_NAME_ENCODING')
     return decoded,end+1
 
-
 def _pad(raw,pos):
     count=(-pos)%4
     if raw[pos:pos+count]!=bytes(range(0xf0+count,0xf0,-1)):
         _fail('NONCANONICAL_PADDING')
     return pos+count
-
 
 def compare_typed_vmt_batch(source,candidate,*,tables,expected_indices):
     """Verify exact append order and bytes independently from the editor.

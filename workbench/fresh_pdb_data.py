@@ -12,16 +12,13 @@ from .errors import PdbError
 def build(document, pe_path, *, compiler=None):
     return _build(document, pe_path, compiler=compiler, scope_v2=False)
 
-
 def build_scope_v2(document, pe_path, *, compiler=None):
     """Opt-in WBCR4 fresh x64 data writer; original module ownership may be unknown."""
     return _build(document, pe_path, compiler=compiler, scope_v2=True)
 
-
 def _build(document, pe_path, *, compiler, scope_v2):
     plan,admitted_ipi=dm._preflight(document,pe_path,_scope_v2=scope_v2)
     return _build_admitted(document,pe_path,plan,admitted_ipi,compiler=compiler,scope_v2=scope_v2)
-
 
 def _build_admitted(document,pe_path,plan,admitted_ipi,*,compiler,scope_v2,_abi_plan=None):
     # Private same-call continuation. Only the opt-in composite validates and supplies ABI assertions.
@@ -80,7 +77,6 @@ def _build_admitted(document,pe_path,plan,admitted_ipi,*,compiler,scope_v2,_abi_
     verify(tuple(streams),report)
     return g3.Candidate(report,tuple(streams))
 
-
 def _width(index, records, seen=None):
     # Read serialized type records, not the graph editor's cached widths.
     seen=set() if seen is None else seen
@@ -107,7 +103,6 @@ def _width(index, records, seen=None):
     if r.kind==codeview.LF_ENUM: return _width(struct.unpack_from('<I',r.payload,4)[0],records,seen)
     if r.kind not in (codeview.LF_STRUCTURE,codeview.LF_CLASS,codeview.LF_UNION) or not r.size: dm.fail('READBACK_OBJECT_TYPE')
     return r.size
-
 
 def verify(streams,report):
     """Read actual raw record framing, type widths, names, addresses and indexes.
@@ -176,7 +171,6 @@ def verify(streams,report):
         if _width(row['type_index'],records)!=row['extent']:dm.fail('READBACK_STATIC_EXTENT')
     return {'data_records':len(report['data_crosswalk']),'static_declarations':len(report['static_data_declarations'])}
 
-
 def _verify_scope_contributions(streams,report):
     """Audit serialized DBI contributions against actual scoped data rows."""
     from collections import Counter
@@ -210,7 +204,6 @@ def _verify_scope_contributions(streams,report):
     for entry in entries:
         if entry[1] in data_segments:actual[entry]+=1
     if actual!=expected:dm.fail('READBACK_DBI_DATA_CONTRIBUTIONS')
-
 
 def verify_saved(path, report, pe_path):
     """Open the saved MSF, re-pin PE identity and audit independent PSI."""

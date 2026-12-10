@@ -46,9 +46,11 @@ class Journal:
         self._pending={'entities':[],'evidence':[],'dependencies':[]}
         self._tracked=set();self._closed=False
         self.examined=0;self.saved=0
+
     def _add(self,table,row):
         batch=self._pending[table];batch.append(row)
         if len(batch)>=self.batch_size:self.flush()
+
     def flush(self):
         if self._closed:raise WorkbenchError('Journal closed')
         for table,sql in (('entities',_ENTITY_SQL),('evidence',_EVIDENCE_SQL),('dependencies',_DEPENDENCY_SQL)):
@@ -56,6 +58,7 @@ class Journal:
             if batch:
                 self.connection.executemany(sql,batch)
                 batch.clear()
+
     def record(self,kind,identifier,status,*,reasons=(),signature=None,force=False):
         if self._closed:raise WorkbenchError('Journal closed')
         if status not in STATUSES:raise WorkbenchError('Unknown certification status: '+str(status))
@@ -67,19 +70,23 @@ class Journal:
         self._tracked.add(key);self.saved+=1
         self._add('entities',(*key,self.source_sha256,status,json_bytes(sorted(set(reasons))).decode(),json_bytes(signature or {}).decode()))
         return True
+
     def evidence(self,kind,identifier,evidence_kind,evidence_ref,details=None):
         key=(str(kind),str(identifier))
         if self.mode=='sparse' and key not in self._tracked:return False
         self._add('evidence',(*key,self.source_sha256,str(evidence_kind),str(evidence_ref),json_bytes(details or {}).decode()))
         return True
+
     def dependency(self,kind,identifier,dependency_kind,dependency_id,requirement='complete'):
         key=(str(kind),str(identifier))
         if self.mode=='sparse' and key not in self._tracked:return False
         self._add('dependencies',(*key,self.source_sha256,str(dependency_kind),str(dependency_id),str(requirement)))
         return True
+
     def counts(self):
         self.flush()
         return {row[0]:row[1] for row in self.connection.execute('SELECT status,COUNT(*) FROM entities GROUP BY status ORDER BY status')}
+
     def close(self,commit=True):
         if self._closed:return
         try:
@@ -91,5 +98,7 @@ class Journal:
                 self.connection.rollback()
         finally:
             self.connection.close();self._closed=True
+
     def __enter__(self):return self
+
     def __exit__(self,exc_type, *_):self.close(commit=exc_type is None)

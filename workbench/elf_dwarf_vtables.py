@@ -14,7 +14,6 @@ from .elf_dwarf_scopes import simple
 def fail(code):
     raise DwarfMetadataError('ELF_R06A_'+code)
 
-
 def plan(document, doc, inv, symbols, internal_symbols, source_path):
     rows=document['vtables']
     if not isinstance(rows,list) or len(rows)>1024:fail('TABLES_INVALID')

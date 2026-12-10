@@ -21,8 +21,8 @@ from .editing import BUILTINS
 
 
 def _fail(reason):raise PdbError('UDT_MEMBER_SPLIT_'+reason)
-def _sha(path):return file_sha256(Path(path))
 
+def _sha(path):return file_sha256(Path(path))
 
 def _request(spec):
     if type(spec) is not dict or set(spec)!={'old_name','offset','old_type','parts'}:
@@ -47,12 +47,10 @@ def _request(spec):
         off+allowed[typ][1]>0x8000):_fail('SPLIT_WIDTH_OR_NAME_COLLISION')
     return old,off,allowed[typ],result
 
-
 def _member_bytes(name,ti,off):
     raw=struct.pack('<HHIH',codeview.LF_MEMBER,3,ti,off)+name.encode('utf-8')+b'\x00'
     pad=(-len(raw))%4
     return raw+bytes(range(0xf0+pad,0xf0,-1))
-
 
 def publish_udt_member_split(source,output,*,expected_source_sha256,
                              type_index,name,split,evidence):

@@ -19,7 +19,6 @@ from .pe_target_profile import WINDOWS_X86, for_pe
 def _fail(code):
     raise PdbError('FRESH_X86_PDB_'+code)
 
-
 def build(pe_path, graph, symbol_plan, *, ipi_plan=None):
     """Produce a fresh candidate PDB from a verified x86 source and graph.
 

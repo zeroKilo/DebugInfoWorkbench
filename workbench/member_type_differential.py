@@ -12,14 +12,12 @@ from .reference_graph import _fieldlist_slots
 def _bad(code):
     raise PdbError('MEMBER_TYPE_DIFFERENTIAL_'+code)
 
-
 def _sha(path):
     h=hashlib.sha256()
     with open(path,'rb') as f:
         for part in iter(lambda:f.read(1<<20),b''):
             h.update(part)
     return h.hexdigest()
-
 
 def compare_member_type_retarget(source,candidate,*,fieldlist_index,
                                  member_type_byte_offset,old_type_index,new_type_index,

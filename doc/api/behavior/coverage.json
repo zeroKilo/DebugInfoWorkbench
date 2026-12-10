@@ -1,0 +1,3473 @@
+{
+  "categories": [
+    "Cache",
+    "CodeView",
+    "Context",
+    "Database",
+    "ELF-DWARF",
+    "Files",
+    "Journal",
+    "Output",
+    "PDB",
+    "PE",
+    "Progress",
+    "Reports",
+    "Types",
+    "Utilities",
+    "Validation"
+  ],
+  "entries": {
+    "ctx.cache.get_json": {
+      "category": "Cache",
+      "implementation": "workbench.context.Cache.get_json",
+      "signature": "(namespace, parameters=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.cache.put_json": {
+      "category": "Cache",
+      "implementation": "workbench.context.Cache.put_json",
+      "signature": "(namespace, value, parameters=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.db.open": {
+      "category": "Database",
+      "implementation": "workbench.context.DatabaseService.open",
+      "signature": "(name, read_only=True)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.build_fresh_dwarf": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.build_fresh_dwarf",
+      "signature": "(metadata_name, elf_name, *, producer=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.build_reconstructed_dwarf": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.build_reconstructed_dwarf",
+      "signature": "(metadata_name, elf_name, *, producer=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.inspect": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.inspect",
+      "signature": "(name, *, expected_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.preflight_dwarf_metadata": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.preflight_dwarf_metadata",
+      "signature": "(metadata_name, elf_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.preflight_reconstructed_dwarf": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.preflight_reconstructed_dwarf",
+      "signature": "(metadata_name, elf_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.preflight_recovered_symbols": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.preflight_recovered_symbols",
+      "signature": "(metadata_name, elf_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.read_dwarf_graph": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.read_dwarf_graph",
+      "signature": "(name, *, expected_sha256=None, max_dies=1000000)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.read_dwarf_program_catalog": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.read_dwarf_program_catalog",
+      "signature": "(name, *, expected_sha256=None, max_dies=1000000)",
+      "source": "workbench/context.py"
+    },
+    "ctx.elf.read_dwarf_type_catalog": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.context.ELFService.read_dwarf_type_catalog",
+      "signature": "(name, *, expected_sha256=None, max_dies=1000000)",
+      "source": "workbench/context.py"
+    },
+    "ctx.emit.add_file": {
+      "category": "Output",
+      "implementation": "workbench.context.Emitter.add_file",
+      "signature": "(name, source)",
+      "source": "workbench/context.py"
+    },
+    "ctx.emit.bytes": {
+      "category": "Output",
+      "implementation": "workbench.context.Emitter.bytes",
+      "signature": "(name, data)",
+      "source": "workbench/context.py"
+    },
+    "ctx.emit.json": {
+      "category": "Output",
+      "implementation": "workbench.context.Emitter.json",
+      "signature": "(name, value)",
+      "source": "workbench/context.py"
+    },
+    "ctx.emit.json_stream": {
+      "category": "Output",
+      "implementation": "workbench.context.Emitter.json_stream",
+      "signature": "(name, value)",
+      "source": "workbench/context.py"
+    },
+    "ctx.emit.path": {
+      "category": "Output",
+      "implementation": "workbench.context.Emitter.path",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.emit.text": {
+      "category": "Output",
+      "implementation": "workbench.context.Emitter.text",
+      "signature": "(name, value)",
+      "source": "workbench/context.py"
+    },
+    "ctx.emit.tsv": {
+      "category": "Output",
+      "implementation": "workbench.context.Emitter.tsv",
+      "signature": "(name, rows, fieldnames=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.exists": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.exists",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.extract": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.extract",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.json": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.json",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.list": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.list",
+      "signature": "()",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.ndjson": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.ndjson",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.nested": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.nested",
+      "signature": "(name, verify=True)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.open": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.open",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.read": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.read",
+      "signature": "(name, max_bytes=64 * 1024 * 1024)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.text": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.text",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.files.tsv": {
+      "category": "Files",
+      "implementation": "workbench.context.Files.tsv",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.input": {
+      "category": "Context",
+      "implementation": "workbench.context.Context.input",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.inspect_cooked_blueprint_calls": {
+      "category": "Context",
+      "implementation": "workbench.context.Context.inspect_cooked_blueprint_calls",
+      "signature": "(uasset_name, uexp_name, *, engine_profile='UE4.18.1', target_function_names=(), max_exports=4096, max_script_bytes=8000000, expected_uasset_sha256=None, expected_uexp_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.journal.open": {
+      "category": "Journal",
+      "implementation": "workbench.context.JournalService.open",
+      "signature": "(name='research/journal.sqlite', **kwargs)",
+      "source": "workbench/context.py"
+    },
+    "ctx.output": {
+      "category": "Context",
+      "implementation": "workbench.context.Context.output",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.assess_fixture_catalog": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.assess_fixture_catalog",
+      "signature": "(source_name, catalog_name, *, plan, expected_source_sha256)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.assess_fixture_enum_method": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.assess_fixture_enum_method",
+      "signature": "(source_name, *, plan, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.assess_fixture_indexed_ipi_forward": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.assess_fixture_indexed_ipi_forward",
+      "signature": "(name, *, plan, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.assess_namespace_replacement": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.assess_namespace_replacement",
+      "signature": "(source_name, graph_name, mapping, *, evidence)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.build_fresh_pdb_g3": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.build_fresh_pdb_g3",
+      "signature": "(metadata_name, pe_name, *, compiler=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.build_fresh_pdb_ipi": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.build_fresh_pdb_ipi",
+      "signature": "(metadata_name, pe_name, *, compiler=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.build_fresh_pdb_parameters": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.build_fresh_pdb_parameters",
+      "signature": "(metadata_name, pe_name, *, compiler=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.build_fresh_type_plan": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.build_fresh_type_plan",
+      "signature": "(metadata_name, pe_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.check_reference_transaction": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.check_reference_transaction",
+      "signature": "(name, snapshot, changes, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_dependency_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_dependency_batch",
+      "signature": "(source_name, candidate_name, *, structures, expected_indices, expected_pointers, enums=(), expected_enums=None, expected_source_udts=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_direct_procedure_type_patch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_direct_procedure_type_patch",
+      "signature": "(source_name, candidate_name, *, name, section, offset, type_index, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_enum_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_enum_forward_completion",
+      "signature": "(source_name, candidate_name, *, type_index, enumerators, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_forward_completion",
+      "signature": "(source_name, candidate_name, *, type_index, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_heterogeneous_member_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_heterogeneous_member_batch",
+      "signature": "(source_name, candidate_name, *, associations)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_member_type_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_member_type_retarget",
+      "signature": "(source_name, candidate_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_pointer_referent_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_pointer_referent_retarget",
+      "signature": "(source_name, candidate_name, *, pointer_index, old_target_index, new_target_index, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_procedure_association": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_procedure_association",
+      "signature": "(source_name, candidate_name, *, name, section, offset, module_index, type_index, length, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_procedure_batch_association": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_procedure_batch_association",
+      "signature": "(source_name, candidate_name, *, associations, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_producer_module_slot_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_producer_module_slot_batch",
+      "signature": "(source_name, candidate_name, *, associations, type_index, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_producer_module_type_slot": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_producer_module_type_slot",
+      "signature": "(source_name, candidate_name, *, name, section, offset, type_index, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_public_symbol_append": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_public_symbol_append",
+      "signature": "(source_name, candidate_name, *, symbols, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_synthetic_ipi_forward_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_synthetic_ipi_forward_batch",
+      "signature": "(source_name, candidate_name, *, targets, producer_profile, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.compare_candidate_tpi_append": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.compare_candidate_tpi_append",
+      "signature": "(source_name, candidate_name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.coordinate_udt_dependency_dag_candidate": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.coordinate_udt_dependency_dag_candidate",
+      "signature": "(source_name, output_name, *, profile, child_index, child_name, parents, new_field, evidence, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.edit": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.edit",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_candidate_producer": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_candidate_producer",
+      "signature": "(name, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_candidate_producer_partial": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_candidate_producer_partial",
+      "signature": "(name, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_complete_to_forward_plan": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_complete_to_forward_plan",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_cross_stream_dependency_witness": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_cross_stream_dependency_witness",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_cross_stream_type_dependencies": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_cross_stream_type_dependencies",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_generic_candidate_preflight": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_generic_candidate_preflight",
+      "signature": "(source_name, *, plan, pe_name=None, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_generic_producer_profiles": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_generic_producer_profiles",
+      "signature": "(source_name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_procedure_identity_reconciliation": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_procedure_identity_reconciliation",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_producer_compatibility": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_producer_compatibility",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_producer_geometry": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_producer_geometry",
+      "signature": "(name, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_producer_global_index": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_producer_global_index",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_producer_module_reference_compat": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_producer_module_reference_compat",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_producer_public_index": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_producer_public_index",
+      "signature": "(name, **budgets)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_public_symbol_append_plan": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_public_symbol_append_plan",
+      "signature": "(name, *, pe_name=None, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_public_symbol_counts": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_public_symbol_counts",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_resource_envelope": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_resource_envelope",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_scoped_cross_stream_dependencies": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_scoped_cross_stream_dependencies",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_source_udt_closure": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_source_udt_closure",
+      "signature": "(source_name, index, *, forward_mappings=None, layout_witnesses=None, allow_tail_padding=False, max_depth=8, max_nodes=64)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_tpi_sparse_offsets": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_tpi_sparse_offsets",
+      "signature": "(name, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_type_record_views": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_type_record_views",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_udt_byvalue_branch_chain": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_udt_byvalue_branch_chain",
+      "signature": "(source_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_udt_byvalue_chain": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_udt_byvalue_chain",
+      "signature": "(source_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_udt_byvalue_fanout": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_udt_byvalue_fanout",
+      "signature": "(source_name, *, child_index, child_name, parents)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_udt_dependency_dag": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_udt_dependency_dag",
+      "signature": "(source_name, *, profile, child_index, child_name, parents, new_field, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_udt_forward_mapping": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_udt_forward_mapping",
+      "signature": "(source_name, *, forward_index, complete_index)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_udt_resize_dependency_paths": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_udt_resize_dependency_paths",
+      "signature": "(source_name, *, type_index, name, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.inspect_udt_resize_impact": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.inspect_udt_resize_impact",
+      "signature": "(source_name, *, type_index, name, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_complete_udt_correction": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_complete_udt_correction",
+      "signature": "(source_name, output_name, *, type_index, name, corrections, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_dependency_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_dependency_batch",
+      "signature": "(source_name, output_name, *, structures, enums=(), expected_source_sha256=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_direct_procedure_type_patch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_direct_procedure_type_patch",
+      "signature": "(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_disposable_forward_format": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_disposable_forward_format",
+      "signature": "(source_name, output_name, *, plan, expected_plan_sha256, explicit_format_only_opt_in=False)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_enum_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_enum_forward_completion",
+      "signature": "(source_name, output_name, *, name, type_index, enumerators, underlying, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_fixture_catalog": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_fixture_catalog",
+      "signature": "(source_name, catalog_name, output_name, *, plan, expected_source_sha256)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_fixture_enum_method": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_fixture_enum_method",
+      "signature": "(source_name, output_name, *, plan, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_fixture_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_fixture_forward_completion",
+      "signature": "(source_name, output_name, *, profile, expected_target_record_sha256, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_fixture_indexed_ipi_forward": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_fixture_indexed_ipi_forward",
+      "signature": "(source_name, output_name, *, plan, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_fixture_mixed_candidate": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_fixture_mixed_candidate",
+      "signature": "(source_name, output_name, *, profile, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_forward_completion",
+      "signature": "(source_name, output_name, *, name, type_index, size, fields, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_heterogeneous_member_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_heterogeneous_member_batch",
+      "signature": "(source_name, output_name, *, associations, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_member_type_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_member_type_retarget",
+      "signature": "(source_name, output_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, evidence=(), expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_pointer_referent_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_pointer_referent_retarget",
+      "signature": "(source_name, output_name, *, pointer_index, old_target_index, new_target_index, evidence=(), expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_procedure_batch_association": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_procedure_batch_association",
+      "signature": "(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_producer_module_slot_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_producer_module_slot_batch",
+      "signature": "(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_producer_module_type_slot": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_producer_module_type_slot",
+      "signature": "(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_public_symbol_append": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_public_symbol_append",
+      "signature": "(source_name, output_name, *, symbols, producer_profile, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_synthetic_ipi_forward_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_synthetic_ipi_forward_batch",
+      "signature": "(source_name, output_name, *, producer_profile, targets, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_tpi_append": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_tpi_append",
+      "signature": "(source_name, output_name, *, name, size, fields, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_tpi_typed_append": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_tpi_typed_append",
+      "signature": "(source_name, output_name, *, name, size, fields, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_typed_vmt_batch": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_typed_vmt_batch",
+      "signature": "(source_name, output_name, *, tables, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_udt_byvalue_branch_chain": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_udt_byvalue_branch_chain",
+      "signature": "(source_name, output_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_udt_byvalue_chain": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_udt_byvalue_chain",
+      "signature": "(source_name, output_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_udt_byvalue_fanout": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_udt_byvalue_fanout",
+      "signature": "(source_name, output_name, *, child_index, child_name, parents, new_field, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_udt_byvalue_growth": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_udt_byvalue_growth",
+      "signature": "(source_name, output_name, *, child_index, child_name, parent_index, parent_name, new_field, evidence, expected_source_sha256=None, child_forward_index=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_udt_member_rename": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_udt_member_rename",
+      "signature": "(source_name, output_name, *, type_index, name, renames, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_udt_member_split": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_udt_member_split",
+      "signature": "(source_name, output_name, *, type_index, name, split, evidence, expected_source_sha256=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrate_udt_tail_growth": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrate_udt_tail_growth",
+      "signature": "(source_name, output_name, *, type_index, name, new_field, evidence, expected_source_sha256=None, allow_observed_pointer_only=False)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.integrated_candidate_capabilities": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.integrated_candidate_capabilities",
+      "signature": "(operation=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.open": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.open",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.plan_catalog_edits": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.plan_catalog_edits",
+      "signature": "(source_name, catalog_name, *, expected_source_sha256, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.plan_edit": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.plan_edit",
+      "signature": "(source_name, *, expected_source_sha256, intents, source_evidence, producer_profile=None, pe_name=None, expected_pe_sha256=None, max_intents=64, max_source_bytes=256 * 1024 * 1024)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.plan_edit_dependencies": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.plan_edit_dependencies",
+      "signature": "(source_name, *, pe_name=None, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.plan_reference_change": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.plan_reference_change",
+      "signature": "(name, snapshot, changes, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.preflight_fresh_ipi": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.preflight_fresh_ipi",
+      "signature": "(metadata_name, pe_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.preflight_fresh_metadata": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.preflight_fresh_metadata",
+      "signature": "(metadata_name, pe_name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.procedure_reference_inventory": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.procedure_reference_inventory",
+      "signature": "(name, **limits)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.reference_graph_symbols": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.reference_graph_symbols",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.reference_graph_tpi": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.reference_graph_tpi",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.reference_graph_types": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.reference_graph_types",
+      "signature": "(name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.replace_type_namespace": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.replace_type_namespace",
+      "signature": "(source_name, graph_name, mapping, output_name, *, evidence)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pdb.validate_reference_graph": {
+      "category": "PDB",
+      "implementation": "workbench.context.PDBService.validate_reference_graph",
+      "signature": "(name, snapshot, *, require_complete=False)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pe.audit_allowed_changes": {
+      "category": "PE",
+      "implementation": "workbench.context.PEService.audit_allowed_changes",
+      "signature": "(original_name, candidate_name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pe.audit_reserved_ranges": {
+      "category": "PE",
+      "implementation": "workbench.context.PEService.audit_reserved_ranges",
+      "signature": "(source_name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pe.compare_images": {
+      "category": "PE",
+      "implementation": "workbench.context.PEService.compare_images",
+      "signature": "(left_name, right_name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pe.open": {
+      "category": "PE",
+      "implementation": "workbench.context.PEService.open",
+      "signature": "(name)",
+      "source": "workbench/context.py"
+    },
+    "ctx.pe.validate_aslr_addresses": {
+      "category": "PE",
+      "implementation": "workbench.context.PEService.validate_aslr_addresses",
+      "signature": "(pe_name, pdb_name, **options)",
+      "source": "workbench/context.py"
+    },
+    "ctx.progress.advance": {
+      "category": "Progress",
+      "implementation": "workbench.context.Progress.advance",
+      "signature": "(name, amount=1)",
+      "source": "workbench/context.py"
+    },
+    "ctx.progress.phase": {
+      "category": "Progress",
+      "implementation": "workbench.context.Progress.phase",
+      "signature": "(name, total, completed=0)",
+      "source": "workbench/context.py"
+    },
+    "ctx.progress.snapshots": {
+      "category": "Progress",
+      "implementation": "workbench.context.Progress.snapshots",
+      "signature": "()",
+      "source": "workbench/context.py"
+    },
+    "ctx.report.markdown": {
+      "category": "Reports",
+      "implementation": "workbench.context.Report.markdown",
+      "signature": "(status, inputs)",
+      "source": "workbench/context.py"
+    },
+    "ctx.report.metric": {
+      "category": "Reports",
+      "implementation": "workbench.context.Report.metric",
+      "signature": "(name, value)",
+      "source": "workbench/context.py"
+    },
+    "ctx.report.note": {
+      "category": "Reports",
+      "implementation": "workbench.context.Report.note",
+      "signature": "(msg)",
+      "source": "workbench/context.py"
+    },
+    "ctx.require_file": {
+      "category": "Context",
+      "implementation": "workbench.context.Context.require_file",
+      "signature": "(name, sha256=None, size=None)",
+      "source": "workbench/context.py"
+    },
+    "ctx.require_source": {
+      "category": "Context",
+      "implementation": "workbench.context.Context.require_source",
+      "signature": "(**fields)",
+      "source": "workbench/context.py"
+    },
+    "ctx.set_mode": {
+      "category": "Context",
+      "implementation": "workbench.context.Context.set_mode",
+      "signature": "(mode)",
+      "source": "workbench/context.py"
+    },
+    "workbench.Context": {
+      "category": "Context",
+      "implementation": "workbench.context.Context",
+      "signature": "(archive, stage, outputs, cache, mode='standard')",
+      "source": "workbench/context.py"
+    },
+    "workbench.archive.Archive": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive",
+      "signature": "(path, verify=True, max_files=MAX_FILES, max_uncompressed=MAX_UNCOMPRESSED)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.Archive.close": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive.close",
+      "signature": "()",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.Archive.extract_one": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive.extract_one",
+      "signature": "(name, directory)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.Archive.has": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive.has",
+      "signature": "(name)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.Archive.names": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive.names",
+      "signature": "()",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.Archive.open": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive.open",
+      "signature": "(name)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.Archive.read": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive.read",
+      "signature": "(name, max_bytes=64 * 1024 * 1024)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.Archive.verify": {
+      "category": "Files",
+      "implementation": "workbench.archive.Archive.verify",
+      "signature": "()",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.bundle": {
+      "category": "Files",
+      "implementation": "workbench.archive.bundle",
+      "signature": "(output, paths)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.safe_name": {
+      "category": "Files",
+      "implementation": "workbench.archive.safe_name",
+      "signature": "(name)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.archive.write_zip": {
+      "category": "Files",
+      "implementation": "workbench.archive.write_zip",
+      "signature": "(path, data)",
+      "source": "workbench/archive.py"
+    },
+    "workbench.aslr.validate": {
+      "category": "PE",
+      "implementation": "workbench.aslr.validate",
+      "signature": "(pe_path, pdb_path, *, load_bases, expected_rvas=None, max_records=1000000, max_symbol_bytes=128 * 1024 * 1024, expected_pe_sha256=None, expected_pdb_sha256=None)",
+      "source": "workbench/aslr.py"
+    },
+    "workbench.capability_matrix.integrated_capabilities": {
+      "category": "Validation",
+      "implementation": "workbench.capability_matrix.integrated_capabilities",
+      "signature": "(operation=None)",
+      "source": "workbench/capability_matrix.py"
+    },
+    "workbench.capability_matrix.producer_readonly_capabilities": {
+      "category": "Validation",
+      "implementation": "workbench.capability_matrix.producer_readonly_capabilities",
+      "signature": "(pdb, **limits)",
+      "source": "workbench/capability_matrix.py"
+    },
+    "workbench.codeview.Member": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.Member",
+      "signature": null,
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.Public": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.Public",
+      "signature": null,
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.Record": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.Record",
+      "signature": null,
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.count_symbols": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.count_symbols",
+      "signature": "(data, *, max_symbols=1000000, max_publics=1000000)",
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.decode_type": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.decode_type",
+      "signature": "(index, kind, payload)",
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.numeric_leaf": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.numeric_leaf",
+      "signature": "(data, offset)",
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.parse_fieldlist": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.parse_fieldlist",
+      "signature": "(payload, *, allow_nested=True)",
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.parse_methodlist": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.parse_methodlist",
+      "signature": "(payload)",
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.parse_symbols": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.parse_symbols",
+      "signature": "(data)",
+      "source": "workbench/codeview.py"
+    },
+    "workbench.codeview.parse_tpi": {
+      "category": "CodeView",
+      "implementation": "workbench.codeview.parse_tpi",
+      "signature": "(data)",
+      "source": "workbench/codeview.py"
+    },
+    "workbench.context.Context": {
+      "category": "Context",
+      "implementation": "workbench.context.Context",
+      "signature": "(archive, stage, outputs, cache, mode='standard')",
+      "source": "workbench/context.py"
+    },
+    "workbench.database.Database": {
+      "category": "Database",
+      "implementation": "workbench.database.Database",
+      "signature": "(path, read_only=True, cache=None, source_hash=None)",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.assert_schema": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.assert_schema",
+      "signature": "(*, required_tables=(), user_version=None, integrity=True)",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.cached_query": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.cached_query",
+      "signature": "(sql, parameters=(), namespace='sqlite-query')",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.catalog": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.catalog",
+      "signature": "(table, key, *, status=None, provenance=None)",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.close": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.close",
+      "signature": "()",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.columns": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.columns",
+      "signature": "(table)",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.dependency_graph": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.dependency_graph",
+      "signature": "(table, owner_column, dependency_column, where='', parameters=())",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.indexes": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.indexes",
+      "signature": "(table)",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.iter_rows": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.iter_rows",
+      "signature": "(sql, parameters=())",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.manifest_query": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.manifest_query",
+      "signature": "(manifest, query_name, parameters=())",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.query": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.query",
+      "signature": "(sql, parameters=())",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.quick_check": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.quick_check",
+      "signature": "()",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.scalar": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.scalar",
+      "signature": "(sql, parameters=(), default=None)",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.schema": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.schema",
+      "signature": "()",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.tables": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.tables",
+      "signature": "(include_internal=False)",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.Database.user_version": {
+      "category": "Database",
+      "implementation": "workbench.database.Database.user_version",
+      "signature": "()",
+      "source": "workbench/database.py"
+    },
+    "workbench.database.open": {
+      "category": "Database",
+      "implementation": "workbench.database.open",
+      "signature": "(path, read_only=True, cache=None, source_hash=None)",
+      "source": "workbench/database.py"
+    },
+    "workbench.dependencies.Graph": {
+      "category": "Types",
+      "implementation": "workbench.dependencies.Graph",
+      "signature": "(edges=())",
+      "source": "workbench/dependencies.py"
+    },
+    "workbench.dependencies.Graph.add": {
+      "category": "Types",
+      "implementation": "workbench.dependencies.Graph.add",
+      "signature": "(a, b)",
+      "source": "workbench/dependencies.py"
+    },
+    "workbench.dependencies.Graph.components": {
+      "category": "Types",
+      "implementation": "workbench.dependencies.Graph.components",
+      "signature": "()",
+      "source": "workbench/dependencies.py"
+    },
+    "workbench.dependencies.Graph.dependencies": {
+      "category": "Types",
+      "implementation": "workbench.dependencies.Graph.dependencies",
+      "signature": "(node)",
+      "source": "workbench/dependencies.py"
+    },
+    "workbench.dependencies.Graph.dependents": {
+      "category": "Types",
+      "implementation": "workbench.dependencies.Graph.dependents",
+      "signature": "(node)",
+      "source": "workbench/dependencies.py"
+    },
+    "workbench.dependencies.Graph.unresolved": {
+      "category": "Types",
+      "implementation": "workbench.dependencies.Graph.unresolved",
+      "signature": "(complete)",
+      "source": "workbench/dependencies.py"
+    },
+    "workbench.editing.Base": {
+      "category": "Types",
+      "implementation": "workbench.editing.Base",
+      "signature": null,
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.BitField": {
+      "category": "Types",
+      "implementation": "workbench.editing.BitField",
+      "signature": null,
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor",
+      "signature": "(source)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_array": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_array",
+      "signature": "(element, count, *, index_type='uint32')",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_callable_pointer": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_callable_pointer",
+      "signature": "(signature_index: int, *, pointer_width: int=8) -> int",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_enum": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_enum",
+      "signature": "(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_enum_forward": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_enum_forward",
+      "signature": "(name, *, underlying='int32', unique_name=None, exact_cv=False)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_forward": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_forward",
+      "signature": "(name, *, kind='struct')",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_modifier": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_modifier",
+      "signature": "(target, *, const=False, volatile=False, _fresh_void=False)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_pointer": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_pointer",
+      "signature": "(pointee, *, const=False)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_procedure_type": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_procedure_type",
+      "signature": "(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, evidence=(), _allow_staged_forward=False, _fresh_static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_reference": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_reference",
+      "signature": "(referent, *, const=False, rvalue=False)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.add_structure": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.add_structure",
+      "signature": "(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.apply_type_repair_batch": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.apply_type_repair_batch",
+      "signature": "(plan)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.assess_procedure_association": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.assess_procedure_association",
+      "signature": "(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.assess_public_procedure_association": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.assess_public_procedure_association",
+      "signature": "(name, segment, offset, procedure_index, *, length=None, module_index=None, evidence=None)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.assess_public_procedure_batch": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.assess_public_procedure_batch",
+      "signature": "(requests)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.assess_type_repair_batch": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.assess_type_repair_batch",
+      "signature": "(plan)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.associate_public_procedure": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.associate_public_procedure",
+      "signature": "(name, segment, offset, procedure_index, *, length, module_index, evidence)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.associate_public_procedure_batch": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.associate_public_procedure_batch",
+      "signature": "(requests)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.associate_verified_procedure": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.associate_verified_procedure",
+      "signature": "(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.build_tpi": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.build_tpi",
+      "signature": "()",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.complete_enum_forward": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.complete_enum_forward",
+      "signature": "(name, enumerators, underlying, evidence)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.complete_enum_unknown_underlying_forward": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.complete_enum_unknown_underlying_forward",
+      "signature": "(name, enumerators, underlying, *, evidence, owners)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.complete_forward": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.complete_forward",
+      "signature": "(name, size, fields=(), *, bases=(), allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.link_direct_procedure": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.link_direct_procedure",
+      "signature": "(name, segment, offset, procedure_index)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.next_index": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.next_index",
+      "signature": null,
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Editor.save": {
+      "category": "Types",
+      "implementation": "workbench.editing.Editor.save",
+      "signature": "(output)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Field": {
+      "category": "Types",
+      "implementation": "workbench.editing.Field",
+      "signature": null,
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.Reference": {
+      "category": "Types",
+      "implementation": "workbench.editing.Reference",
+      "signature": null,
+      "source": "workbench/editing.py"
+    },
+    "workbench.editing.edit": {
+      "category": "Types",
+      "implementation": "workbench.editing.edit",
+      "signature": "(source)",
+      "source": "workbench/editing.py"
+    },
+    "workbench.elf.ElfError": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf.ElfError",
+      "signature": null,
+      "source": "workbench/elf.py"
+    },
+    "workbench.elf.ElfInventory": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf.ElfInventory",
+      "signature": null,
+      "source": "workbench/elf.py"
+    },
+    "workbench.elf.ElfInventory.summary": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf.ElfInventory.summary",
+      "signature": "()",
+      "source": "workbench/elf.py"
+    },
+    "workbench.elf.inspect": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf.inspect",
+      "signature": "(path, *, expected_sha256=None, max_bytes=MAX_SOURCE)",
+      "source": "workbench/elf.py"
+    },
+    "workbench.elf_dwarf_catalog.project": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_catalog.project",
+      "signature": "(graph)",
+      "source": "workbench/elf_dwarf_catalog.py"
+    },
+    "workbench.elf_dwarf_catalog.read_catalog": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_catalog.read_catalog",
+      "signature": "(path, *, expected_sha256=None, max_dies=1000000)",
+      "source": "workbench/elf_dwarf_catalog.py"
+    },
+    "workbench.elf_dwarf_metadata.DwarfMetadataError": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_metadata.DwarfMetadataError",
+      "signature": null,
+      "source": "workbench/elf_dwarf_metadata.py"
+    },
+    "workbench.elf_dwarf_metadata.load_document": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_metadata.load_document",
+      "signature": "(path)",
+      "source": "workbench/elf_dwarf_metadata.py"
+    },
+    "workbench.elf_dwarf_metadata.preflight": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_metadata.preflight",
+      "signature": "(document, source_path)",
+      "source": "workbench/elf_dwarf_metadata.py"
+    },
+    "workbench.elf_dwarf_program_catalog.project": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_program_catalog.project",
+      "signature": "(graph)",
+      "source": "workbench/elf_dwarf_program_catalog.py"
+    },
+    "workbench.elf_dwarf_program_catalog.read_catalog": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_program_catalog.read_catalog",
+      "signature": "(path, *, expected_sha256=None, max_dies=1000000)",
+      "source": "workbench/elf_dwarf_program_catalog.py"
+    },
+    "workbench.elf_dwarf_reader.DwarfReadError": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_reader.DwarfReadError",
+      "signature": null,
+      "source": "workbench/elf_dwarf_reader.py"
+    },
+    "workbench.elf_dwarf_reader.decode_sections": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_reader.decode_sections",
+      "signature": "(info, abbrev, strings=b'', *, max_dies=MAX_DIES)",
+      "source": "workbench/elf_dwarf_reader.py"
+    },
+    "workbench.elf_dwarf_reader.read": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_reader.read",
+      "signature": "(path, *, expected_sha256=None, max_dies=MAX_DIES)",
+      "source": "workbench/elf_dwarf_reader.py"
+    },
+    "workbench.elf_dwarf_writer.build": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_writer.build",
+      "signature": "(document, source_path, *, producer=None)",
+      "source": "workbench/elf_dwarf_writer.py"
+    },
+    "workbench.elf_reconstructed_dwarf.build": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_reconstructed_dwarf.build",
+      "signature": "(document, source_path, *, producer=None)",
+      "source": "workbench/elf_reconstructed_dwarf.py"
+    },
+    "workbench.elf_reconstructed_dwarf.load_document": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_reconstructed_dwarf.load_document",
+      "signature": "(path)",
+      "source": "workbench/elf_reconstructed_dwarf.py"
+    },
+    "workbench.elf_reconstructed_dwarf.preflight": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_reconstructed_dwarf.preflight",
+      "signature": "(document, source_path)",
+      "source": "workbench/elf_reconstructed_dwarf.py"
+    },
+    "workbench.elf_recovered_symbols.DwarfMetadataError": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_dwarf_metadata.DwarfMetadataError",
+      "signature": null,
+      "source": "workbench/elf_dwarf_metadata.py"
+    },
+    "workbench.elf_recovered_symbols.load_document": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_capacity.load",
+      "signature": "(path, *, reconstructed=False)",
+      "source": "workbench/elf_capacity.py"
+    },
+    "workbench.elf_recovered_symbols.preflight": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_recovered_symbols.preflight",
+      "signature": "(document, source_path)",
+      "source": "workbench/elf_recovered_symbols.py"
+    },
+    "workbench.elf_recovered_symbols.source_identity": {
+      "category": "ELF-DWARF",
+      "implementation": "workbench.elf_recovered_symbols.source_identity",
+      "signature": "(inv)",
+      "source": "workbench/elf_recovered_symbols.py"
+    },
+    "workbench.enum_diagnostics.audit_type_fields": {
+      "category": "Types",
+      "implementation": "workbench.enum_diagnostics.audit_type_fields",
+      "signature": "(records)",
+      "source": "workbench/enum_diagnostics.py"
+    },
+    "workbench.enum_diagnostics.decode_enum_header": {
+      "category": "Types",
+      "implementation": "workbench.enum_diagnostics.decode_enum_header",
+      "signature": "(record)",
+      "source": "workbench/enum_diagnostics.py"
+    },
+    "workbench.errors.ArchiveError": {
+      "category": "Utilities",
+      "implementation": "workbench.errors.ArchiveError",
+      "signature": null,
+      "source": "workbench/errors.py"
+    },
+    "workbench.errors.PdbError": {
+      "category": "Utilities",
+      "implementation": "workbench.errors.PdbError",
+      "signature": null,
+      "source": "workbench/errors.py"
+    },
+    "workbench.errors.ValidationError": {
+      "category": "Utilities",
+      "implementation": "workbench.errors.ValidationError",
+      "signature": null,
+      "source": "workbench/errors.py"
+    },
+    "workbench.errors.WorkbenchError": {
+      "category": "Utilities",
+      "implementation": "workbench.errors.WorkbenchError",
+      "signature": null,
+      "source": "workbench/errors.py"
+    },
+    "workbench.fresh.FreshTypeGraph": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph",
+      "signature": "()",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.array": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.array",
+      "signature": "(element, count, *, index_type='uint32')",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.build": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.build",
+      "signature": "()",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.callable_pointer": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.callable_pointer",
+      "signature": "(signature_index)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.declare_methods": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.declare_methods",
+      "signature": "(owner_index, methods)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.declare_rich_methods": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.declare_rich_methods",
+      "signature": "(owner_index, methods, *, _static_member=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.define": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.define",
+      "signature": "(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.enum": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.enum",
+      "signature": "(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.enum_forward": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.enum_forward",
+      "signature": "(name, *, underlying='int32', unique_name=None, exact_cv=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.modifier": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.modifier",
+      "signature": "(target, *, const=False, volatile=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.operations": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.operations",
+      "signature": null,
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.pointer": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.pointer",
+      "signature": "(pointee, *, const=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.procedure": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.procedure",
+      "signature": "(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, allow_fresh_forward_owner=False, evidence=(), _static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.reference": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.reference",
+      "signature": "(referent, *, const=False, rvalue=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.FreshTypeGraph.reserve": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.reserve",
+      "signature": "(name, *, kind='struct')",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.GraphResult": {
+      "category": "Types",
+      "implementation": "workbench.fresh.GraphResult",
+      "signature": null,
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh.GraphResult.write_tpi": {
+      "category": "Types",
+      "implementation": "workbench.fresh.GraphResult.write_tpi",
+      "signature": "(path)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh_abi_metadata.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_abi_metadata.build",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_abi_metadata.py"
+    },
+    "workbench.fresh_abi_metadata.load_document": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_abi_metadata.load_document",
+      "signature": "(path)",
+      "source": "workbench/fresh_abi_metadata.py"
+    },
+    "workbench.fresh_abi_metadata.stamp": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_abi_metadata.stamp",
+      "signature": "(payload)",
+      "source": "workbench/fresh_abi_metadata.py"
+    },
+    "workbench.fresh_combined_abi.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_combined_abi.build",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_combined_abi.py"
+    },
+    "workbench.fresh_combined_abi.load_document": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_combined_abi.load_document",
+      "signature": "(path)",
+      "source": "workbench/fresh_combined_abi.py"
+    },
+    "workbench.fresh_combined_abi.stamp": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_combined_abi.stamp",
+      "signature": "(payload)",
+      "source": "workbench/fresh_combined_abi.py"
+    },
+    "workbench.fresh_combined_abi.verify_saved": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_combined_abi.verify_saved",
+      "signature": "(document, pe_path, pdb_path, catalog, *, compiler=None)",
+      "source": "workbench/fresh_combined_abi.py"
+    },
+    "workbench.fresh_data_metadata.preflight": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_data_metadata.preflight",
+      "signature": "(document, pe_path)",
+      "source": "workbench/fresh_data_metadata.py"
+    },
+    "workbench.fresh_data_metadata.preflight_scope_v2": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_data_metadata.preflight_scope_v2",
+      "signature": "(document, pe_path)",
+      "source": "workbench/fresh_data_metadata.py"
+    },
+    "workbench.fresh_data_metadata.stamp": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_data_metadata.stamp",
+      "signature": "(payload)",
+      "source": "workbench/fresh_data_metadata.py"
+    },
+    "workbench.fresh_ipi_metadata.load_document": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_ipi_metadata.load_document",
+      "signature": "(path)",
+      "source": "workbench/fresh_ipi_metadata.py"
+    },
+    "workbench.fresh_ipi_metadata.preflight": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_ipi_metadata.preflight",
+      "signature": "(document, pe_path)",
+      "source": "workbench/fresh_ipi_metadata.py"
+    },
+    "workbench.fresh_ipi_metadata.stamp": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_ipi_metadata.stamp",
+      "signature": "(payload)",
+      "source": "workbench/fresh_ipi_metadata.py"
+    },
+    "workbench.fresh_ipi_plan.IpiPlan": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_ipi_plan.IpiPlan",
+      "signature": null,
+      "source": "workbench/fresh_ipi_plan.py"
+    },
+    "workbench.fresh_ipi_plan.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_ipi_plan.build",
+      "signature": "(document, pe_path, *, hash_stream_index, static_members=False, _data_plan=None)",
+      "source": "workbench/fresh_ipi_plan.py"
+    },
+    "workbench.fresh_metadata.canonical_bytes": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_metadata.canonical_bytes",
+      "signature": "(value)",
+      "source": "workbench/fresh_metadata.py"
+    },
+    "workbench.fresh_metadata.load_document": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_metadata.load_document",
+      "signature": "(path)",
+      "source": "workbench/fresh_metadata.py"
+    },
+    "workbench.fresh_metadata.pe_identity": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_metadata.pe_identity",
+      "signature": "(path, *, allow_no_rsds=False, allow_x86=False)",
+      "source": "workbench/fresh_metadata.py"
+    },
+    "workbench.fresh_metadata.preflight": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_metadata.preflight",
+      "signature": "(document, pe_path, *, _forward_static_member=False)",
+      "source": "workbench/fresh_metadata.py"
+    },
+    "workbench.fresh_metadata.schemas_since": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_metadata.schemas_since",
+      "signature": "(schema)",
+      "source": "workbench/fresh_metadata.py"
+    },
+    "workbench.fresh_metadata.stamp": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_metadata.stamp",
+      "signature": "(payload)",
+      "source": "workbench/fresh_metadata.py"
+    },
+    "workbench.fresh_parameter_names.load_document": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_parameter_names.load_document",
+      "signature": "(path)",
+      "source": "workbench/fresh_parameter_names.py"
+    },
+    "workbench.fresh_parameter_names.preflight": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_parameter_names.preflight",
+      "signature": "(document, pe_path)",
+      "source": "workbench/fresh_parameter_names.py"
+    },
+    "workbench.fresh_parameter_names.stamp": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_parameter_names.stamp",
+      "signature": "(payload)",
+      "source": "workbench/fresh_parameter_names.py"
+    },
+    "workbench.fresh_pdb_data.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_data.build",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_pdb_data.py"
+    },
+    "workbench.fresh_pdb_data.build_scope_v2": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_data.build_scope_v2",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_pdb_data.py"
+    },
+    "workbench.fresh_pdb_data.verify": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_data.verify",
+      "signature": "(streams, report)",
+      "source": "workbench/fresh_pdb_data.py"
+    },
+    "workbench.fresh_pdb_data.verify_saved": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_data.verify_saved",
+      "signature": "(path, report, pe_path)",
+      "source": "workbench/fresh_pdb_data.py"
+    },
+    "workbench.fresh_pdb_g3.Candidate": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_g3.Candidate",
+      "signature": null,
+      "source": "workbench/fresh_pdb_g3.py"
+    },
+    "workbench.fresh_pdb_g3.Candidate.write": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_g3.Candidate.write",
+      "signature": "(output)",
+      "source": "workbench/fresh_pdb_g3.py"
+    },
+    "workbench.fresh_pdb_g3.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_g3.build",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_pdb_g3.py"
+    },
+    "workbench.fresh_pdb_ipi.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_ipi.build",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_pdb_ipi.py"
+    },
+    "workbench.fresh_pdb_parameters.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_pdb_parameters.build",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_pdb_parameters.py"
+    },
+    "workbench.fresh_type_plan.TypePlan": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_type_plan.TypePlan",
+      "signature": null,
+      "source": "workbench/fresh_type_plan.py"
+    },
+    "workbench.fresh_type_plan.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_type_plan.build",
+      "signature": "(document, pe_path, *, _static_member=False, _forward_static_member=False, _data_plan=None)",
+      "source": "workbench/fresh_type_plan.py"
+    },
+    "workbench.fresh_type_plan.resolve_lookup": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_type_plan.resolve_lookup",
+      "signature": "(ref, pointer_cache, crosswalk, array_cache=None, expression_cache=None)",
+      "source": "workbench/fresh_type_plan.py"
+    },
+    "workbench.fresh_typed_address.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_typed_address.build",
+      "signature": "(document, pe_path, *, compiler=None)",
+      "source": "workbench/fresh_typed_address.py"
+    },
+    "workbench.fresh_typed_address.load_document": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_typed_address.load_document",
+      "signature": "(path)",
+      "source": "workbench/fresh_typed_address.py"
+    },
+    "workbench.fresh_typed_address.stamp": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_typed_address.stamp",
+      "signature": "(payload)",
+      "source": "workbench/fresh_typed_address.py"
+    },
+    "workbench.fresh_typed_address.verify_saved": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_typed_address.verify_saved",
+      "signature": "(document, pe_path, pdb_path, catalog, *, compiler=None)",
+      "source": "workbench/fresh_typed_address.py"
+    },
+    "workbench.fresh_x86_pdb.build": {
+      "category": "PDB",
+      "implementation": "workbench.fresh_x86_pdb.build",
+      "signature": "(pe_path, graph, symbol_plan, *, ipi_plan=None)",
+      "source": "workbench/fresh_x86_pdb.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph",
+      "signature": null,
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.array": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.array",
+      "signature": "(element, count, *, index_type='uint32')",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.build": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.build",
+      "signature": "()",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer",
+      "signature": "(signature_index)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods",
+      "signature": "(*args, **kwargs)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods",
+      "signature": "(*args, **kwargs)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.define": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.define",
+      "signature": "(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86",
+      "signature": "(name, size, fields, *, kind='struct', alignment, evidence, bases=(), allow_gaps=False)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.enum": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.enum",
+      "signature": "(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.enum_forward": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.enum_forward",
+      "signature": "(name, *, underlying='int32', unique_name=None, exact_cv=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.modifier": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.modifier",
+      "signature": "(target, *, const=False, volatile=False)",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.operations": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.operations",
+      "signature": null,
+      "source": "workbench/fresh.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.pointer": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.pointer",
+      "signature": "(pointee, *, const=False)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.procedure": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.procedure",
+      "signature": "(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, calling_convention=None, this_adjust=0, evidence=(), **unsupported)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.read_signature": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.read_signature",
+      "signature": "(index)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.reference": {
+      "category": "Types",
+      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.reference",
+      "signature": "(referent, *, const=False, rvalue=False)",
+      "source": "workbench/fresh_x86_types.py"
+    },
+    "workbench.fresh_x86_types.X86FreshTypeGraph.reserve": {
+      "category": "Types",
+      "implementation": "workbench.fresh.FreshTypeGraph.reserve",
+      "signature": "(name, *, kind='struct')",
+      "source": "workbench/fresh.py"
+    },
+    "workbench.generic_edit_plan.EditIntent": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.EditIntent",
+      "signature": null,
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.EditIntent.from_mapping": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.EditIntent.from_mapping",
+      "signature": "(row)",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.EditIntent.to_dict": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.EditIntent.to_dict",
+      "signature": "()",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.EditPlan": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.EditPlan",
+      "signature": null,
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.EditPlan.from_dict": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.EditPlan.from_dict",
+      "signature": "(document)",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.EditPlan.to_dict": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.EditPlan.to_dict",
+      "signature": "()",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.ProducerRegistry": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.ProducerRegistry",
+      "signature": null,
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.ProducerRegistry.assess": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.ProducerRegistry.assess",
+      "signature": "(intent)",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.ProducerRegistry.from_mapping": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.ProducerRegistry.from_mapping",
+      "signature": "(profile, source_sha256)",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.generic_edit_plan.ProducerRegistry.to_dict": {
+      "category": "PDB",
+      "implementation": "workbench.generic_edit_plan.ProducerRegistry.to_dict",
+      "signature": "()",
+      "source": "workbench/generic_edit_plan.py"
+    },
+    "workbench.graph_contract.ChangeSet": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.ChangeSet",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.ChangeSet.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.ChangeSet.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.ContractError": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.ContractError",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Edge": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Edge",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Edge.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Edge.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Edge.writable_candidate": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Edge.writable_candidate",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.EditIntent": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.EditIntent",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.EditIntent.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.EditIntent.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Evidence": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Evidence",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Evidence.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Evidence.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Hold": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Hold",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Hold.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Hold.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Location": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Location",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Location.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Location.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Location.identity": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Location.identity",
+      "signature": "() -> dict",
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Node": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Node",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Node.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Node.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Node.revision": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Node.revision",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Preflight": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Preflight",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Preflight.to_dict": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Preflight.to_dict",
+      "signature": "() -> dict",
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Snapshot": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Snapshot",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Snapshot.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Snapshot.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Snapshot.to_dict": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Snapshot.to_dict",
+      "signature": "() -> dict",
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Source": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Source",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.Source.id": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.Source.id",
+      "signature": null,
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.preflight": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.preflight",
+      "signature": "(snapshot: Snapshot, changes: ChangeSet) -> Preflight",
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.graph_contract.snapshot_of": {
+      "category": "Types",
+      "implementation": "workbench.graph_contract.snapshot_of",
+      "signature": "(sources, evidence, holds, nodes, edges) -> Snapshot",
+      "source": "workbench/graph_contract.py"
+    },
+    "workbench.journal.Journal": {
+      "category": "Journal",
+      "implementation": "workbench.journal.Journal",
+      "signature": "(path, *, source_sha256, read_only=False, mode='full', include_statuses=('REVIEW_READY', 'VERIFIED_STATIC'), batch_size=2000, vacuum=True)",
+      "source": "workbench/journal.py"
+    },
+    "workbench.journal.Journal.close": {
+      "category": "Journal",
+      "implementation": "workbench.journal.Journal.close",
+      "signature": "(commit=True)",
+      "source": "workbench/journal.py"
+    },
+    "workbench.journal.Journal.counts": {
+      "category": "Journal",
+      "implementation": "workbench.journal.Journal.counts",
+      "signature": "()",
+      "source": "workbench/journal.py"
+    },
+    "workbench.journal.Journal.dependency": {
+      "category": "Journal",
+      "implementation": "workbench.journal.Journal.dependency",
+      "signature": "(kind, identifier, dependency_kind, dependency_id, requirement='complete')",
+      "source": "workbench/journal.py"
+    },
+    "workbench.journal.Journal.evidence": {
+      "category": "Journal",
+      "implementation": "workbench.journal.Journal.evidence",
+      "signature": "(kind, identifier, evidence_kind, evidence_ref, details=None)",
+      "source": "workbench/journal.py"
+    },
+    "workbench.journal.Journal.flush": {
+      "category": "Journal",
+      "implementation": "workbench.journal.Journal.flush",
+      "signature": "()",
+      "source": "workbench/journal.py"
+    },
+    "workbench.journal.Journal.record": {
+      "category": "Journal",
+      "implementation": "workbench.journal.Journal.record",
+      "signature": "(kind, identifier, status, *, reasons=(), signature=None, force=False)",
+      "source": "workbench/journal.py"
+    },
+    "workbench.layout.Span": {
+      "category": "Types",
+      "implementation": "workbench.layout.Span",
+      "signature": null,
+      "source": "workbench/layout.py"
+    },
+    "workbench.layout.align_up": {
+      "category": "Types",
+      "implementation": "workbench.layout.align_up",
+      "signature": "(value, alignment)",
+      "source": "workbench/layout.py"
+    },
+    "workbench.layout.check_spans": {
+      "category": "Types",
+      "implementation": "workbench.layout.check_spans",
+      "signature": "(size, spans, allow_overlaps=False)",
+      "source": "workbench/layout.py"
+    },
+    "workbench.layout_audit.audit": {
+      "category": "Types",
+      "implementation": "workbench.layout_audit.audit",
+      "signature": "(records)",
+      "source": "workbench/layout_audit.py"
+    },
+    "workbench.module_symbols.ModuleInfo": {
+      "category": "CodeView",
+      "implementation": "workbench.module_symbols.ModuleInfo",
+      "signature": null,
+      "source": "workbench/module_symbols.py"
+    },
+    "workbench.module_symbols.ProcedureReference": {
+      "category": "CodeView",
+      "implementation": "workbench.module_symbols.ProcedureReference",
+      "signature": null,
+      "source": "workbench/module_symbols.py"
+    },
+    "workbench.module_symbols.association_candidates": {
+      "category": "CodeView",
+      "implementation": "workbench.module_symbols.association_candidates",
+      "signature": "(pdb, identity=None)",
+      "source": "workbench/module_symbols.py"
+    },
+    "workbench.module_symbols.modules": {
+      "category": "CodeView",
+      "implementation": "workbench.module_symbols.modules",
+      "signature": "(pdb)",
+      "source": "workbench/module_symbols.py"
+    },
+    "workbench.module_symbols.references": {
+      "category": "CodeView",
+      "implementation": "workbench.module_symbols.references",
+      "signature": "(pdb, *, require_public=False)",
+      "source": "workbench/module_symbols.py"
+    },
+    "workbench.msf.MSF": {
+      "category": "PDB",
+      "implementation": "workbench.msf.MSF",
+      "signature": "(path)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.MSF.close": {
+      "category": "PDB",
+      "implementation": "workbench.msf.MSF.close",
+      "signature": "()",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.MSF.iter_stream_chunks": {
+      "category": "PDB",
+      "implementation": "workbench.msf.MSF.iter_stream_chunks",
+      "signature": "(index, chunk_size=1 << 20)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.MSF.overview": {
+      "category": "PDB",
+      "implementation": "workbench.msf.MSF.overview",
+      "signature": "()",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.MSF.read_stream": {
+      "category": "PDB",
+      "implementation": "workbench.msf.MSF.read_stream",
+      "signature": "(index)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.MSF.read_stream_range": {
+      "category": "PDB",
+      "implementation": "workbench.msf.MSF.read_stream_range",
+      "signature": "(index, offset, length)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.MSF.stream_size": {
+      "category": "PDB",
+      "implementation": "workbench.msf.MSF.stream_size",
+      "signature": "(index)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.StreamSource": {
+      "category": "PDB",
+      "implementation": "workbench.msf.StreamSource",
+      "signature": "(size, chunks)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.clone_with_replacements": {
+      "category": "PDB",
+      "implementation": "workbench.msf.clone_with_replacements",
+      "signature": "(source, output, replacements=None)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.msf.rebuild": {
+      "category": "PDB",
+      "implementation": "workbench.msf.rebuild",
+      "signature": "(streams, output, block_size=4096)",
+      "source": "workbench/msf.py"
+    },
+    "workbench.pdb.PDB": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB",
+      "signature": "(path)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.assess_fixture_catalog": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.assess_fixture_catalog",
+      "signature": "(*, plan, catalog, expected_source_sha256)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.assess_fixture_enum_method": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.assess_fixture_enum_method",
+      "signature": "(*, plan, expected_source_sha256)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.assess_fixture_indexed_ipi_forward": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.assess_fixture_indexed_ipi_forward",
+      "signature": "(*, plan, expected_source_sha256)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.check_reference_transaction": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.check_reference_transaction",
+      "signature": "(snapshot, changes, *, index_maps=None, stream_rebuilds=None, draft_assignments=None, max_nodes=50000, max_edges=200000)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.close": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.close",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_complete_udt_correction": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_complete_udt_correction",
+      "signature": "(candidate, *, type_index, name, corrections)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_dependency_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_dependency_batch",
+      "signature": "(candidate, *, structures, expected_indices, expected_pointers, enums=(), expected_enums=None, expected_source_udts=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_direct_procedure_type_patch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_direct_procedure_type_patch",
+      "signature": "(candidate, *, name, section, offset, type_index, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_enum_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_enum_forward_completion",
+      "signature": "(candidate, *, type_index, enumerators, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_forward_completion",
+      "signature": "(candidate, *, type_index, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_heterogeneous_member_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_heterogeneous_member_batch",
+      "signature": "(candidate, *, associations)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_member_type_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_member_type_retarget",
+      "signature": "(candidate, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_pointer_referent_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_pointer_referent_retarget",
+      "signature": "(candidate, *, pointer_index, old_target_index, new_target_index, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_procedure_association": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_procedure_association",
+      "signature": "(candidate, *, name, section, offset, module_index, type_index, length, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_procedure_batch_association": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_procedure_batch_association",
+      "signature": "(candidate, *, associations, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_producer_module_slot_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_producer_module_slot_batch",
+      "signature": "(candidate, *, associations, type_index, **limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_producer_module_type_slot": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_producer_module_type_slot",
+      "signature": "(candidate, *, name, section, offset, type_index, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_public_symbol_append": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_public_symbol_append",
+      "signature": "(candidate, *, symbols, expected_source_sha256=None)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_synthetic_ipi_forward_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_synthetic_ipi_forward_batch",
+      "signature": "(candidate, *, expected_source_sha256, targets, producer_profile)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_tpi_append": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_tpi_append",
+      "signature": "(candidate, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_tpi_typed_append": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_tpi_typed_append",
+      "signature": "(candidate, *, name, size, fields, expected_new_index, expected_source_udts)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_typed_vmt_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_typed_vmt_batch",
+      "signature": "(candidate, *, tables, expected_indices)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_udt_byvalue_branch_chain": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_udt_byvalue_branch_chain",
+      "signature": "(candidate, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_udt_byvalue_chain": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_udt_byvalue_chain",
+      "signature": "(candidate, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_udt_byvalue_fanout": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_udt_byvalue_fanout",
+      "signature": "(candidate, *, child_index, child_name, parents, new_field)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_udt_byvalue_growth": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_udt_byvalue_growth",
+      "signature": "(candidate, *, child_index, child_name, parent_index, parent_name, new_field, child_forward_index=None)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_udt_member_rename": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_udt_member_rename",
+      "signature": "(candidate, *, type_index, name, renames)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_udt_member_split": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_udt_member_split",
+      "signature": "(candidate, *, type_index, name, split)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.compare_candidate_udt_tail_growth": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.compare_candidate_udt_tail_growth",
+      "signature": "(candidate, *, type_index, name, new_field)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.coordinate_udt_dependency_dag_candidate": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.coordinate_udt_dependency_dag_candidate",
+      "signature": "(output, *, expected_source_sha256, profile, child_index, child_name, parents, new_field, evidence, chain_parent_index=None, grandparent_index=None, grandparent_name=None)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.dbi": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.dbi",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.enum_field_audit": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.enum_field_audit",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.info": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.info",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_candidate_producer": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_candidate_producer",
+      "signature": "(**limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_candidate_producer_partial": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_candidate_producer_partial",
+      "signature": "(**limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_complete_to_forward_plan": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_complete_to_forward_plan",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_cross_stream_dependency_witness": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_cross_stream_dependency_witness",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_cross_stream_type_dependencies": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_cross_stream_type_dependencies",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_generic_candidate_preflight": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_generic_candidate_preflight",
+      "signature": "(*, plan, pe_path=None, max_source_bytes=256 * 1024 * 1024)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_generic_producer_profiles": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_generic_producer_profiles",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_procedure_identity_reconciliation": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_procedure_identity_reconciliation",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_producer_compatibility": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_producer_compatibility",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_producer_geometry": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_producer_geometry",
+      "signature": "(**limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_producer_global_index": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_producer_global_index",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_producer_public_index": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_producer_public_index",
+      "signature": "(**budgets)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_public_symbol_append_plan": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_public_symbol_append_plan",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_public_symbol_counts": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_public_symbol_counts",
+      "signature": "(*, expected_source_sha256=None, max_source_bytes=256 * 1024 * 1024, max_symbol_bytes=128 * 1024 * 1024, max_symbols=1000000, max_publics=1000000)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_resource_envelope": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_resource_envelope",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_scoped_cross_stream_dependencies": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_scoped_cross_stream_dependencies",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_source_udt_closure": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_source_udt_closure",
+      "signature": "(index, *, forward_mappings=None, layout_witnesses=None, allow_tail_padding=False, max_depth=8, max_nodes=64)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_tpi_sparse_offsets": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_tpi_sparse_offsets",
+      "signature": "(**limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_type_record_views": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_type_record_views",
+      "signature": "(*, stream='TPI', indices=(), expected_source_sha256, include_raw=False, max_source_bytes=256 * 1024 * 1024, max_stream_bytes=128 * 1024 * 1024, max_records=200000, window_bytes=64 * 1024, max_selected=32, max_output_bytes=1024 * 1024)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_udt_byvalue_branch_chain": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_udt_byvalue_branch_chain",
+      "signature": "(*, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_udt_byvalue_chain": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_udt_byvalue_chain",
+      "signature": "(*, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_udt_byvalue_fanout": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_udt_byvalue_fanout",
+      "signature": "(*, child_index, child_name, parents)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_udt_dependency_dag": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_udt_dependency_dag",
+      "signature": "(*, expected_source_sha256, profile, child_index, child_name, parents, new_field, chain_parent_index=None, grandparent_index=None, grandparent_name=None)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_udt_forward_mapping": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_udt_forward_mapping",
+      "signature": "(*, forward_index, complete_index)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_udt_resize_dependency_paths": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_udt_resize_dependency_paths",
+      "signature": "(*, type_index, name, **limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.inspect_udt_resize_impact": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.inspect_udt_resize_impact",
+      "signature": "(*, type_index, name, **limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_complete_udt_correction": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_complete_udt_correction",
+      "signature": "(output, *, expected_source_sha256, type_index, name, corrections, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_dependency_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_dependency_batch",
+      "signature": "(output, *, expected_source_sha256, structures, enums=(), allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_direct_procedure_type_patch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_direct_procedure_type_patch",
+      "signature": "(output, *, expected_source_sha256, name, section, offset, return_type, parameters=(), evidence=())",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_enum_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_enum_forward_completion",
+      "signature": "(output, *, expected_source_sha256, name, type_index, enumerators, underlying, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_fixture_catalog": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_fixture_catalog",
+      "signature": "(output, *, plan, catalog, expected_source_sha256)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_fixture_enum_method": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_fixture_enum_method",
+      "signature": "(output, *, plan, expected_source_sha256)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_fixture_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_fixture_forward_completion",
+      "signature": "(output, *, expected_source_sha256, profile, expected_target_record_sha256)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_fixture_indexed_ipi_forward": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_fixture_indexed_ipi_forward",
+      "signature": "(output, *, plan, expected_source_sha256)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_fixture_mixed_candidate": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_fixture_mixed_candidate",
+      "signature": "(output, *, expected_source_sha256, profile)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_forward_completion": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_forward_completion",
+      "signature": "(output, *, expected_source_sha256, name, type_index, size, fields)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_heterogeneous_member_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_heterogeneous_member_batch",
+      "signature": "(output, *, expected_source_sha256, associations)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_member_type_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_member_type_retarget",
+      "signature": "(output, *, expected_source_sha256, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, evidence=())",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_pointer_referent_retarget": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_pointer_referent_retarget",
+      "signature": "(output, *, expected_source_sha256, pointer_index, old_target_index, new_target_index, evidence=())",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_procedure_batch_association": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_procedure_batch_association",
+      "signature": "(output, *, expected_source_sha256, associations, return_type, parameters=(), signature_evidence=())",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_producer_module_slot_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_producer_module_slot_batch",
+      "signature": "(output, *, expected_source_sha256, associations, return_type, parameters=(), signature_evidence=())",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_producer_module_type_slot": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_producer_module_type_slot",
+      "signature": "(output, *, expected_source_sha256, name, section, offset, return_type, parameters=(), evidence=())",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_public_symbol_append": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_public_symbol_append",
+      "signature": "(output, *, expected_source_sha256, symbols, producer_profile, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_synthetic_ipi_forward_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_synthetic_ipi_forward_batch",
+      "signature": "(output, *, expected_source_sha256, producer_profile, targets, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_tpi_append": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_tpi_append",
+      "signature": "(output, *, expected_source_sha256, name, size, fields)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_tpi_typed_append": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_tpi_typed_append",
+      "signature": "(output, *, expected_source_sha256, name, size, fields, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_typed_vmt_batch": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_typed_vmt_batch",
+      "signature": "(output, *, expected_source_sha256, tables)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_udt_byvalue_branch_chain": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_udt_byvalue_branch_chain",
+      "signature": "(output, *, expected_source_sha256, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_udt_byvalue_chain": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_udt_byvalue_chain",
+      "signature": "(output, *, expected_source_sha256, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_udt_byvalue_fanout": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_udt_byvalue_fanout",
+      "signature": "(output, *, expected_source_sha256, child_index, child_name, parents, new_field, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_udt_byvalue_growth": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_udt_byvalue_growth",
+      "signature": "(output, *, expected_source_sha256, child_index, child_name, parent_index, parent_name, new_field, evidence, child_forward_index=None)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_udt_member_rename": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_udt_member_rename",
+      "signature": "(output, *, expected_source_sha256, type_index, name, renames, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_udt_member_split": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_udt_member_split",
+      "signature": "(output, *, expected_source_sha256, type_index, name, split, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrate_udt_tail_growth": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrate_udt_tail_growth",
+      "signature": "(output, *, expected_source_sha256, type_index, name, new_field, evidence, allow_observed_pointer_only=False)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.integrated_candidate_capabilities": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.integrated_candidate_capabilities",
+      "signature": "(operation=None)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.ipi": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.ipi",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.modules": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.modules",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.native_layout_audit": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.native_layout_audit",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.plan_catalog_edits": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.plan_catalog_edits",
+      "signature": "(*, catalog, expected_source_sha256, **options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.plan_edit": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.plan_edit",
+      "signature": "(*, expected_source_sha256, intents, source_evidence, producer_profile=None, pe_path=None, expected_pe_sha256=None, max_intents=64, max_source_bytes=256 * 1024 * 1024)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.plan_edit_dependencies": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.plan_edit_dependencies",
+      "signature": "(**options)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.plan_reference_change": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.plan_reference_change",
+      "signature": "(snapshot, changes, *, max_nodes=50000, max_edges=200000)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.procedure_reference_inventory": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.procedure_reference_inventory",
+      "signature": "(**limits)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.procedure_references": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.procedure_references",
+      "signature": "(*, require_public=False)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.publics": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.publics",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.reference_graph_symbols": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.reference_graph_symbols",
+      "signature": "(*, producer='unknown', provenance='workbench PDB input', require_public=False)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.reference_graph_tpi": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.reference_graph_tpi",
+      "signature": "(*, producer='unknown', provenance='workbench PDB input')",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.reference_graph_types": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.reference_graph_types",
+      "signature": "(*, producer='unknown', provenance='workbench PDB input')",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.symbol_record_count": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.symbol_record_count",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.tpi": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.tpi",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.type_count": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.type_count",
+      "signature": "()",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.type_find": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.type_find",
+      "signature": "(name, include_forward=True)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.PDB.validate_reference_graph": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.PDB.validate_reference_graph",
+      "signature": "(snapshot, *, require_complete=False)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.assess_namespace_replacement": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.assess_namespace_replacement",
+      "signature": "(source, graph_tpi, mapping, *, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.edit": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.edit",
+      "signature": "(source)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.edit_capabilities": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.edit_capabilities",
+      "signature": "(source)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.open": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.open",
+      "signature": "(path)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pdb.replace_type_namespace": {
+      "category": "PDB",
+      "implementation": "workbench.pdb.replace_type_namespace",
+      "signature": "(source, graph_tpi, mapping, candidate, *, evidence)",
+      "source": "workbench/pdb.py"
+    },
+    "workbench.pe.PE": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE",
+      "signature": "(path)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.audit_exception_directory": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.audit_exception_directory",
+      "signature": "(*, limit=1000)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.directory_inventory": {
+      "category": "PE",
+      "implementation": "workbench.pe_image.PEImageMixin.directory_inventory",
+      "signature": "()",
+      "source": "workbench/pe_image.py"
+    },
+    "workbench.pe.PE.exception_table_location": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.exception_table_location",
+      "signature": "()",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.iter_base_relocations": {
+      "category": "PE",
+      "implementation": "workbench.pe_image.PEImageMixin.iter_base_relocations",
+      "signature": "(*, max_blocks=100000, max_entries=250000)",
+      "source": "workbench/pe_image.py"
+    },
+    "workbench.pe.PE.iter_exception_records": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.iter_exception_records",
+      "signature": "()",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.iter_imports": {
+      "category": "PE",
+      "implementation": "workbench.pe_image.PEImageMixin.iter_imports",
+      "signature": "(*, max_descriptors=4096, max_thunks=200000)",
+      "source": "workbench/pe_image.py"
+    },
+    "workbench.pe.PE.iter_rva_runs": {
+      "category": "PE",
+      "implementation": "workbench.pe_image.PEImageMixin.iter_rva_runs",
+      "signature": "(rva, size, *, view='mapped')",
+      "source": "workbench/pe_image.py"
+    },
+    "workbench.pe.PE.read_rva": {
+      "category": "PE",
+      "implementation": "workbench.pe_image.PEImageMixin.read_rva",
+      "signature": "(rva, size, *, view='mapped', max_read=16 << 20)",
+      "source": "workbench/pe_image.py"
+    },
+    "workbench.pe.PE.runtime_function_at": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.runtime_function_at",
+      "signature": "(rva, *, exact_start=False)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.runtime_functions": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.runtime_functions",
+      "signature": "()",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.rva_to_offset": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.rva_to_offset",
+      "signature": "(rva)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.sections_by_name": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.sections_by_name",
+      "signature": "(name)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.unwind_chain": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.unwind_chain",
+      "signature": "(begin_rva, *, max_depth=16)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.PE.va_to_rva": {
+      "category": "PE",
+      "implementation": "workbench.pe.PE.va_to_rva",
+      "signature": "(va)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.audit_allowed_changes": {
+      "category": "PE",
+      "implementation": "workbench.pe.audit_allowed_changes",
+      "signature": "(original, candidate, **options)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.audit_reserved_ranges": {
+      "category": "PE",
+      "implementation": "workbench.pe.audit_reserved_ranges",
+      "signature": "(source, **options)",
+      "source": "workbench/pe.py"
+    },
+    "workbench.pe.compare_images": {
+      "category": "PE",
+      "implementation": "workbench.pe_image.compare_images",
+      "signature": "(left, right, *, start_rva=0, size=None, view='mapped', normalize_relocations=False, max_regions=1000, chunk_size=65536, max_relocation_blocks=100000, max_relocation_entries=250000)",
+      "source": "workbench/pe_image.py"
+    },
+    "workbench.pe_target_profile.PETargetProfile": {
+      "category": "PE",
+      "implementation": "workbench.pe_target_profile.PETargetProfile",
+      "signature": null,
+      "source": "workbench/pe_target_profile.py"
+    },
+    "workbench.pe_target_profile.for_pe": {
+      "category": "PE",
+      "implementation": "workbench.pe_target_profile.for_pe",
+      "signature": "(pe, *, allow_x86=False)",
+      "source": "workbench/pe_target_profile.py"
+    },
+    "workbench.procedures.DirectProcedure": {
+      "category": "CodeView",
+      "implementation": "workbench.procedures.DirectProcedure",
+      "signature": null,
+      "source": "workbench/procedures.py"
+    },
+    "workbench.procedures.Prototype": {
+      "category": "CodeView",
+      "implementation": "workbench.procedures.Prototype",
+      "signature": null,
+      "source": "workbench/procedures.py"
+    },
+    "workbench.procedures.ReferenceType": {
+      "category": "CodeView",
+      "implementation": "workbench.procedures.ReferenceType",
+      "signature": null,
+      "source": "workbench/procedures.py"
+    },
+    "workbench.procedures.decode_modifier": {
+      "category": "CodeView",
+      "implementation": "workbench.procedures.decode_modifier",
+      "signature": "(type_index, type_map)",
+      "source": "workbench/procedures.py"
+    },
+    "workbench.procedures.decode_reference": {
+      "category": "CodeView",
+      "implementation": "workbench.procedures.decode_reference",
+      "signature": "(type_index, type_map)",
+      "source": "workbench/procedures.py"
+    },
+    "workbench.procedures.decode_type": {
+      "category": "CodeView",
+      "implementation": "workbench.procedures.decode_type",
+      "signature": "(index, type_map, *, verified_unique_forward=False, allow_static_member=False, allow_forward_static_member=False, allow_function_options=False, allow_variadic=False)",
+      "source": "workbench/procedures.py"
+    },
+    "workbench.procedures.direct_records": {
+      "category": "CodeView",
+      "implementation": "workbench.procedures.direct_records",
+      "signature": "(data)",
+      "source": "workbench/procedures.py"
+    },
+    "workbench.research.Catalog": {
+      "category": "Database",
+      "implementation": "workbench.research.Catalog",
+      "signature": "(db, table, key, *, status=None, provenance=None)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.Catalog.counts": {
+      "category": "Database",
+      "implementation": "workbench.research.Catalog.counts",
+      "signature": "()",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.Catalog.get": {
+      "category": "Database",
+      "implementation": "workbench.research.Catalog.get",
+      "signature": "(key)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.Catalog.iter": {
+      "category": "Database",
+      "implementation": "workbench.research.Catalog.iter",
+      "signature": "(*, status=None, limit=None)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.Catalog.related": {
+      "category": "Database",
+      "implementation": "workbench.research.Catalog.related",
+      "signature": "(table, foreign_key, key, *, order_by=None)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.Dependency": {
+      "category": "Database",
+      "implementation": "workbench.research.Dependency",
+      "signature": null,
+      "source": "workbench/research.py"
+    },
+    "workbench.research.DependencyIndex": {
+      "category": "Database",
+      "implementation": "workbench.research.DependencyIndex",
+      "signature": "(dependencies=(), *, require_complete=('by_value', 'base', 'array_element'))",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.DependencyIndex.add": {
+      "category": "Database",
+      "implementation": "workbench.research.DependencyIndex.add",
+      "signature": "(dep)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.DependencyIndex.affected": {
+      "category": "Database",
+      "implementation": "workbench.research.DependencyIndex.affected",
+      "signature": "(changed)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.DependencyIndex.blockers": {
+      "category": "Database",
+      "implementation": "workbench.research.DependencyIndex.blockers",
+      "signature": "(owner, complete)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.DependencyIndex.eligible_by_dependencies": {
+      "category": "Database",
+      "implementation": "workbench.research.DependencyIndex.eligible_by_dependencies",
+      "signature": "(complete, *, owners=None, holds=None, include_held=False)",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.DependencyIndex.from_database": {
+      "category": "Database",
+      "implementation": "workbench.research.DependencyIndex.from_database",
+      "signature": "(db, table, owner, target, *, relationship=None, verified=None, source=None, require_complete=('by_value', 'base', 'array_element'))",
+      "source": "workbench/research.py"
+    },
+    "workbench.research.DependencyIndex.reevaluate": {
+      "category": "Database",
+      "implementation": "workbench.research.DependencyIndex.reevaluate",
+      "signature": "(changed, previous_complete, proposed_complete=(), *, holds=None)",
+      "source": "workbench/research.py"
+    },
+    "workbench.runner.run": {
+      "category": "Context",
+      "implementation": "workbench.runner.run",
+      "signature": "(input_zip, script, output_zip, workspace=None, cache=None, mode='standard')",
+      "source": "workbench/runner.py"
+    },
+    "workbench.seed_audit.audit_seed_candidate": {
+      "category": "Validation",
+      "implementation": "workbench.seed_audit.audit_seed_candidate",
+      "signature": "(source_pdb, candidate_pdb, evidence_manifest=None, ida_types_export=None)",
+      "source": "workbench/seed_audit.py"
+    },
+    "workbench.seed_audit.write_audit": {
+      "category": "Validation",
+      "implementation": "workbench.seed_audit.write_audit",
+      "signature": "(report, json_path, markdown_path=None)",
+      "source": "workbench/seed_audit.py"
+    },
+    "workbench.signatures.Signature": {
+      "category": "Types",
+      "implementation": "workbench.signatures.Signature",
+      "signature": null,
+      "source": "workbench/signatures.py"
+    },
+    "workbench.signatures.classify": {
+      "category": "Types",
+      "implementation": "workbench.signatures.classify",
+      "signature": "(publics, certified_owners, existing_addresses=(), *, name='name', address='va', exact_start='exact_pdata_start', owner='simple_method_owner', max_rows=None, known_indirect_types=None)",
+      "source": "workbench/signatures.py"
+    },
+    "workbench.signatures.decode_extended": {
+      "category": "Types",
+      "implementation": "workbench.signatures.decode_extended",
+      "signature": "(name)",
+      "source": "workbench/signatures.py"
+    },
+    "workbench.signatures.decode_member": {
+      "category": "Types",
+      "implementation": "workbench.signatures.decode_member",
+      "signature": "(name)",
+      "source": "workbench/signatures.py"
+    },
+    "workbench.signatures.review_decompiler": {
+      "category": "Types",
+      "implementation": "workbench.signatures.review_decompiler",
+      "signature": "(signature, inferred_prototype)",
+      "source": "workbench/signatures.py"
+    },
+    "workbench.symbols.SymbolIndex": {
+      "category": "PDB",
+      "implementation": "workbench.symbols.SymbolIndex",
+      "signature": "(publics)",
+      "source": "workbench/symbols.py"
+    },
+    "workbench.symbols.SymbolIndex.aliases": {
+      "category": "PDB",
+      "implementation": "workbench.symbols.SymbolIndex.aliases",
+      "signature": "(p)",
+      "source": "workbench/symbols.py"
+    },
+    "workbench.symbols.SymbolIndex.at": {
+      "category": "PDB",
+      "implementation": "workbench.symbols.SymbolIndex.at",
+      "signature": "(segment, offset)",
+      "source": "workbench/symbols.py"
+    },
+    "workbench.symbols.SymbolIndex.find": {
+      "category": "PDB",
+      "implementation": "workbench.symbols.SymbolIndex.find",
+      "signature": "(name)",
+      "source": "workbench/symbols.py"
+    },
+    "workbench.symbols.SymbolIndex.stats": {
+      "category": "PDB",
+      "implementation": "workbench.symbols.SymbolIndex.stats",
+      "signature": "()",
+      "source": "workbench/symbols.py"
+    },
+    "workbench.textscan.LineHit": {
+      "category": "Utilities",
+      "implementation": "workbench.textscan.LineHit",
+      "signature": null,
+      "source": "workbench/textscan.py"
+    },
+    "workbench.textscan.collect_index": {
+      "category": "Utilities",
+      "implementation": "workbench.textscan.collect_index",
+      "signature": "(path, pattern, key_group=1, cache=None)",
+      "source": "workbench/textscan.py"
+    },
+    "workbench.textscan.iter_matches": {
+      "category": "Utilities",
+      "implementation": "workbench.textscan.iter_matches",
+      "signature": "(path, pattern, flags=0, encoding='utf-8', errors='replace', limit=None)",
+      "source": "workbench/textscan.py"
+    },
+    "workbench.type_record_views.TypeRecordViews": {
+      "category": "Types",
+      "implementation": "workbench.type_record_views.TypeRecordViews",
+      "signature": "(pdb, *, stream, expected_source_sha256, max_source_bytes=256 * 1024 * 1024, max_stream_bytes=128 * 1024 * 1024, max_records=200000, window_bytes=64 * 1024)",
+      "source": "workbench/type_record_views.py"
+    },
+    "workbench.type_record_views.TypeRecordViews.inspect": {
+      "category": "Types",
+      "implementation": "workbench.type_record_views.TypeRecordViews.inspect",
+      "signature": "(indices, *, include_raw=False, max_selected=32, max_output_bytes=1024 * 1024)",
+      "source": "workbench/type_record_views.py"
+    },
+    "workbench.types.TypeIndex": {
+      "category": "Types",
+      "implementation": "workbench.types.TypeIndex",
+      "signature": "(records)",
+      "source": "workbench/types.py"
+    },
+    "workbench.types.TypeIndex.find": {
+      "category": "Types",
+      "implementation": "workbench.types.TypeIndex.find",
+      "signature": "(name, include_forward=True)",
+      "source": "workbench/types.py"
+    },
+    "workbench.types.TypeIndex.from_pdb": {
+      "category": "Types",
+      "implementation": "workbench.types.TypeIndex.from_pdb",
+      "signature": "(p)",
+      "source": "workbench/types.py"
+    },
+    "workbench.types.TypeIndex.get": {
+      "category": "Types",
+      "implementation": "workbench.types.TypeIndex.get",
+      "signature": "(index)",
+      "source": "workbench/types.py"
+    },
+    "workbench.types.TypeIndex.members": {
+      "category": "Types",
+      "implementation": "workbench.types.TypeIndex.members",
+      "signature": "(record, *, allow_nested=True)",
+      "source": "workbench/types.py"
+    },
+    "workbench.util.file_sha256": {
+      "category": "Utilities",
+      "implementation": "workbench.util.file_sha256",
+      "signature": "(path, chunk=1 << 20)",
+      "source": "workbench/util.py"
+    },
+    "workbench.util.json_bytes": {
+      "category": "Utilities",
+      "implementation": "workbench.util.json_bytes",
+      "signature": "(obj)",
+      "source": "workbench/util.py"
+    },
+    "workbench.util.load_json": {
+      "category": "Utilities",
+      "implementation": "workbench.util.load_json",
+      "signature": "(path)",
+      "source": "workbench/util.py"
+    },
+    "workbench.util.sha256": {
+      "category": "Utilities",
+      "implementation": "workbench.util.sha256",
+      "signature": "(data)",
+      "source": "workbench/util.py"
+    },
+    "workbench.validation.certified_type_regression": {
+      "category": "Validation",
+      "implementation": "workbench.validation.certified_type_regression",
+      "signature": "(source, candidate, type_names, *, expected_publics=None)",
+      "source": "workbench/validation.py"
+    },
+    "workbench.validation.check_pdb": {
+      "category": "Validation",
+      "implementation": "workbench.validation.check_pdb",
+      "signature": "(path, expected_sha256=None, expected_publics=None)",
+      "source": "workbench/validation.py"
+    },
+    "workbench.validation.compare_pdb": {
+      "category": "Validation",
+      "implementation": "workbench.validation.compare_pdb",
+      "signature": "(left, right)",
+      "source": "workbench/validation.py"
+    },
+    "workbench.validation.require_metrics": {
+      "category": "Validation",
+      "implementation": "workbench.validation.require_metrics",
+      "signature": "(actual, expected)",
+      "source": "workbench/validation.py"
+    },
+    "workbench.validation.validate_procedure_candidate": {
+      "category": "Validation",
+      "implementation": "workbench.validation.validate_procedure_candidate",
+      "signature": "(source, candidate, *, allow_changed_indices=(), direct_links=(), module_links=(), allowed_repairs=None)",
+      "source": "workbench/validation.py"
+    },
+    "workbench.validation.validate_public_procedure_batch_candidate": {
+      "category": "Validation",
+      "implementation": "workbench.validation.validate_public_procedure_batch_candidate",
+      "signature": "(source, candidate, links, *, allowed_repairs=None)",
+      "source": "workbench/validation.py"
+    },
+    "workbench.validation.validate_public_procedure_candidate": {
+      "category": "Validation",
+      "implementation": "workbench.validation.validate_public_procedure_candidate",
+      "signature": "(source, candidate, link)",
+      "source": "workbench/validation.py"
+    },
+    "workbench.validation.validate_type_candidate": {
+      "category": "Validation",
+      "implementation": "workbench.validation.validate_type_candidate",
+      "signature": "(source, candidate, allow_changed_indices=(), allowed_symbol_patches=(), allowed_module_patches=(), allowed_repairs=None)",
+      "source": "workbench/validation.py"
+    }
+  },
+  "partial_categories": {},
+  "schema": "debuginfo_workbench.api_behavior_coverage.v1"
+}

@@ -16,7 +16,6 @@ from .generic_leaf_oracle import read_fieldlist,read_udt
 def _need(cond,why):
     if not cond:raise PdbError('GENERIC_FWD09_ORACLE_'+why)
 
-
 def _indexed(raw,hashstream):
     _need(raw is not None and hashstream is not None and len(raw)>=56,'MISSING_INDEXED_STREAM')
     v,header,first,end,nbytes=struct.unpack_from('<5I',raw)
@@ -44,7 +43,6 @@ def _indexed(raw,hashstream):
     _need(offsets==sparse,'INDEX_SPARSE_LOCATIONS')
     return rows,hashes,buckets
 
-
 def _v1hash(name):
     raw=name.encode('utf-8');value=0
     for i in range(0,len(raw)//4*4,4):value^=struct.unpack_from('<I',raw,i)[0]
@@ -54,7 +52,6 @@ def _v1hash(name):
     value|=0x20202020;value^=value>>11
     return (value^(value>>16))&0xffffffff
 
-
 def _hash(row,buckets):
     kind=struct.unpack_from('<H',row,2)[0]
     if kind in (0x1504,0x1505):
@@ -62,7 +59,6 @@ def _hash(row,buckets):
         value=read_udt(row)
         return _v1hash(value['name'])%buckets
     return (zlib.crc32(row,0xffffffff)^0xffffffff)%buckets
-
 
 def verify_saved_candidate(source,candidate,*,expected_source_sha256,
                            expected_target_record_sha256):
@@ -121,7 +117,6 @@ def verify_saved_candidate(source,candidate,*,expected_source_sha256,
             'historical_records_except_target_preserved':True,
             'raw_indexed_tpi_hash_oracle_passed':True,
             'all_other_pdb_streams_preserved':True,'original_producer_admitted':False}
-
 
 def verify_compiler_witness(compiler_pdb, *, expected_sha256):
     """Independent real Windows compiler evidence for size and field positions.

@@ -20,10 +20,8 @@ MAX_NODES=64
 def _fail(reason):
     raise PdbError('TRANSITIVE_SOURCE_LAYOUT_'+reason)
 
-
 def _positive(v, low, high):
     return type(v) is int and low <= v <= high
-
 
 def _name_and_properties(row):
     p=row.payload
@@ -53,7 +51,6 @@ def _name_and_properties(row):
         _fail('UDT_HEADER_DECODER_MISMATCH')
     return count,properties,unique
 
-
 def _raw_members(fl,decoded):
     raw=fl.payload;at=0;seen=[]
     while at<len(raw):
@@ -76,7 +73,6 @@ def _raw_members(fl,decoded):
     if seen!=[(m.name,m.type_index,m.offset) for m in decoded]:
         _fail('RAW_FIELDLIST_DECODER_DISAGREEMENT')
     return seen
-
 
 def inspect_source_udt_closure(records,index,*,forward_mappings=None,layout_witnesses=None,
                               allow_tail_padding=False,max_depth=MAX_DEPTH,max_nodes=MAX_NODES):

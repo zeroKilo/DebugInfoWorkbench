@@ -24,19 +24,16 @@ def _read_tpi(value):
         return bytes(value.tpi_bytes)
     return Path(value).read_bytes()
 
-
 def _pad_to(payload,pos):
     while pos<len(payload) and payload[pos]>=0xf0:
         pos+=1
     return pos
-
 
 def _end_name(payload,pos):
     if pos<0 or pos>=len(payload):raise PdbError('truncated_fieldlist_name')
     end=payload.find(b'\x00',pos)
     if end<0:raise PdbError('unterminated_fieldlist_name')
     return end+1
-
 
 def _field_refs(payload):
     """TypeIndex byte positions inside a bounded field-list payload."""
@@ -82,7 +79,6 @@ def _field_refs(payload):
             raise PdbError('unsupported_fieldlist_leaf:0x%x'%kind)
     return refs
 
-
 def _type_refs(raw):
     if len(raw)<4 or len(raw)%4 or struct.unpack_from('<H',raw)[0]+2!=len(raw):
         raise PdbError('malformed_namespace_record')
@@ -125,7 +121,6 @@ def _type_refs(raw):
         return [4,8]
     raise PdbError('unsupported_namespace_reference_shape')
 
-
 def _rewrite(raw,mapping,source_index_count):
     refs=_type_refs(raw)
     updated=bytearray(raw)
@@ -139,7 +134,6 @@ def _rewrite(raw,mapping,source_index_count):
         struct.pack_into('<I',updated,4+at,mapping[idx])
     return bytes(updated)
 
-
 def _raw_records(tpi):
     data=codeview.parse_tpi(tpi)
     if data['first_index']!=0x1000:raise PdbError('unsupported_namespace_index_base')
@@ -150,7 +144,6 @@ def _raw_records(tpi):
         rows.append(tpi[pos:pos+length]);pos+=length
     if pos!=len(tpi):raise PdbError('trailing_namespace_tpi_data')
     return data,rows
-
 
 def _udt_unique_name(record):
     """Extract CV unique identity without inventing one for unnamed records."""
@@ -167,7 +160,6 @@ def _udt_unique_name(record):
     if uniqueend<=end+1:raise PdbError('malformed_unique_udt_identity')
     return record.payload[end+1:uniqueend]
 
-
 def _proof(evidence,changed):
     if not isinstance(evidence,dict):raise PdbError('namespace_evidence_dictionary_required')
     for key in ('source','abi','mapping'):
@@ -179,7 +171,6 @@ def _proof(evidence,changed):
         note=per.get(i,per.get(hex(i)))
         if not isinstance(note,str) or not note.strip():
             raise PdbError('missing_changed_type_evidence:0x%x'%i)
-
 
 def _plan(source,graph,mapping,evidence):
     from .pdb import PDB
@@ -232,7 +223,6 @@ def _plan(source,graph,mapping,evidence):
             'changed_streams':[2,hs],'candidate_only':True,
             'ipi_relocated':False,'external_index_relocated':False}
 
-
 def assess_namespace_replacement(source,graph,mapping,*,evidence):
     """Pure fail-closed assessment; never writes source or candidate PDB."""
     try:
@@ -241,7 +231,6 @@ def assess_namespace_replacement(source,graph,mapping,*,evidence):
     except (PdbError,ValueError,TypeError,UnicodeError,struct.error,OSError) as exc:
         return {'status':'held','holds':[{'reason':str(exc)}],
                 'candidate_only':True,'ipi_relocated':False,'external_index_relocated':False}
-
 
 def validate_namespace_candidate(source,candidate,plan):
     """Independent raw-MSF identity, changed-stream and full TPI graph readback."""
@@ -284,7 +273,6 @@ def validate_namespace_candidate(source,candidate,plan):
             'source_sha256':file_sha256(source),
             'candidate_sha256':file_sha256(candidate) if Path(candidate).is_file() else None,
             'candidate_only':True,'importer_verified':False,'abi_certified':False}
-
 
 def replace_namespace(source,graph,mapping,candidate,*,evidence):
     """Write and independently read back a disposable same-index namespace candidate.

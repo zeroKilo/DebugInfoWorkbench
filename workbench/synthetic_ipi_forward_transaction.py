@@ -24,7 +24,6 @@ def _require(ok, reason):
     if not ok:
         raise PdbError('SYNTH_IPI_FORWARD_WRITE_'+reason)
 
-
 def publish(source,output,*,expected_source_sha256,producer_profile,targets,evidence):
     """Write 1–4 candidate-only UDT forwards in proven bounded synthetic scope."""
     source=Path(source).resolve(strict=True);output=Path(output).absolute()

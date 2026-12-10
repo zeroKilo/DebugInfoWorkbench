@@ -16,7 +16,6 @@ from .udt_member_rename_differential import _records
 def _fail(reason):
     raise PdbError('UDT_FORWARD_MAPPING_' + reason)
 
-
 def inspect_udt_forward_mapping(pdb, *, forward_index, complete_index):
     if (type(forward_index) is not int or type(complete_index) is not int or
             forward_index == complete_index or min(forward_index, complete_index)<0x1000):

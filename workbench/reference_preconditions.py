@@ -20,7 +20,6 @@ _TYPE_SPACES = ('tpi', 'ipi')
 def _bad(s):
     raise PdbError('REFERENCE_PRECONDITION_' + s)
 
-
 def _mapping(value, label, *, max_entries):
     if value is None:
         return {}
@@ -31,7 +30,6 @@ def _mapping(value, label, *, max_entries):
             _bad('INVALID_' + label + '_KEY')
     return value
 
-
 def _number(s, label):
     if type(s) is not str or not _CANON_INT.fullmatch(s):
         _bad('NONCANONICAL_' + label)
@@ -40,12 +38,10 @@ def _number(s, label):
         _bad('OUT_OF_RANGE_' + label)
     return val
 
-
 def _index(val):
     if type(val) is not int or val < 0x1000 or val > _INDEX_MAX:
         _bad('INVALID_TARGET_TYPE_INDEX')
     return val
-
 
 def inspect_transaction(pdb, snapshot, changes, *, index_maps=None,
                         stream_rebuilds=None, draft_assignments=None,

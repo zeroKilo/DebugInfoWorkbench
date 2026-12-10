@@ -17,7 +17,6 @@ from .pointer_retarget_differential import compare_pointer_retarget
 def _fail(code):
     raise PdbError('POINTER_RETARGET_TRANSACTION_' + code)
 
-
 def _selected_graph_link(graph,idx):
     nodes={n.id:n for n in graph.nodes}
     edges=[e for e in graph.edges if e.relation=='pointer_referent' and
@@ -27,7 +26,6 @@ def _selected_graph_link(graph,idx):
     if len(edges)!=1 or edges[0].target_node is None:
         _fail('POINTER_EDGE_NOT_UNIQUELY_SOURCE_BACKED')
     return nodes[edges[0].target_node].location.type_index
-
 
 def publish_pointer_retarget(source,output,*,expected_source_sha256,pointer_index,
                              old_target_index,new_target_index,evidence):

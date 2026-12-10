@@ -18,7 +18,6 @@ from .fresh_x86_types import X86FreshTypeGraph
 def _fail(reason):
     raise PdbError('FRESH_X86_IPI_' + reason)
 
-
 def _evidence(value):
     if type(value) not in (tuple, list) or not value or any(type(x) is not str or
                                                           not x.strip() for x in value):
@@ -85,7 +84,6 @@ def _checked_item(raw, source, graph, tpi):
     else:
         _fail('IDENTITY_KIND_INVALID')
     return (fid,name,parent,sig_idx,leaf,kind,proof,owner)
-
 
 def build(symbol_plan, graph, *, items, holds=(), hash_stream_index=13):
     """Create indexed IPI for exact source-function coverage (items or holds).

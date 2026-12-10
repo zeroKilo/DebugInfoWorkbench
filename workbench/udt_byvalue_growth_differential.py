@@ -19,7 +19,6 @@ from .udt_member_rename_differential import _records,_members
 
 def _fail(code):raise PdbError('UDT_BYVALUE_GROWTH_DIFFERENTIAL_'+code)
 
-
 def inspect_pair(records, raw_rows, *, child_index, child_name, parent_index, parent_name,
                  child_forward_index=None):
     index=TypeIndex(records)
@@ -112,7 +111,6 @@ def inspect_pair(records, raw_rows, *, child_index, child_name, parent_index, pa
             'child_count':len(child_fields),'parent_count':len(parent_fields),
             'child_field_name_in_parent':tail['name'],'child_field_offset_in_parent':tail['offset']}
 
-
 def _v1_name_hash(name,bucket):
     blob=name.encode('utf-8');v=0
     for i in range(0,len(blob)//4*4,4):v^=struct.unpack_from('<I',blob,i)[0]
@@ -121,7 +119,6 @@ def _v1_name_hash(name,bucket):
     if len(tail)&1:v^=tail[-1]
     v|=0x20202020;v^=v>>11
     return (v^(v>>16))%bucket
-
 
 def compare_candidate_udt_byvalue_growth(source,candidate,*,child_index,child_name,
                                            parent_index,parent_name,new_field,

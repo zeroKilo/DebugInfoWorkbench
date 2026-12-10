@@ -24,10 +24,8 @@ def _require(ok, reason):
     if not ok:
         raise PdbError('FORWARD_PLAN_' + reason)
 
-
 def _allow_record_padding(tail):
     return tail in (b'', b'\xf1', b'\xf2\xf1', b'\xf3\xf2\xf1')
-
 
 def _unique_name(record):
     """Parse an optional unique CodeView name without guessing its grammar."""
@@ -49,7 +47,6 @@ def _unique_name(record):
         return unique, None
     _require(_allow_record_padding(payload[primary_end+1:]), 'UDT_NAME_TRAILING_BYTES')
     return None, None
-
 
 def inspect(pdb, *, targets, expected_source_sha256, max_source_bytes=256*1024*1024,
             max_hits=1024, max_targets=16, max_symbol_records=200000):

@@ -23,11 +23,9 @@ _KEYS = {'name', 'section', 'offset', 'module_index', 'length', 'evidence',
 def _fail(reason):
     raise PdbError('HETEROGENEOUS_MEMBER_BATCH_' + reason)
 
-
 def _text(value, max_bytes=2048):
     return (type(value) is str and bool(value.strip()) and '\0' not in value and
             len(value.encode('utf-8')) <= max_bytes)
-
 
 def normalize(rows):
     """Validate fixed-width source contracts; return reproducible canonical order."""
@@ -81,7 +79,6 @@ def normalize(rows):
         if a['section']==b['section'] and a['offset']+a['length']>b['offset']:
             _fail('OVERLAPPING_DECLARED_RANGES')
     return clean
-
 
 def publish(source,output,*,expected_source_sha256,associations):
     """Create a disposable, source-pinned candidate or refuse without side effects."""

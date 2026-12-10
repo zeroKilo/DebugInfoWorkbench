@@ -18,7 +18,6 @@ from . import procedures
 def _need(value,code):
     if not value:raise PdbError('GENERIC_MIXED_ORACLE_'+code)
 
-
 def _frames(raw):
     _need(type(raw) is bytes and len(raw)>=56,'TPI_MISSING')
     first,last,span=struct.unpack_from('<III',raw,8)
@@ -32,7 +31,6 @@ def _frames(raw):
         frames.append(raw[pos:pos+size]);pos+=size
     _need(len(frames)==last-first,'TPI_COUNT')
     return frames,last
-
 
 def verify_saved_candidate(source,candidate,*,expected_source_sha256,symbol,type_names):
     _need(file_sha256(source)==expected_source_sha256,'STALE_SOURCE')
@@ -119,7 +117,6 @@ def verify_saved_candidate(source,candidate,*,expected_source_sha256,symbol,type
             'all_original_types_preserved':True,'all_original_globals_preserved':True,
             'psi_name_address_index_checked':True,'dbi_and_gsi_preserved':True,
             'original_producer_admitted':False}
-
 
 def verify_compiler_witness(compiler_pdb, *, expected_sha256):
     """Independently inspect three real compiler-generated native class layouts.

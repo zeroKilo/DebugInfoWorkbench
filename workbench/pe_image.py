@@ -19,12 +19,10 @@ def _u32(value, name):
         raise WorkbenchError('%s must be an unsigned 32-bit integer' % name)
     return value
 
-
 def _size(value, name, max_value):
     if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= max_value:
         raise WorkbenchError('%s out of supported bounds' % name)
     return value
-
 
 def _sha256(path):
     digest = hashlib.sha256()
@@ -323,6 +321,7 @@ def compare_images(left,right,*,start_rva=0,size=None,view='mapped',
         if reason:item['reason']=reason
         if len(runs)<max_regions:runs.append(item);last=item
         else:omitted+=1;last=None
+
     def emit_bytes(base,x,y):
         """Classify backed bytes, including uncertain base-delta-looking qwords."""
         length=len(x)

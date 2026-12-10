@@ -32,7 +32,6 @@ def source_identity(inv):
     summary = inv.summary()
     return {k: summary[k] for k in SOURCE_KEYS}
 
-
 def _int(v, low=0, high=U32_END-1):
     return type(v) is int and low <= v <= high
 
@@ -47,7 +46,6 @@ def _string(v, limit):
         return len(v.encode('utf-8', 'strict')) <= limit
     except UnicodeError:
         return False
-
 
 def _originals(inv, path):
     # Legacy inspect decodes invalid UTF-8 with replacement. Verify that every
@@ -99,7 +97,6 @@ def _originals(inv, path):
                             raw_record_hex=mm[offset:offset+16].hex(), source_sha256=inv.sha256))
     return out
 
-
 def _section_mapping(inv, section_index, kind):
     if not _int(section_index, 1, len(inv.sections)-1):
         return None, 'SECTION_INDEX_INVALID'
@@ -137,11 +134,9 @@ def _section_mapping(inv, section_index, kind):
         return None, 'NOBITS_IN_FILE_BACKED_RANGE'
     return (sec,p), None
 
-
 def preflight(document, source_path):
     """Return a deterministic all-or-nothing admission report (no emission)."""
     return _admit_inventory(document, source_path, inspect(source_path))
-
 
 def _admit_inventory(document, source_path, inv):
     """Private shared admission path; _originals rechecks the source digest."""

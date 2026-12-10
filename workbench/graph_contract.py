@@ -53,6 +53,7 @@ class Source:
         require(isinstance(self.producer, str) and bool(self.producer.strip()), 'producer label required')
         require(isinstance(self.provenance, str) and bool(self.provenance.strip()), 'provenance required')
         require(self.pe_sha256 is None or hashed(self.pe_sha256), 'invalid PE SHA-256')
+
     @cached_property
     def id(self) -> str:
         return id_for('source', asdict(self))
@@ -95,6 +96,7 @@ class Location:
                 'draft identity uses ordinal only, not serialized coordinates')
         require((self.segment is None) == (self.section_offset is None), 'address label must be complete')
         require(self.space != 'draft' or self.segment is None, 'draft has no executable address')
+
     def identity(self) -> dict:
         # Physical type record offset is provenance; its type index identifies the
         # original record *within the immutable PDB*. Symbol identities need offsets.
@@ -110,6 +112,7 @@ class Location:
         else:
             result.update(stream=self.stream,record_offset=self.record_offset)
         return result
+
     @cached_property
     def id(self) -> str:
         return id_for('node', self.identity())
@@ -134,6 +137,7 @@ class Evidence:
         require(self.record_locator is None or (isinstance(self.record_locator, str) and
                 self.record_locator.startswith('node:') and len(self.record_locator)==69 and
                 hashed(self.record_locator[5:])), 'invalid evidence physical record locator')
+
     @cached_property
     def id(self) -> str:
         return id_for('evidence', asdict(self))
@@ -150,6 +154,7 @@ class Hold:
         require(self.kind in HOLD_KINDS, 'unknown hold kind')
         require(bool(self.subject_id) and bool(self.reason.strip()), 'hold subject/reason required')
         require(len(set(self.evidence_ids))==len(self.evidence_ids), 'repeated hold evidence')
+
     @cached_property
     def id(self) -> str:
         return id_for('hold', asdict(self))
@@ -170,9 +175,11 @@ class Node:
         require(type(self.raw_size) is int and self.raw_size > 0, 'invalid raw size')
         require(bool(self.evidence_ids) and len(set(self.evidence_ids))==len(self.evidence_ids), 'node evidence required/unique')
         require((self.state=='supported') == (self.hold_id is None), 'partial/held nodes require hold; supported cannot carry hold')
+
     @cached_property
     def id(self) -> str:
         return self.location.id
+
     @cached_property
     def revision(self) -> str:
         return digest(asdict(self))
@@ -209,6 +216,7 @@ class Edge:
             require(type(self.field_offset) is int and self.field_offset>=0 and
                     type(self.field_width) is int and self.field_width>0, 'invalid encoded field span')
             require(self.byte_origin in ('raw_record','payload_after_kind'), 'invalid encoded field origin')
+
     @cached_property
     def id(self) -> str:
         # Relation/field occurrence defines stable identity; destination, evidence,
@@ -217,6 +225,7 @@ class Edge:
             'target_space':self.target_space, 'occurrence':self.occurrence,
             'field_offset':self.field_offset, 'field_width':self.field_width,
             'byte_origin':self.byte_origin, 'semantic_only':self.semantic_only})
+
     @property
     def writable_candidate(self) -> bool:
         return self.state=='supported' and not self.semantic_only and self.target_node is not None
@@ -267,9 +276,11 @@ class Snapshot:
                 require(e.byte_origin=='raw_record', 'payload offset requires future layout origin translation')
         referenced_holds={x.hold_id for x in self.nodes if x.hold_id} | {x.hold_id for x in self.edges if x.hold_id}
         require(set(holds)==referenced_holds, 'orphan or untracked hold')
+
     @cached_property
     def id(self) -> str:
         return id_for('snapshot', {'version':VERSION, 'contents':asdict(self)})
+
     def to_dict(self) -> dict:
         return {'schema_version':VERSION,'sources':[asdict(x) for x in self.sources],
                 'evidence':[dict(asdict(x),id=x.id) for x in self.evidence],
@@ -304,6 +315,7 @@ class EditIntent:
             require(bool(self.subject_id) and hashed(self.expected_revision or ''), 'mutation needs subject and pinned revision')
         else:
             require(self.subject_id is None and self.expected_revision is None, 'add must not claim serialized identity')
+
     @property
     def id(self) -> str: return id_for('intent', asdict(self))
 
@@ -318,6 +330,7 @@ class ChangeSet:
         require(len({x.id for x in self.intents})==len(self.intents), 'duplicate intents')
         subjects=[x.subject_id for x in self.intents if x.subject_id is not None]
         require(len(subjects)==len(set(subjects)), 'conflicting changes to same subject must be combined and revalidated')
+
     @property
     def id(self) -> str:return id_for('changeset',asdict(self))
 

@@ -1,0 +1,695 @@
+{
+  "pe_pdb_workbench.combined_abi_catalog.v1": [
+    {
+      "keys": [
+        "schema",
+        "profile",
+        "combined_input_sha256",
+        "abi_metadata_sha256",
+        "abi_function_options",
+        "abi_udt_properties",
+        "typed_address_catalog",
+        "evidence_certified"
+      ],
+      "line": 62,
+      "producer": "build"
+    }
+  ],
+  "pe_pdb_workbench.complete_to_forward_impact.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "target_namespace",
+        "targets",
+        "target_count",
+        "observed_match_count",
+        "observed_indirect_match_count",
+        "physical_hits_returned",
+        "physical_hits_truncated",
+        "stream_roles",
+        "ipi_hash_profile",
+        "module_count",
+        "opaque_line_bytes",
+        "unparsed_symbol_kinds",
+        "global_holds",
+        "producer_specific_writer_profile",
+        "conversion_candidate_emitted",
+        "complete_dependency_closure_certified",
+        "native_abi_certified",
+        "writer_admission",
+        "seed_promotion_authorized"
+      ],
+      "line": 189,
+      "producer": "inspect"
+    }
+  ],
+  "pe_pdb_workbench.disposable_same_size_forward.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "plan_sha256",
+        "source_sha256",
+        "candidate_sha256",
+        "type_index",
+        "changed_physical_offsets",
+        "changed_streams",
+        "ipi_preserved",
+        "noncanonical_ipi_declaration_preserved",
+        "original_producer_writer_admitted",
+        "external_consumer_verified",
+        "v6_p0_c_accepted",
+        "hold"
+      ],
+      "line": 262,
+      "producer": "publish_format_only"
+    }
+  ],
+  "pe_pdb_workbench.fresh_metadata_preflight.v1": [
+    {
+      "keys": [
+        "schema",
+        "metadata_sha256",
+        "pe_sha256",
+        "rsds",
+        "counts",
+        "type_dependency_order",
+        "held_identities",
+        "forward_identities",
+        "function_addresses",
+        "public_addresses",
+        "crosswalk_state",
+        "authorizes_pdb_writing",
+        "status"
+      ],
+      "line": 1202,
+      "producer": "preflight"
+    }
+  ],
+  "pe_pdb_workbench.fresh_pdb_g3.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "module_stream_format",
+        "metadata_sha256",
+        "pe_sha256",
+        "pe_rsds",
+        "stream_roles",
+        "stream_sha256",
+        "type_count",
+        "symbol_count",
+        "function_count",
+        "crosswalk",
+        "compiler_identities",
+        "actual_generator",
+        "independent_external_import_verified",
+        "release_candidate_approved",
+        "unsupported_or_unverified"
+      ],
+      "line": 373,
+      "producer": "_assemble"
+    }
+  ],
+  "pe_pdb_workbench.fresh_tpi_plan.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "metadata_sha256",
+        "pe_sha256",
+        "pe_rsds",
+        "tpi_sha256",
+        "tpi_size",
+        "tpi_records",
+        "tpi_first_index",
+        "tpi_end_index",
+        "identity_crosswalk",
+        "signatures",
+        "callable_types",
+        "class_method_declarations",
+        "field_reference_edges",
+        "base_reference_edges",
+        "public_bindings",
+        "held_identities",
+        "native_layout_identities",
+        "forward_enum_identities",
+        "authorizes_pdb_writing",
+        "missing_streams"
+      ],
+      "line": 509,
+      "producer": "_allocate"
+    }
+  ],
+  "pe_pdb_workbench.generic_candidate_host.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "pe_sha256",
+        "plan_sha256",
+        "original_target_records_verified",
+        "candidate_publication_authorized",
+        "writer_admission",
+        "explicit_holds"
+      ],
+      "line": 67,
+      "producer": "recheck"
+    },
+    {
+      "keys": [
+        "schema",
+        "status",
+        "candidate_sha256",
+        "plan_sha256",
+        "changed_logical_streams",
+        "source_unchanged",
+        "independent_oracle_called",
+        "candidate_publication_authorized",
+        "candidate_published",
+        "writer_admission"
+      ],
+      "line": 125,
+      "producer": "rehearse"
+    }
+  ],
+  "pe_pdb_workbench.generic_catalog_plan.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "catalog_sha256",
+        "intent_count",
+        "kind_counts",
+        "normalized_intents",
+        "base_plan",
+        "dependency_plan",
+        "execution_order",
+        "catalog_admission",
+        "original_producer_admitted",
+        "candidate_publication_authorized",
+        "explicit_holds",
+        "native_abi_certified",
+        "windows_importer_certified"
+      ],
+      "line": 155,
+      "producer": "plan_catalog_edits"
+    }
+  ],
+  "pe_pdb_workbench.generic_dependency_impact.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "base_plan_sha256",
+        "source_sha256",
+        "intent_execution_order",
+        "declared_intent_dependency_edges",
+        "provisional_new_tpi_indices",
+        "referenced_existing_tpi",
+        "graph",
+        "targets",
+        "forward_aliases_name_only",
+        "producer_scan",
+        "limits",
+        "explicit_holds",
+        "writer_admission",
+        "candidate_publication_authorized",
+        "complete_dependency_closure_certified",
+        "native_abi_certified",
+        "original_source_unchanged"
+      ],
+      "line": 223,
+      "producer": "build_dependency_plan"
+    }
+  ],
+  "pe_pdb_workbench.generic_edit_plan.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source",
+        "pe",
+        "source_evidence",
+        "intents",
+        "original_record_pins",
+        "producer_profile",
+        "operation_gates",
+        "limits",
+        "explicit_holds",
+        "writer_admission",
+        "candidate_publication_authorized",
+        "original_source_unchanged",
+        "native_abi_certified",
+        "windows_importer_certified"
+      ],
+      "line": 358,
+      "producer": "build_plan"
+    }
+  ],
+  "pe_pdb_workbench.generic_producer_profiles.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "source_bytes",
+        "plan_sha256",
+        "stream_roles",
+        "type_streams",
+        "raw_stream_sha256",
+        "module_observations",
+        "profiles",
+        "operation_gates",
+        "explicit_holds",
+        "writer_admission",
+        "candidate_publication_authorized",
+        "original_source_unchanged",
+        "native_abi_certified",
+        "windows_importer_certified"
+      ],
+      "line": 188,
+      "producer": "inspect"
+    }
+  ],
+  "pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "plan_sha256",
+        "selected_type_indices",
+        "ipi_nonempty_indexed_profile",
+        "general_producer_writer_admitted",
+        "plan_writer_admission",
+        "explicit_holds"
+      ],
+      "line": 85,
+      "producer": "assess"
+    },
+    {
+      "keys": [
+        "schema",
+        "status",
+        "plan_sha256",
+        "source_sha256",
+        "candidate_sha256",
+        "converted_type_indices",
+        "changed_logical_streams",
+        "original_type_indices_preserved",
+        "original_ipi_and_indexes_preserved",
+        "independent_saved_binary_oracle",
+        "one_candidate_not_chained_edits",
+        "generic_writer_admitted",
+        "original_producer_admitted",
+        "native_abi_certified",
+        "external_ida_certified"
+      ],
+      "line": 115,
+      "producer": "publish_fixture"
+    }
+  ],
+  "pe_pdb_workbench.integrated_capabilities.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "operation_count",
+        "integrated_candidate_families",
+        "common_guards",
+        "global_holds",
+        "legacy_editor_scope",
+        "producer_profile_grants_write_permission",
+        "source_specific_eligibility_proven"
+      ],
+      "line": 112,
+      "producer": "integrated_capabilities"
+    }
+  ],
+  "pe_pdb_workbench.partial_producer_v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "msf_stream_count",
+        "components",
+        "verified_components",
+        "held_components",
+        "explicit_holds",
+        "write_authorized",
+        "producer_profile_grants_write_permission",
+        "whole_pdb_dependency_closure_certified",
+        "native_abi_certified",
+        "seed_promotion_authorized"
+      ],
+      "line": 164,
+      "producer": "inspect"
+    }
+  ],
+  "pe_pdb_workbench.procedure_identity_reconciliation.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "global_symbol_stream",
+        "global_symbol_stream_sha256",
+        "public_count",
+        "reference_count",
+        "exact_source_matches",
+        "held_references",
+        "counts",
+        "entries",
+        "entries_returned",
+        "entries_omitted_by_report_limit",
+        "all_references_counted",
+        "read_only",
+        "write_authorized",
+        "native_cpp_identity_certified",
+        "decorated_name_equivalence_inferred",
+        "source_abi_certified",
+        "whole_pdb_dependency_closure_certified",
+        "seed_promotion_authorized",
+        "strict_procedure_reader_and_writer_gates_unchanged",
+        "explicit_holds"
+      ],
+      "line": 161,
+      "producer": "inspect"
+    }
+  ],
+  "pe_pdb_workbench.producer_capabilities.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "producer_readback",
+        "integrated_families",
+        "all_family_admissions",
+        "canonical_rebuild_authorized",
+        "producer_profile_grants_write_permission",
+        "full_graph_write_authorized",
+        "seed_promotion_authorized",
+        "feedback_012_public_identity_resolved",
+        "explicit_holds"
+      ],
+      "line": 138,
+      "producer": "producer_readonly_capabilities"
+    }
+  ],
+  "pe_pdb_workbench.public_append_preflight.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "pe_sha256",
+        "requested_count",
+        "rejected_count",
+        "held_count",
+        "rows",
+        "original_publics",
+        "original_symbol_count",
+        "original_publics_by_section",
+        "physical_producer_families",
+        "source_producer_index_roles",
+        "proposed_changed_stream_roles",
+        "independent_preflight_required_roles",
+        "global_holds",
+        "pdb_pe_binding_certified",
+        "producer_rebuild_certified",
+        "native_abi_certified",
+        "writer_admission",
+        "candidate_emitted",
+        "seed_promotion_authorized"
+      ],
+      "line": 220,
+      "producer": "inspect"
+    }
+  ],
+  "pe_pdb_workbench.public_symbol_counts.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "symbol_stream",
+        "symbol_stream_size",
+        "symbol_stream_sha256",
+        "**",
+        "public_objects_created",
+        "full_public_cache_materialized",
+        "producer_index_verified",
+        "write_authorized",
+        "native_abi_certified",
+        "seed_promotion_authorized"
+      ],
+      "line": 191,
+      "producer": "inspect_public_symbol_counts"
+    }
+  ],
+  "pe_pdb_workbench.readonly_producer_module_reference_compat.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "global_symbol_stream",
+        "global_stream_sha256",
+        "global_symbol_framing",
+        "module_descriptors",
+        "physical_public_address_count",
+        "physical_public_records",
+        "public_link_is_address_only_not_decorated_name_identity",
+        "symbol_kinds",
+        "reference_count",
+        "profiles",
+        "unique_observed_convention",
+        "target_type_counts",
+        "exact_resolved_nonzero_links",
+        "scope",
+        "original_pdb_write_authorized",
+        "complete_producer_reference_closure_certified",
+        "strict_writer_module_resolution_unchanged",
+        "address_join_complete_for_observed_references",
+        "explicit_holds"
+      ],
+      "line": 123,
+      "producer": "inspect"
+    }
+  ],
+  "pe_pdb_workbench.type_record_views.v1": [
+    {
+      "keys": [
+        "schema",
+        "stream",
+        "stream_id",
+        "source_sha256",
+        "first_index",
+        "end_index",
+        "record_count",
+        "record_area_length",
+        "record_index_bytes",
+        "records",
+        "full_stream_materialized",
+        "raw_payloads_cached",
+        "records_decoded",
+        "producer_hash_verified",
+        "cross_stream_complete",
+        "write_authorized",
+        "seed_promotion_authorized"
+      ],
+      "line": 146,
+      "producer": "inspect"
+    }
+  ],
+  "pe_pdb_workbench.typed_address_catalog.v1": [
+    {
+      "keys": [
+        "schema",
+        "profile",
+        "pe_sha256",
+        "base_metadata_sha256",
+        "scope_metadata_sha256",
+        "input_sha256",
+        "pdb_stream_sha256",
+        "type_declarations",
+        "enum_declarations",
+        "records",
+        "counts",
+        "evidence_certified"
+      ],
+      "line": 107,
+      "producer": "_catalog"
+    }
+  ],
+  "workbench.aslr_address_validation.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "identity",
+        "architecture",
+        "address_width",
+        "preferred_base",
+        "load_bases",
+        "section_count",
+        "records",
+        "counts",
+        "invalid_records",
+        "missing_expected_records",
+        "scanned_records",
+        "other_record_kinds",
+        "loader_verified",
+        "promotion_authorized"
+      ],
+      "line": 265,
+      "producer": "validate"
+    }
+  ],
+  "workbench.elf_dwarf.native_catalog.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "file",
+        "units",
+        "types",
+        "namespaces",
+        "counts",
+        "held"
+      ],
+      "line": 227,
+      "producer": "_project"
+    }
+  ],
+  "workbench.elf_dwarf.physical_graph.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "units",
+        "dies",
+        "counts",
+        "held"
+      ],
+      "line": 185,
+      "producer": "decode_sections"
+    }
+  ],
+  "workbench.elf_dwarf.program_catalog.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "functions",
+        "variables",
+        "local_variables",
+        "held_variables",
+        "counts"
+      ],
+      "line": 156,
+      "producer": "project"
+    }
+  ],
+  "workbench.layout_audit.v1": [
+    {
+      "keys": [
+        "schema",
+        "candidate_only",
+        "type_count",
+        "types",
+        "holds",
+        "cannot_certify_from_codeview_alone"
+      ],
+      "line": 60,
+      "producer": "audit"
+    }
+  ],
+  "workbench.reference_transaction_preconditions.v1": [
+    {
+      "keys": [
+        "schema",
+        "source_sha256",
+        "snapshot_id",
+        "changeset_id",
+        "graph_integrity",
+        "valid_for_graph_planning",
+        "declarations_cover_observed_impact",
+        "source_graph_holds",
+        "required_type_index_slots",
+        "declared_type_index_maps",
+        "missing_type_index_slots",
+        "index_collisions",
+        "required_stream_rebuilds",
+        "declared_stream_rebuilds",
+        "missing_stream_rebuilds",
+        "draft_assignments",
+        "missing_draft_assignments",
+        "observed_streams",
+        "reported_affected_streams",
+        "local_declaration_blockers",
+        "independent_proof_barriers",
+        "required_followup_validation",
+        "candidate_bytes_verified",
+        "complete_dependency_closure_certified",
+        "preconditions_fully_satisfied",
+        "serializer_eligible",
+        "write_authorized",
+        "atomic_commit_verified",
+        "rollback_implemented",
+        "scope"
+      ],
+      "line": 190,
+      "producer": "inspect_transaction"
+    }
+  ],
+  "workbench.resource_envelope.v1": [
+    {
+      "keys": [
+        "schema",
+        "status",
+        "source_sha256",
+        "source_file_bytes",
+        "budgets",
+        "inventory",
+        "full_producer_profile_requested",
+        "producer_readback_verified",
+        "producer_profile_grants_write_permission",
+        "general_graph_rebuild_authorized",
+        "native_abi_certified",
+        "seed_promotion_authorized",
+        "holds"
+      ],
+      "line": 93,
+      "producer": "inspect_source"
+    }
+  ],
+  "workbench.seed_audit.v1": [
+    {
+      "keys": [
+        "schema",
+        "candidate_only",
+        "promotion_authorized",
+        "source_sha256",
+        "candidate_sha256",
+        "changed_streams",
+        "inventory",
+        "parser_checks",
+        "importer_export",
+        "types",
+        "holds",
+        "gate",
+        "limitations"
+      ],
+      "line": 154,
+      "producer": "audit_seed_candidate"
+    }
+  ]
+}

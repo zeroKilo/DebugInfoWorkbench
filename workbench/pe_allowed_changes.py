@@ -20,12 +20,10 @@ def _integer(v, name, *, minimum=0, maximum=_MAX_FILE):
         raise WorkbenchError('%s must be an integer in [%d, %d]' % (name, minimum, maximum))
     return v
 
-
 def _hex_bytes(value, size, label):
     if not isinstance(value, str) or len(value) != size * 2 or any(c not in '0123456789abcdefABCDEF' for c in value):
         raise WorkbenchError('%s must contain exactly %d hexadecimal bytes' % (label, size))
     return bytes.fromhex(value)
-
 
 def _raw_file_alias_check(obj, start, size):
     """A file-offset declaration may include overlays/gaps, not raw-file aliases."""
@@ -43,7 +41,6 @@ def _raw_file_alias_check(obj, start, size):
         if sum(a <= lo < b for a, b, _ in spans) > 1:
             raise WorkbenchError('Ambiguous PE raw-file alias at file offset 0x%x' % lo)
     return True
-
 
 def _map_interval(obj, coord, start, size):
     if coord == 'file_offset':
@@ -65,7 +62,6 @@ def _map_interval(obj, coord, start, size):
         pos += run['size']
     _raw_file_alias_check(obj, first, size)
     return first
-
 
 def _prepare_regions(original, candidate, allowed, max_regions, max_allowed_bytes):
     if not isinstance(allowed, (list, tuple)):
@@ -100,7 +96,6 @@ def _prepare_regions(original, candidate, allowed, max_regions, max_allowed_byte
         if b['file_offset'] < a['file_offset'] + a['size']:
             raise WorkbenchError('Overlapping/aliased PE allowlist intervals')
     return result
-
 
 def audit_allowed_changes(original, candidate, *, allowed, expected_source_sha256,
                           expected_candidate_sha256=None, chunk_size=1 << 16,

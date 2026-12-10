@@ -80,14 +80,19 @@ class Archive:
         self.manifest = None
         self.manifest_path = None
         if verify: self.verify()
+
     def names(self): return sorted(self.entries)
+
     def has(self, name): return name in self.entries
+
     def open(self, name):
         if name not in self.entries: raise ArchiveError('Missing entry: '+name)
         return self.zip.open(self.entries[name], 'r')
+
     def read(self, name, max_bytes=64 * 1024 * 1024):
         if self.entries[name].file_size > max_bytes: raise ArchiveError('Use open() for large member: '+name)
         with self.open(name) as f: return f.read()
+
     def extract_one(self, name, directory):
         safe_name(name)
         target = Path(directory).joinpath(*name.split('/'))
@@ -97,6 +102,7 @@ class Archive:
                 for part in iter(lambda:src.read(1 << 20), b''): dst.write(part)
             target.chmod(0o444)
         return target
+
     def verify(self):
         # Fully stream each file to check CRC and collect hashes; never inflate into RAM.
         for name in self.names():
@@ -140,8 +146,11 @@ class Archive:
                     raise ArchiveError('Manifest file inventory mismatch: unlisted or missing entries')
             self.manifest = m
         return self.hashes
+
     def close(self): self.zip.close()
+
     def __enter__(self): return self
+
     def __exit__(self, *_): self.close()
 
 def bundle(output, paths):

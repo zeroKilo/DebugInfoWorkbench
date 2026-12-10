@@ -25,11 +25,9 @@ def _need(condition, code):
     if not condition:
         raise ElfError('ELF_R01_' + code)
 
-
 def _range(off, size, total):
     return (type(off) is int and type(size) is int and off >= 0 and
             size >= 0 and off <= total and size <= total - off)
-
 
 def _string(buf, pos, label):
     _need(0 <= pos < len(buf), label + '_NAME_OFFSET')
@@ -94,7 +92,6 @@ def _source_digest(path, *, expected_sha256=None, max_bytes=MAX_SOURCE):
         _need(isinstance(expected_sha256, str) and len(expected_sha256) == 64 and
               expected_sha256.lower() == digest, 'SOURCE_SHA256_MISMATCH')
     return n, digest
-
 
 def inspect(path, *, expected_sha256=None, max_bytes=MAX_SOURCE):
     """Read a source ELF without modifying it; no auto-association assumptions."""

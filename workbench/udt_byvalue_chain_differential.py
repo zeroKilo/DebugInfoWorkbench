@@ -21,11 +21,9 @@ from .typed_source_differential import inspect_source_udt
 def _fail(msg):
     raise PdbError('UDT_BYVALUE_CHAIN_DIFFERENTIAL_' + msg)
 
-
 def _identity(index, name):
     if type(index) is not int or index < 0x1000 or type(name) is not str or not name or '\0' in name:
         _fail('IDENTITY')
-
 
 def inspect_chain(parsed, rows, *, child_index, child_name,
                   parent_index, parent_name, grandparent_index, grandparent_name):
@@ -66,7 +64,6 @@ def inspect_chain(parsed, rows, *, child_index, child_name,
                 grandparent_index=grandparent_index,grandparent_name=grandparent_name,
                 grandparent_size=gp.size,grandparent_field_index=gp.field_list,
                 grandparent_count=count,middle_field_offset_in_grandparent=embedded[0]['offset'])
-
 
 def compare_candidate_udt_byvalue_chain(source,candidate,*,child_index,child_name,
         parent_index,parent_name,grandparent_index,grandparent_name,new_field,

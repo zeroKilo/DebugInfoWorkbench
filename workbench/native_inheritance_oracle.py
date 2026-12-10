@@ -21,7 +21,6 @@ _PRIM = {'uint32': (0x75, 4)}
 def _fail(code):
     raise PdbError('NATIVE_INHERITANCE_ORACLE_' + code)
 
-
 def _number(data, i):
     if i+2 > len(data):_fail('TRUNCATED_NUMBER')
     leaf = int.from_bytes(data[i:i+2], 'little');i+=2
@@ -32,7 +31,6 @@ def _number(data, i):
     if i+size>len(data):_fail('TRUNCATED_NUMBER')
     return struct.unpack_from('<'+fmt,data,i)[0],i+size
 
-
 def _name(data,i):
     end=data.find(b'\x00',i)
     if end<0:_fail('UNTERMINATED_NAME')
@@ -41,13 +39,11 @@ def _name(data,i):
     if not label:_fail('EMPTY_NAME')
     return label,end+1
 
-
 def _padding(data,i):
     count=(-i)%4
     if data[i:i+count]!=bytes(range(0xf0+count,0xf0,-1)):
         _fail('INVALID_FIELDLIST_PADDING')
     return i+count
-
 
 def _snapshot(pdb,name,*,allow_compiler_methods):
     original=pdb.tpi()['records']
@@ -118,7 +114,6 @@ def _snapshot(pdb,name,*,allow_compiler_methods):
                 entries=tuple(sorted(out,key=lambda e:(e[2],0 if e[0]=='base' else 1,e[1]))),ignored_compiler_methods=methods,
                 record_index=record.index,raw_record_sha256=hashlib.sha256(record.payload).hexdigest(),
                 raw_fieldlist_sha256=hashlib.sha256(f.payload).hexdigest())
-
 
 def _declarations(structures):
     if not isinstance(structures,(list,tuple)) or not 2<=len(structures)<=8:
@@ -193,7 +188,6 @@ def _declarations(structures):
     done=set()
     for name in result:visit(name,set(),done)
     return result
-
 
 def compare_native_inheritance(compiler_pdb,candidate_pdb,*,structures,
                                expected_compiler_sha256=None,expected_candidate_sha256=None):

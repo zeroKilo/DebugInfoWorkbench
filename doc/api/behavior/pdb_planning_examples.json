@@ -1,0 +1,22 @@
+[
+  "ctx.pdb.check_reference_transaction",
+  "ctx.pdb.compare_candidate_tpi_append",
+  "ctx.pdb.edit",
+  "ctx.pdb.inspect_generic_candidate_preflight",
+  "ctx.pdb.integrate_tpi_append",
+  "ctx.pdb.integrate_tpi_typed_append",
+  "ctx.pdb.plan_catalog_edits",
+  "ctx.pdb.plan_edit",
+  "ctx.pdb.plan_edit_dependencies",
+  "ctx.pdb.plan_reference_change",
+  "workbench.pdb.PDB.check_reference_transaction",
+  "workbench.pdb.PDB.compare_candidate_tpi_append",
+  "workbench.pdb.PDB.compare_candidate_tpi_typed_append",
+  "workbench.pdb.PDB.inspect_generic_candidate_preflight",
+  "workbench.pdb.PDB.integrate_tpi_append",
+  "workbench.pdb.PDB.integrate_tpi_typed_append",
+  "workbench.pdb.PDB.plan_catalog_edits",
+  "workbench.pdb.PDB.plan_edit",
+  "workbench.pdb.PDB.plan_edit_dependencies",
+  "workbench.pdb.PDB.plan_reference_change"
+]

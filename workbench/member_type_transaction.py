@@ -19,7 +19,6 @@ from .member_type_differential import compare_member_type_retarget
 def _fail(tag):
     raise PdbError('MEMBER_TYPE_TRANSACTION_' + tag)
 
-
 def _check_slot(record, offset, target):
     # The whole LF_FIELDLIST must be understood; a partial walk cannot certify
     # that the selected four-byte offset is a unique LF_MEMBER TypeIndex.
@@ -32,7 +31,6 @@ def _check_slot(record, offset, target):
     if len(matches)!=1 or struct.unpack_from('<I',record,offset)[0]!=target:
         _fail('MEMBER_SLOT_NOT_UNIQUE_OR_SOURCE_BACKED')
     return slots
-
 
 def publish_member_type_retarget(source, output, *, expected_source_sha256,
                                  fieldlist_index, member_type_byte_offset,
