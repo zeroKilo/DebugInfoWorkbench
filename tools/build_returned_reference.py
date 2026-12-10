@@ -33,7 +33,11 @@ notes={
 
 def key(s):return s.rsplit('.',2)[-2] if s.endswith('.v1') else s.rsplit('.',1)[-1]
 
-def expr(n):return ast.unparse(n).replace('\n',' ')
+def expr(source,n):
+ # Render the original spelling, not a Python-version-dependent AST pretty-print.
+ segment=ast.get_source_segment(source,n)
+ if segment is None:raise ValueError(f'missing source span for {type(n).__name__}')
+ return ' '.join(line.strip() for line in segment.splitlines())
 
 def mappings(n):
  if isinstance(n,ast.Dict):return [(k.value if isinstance(k,ast.Constant) else '**',v) for k,v in zip(n.keys,n.values)]
@@ -41,11 +45,11 @@ def mappings(n):
  return []
 
 def generate():
- out=['# Returned records and reports','','This is a source-backed field reference for all 29 inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.','','## Versioned results','']
+ out=['# Returned records and reports','','This is a source-backed field reference for all 29 inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below are excerpts from the original Python source, with line breaks flattened for display; they describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.','','## Versioned results','']
  index={}
  for s in inv['schemas']:
   if s['role']!='output':continue
-  schema=s['schema']; short=key(schema); p=s['occurrences'][0]['source']; t=ast.parse((r/p).read_text()); names={n.targets[0].id for n in ast.walk(t) if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and isinstance(n.value,ast.Constant) and n.value.value==schema};
+  schema=s['schema']; short=key(schema); p=s['occurrences'][0]['source']; source=(r/p).read_text(encoding='utf-8'); t=ast.parse(source); names={n.targets[0].id for n in ast.walk(t) if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and isinstance(n.value,ast.Constant) and n.value.value==schema};
   hits=[]
   for f in ast.walk(t):
    if not isinstance(f,ast.FunctionDef):continue
@@ -59,7 +63,7 @@ def generate():
   for f,n,fields in hits:
    out += [f'Producer: [`{f.name}`](../../{p}#L{f.lineno}). Construction at line {n.lineno}.','','| Field | Source construction / value |','| --- | --- |']
    for k,v in fields:
-    val=expr(v).replace('|','\\|').replace('`','\\`');out.append(f'| `{k}` | `{val}` |')
+    val=expr(source,v).replace('|','\\|').replace('`','\\`');out.append(f'| `{k}` | `{val}` |')
    out.append(''); variants.append({'producer':f.name,'line':n.lineno,'keys':[k for k,v in fields]})
   index[schema]=variants
   # Follow explicit additions to the same mapping in known producers.
@@ -67,10 +71,10 @@ def generate():
   additions=[]
   for n in ast.walk(t):
    if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id in extras and n.func.attr=='update':
-    additions.extend((k.arg,expr(k.value)) for k in n.keywords if k.arg)
+    additions.extend((k.arg,expr(source,k.value)) for k in n.keywords if k.arg)
    if isinstance(n,ast.Assign):
     for tgt in n.targets:
-     if isinstance(tgt,ast.Subscript) and isinstance(tgt.value,ast.Name) and tgt.value.id in extras and isinstance(tgt.slice,ast.Constant):additions.append((str(tgt.slice.value),expr(n.value)))
+     if isinstance(tgt,ast.Subscript) and isinstance(tgt.value,ast.Name) and tgt.value.id in extras and isinstance(tgt.slice,ast.Constant):additions.append((str(tgt.slice.value),expr(source,n.value)))
   if additions:
    out+=['Additional or conditional fields (including replacements):','','| Field | Source construction / value |','| --- | --- |']
    for k,v in additions:out.append(f'| `{k}` | `{v.replace(chr(124),chr(92)+chr(124))}` |')

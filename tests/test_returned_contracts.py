@@ -1,7 +1,9 @@
 """Representative source-backed report checks; no executable execution."""
+import ast
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
@@ -39,6 +41,20 @@ def test_exact_inventory_and_regeneration():
     assert set(INDEX)=={r['schema'] for r in inv['schemas'] if r['role']=='output'}
     assert len(INDEX)==29 and sum(map(len,INDEX.values()))==31
     subprocess.run([sys.executable,str(ROOT/'tools/build_returned_reference.py'),'--check'],check=True,cwd=ROOT)
+
+def test_reference_rendering_uses_source_not_ast_unparse(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError('AST pretty-printing must not affect the reference')
+
+    monkeypatch.setattr(ast, 'unparse', forbidden)
+    generate=runpy.run_path(str(ROOT/'tools/build_returned_reference.py'))['generate']
+    render=generate.__globals__['expr']
+    source='dict(number=0x10, label="example", value=(\n    1 + 2\n))'
+    assert render(source, ast.parse(source, mode='eval').body)==(
+        'dict(number=0x10, label="example", value=( 1 + 2 ))')
+    text,index=generate()
+    assert text==(ROOT/'doc/schemas/RETURNED_RECORDS.md').read_text(encoding='utf-8')
+    assert index==INDEX
 
 @pytest.mark.parametrize('method,options',[
     ('inspect_public_symbol_counts',{'expected_source_sha256':PIN}),

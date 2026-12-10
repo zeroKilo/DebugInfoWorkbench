@@ -1,6 +1,6 @@
 # Returned records and reports
 
-This is a source-backed field reference for all 29 inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.
+This is a source-backed field reference for all 29 inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below are excerpts from the original Python source, with line breaks flattened for display; they describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.
 
 ## Versioned results
 
@@ -69,7 +69,7 @@ Producer: [`publish_format_only`](../../workbench/disposable_forward_format.py#L
 | `candidate_sha256` | `plan['candidate_sha256']` |
 | `type_index` | `plan['target_type_index']` |
 | `changed_physical_offsets` | `differences` |
-| `changed_streams` | `[2, plan['tpi_hash_stream']]` |
+| `changed_streams` | `[2,plan['tpi_hash_stream']]` |
 | `ipi_preserved` | `True` |
 | `noncanonical_ipi_declaration_preserved` | `True` |
 | `original_producer_writer_admitted` | `False` |
@@ -91,12 +91,12 @@ Producer: [`preflight`](../../workbench/fresh_metadata.py#L522). Construction at
 | `metadata_sha256` | `digest` |
 | `pe_sha256` | `actual['sha256']` |
 | `rsds` | `actual['rsds']` |
-| `counts` | `{'modules': len(modules), 'types': len(document['types']), 'enums': len(document['enums']), 'functions': len(functions), 'publics': len(publics)}` |
+| `counts` | `{'modules':len(modules),'types':len(document['types']), 'enums':len(document['enums']),'functions':len(functions), 'publics':len(publics)}` |
 | `type_dependency_order` | `order` |
-| `held_identities` | `sorted((key for key, v in identities.items() if v['decision'] == 'HOLD'))` |
-| `forward_identities` | `sorted((key for key, v in identities.items() if v['decision'] == 'EMIT_TRUE_EMPTY_FORWARD'))` |
-| `function_addresses` | `{key: {**functions[key]['address'], 'length': functions[key]['length']} for key in sorted(functions)}` |
-| `public_addresses` | `{key: publics[key] for key in sorted(publics)}` |
+| `held_identities` | `sorted(key for key,v in identities.items() if v['decision']=='HOLD')` |
+| `forward_identities` | `sorted(key for key,v in identities.items() if v['decision']=='EMIT_TRUE_EMPTY_FORWARD')` |
+| `function_addresses` | `{key:{**functions[key]['address'], 'length': functions[key]['length']} for key in sorted(functions)}` |
+| `public_addresses` | `{key:publics[key] for key in sorted(publics)}` |
 | `crosswalk_state` | `'NOT_ALLOCATED_G2_REQUIRED'` |
 | `authorizes_pdb_writing` | `False` |
 | `status` | `'G1_PREFLIGHT_ONLY'` |
@@ -105,12 +105,12 @@ Additional or conditional fields (including replacements):
 
 | Field | Source construction / value |
 | --- | --- |
-| `callable_types` | `{k: callable_rows[k] for k in sorted(callable_rows)}` |
+| `callable_types` | `{k:callable_rows[k] for k in sorted(callable_rows)}` |
 | `public_inventory_mode` | `'v10_rich_member_declarations' if rich_method_mode else 'v9_native_layouts' if native_layout_mode else 'v8_arrays_enum_forwards' if array_mode else 'v7_recursive_type_expressions' if type_expression_mode else 'v4_large_explicit_flags' if large else 'v3_explicit_flags'` |
-| `public_only_count` | `sum((v is None for v in public_links.values()))` |
-| `typed_public_count` | `sum((v is not None for v in public_links.values()))` |
-| `public_associations` | `{key: public_links[key] for key in sorted(public_links)}` |
-| `public_flags` | `{key: public_flags[key] for key in sorted(public_flags)}` |
+| `public_only_count` | `sum(v is None for v in public_links.values())` |
+| `typed_public_count` | `sum(v is not None for v in public_links.values())` |
+| `public_associations` | `{key:public_links[key] for key in sorted(public_links)}` |
+| `public_flags` | `{key:public_flags[key] for key in sorted(public_flags)}` |
 | `large_metadata_mode` | `True` |
 | `metadata_budget_bytes` | `input_budget` |
 | `metadata_payload_bytes` | `len(raw_payload)` |
@@ -118,9 +118,9 @@ Additional or conditional fields (including replacements):
 | `nested_catalog_rows` | `nested_rows` |
 | `member_function_mode` | `'v10_rich_member_declarations' if rich_method_mode else 'v9_native_layouts' if native_layout_mode else 'v8_arrays_enum_forwards' if array_mode else 'v7_recursive_type_expressions' if type_expression_mode else 'v6_forward_receiver_opt_in' if forward_receiver_mode else 'v5_x64_near_c'` |
 | `member_functions` | `dict(sorted(member_functions.items()))` |
-| `instance_method_count` | `sum((not m['is_static'] for m in member_functions.values()))` |
-| `static_method_count` | `sum((m['is_static'] for m in member_functions.values()))` |
-| `forward_receiver_method_count` | `sum((m['forward_owner'] for m in member_functions.values()))` |
+| `instance_method_count` | `sum(not m['is_static'] for m in member_functions.values())` |
+| `static_method_count` | `sum(m['is_static'] for m in member_functions.values())` |
+| `forward_receiver_method_count` | `sum(m['forward_owner'] for m in member_functions.values())` |
 | `identity_mode` | `'detached_no_rsds'` |
 | `pdb_identity` | `dict(identity)` |
 | `rsds` | `None` |
@@ -141,17 +141,17 @@ Producer: [`_assemble`](../../workbench/fresh_pdb_g3.py#L277). Construction at l
 | `metadata_sha256` | `admission['metadata_sha256']` |
 | `pe_sha256` | `admission['pe_sha256']` |
 | `pe_rsds` | `admission['rsds']` |
-| `stream_roles` | `{'info': 1, 'tpi': 2, 'dbi': 3, 'ipi': 4, 'gsi': 6, 'psi': 7, 'globals': 8, 'tpi_hash': 9, 'section_headers': 10, 'modules': {row['id']: 11 + i for i, row in enumerate(modules)}, 'names': names_index}` |
+| `stream_roles` | `{'info':1,'tpi':2,'dbi':3,'ipi':4,'gsi':6,'psi':7, 'globals':8,'tpi_hash':9,'section_headers':10, 'modules':{row['id']:11+i for i,row in enumerate(modules)}, 'names':names_index}` |
 | `stream_sha256` | `[hashlib.sha256(s).hexdigest() for s in streams]` |
 | `type_count` | `graph.report['tpi_records']` |
 | `symbol_count` | `len(publics)` |
 | `function_count` | `len(functions)` |
 | `crosswalk` | `graph.report['identity_crosswalk']` |
 | `compiler_identities` | `identities` |
-| `actual_generator` | `'PDB Workbench ' + __import__('workbench').__version__` |
+| `actual_generator` | `'PDB Workbench '+__import__('workbench').__version__` |
 | `independent_external_import_verified` | `False` |
 | `release_candidate_approved` | `False` |
-| `unsupported_or_unverified` | `['EXTERNAL_DIA_IDA_IMPORT_NOT_TESTED', 'MODULE_C13_SOURCE_LINES_OMITTED', 'PRODUCER_COMPATIBILITY_PENDING', 'FULL_IPI_STREAM_PROFILE_PENDING']` |
+| `unsupported_or_unverified` | `['EXTERNAL_DIA_IDA_IMPORT_NOT_TESTED', 'MODULE_C13_SOURCE_LINES_OMITTED','PRODUCER_COMPATIBILITY_PENDING', 'FULL_IPI_STREAM_PROFILE_PENDING']` |
 
 Additional or conditional fields (including replacements):
 
@@ -163,7 +163,7 @@ Additional or conditional fields (including replacements):
 | `public_record_crosswalk` | `public_crosswalk` |
 | `typed_public_count` | `admission['typed_public_count']` |
 | `public_only_count` | `admission['public_only_count']` |
-| `function_public_associations` | `{key: value['function_id'] for key, value in public_crosswalk.items() if value['function_id'] is not None}` |
+| `function_public_associations` | `{key:value['function_id'] for key,value in public_crosswalk.items() if value['function_id'] is not None}` |
 | `large_metadata_mode` | `True` |
 | `metadata_payload_bytes` | `admission['metadata_payload_bytes']` |
 | `metadata_budget_bytes` | `admission['metadata_budget_bytes']` |
@@ -172,15 +172,15 @@ Additional or conditional fields (including replacements):
 | `member_function_mode` | `admission['member_function_mode']` |
 | `instance_method_count` | `admission['instance_method_count']` |
 | `static_method_count` | `admission['static_method_count']` |
-| `function_abi_crosswalk` | `{key: value for key, value in sorted(graph.report['signatures'].items()) if 'owner_identity' in value}` |
-| `static_ownership_encoded_in_tpi` | `bool(admission['static_method_count']) and all(('declaration' in v for v in admission['member_functions'].values() if v['is_static']))` |
+| `function_abi_crosswalk` | `{key:value for key,value in sorted(graph.report['signatures'].items()) if 'owner_identity' in value}` |
+| `static_ownership_encoded_in_tpi` | `bool(admission['static_method_count']) and all( 'declaration' in v for v in admission['member_functions'].values() if v['is_static'])` |
 | `class_method_declarations` | `graph.report['class_method_declarations']` |
 | `forward_receiver_method_count` | `admission['forward_receiver_method_count']` |
 | `parameter_schema` | `'pe_pdb_workbench.fresh_parameter_names.v1'` |
 | `parameter_metadata_sha256` | `parameter_plan['metadata_sha256']` |
 | `parameter_name_count` | `parameter_plan['parameter_name_count']` |
 | `parameter_function_count` | `parameter_plan['function_count']` |
-| `parameter_name_crosswalk` | `{fid: [{**item, 'type_index': graph.report['signatures'][fid]['argument_type_indices'][item['index']]} for item in rows] for fid, rows in parameter_plan['qualified_names'].items()}` |
+| `parameter_name_crosswalk` | `{fid:[{**item, 'type_index':graph.report['signatures'][fid]['argument_type_indices'][item['index']]} for item in rows] for fid,rows in parameter_plan['qualified_names'].items()}` |
 | `parameter_storage_evidence` | `'NONE'` |
 | `parameter_location_records_emitted` | `0` |
 | `external_parameter_name_import_verified` | `False` |
@@ -227,13 +227,13 @@ Producer: [`_allocate`](../../workbench/fresh_type_plan.py#L59). Construction at
 | `identity_crosswalk` | `dict(sorted(crosswalk.items()))` |
 | `signatures` | `dict(sorted(signatures.items()))` |
 | `callable_types` | `dict(sorted(callable_cache.items()))` |
-| `class_method_declarations` | `{k: declarations[k] for k in sorted(declarations)}` |
-| `field_reference_edges` | `sorted(reference_edges, key=lambda x: (x['owner'], x['field']))` |
-| `base_reference_edges` | `sorted(base_edges, key=lambda x: (x['owner'], x['base']))` |
-| `public_bindings` | `{r['id']: {'name': r['name'], 'kind': r.get('kind', 'explicit_flags'), 'flags': r.get('flags', 2 if r.get('kind') == 'function' else 0), 'function_id': r.get('function_id'), 'function_type_index': signatures[r['function_id']]['type_index'] if r.get('function_id') else None, 'address': admission['public_addresses'][r['id']]} for r in sorted(document['publics'], key=lambda x: x['id'])}` |
+| `class_method_declarations` | `{k:declarations[k] for k in sorted(declarations)}` |
+| `field_reference_edges` | `sorted(reference_edges, key=lambda x:(x['owner'],x['field']))` |
+| `base_reference_edges` | `sorted(base_edges, key=lambda x:(x['owner'],x['base']))` |
+| `public_bindings` | `{r['id']: { 'name': r['name'], 'kind': r.get('kind', 'explicit_flags'), 'flags': r.get('flags', 2 if r.get('kind')=='function' else 0), 'function_id': r.get('function_id'), 'function_type_index': signatures[r['function_id']]['type_index'] if r.get('function_id') else None, 'address': admission['public_addresses'][r['id']]} for r in sorted(document['publics'], key=lambda x:x['id'])}` |
 | `held_identities` | `admission['held_identities']` |
-| `native_layout_identities` | `sorted((r['id'] for r in document['types'] if r['decision'] == 'RETAIN_COMPLETE' and (r['kind'] == 'union' or len(r.get('bases', [])) > 1)))` |
-| `forward_enum_identities` | `sorted((r['id'] for r in document['enums'] if r['decision'] == 'EMIT_TRUE_EMPTY_FORWARD'))` |
+| `native_layout_identities` | `sorted(r['id'] for r in document['types'] if r['decision']=='RETAIN_COMPLETE' and (r['kind']=='union' or len(r.get('bases',[]))>1))` |
+| `forward_enum_identities` | `sorted(r['id'] for r in document['enums'] if r['decision']=='EMIT_TRUE_EMPTY_FORWARD')` |
 | `authorizes_pdb_writing` | `False` |
 | `missing_streams` | `['PDB Info', 'DBI', 'IPI', 'module symbols', 'GSI', 'PSI']` |
 
@@ -298,7 +298,7 @@ Producer: [`plan_catalog_edits`](../../workbench/generic_catalog_import.py#L142)
 | `catalog_admission` | `False` |
 | `original_producer_admitted` | `False` |
 | `candidate_publication_authorized` | `False` |
-| `explicit_holds` | `sorted(set(dependencies['explicit_holds']) \| {'CATALOG_METADATA_IS_NOT_NATIVE_ABI_EVIDENCE', 'CATALOG_INTENTS_REQUIRE_SEPARATE_PRODUCER_ADMISSION'})` |
+| `explicit_holds` | `sorted(set(dependencies['explicit_holds']) \| { 'CATALOG_METADATA_IS_NOT_NATIVE_ABI_EVIDENCE', 'CATALOG_INTENTS_REQUIRE_SEPARATE_PRODUCER_ADMISSION'})` |
 | `native_abi_certified` | `False` |
 | `windows_importer_certified` | `False` |
 
@@ -317,12 +317,12 @@ Producer: [`build_dependency_plan`](../../workbench/generic_dependency_plan.py#L
 | `intent_execution_order` | `order` |
 | `declared_intent_dependency_edges` | `declared_edges` |
 | `provisional_new_tpi_indices` | `allocation` |
-| `referenced_existing_tpi` | `{k: sorted(v, key=lambda e: (e['type_index'], e['relation'])) for k, v in sorted(existing.items())}` |
-| `graph` | `{'snapshot_id': snapshot.id, 'tpi_records': report['tpi_records'], 'ipi_records': report['ipi_records'], 'nodes': len(snapshot.nodes), 'edges': len(snapshot.edges), 'observed_held_edges': sum((e.state != 'supported' for e in snapshot.edges)), 'observed_held_nodes': sum((n.state != 'supported' for n in snapshot.nodes)), 'no_unknown_leaf_closure_claim': True}` |
+| `referenced_existing_tpi` | `{k:sorted(v,key=lambda e:(e['type_index'],e['relation'])) for k,v in sorted(existing.items())}` |
+| `graph` | `{'snapshot_id':snapshot.id,'tpi_records':report['tpi_records'], 'ipi_records':report['ipi_records'],'nodes':len(snapshot.nodes), 'edges':len(snapshot.edges), 'observed_held_edges':sum(e.state!='supported' for e in snapshot.edges), 'observed_held_nodes':sum(n.state!='supported' for n in snapshot.nodes), 'no_unknown_leaf_closure_claim':True}` |
 | `targets` | `target_reports` |
 | `forward_aliases_name_only` | `ambiguous` |
-| `producer_scan` | `{'status': census['status'], 'type_graph_id': census['type_graph_id'], 'match_count': census['match_count'], 'returned_hits': census['returned_hits'], 'truncated_hits': census['truncated_hits'], 'indirect_match_count': census['indirect_match_count'], 'returned_indirect_hits': census['returned_indirect_hits'], 'truncated_indirect_hits': census['truncated_indirect_hits'], 'module_count': census['module_count'], 'stream_roles': census['stream_roles'], 'unsupported_symbol_kinds': census['unsupported_symbol_kinds'], 'whole_pdb_dependency_closure_certified': False}` |
-| `limits` | `{'max_intents': max_intents, 'max_source_bytes': max_source_bytes, 'max_graph_nodes': max_graph_nodes, 'max_graph_edges': max_graph_edges, 'max_inbound_hits': max_inbound_hits, 'max_walk_depth': max_walk_depth, 'max_symbol_bytes': max_symbol_bytes, 'max_type_bytes': max_type_bytes, 'max_symbol_records': max_symbol_records}` |
+| `producer_scan` | `{'status':census['status'], 'type_graph_id':census['type_graph_id'], 'match_count':census['match_count'], 'returned_hits':census['returned_hits'], 'truncated_hits':census['truncated_hits'], 'indirect_match_count':census['indirect_match_count'], 'returned_indirect_hits':census['returned_indirect_hits'], 'truncated_indirect_hits':census['truncated_indirect_hits'], 'module_count':census['module_count'], 'stream_roles':census['stream_roles'], 'unsupported_symbol_kinds':census['unsupported_symbol_kinds'], 'whole_pdb_dependency_closure_certified':False}` |
+| `limits` | `{'max_intents':max_intents,'max_source_bytes':max_source_bytes, 'max_graph_nodes':max_graph_nodes,'max_graph_edges':max_graph_edges, 'max_inbound_hits':max_inbound_hits,'max_walk_depth':max_walk_depth, 'max_symbol_bytes':max_symbol_bytes,'max_type_bytes':max_type_bytes, 'max_symbol_records':max_symbol_records}` |
 | `explicit_holds` | `sorted(holds)` |
 | `writer_admission` | `False` |
 | `candidate_publication_authorized` | `False` |
@@ -346,15 +346,15 @@ Producer: [`build_plan`](../../workbench/generic_edit_plan.py#L271). Constructio
 | --- | --- |
 | `schema` | `SCHEMA` |
 | `status` | `'HELD_READ_ONLY_PLAN'` |
-| `source` | `{'sha256': expected_source_sha256, 'bytes': source.stat().st_size}` |
+| `source` | `{'sha256':expected_source_sha256,'bytes':source.stat().st_size}` |
 | `pe` | `pe_info` |
 | `source_evidence` | `source_evidence` |
 | `intents` | `[x.to_dict() for x in parsed]` |
 | `original_record_pins` | `pinned` |
 | `producer_profile` | `registry.to_dict()` |
 | `operation_gates` | `[registry.assess(x) for x in parsed]` |
-| `limits` | `{'max_intents': max_intents, 'max_source_bytes': max_source_bytes}` |
-| `explicit_holds` | `['DEPENDENCY_GRAPH_NOT_CERTIFIED', 'PRODUCER_WRITER_NOT_CERTIFIED', 'PLANNING_ONLY_NO_CANDIDATE']` |
+| `limits` | `{'max_intents':max_intents,'max_source_bytes':max_source_bytes}` |
+| `explicit_holds` | `['DEPENDENCY_GRAPH_NOT_CERTIFIED','PRODUCER_WRITER_NOT_CERTIFIED', 'PLANNING_ONLY_NO_CANDIDATE']` |
 | `writer_admission` | `False` |
 | `candidate_publication_authorized` | `False` |
 | `original_source_unchanged` | `True` |
@@ -378,11 +378,11 @@ Producer: [`inspect`](../../workbench/generic_producer_profiles.py#L56). Constru
 | `plan_sha256` | `plan_digest` |
 | `stream_roles` | `roles` |
 | `type_streams` | `streams` |
-| `raw_stream_sha256` | `{'global_symbols': public_evidence['global_symbols_sha256'], 'gsi': public_evidence['gsi_sha256'], 'psi': public_evidence['psi_sha256']}` |
-| `module_observations` | `{'verified': module is not None, 'module_count': module['module_count'] if module else None, 'c11_modules': module['modules_with_c11_lines'] if module else None, 'c13_bytes': module['c13_total_bytes'] if module else None}` |
+| `raw_stream_sha256` | `{'global_symbols':public_evidence['global_symbols_sha256'], 'gsi':public_evidence['gsi_sha256'], 'psi':public_evidence['psi_sha256']}` |
+| `module_observations` | `{'verified':module is not None, 'module_count':module['module_count'] if module else None, 'c11_modules':module['modules_with_c11_lines'] if module else None, 'c13_bytes':module['c13_total_bytes'] if module else None}` |
 | `profiles` | `profiles` |
 | `operation_gates` | `gates` |
-| `explicit_holds` | `sorted(set(['NO_GENERIC_WRITER_ADMISSION', 'ORIGINAL_PRODUCER_STILL_UNCERTIFIED', 'UNMODELED_SECTION_CONTRIBUTIONS_AND_PE_BINDING'] + gsi_hold + psi_hold + module_hold + ipi_probe_holds))` |
+| `explicit_holds` | `sorted(set(['NO_GENERIC_WRITER_ADMISSION', 'ORIGINAL_PRODUCER_STILL_UNCERTIFIED', 'UNMODELED_SECTION_CONTRIBUTIONS_AND_PE_BINDING']+ gsi_hold+psi_hold+module_hold+ipi_probe_holds))` |
 | `writer_admission` | `False` |
 | `candidate_publication_authorized` | `False` |
 | `original_source_unchanged` | `True` |
@@ -466,7 +466,7 @@ Producer: [`inspect`](../../workbench/producer_partial.py#L113). Construction at
 | `components` | `components` |
 | `verified_components` | `[x for x in components if x not in held]` |
 | `held_components` | `held` |
-| `explicit_holds` | `sorted(set(['PRODUCER_PROFILE_NOT_WRITER_ADMISSION', 'COMPONENT_VALIDATION_NOT_WHOLE_PDB_CLOSURE', 'UNMODELED_PRODUCER_RECORD_FAMILIES_REMAIN_HELD', 'NO_NATIVE_ABI_OR_SEED_PROMOTION'] + ['PRODUCER_' + x + '_HELD' for x in held]))` |
+| `explicit_holds` | `sorted(set([ 'PRODUCER_PROFILE_NOT_WRITER_ADMISSION', 'COMPONENT_VALIDATION_NOT_WHOLE_PDB_CLOSURE', 'UNMODELED_PRODUCER_RECORD_FAMILIES_REMAIN_HELD', 'NO_NATIVE_ABI_OR_SEED_PROMOTION', ] + ['PRODUCER_' + x + '_HELD' for x in held]))` |
 | `write_authorized` | `False` |
 | `producer_profile_grants_write_permission` | `False` |
 | `whole_pdb_dependency_closure_certified` | `False` |
@@ -503,7 +503,7 @@ Producer: [`inspect`](../../workbench/procedure_identity.py#L38). Construction a
 | `whole_pdb_dependency_closure_certified` | `False` |
 | `seed_promotion_authorized` | `False` |
 | `strict_procedure_reader_and_writer_gates_unchanged` | `True` |
-| `explicit_holds` | `['SAME_SECTION_AND_OFFSET_ALONE_DOES_NOT_CERTIFY_FUNCTION_IDENTITY', 'DECORATED_NAMES_ARE_NOT_DEMANGLED_OR_EQUIVALENCE_MAPPED', 'MISSING_OR_UNSUPPORTED_MODULE_BACKING_CANNOT_BE_SYNTHESIZED', 'GSI_PSI_C11_C13_AND_ABI_RECONSTRUCTION_NOT_AUTHORIZED', 'REPORTED_EXACT_NAMES_ARE_SOURCE_RECORD_EQUALITY_NOT_CXX_SEMANTICS']` |
+| `explicit_holds` | `[ 'SAME_SECTION_AND_OFFSET_ALONE_DOES_NOT_CERTIFY_FUNCTION_IDENTITY', 'DECORATED_NAMES_ARE_NOT_DEMANGLED_OR_EQUIVALENCE_MAPPED', 'MISSING_OR_UNSUPPORTED_MODULE_BACKING_CANNOT_BE_SYNTHESIZED', 'GSI_PSI_C11_C13_AND_ABI_RECONSTRUCTION_NOT_AUTHORIZED', 'REPORTED_EXACT_NAMES_ARE_SOURCE_RECORD_EQUALITY_NOT_CXX_SEMANTICS', ]` |
 
 ### `pe_pdb_workbench.producer_capabilities.v1`
 
@@ -517,7 +517,7 @@ Producer: [`producer_readonly_capabilities`](../../workbench/capability_matrix.p
 | `status` | `'PRODUCER_READBACK_ONLY'` |
 | `source_sha256` | `before` |
 | `producer_readback` | `data` |
-| `integrated_families` | `list((x['id'] for x in _ROWS))` |
+| `integrated_families` | `list(x['id'] for x in _ROWS)` |
 | `all_family_admissions` | `'NOT_TESTED_BY_PRODUCER_READBACK'` |
 | `canonical_rebuild_authorized` | `False` |
 | `producer_profile_grants_write_permission` | `False` |
@@ -539,16 +539,16 @@ Producer: [`inspect`](../../workbench/public_append_preflight.py#L71). Construct
 | `source_sha256` | `expected_source_sha256` |
 | `pe_sha256` | `expected_pe_sha256 if pe else None` |
 | `requested_count` | `len(rows)` |
-| `rejected_count` | `sum((r['status'] == 'REJECTED' for r in rows))` |
-| `held_count` | `sum((r['status'] == 'HELD' for r in rows))` |
+| `rejected_count` | `sum(r['status']=='REJECTED' for r in rows)` |
+| `held_count` | `sum(r['status']=='HELD' for r in rows)` |
 | `rows` | `rows` |
 | `original_publics` | `len(original)` |
 | `original_symbol_count` | `census['total_symbol_records']` |
 | `original_publics_by_section` | `census['by_section']` |
 | `physical_producer_families` | `families` |
 | `source_producer_index_roles` | `pdb.dbi()` |
-| `proposed_changed_stream_roles` | `['global_symbol_stream', 'PSI']` |
-| `independent_preflight_required_roles` | `['GSI', 'PSI', 'DBI', 'PE_section_binding']` |
+| `proposed_changed_stream_roles` | `['global_symbol_stream','PSI']` |
+| `independent_preflight_required_roles` | `['GSI','PSI','DBI','PE_section_binding']` |
 | `global_holds` | `sorted(global_holds)` |
 | `pdb_pe_binding_certified` | `False` |
 | `producer_rebuild_certified` | `False` |
@@ -608,7 +608,7 @@ Producer: [`inspect`](../../workbench/module_reference_compat.py#L17). Construct
 | `original_pdb_write_authorized` | `False` |
 | `complete_producer_reference_closure_certified` | `False` |
 | `strict_writer_module_resolution_unchanged` | `True` |
-| `address_join_complete_for_observed_references` | `bool(unique and profiles[unique]['physical_public_address_links'].get('matched', 0) == len(refs))` |
+| `address_join_complete_for_observed_references` | `bool(unique and profiles[unique]['physical_public_address_links'].get('matched',0)==len(refs))` |
 | `explicit_holds` | `['ORIGINAL_PRODUCER_WRITER_NOT_ADMITTED', 'IPI_AND_INDEX_DEPENDENCY_CLOSURE_NOT_CERTIFIED', 'NO_ABI_OR_ORIGINAL_NATIVE_SEMANTICS_PROOF']` |
 
 ### `pe_pdb_workbench.type_record_views.v1`
@@ -627,7 +627,7 @@ Producer: [`inspect`](../../workbench/type_record_views.py#L104). Construction a
 | `end_index` | `self.end_index` |
 | `record_count` | `len(self.offsets)` |
 | `record_area_length` | `self.record_bytes` |
-| `record_index_bytes` | `self.offsets.buffer_info()[1] * self.offsets.itemsize + self.lengths.buffer_info()[1] * self.lengths.itemsize + self.kinds.buffer_info()[1] * self.kinds.itemsize` |
+| `record_index_bytes` | `self.offsets.buffer_info()[1]*self.offsets.itemsize+ self.lengths.buffer_info()[1]*self.lengths.itemsize+ self.kinds.buffer_info()[1]*self.kinds.itemsize` |
 | `records` | `output` |
 | `full_stream_materialized` | `False` |
 | `raw_payloads_cached` | `False` |
@@ -654,10 +654,10 @@ Producer: [`_catalog`](../../workbench/fresh_typed_address.py#L80). Construction
 | `scope_metadata_sha256` | `plan['digest']` |
 | `input_sha256` | `document['manifest']['payload_sha256']` |
 | `pdb_stream_sha256` | `report['stream_sha256']` |
-| `type_declarations` | `sorted((r for r in base['types'] if r['decision'] != 'HOLD'), key=lambda x: x['id'])` |
-| `enum_declarations` | `sorted((r for r in base['enums'] if r['decision'] != 'HOLD'), key=lambda x: x['id'])` |
+| `type_declarations` | `sorted((r for r in base['types'] if r['decision']!='HOLD'),key=lambda x:x['id'])` |
+| `enum_declarations` | `sorted((r for r in base['enums'] if r['decision']!='HOLD'),key=lambda x:x['id'])` |
 | `records` | `records` |
-| `counts` | `{'companion_typed_storage': len(records), 'native_typed_storage_for_companion': 0, 'native_typed_storage_total': report['data_counts']['typed_storage'], 'native_typed_holds': len(records)}` |
+| `counts` | `{'companion_typed_storage':len(records),'native_typed_storage_for_companion':0, 'native_typed_storage_total':report['data_counts']['typed_storage'],'native_typed_holds':len(records)}` |
 | `evidence_certified` | `False` |
 
 Returned catalog adds `manifest.payload_sha256`, the canonical digest of the body before inserting the manifest.
@@ -673,18 +673,18 @@ Producer: [`validate`](../../workbench/aslr.py#L178). Construction at line 265.
 | `schema` | `'workbench.aslr_address_validation.v1'` |
 | `status` | `'invalid' if errors or missing else 'resolved' if rows else 'held_no_records'` |
 | `source_sha256` | `before` |
-| `identity` | `{'guid_bytes': info['guid_bytes'], 'age': info['age'], 'association': association}` |
+| `identity` | `{'guid_bytes':info['guid_bytes'],'age':info['age'], 'association':association}` |
 | `architecture` | `profile.name` |
 | `address_width` | `width` |
 | `preferred_base` | `pe.image_base` |
 | `load_bases` | `bases` |
 | `section_count` | `len(pe.sections)` |
 | `records` | `rows` |
-| `counts` | `{k: counts[k] for k in ('public', 'procedure', 'typed_data')}` |
+| `counts` | `{k:counts[k] for k in ('public','procedure','typed_data')}` |
 | `invalid_records` | `errors` |
 | `missing_expected_records` | `missing` |
 | `scanned_records` | `scanned` |
-| `other_record_kinds` | `{str(k): v for k, v in sorted(kinds.items()) if k not in _PROC \| _DATA \| {codeview.S_PUB32}}` |
+| `other_record_kinds` | `{str(k):v for k,v in sorted(kinds.items()) if k not in _PROC\|_DATA\|{codeview.S_PUB32}}` |
 | `loader_verified` | `False` |
 | `promotion_authorized` | `False` |
 
@@ -703,7 +703,7 @@ Producer: [`_project`](../../workbench/elf_dwarf_catalog.py#L38). Construction a
 | `types` | `records` |
 | `namespaces` | `namespaces` |
 | `counts` | `dict(sorted(counts.items()))` |
-| `held` | `{'source_association': 'NOT_VERIFIED', 'layout_completeness': 'NOT_VERIFIED', 'canonical_type_merging': 'NOT_PERFORMED', 'specification_origin_resolution': 'NOT_PERFORMED', 'function_and_global_catalog': 'NOT_PROJECTED', 'expression_semantics': 'NOT_EVALUATED', 'unknown_tag_codes': list(graph['held']['unknown_tag_codes']), 'unknown_attribute_codes': list(graph['held']['unknown_attribute_codes'])}` |
+| `held` | `{'source_association':'NOT_VERIFIED','layout_completeness':'NOT_VERIFIED', 'canonical_type_merging':'NOT_PERFORMED','specification_origin_resolution':'NOT_PERFORMED', 'function_and_global_catalog':'NOT_PROJECTED', 'expression_semantics':'NOT_EVALUATED', 'unknown_tag_codes': list(graph['held']['unknown_tag_codes']), 'unknown_attribute_codes': list(graph['held']['unknown_attribute_codes'])}` |
 
 ### `workbench.elf_dwarf.physical_graph.v1`
 
@@ -717,14 +717,14 @@ Producer: [`decode_sections`](../../workbench/elf_dwarf_reader.py#L137). Constru
 | `status` | `'DECODED_PHYSICAL_GRAPH'` |
 | `units` | `units` |
 | `dies` | `dies` |
-| `counts` | `{'units': len(units), 'dies': len(dies), 'references': refs}` |
-| `held` | `{'unknown_tag_codes': sorted(unknown_tags), 'unknown_attribute_codes': sorted(unknown_attrs), 'expression_semantics': 'NOT_INTERPRETED', 'source_association': 'NOT_VERIFIED'}` |
+| `counts` | `{'units':len(units),'dies':len(dies),'references':refs}` |
+| `held` | `{'unknown_tag_codes':sorted(unknown_tags),'unknown_attribute_codes':sorted(unknown_attrs),'expression_semantics':'NOT_INTERPRETED','source_association':'NOT_VERIFIED'}` |
 
 Additional or conditional fields (including replacements):
 
 | Field | Source construction / value |
 | --- | --- |
-| `file` | `{'sha256': digest, 'size': len(raw), 'sections': {k: {'size': len(v), 'sha256': hashlib.sha256(v).hexdigest()} for k, v in sorted(s.items())}}` |
+| `file` | `{'sha256':digest,'size':len(raw),'sections':{k:{'size':len(v),'sha256':hashlib.sha256(v).hexdigest()} for k,v in sorted(s.items())}}` |
 
 ### `workbench.elf_dwarf.program_catalog.v1`
 
@@ -767,7 +767,7 @@ Producer: [`audit`](../../workbench/layout_audit.py#L7). Construction at line 60
 | `schema` | `'workbench.layout_audit.v1'` |
 | `candidate_only` | `True` |
 | `type_count` | `len(rows)` |
-| `types` | `sorted(rows, key=lambda x: x['index'])` |
+| `types` | `sorted(rows,key=lambda x:x['index'])` |
 | `holds` | `holds` |
 | `cannot_certify_from_codeview_alone` | `True` |
 
@@ -786,21 +786,21 @@ Producer: [`inspect_transaction`](../../workbench/reference_preconditions.py#L46
 | `graph_integrity` | `impact['graph_integrity']` |
 | `valid_for_graph_planning` | `impact['valid_for_graph_planning']` |
 | `declarations_cover_observed_impact` | `declarations_complete` |
-| `source_graph_holds` | `{'nodes': impact['global_held_node_count'], 'edges': impact['global_held_edge_count']}` |
-| `required_type_index_slots` | `{s: sorted(required[s]) for s in _TYPE_SPACES}` |
-| `declared_type_index_maps` | `{s: {str(k): v for k, v in sorted(declared[s].items())} for s in _TYPE_SPACES}` |
+| `source_graph_holds` | `{'nodes':impact['global_held_node_count'], 'edges':impact['global_held_edge_count']}` |
+| `required_type_index_slots` | `{s:sorted(required[s]) for s in _TYPE_SPACES}` |
+| `declared_type_index_maps` | `{s:{str(k):v for k,v in sorted(declared[s].items())} for s in _TYPE_SPACES}` |
 | `missing_type_index_slots` | `missing` |
 | `index_collisions` | `collisions` |
 | `required_stream_rebuilds` | `sorted(required_streams)` |
-| `declared_stream_rebuilds` | `{str(k): v for k, v in sorted(declared_streams.items())}` |
+| `declared_stream_rebuilds` | `{str(k):v for k,v in sorted(declared_streams.items())}` |
 | `missing_stream_rebuilds` | `missing_streams` |
-| `draft_assignments` | `{k: draft_specs[k] for k in sorted(draft_specs)}` |
+| `draft_assignments` | `{k:draft_specs[k] for k in sorted(draft_specs)}` |
 | `missing_draft_assignments` | `missing_drafts` |
 | `observed_streams` | `sorted({n.location.stream for n in snapshot.nodes if n.location.stream is not None})` |
 | `reported_affected_streams` | `impact['affected_streams']` |
 | `local_declaration_blockers` | `sorted(problems)` |
 | `independent_proof_barriers` | `sorted(global_barriers)` |
-| `required_followup_validation` | `['complete CodeView edge/hold closure including GSI and PSI', 'source-to-candidate type index maps and changed slot readback', 'old/new per-stream content hashes and sparse index regeneration', 'module symbol and public index consistency after serialization', 'independent readback of candidate MSF/PDB and writer rollback test']` |
+| `required_followup_validation` | `[ 'complete CodeView edge/hold closure including GSI and PSI', 'source-to-candidate type index maps and changed slot readback', 'old/new per-stream content hashes and sparse index regeneration', 'module symbol and public index consistency after serialization', 'independent readback of candidate MSF/PDB and writer rollback test']` |
 | `candidate_bytes_verified` | `False` |
 | `complete_dependency_closure_certified` | `False` |
 | `preconditions_fully_satisfied` | `False` |
@@ -846,11 +846,11 @@ Producer: [`audit_seed_candidate`](../../workbench/seed_audit.py#L82). Construct
 | `source_sha256` | `_digest(source_pdb)` |
 | `candidate_sha256` | `_digest(candidate_pdb)` |
 | `changed_streams` | `checks['changed_streams']` |
-| `inventory` | `{'complete_udts_including_helpers_and_templates': complete_udts, 'complete_enums': complete_enums, 'typed_procedure_type_records': len(proc_indices), 'all_complete_types': len(types)}` |
+| `inventory` | `{ 'complete_udts_including_helpers_and_templates':complete_udts, 'complete_enums':complete_enums,'typed_procedure_type_records':len(proc_indices), 'all_complete_types':len(types)}` |
 | `parser_checks` | `report` |
 | `importer_export` | `import_stats` |
 | `types` | `types` |
-| `holds` | `sorted(holds, key=lambda x: (x['reason'], x.get('index', -1)))` |
+| `holds` | `sorted(holds,key=lambda x:(x['reason'],x.get('index',-1)))` |
 | `gate` | `'BLOCKED_EXTERNAL_CERTIFICATION'` |
 | `limitations` | `['CodeView stream validity is not source ABI proof', 'GUI text export does not verify all member offsets or enum values', 'No IDA database, raw MSF external reader, or evidence claims are modified']` |
 
