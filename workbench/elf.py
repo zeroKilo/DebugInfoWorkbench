@@ -1,4 +1,4 @@
-"""V8-R01: bounded, read-only ELF32 ARM EABI5 inventory.
+"""Bounded, read-only ELF32 ARM EABI5 inventory.
 
 All physical symbol identities and raw ARM/Thumb address values are retained.
 This module does not write ELF/DWARF or infer native prototypes from symbol names.
@@ -23,7 +23,7 @@ class ElfError(WorkbenchError):
 
 def _need(condition, code):
     if not condition:
-        raise ElfError('ELF_R01_' + code)
+        raise ElfError('ELF_READ_' + code)
 
 def _range(off, size, total):
     return (type(off) is int and type(size) is int and off >= 0 and

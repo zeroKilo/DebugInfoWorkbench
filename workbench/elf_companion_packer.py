@@ -50,13 +50,13 @@ def pack_elf(inventory, debug, *, selected_symbols, note_payloads=None):
     for s in chosen:
         idx=original_to_output.get(s['section_index'])
         if idx is None:
-            raise DwarfMetadataError('DWARF_R03_PUBLIC_NONALLOC_SECTION')
+            raise DwarfMetadataError('ELF_PACK_PUBLIC_NONALLOC_SECTION')
         sec=inventory.sections[s['section_index']]
         addr=s['code_address'] if s['kind']==2 else s['raw_value']
         if not (sec['address']<=addr<sec['address']+sec['size']):
-            raise DwarfMetadataError('DWARF_R03_PUBLIC_ADDRESS_OUTSIDE_SECTION')
+            raise DwarfMetadataError('ELF_PACK_PUBLIC_ADDRESS_OUTSIDE_SECTION')
         if s['size'] and addr+s['size']>sec['address']+sec['size']:
-            raise DwarfMetadataError('DWARF_R03_PUBLIC_RANGE_OUTSIDE_SECTION')
+            raise DwarfMetadataError('ELF_PACK_PUBLIC_RANGE_OUTSIDE_SECTION')
         if s['name'] not in stridx:
             stridx[s['name']]=len(symstrings);symstrings+=s['name'].encode('utf8')+b'\0'
         symbytes+=struct.pack('<IIIBBH',stridx[s['name']],s['raw_value'],s['size'],

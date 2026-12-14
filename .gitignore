@@ -40,3 +40,7 @@ private/
 
 # Compiler-backed synthetic ARM32 virtual-table fixture
 !tests/fixtures/elf_arm32_virtuals/virtuals.stripped.so
+
+# Reviewed compiler-backed Build-ID and x86 public-symbol fixtures
+!tests/fixtures/elf_arm32_build_id/witness.stripped.so
+!tests/fixtures/unified_pdb_x86/public_functions.dll

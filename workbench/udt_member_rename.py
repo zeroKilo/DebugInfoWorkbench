@@ -5,23 +5,16 @@ LF_MEMBER-only fieldlist. Only 1..8 member names may change; TypeIndex universe,
 owner size, member type, member offsets and geometry are retained. Physical
 record bytes and sparse hash offsets are rebuilt with independent binary audit.
 """
-import hashlib
-import os
 import struct
-from pathlib import Path
-from .util import file_sha256
-from . import codeview,indexed_tpi,msf
+from . import codeview
 from .candidate_transaction import _HASH
-from .candidate_lifecycle import CandidateTransaction
 from .errors import PdbError
-from .typed_source_differential import inspect_source_udt
 from .complete_udt_correction import _members_exact
 from .udt_member_rename_differential import compare_candidate_udt_member_rename
+from .udt_member_edit import load_member_source, rebuild_member_streams, publish_member_edit
 
 
 def _reject(reason):raise PdbError('UDT_MEMBER_RENAME_'+reason)
-
-def _sha(path):return file_sha256(Path(path))
 
 def _rename_params(renames):
     if type(renames) not in (list,tuple) or not 1<=len(renames)<=8:
@@ -71,71 +64,26 @@ def publish_udt_member_rename(source,output,*,expected_source_sha256,type_index,
             any(type(v) is not str or not v.strip() or len(v.encode('utf-8'))>2048 for v in evidence.values())):
         _reject('EXTERNAL_DECLARATION_AND_LAYOUT_EVIDENCE_REQUIRED')
     changes=_rename_params(renames)
-    source=Path(source).resolve(strict=True);output=Path(output).absolute()
-    if source==output or output.exists() or output.is_symlink() or not output.parent.is_dir():
-        _reject('OUTPUT_MUST_BE_ABSENT_AND_DISTINCT')
-    if _sha(source)!=expected_source_sha256:_reject('STALE_SOURCE_SHA256')
-    from .pdb import PDB
-    with PDB(source) as prior:
-        before,_=prior.reference_graph_tpi()
-        if prior.validate_reference_graph(before)['source_sha256']!=expected_source_sha256:
-            _reject('SOURCE_GRAPH_INVALID')
-        recset=prior.tpi()['records']
-        owner=inspect_source_udt(recset,type_index)
-        if owner['name']!=name:_reject('OWNER_NAME_MISMATCH')
-        field=owner['field_list_index']
-        unique=[r.index for r in recset if r.kind in (codeview.LF_CLASS,codeview.LF_STRUCTURE,codeview.LF_UNION)
-                and not r.forward and r.field_list==field]
-        if unique!=[type_index]:_reject('SHARED_FIELDLIST')
-        tpi=prior.msf.read_stream(2)
-        hs,aux=struct.unpack_from('<HH',tpi,20)
-        if aux!=0xffff:_reject('HASH_AUX_UNSUPPORTED')
-        if hs!=0xffff:
-            if hs<5 or hs>=len(prior.msf.streams):_reject('HASH_STREAM_UNSUPPORTED')
-            hashes=prior.msf.read_stream(hs)
-            rows=list(indexed_tpi.inspect(tpi,hashes)['records'])
-        else:
-            if struct.unpack_from('<I',tpi,4)[0]!=56:_reject('HASHLESS_HEADER_UNSUPPORTED')
-            pos=56;rows=[]
-            while pos<len(tpi):
-                count=struct.unpack_from('<H',tpi,pos)[0]+2
-                if count<4 or count%4 or pos+count>len(tpi):_reject('INVALID_HASHLESS_RECORD')
-                rows.append(tpi[pos:pos+count]);pos+=count
-            if len(rows)!=len(recset):_reject('HASHLESS_COUNT_MISMATCH')
-        original=rows[field-0x1000]
-        if original[4:]!=next(r for r in recset if r.index==field).payload:
-            _reject('SOURCE_FIELDLIST_BYTES_NOT_DECODED')
-        altered=_serialize_fieldlist(original,changes)
-        if len(altered)==len(original):_reject('NO_LENGTH_CHANGE_IN_THIS_MILESTONE')
-        rows[field-0x1000]=altered
-        if hs!=0xffff:
-            new_tpi,new_hash=indexed_tpi.build(tpi,hashes,rows,(field,))
-            replacements={2:new_tpi,hs:new_hash}
-        else:
-            head=bytearray(tpi[:56]);struct.pack_into('<I',head,16,sum(map(len,rows)))
-            replacements={2:bytes(head)+b''.join(rows)}
-    with CandidateTransaction(source, output, expected_source_sha256, prefix='.wb-udt-member-rename-') as tx:
-        candidate=tx.candidate
-        msf.clone_with_replacements(source,candidate,replacements)
-        proof=compare_candidate_udt_member_rename(source,candidate,type_index=type_index,name=name,renames=renames)
-        if proof['source_sha256']!=expected_source_sha256 or not proof['fieldlist_byte_length_changed']:
-            _reject('BINARY_PROOF_MISMATCH')
-        with PDB(candidate) as new:
-            snap,_=new.reference_graph_tpi()
-            if new.validate_reference_graph(snap)['source_sha256']!=proof['candidate_sha256']:
-                _reject('CANDIDATE_GRAPH_INVALID')
-            current=inspect_source_udt(new.tpi()['records'],type_index)
-            if (current['size']!=owner['size'] or current['field_list_index']!=field or
-                    current['source_member_count']!=owner['source_member_count']):
-                _reject('OWNER_LAYOUT_OR_MEMBER_COUNT_CHANGED')
-        tx.publish(proof['candidate_sha256'], changed_error='UDT_MEMBER_RENAME_PRECOMMIT_SHA256_CHANGED', hash_function=_sha)
-        return {'status':'validated_candidate_published','operation':'EXPERIMENTAL_SAME_INDEX_VARIABLE_LENGTH_UDT_MEMBER_RENAME',
-                'source_sha256':expected_source_sha256,'candidate_sha256':proof['candidate_sha256'],
-                'original_type_index':type_index,'original_fieldlist_index':field,
-                'renamed_member_count':len(changes),'old_fieldlist_record_bytes':proof['old_fieldlist_record_bytes'],
-                'new_fieldlist_record_bytes':proof['new_fieldlist_record_bytes'],
-                'changed_logical_streams':proof['changed_logical_streams'],
-                'independent_full_tpi_hash_sparse_differential':True,
-                'original_type_indices_preserved':True,'atomic_no_overwrite':True,
-                'native_abi_certified':False,'seed_promotion_authorized':False,
-                'general_existing_type_replacement_authorized':False}
+    plan = load_member_source(source, output, expected_source_sha256, type_index, name)
+    field = plan.field_index
+    original = plan.rows[field - 0x1000]
+    altered = _serialize_fieldlist(original, changes)
+    if len(altered) == len(original):
+        _reject('NO_LENGTH_CHANGE_IN_THIS_MILESTONE')
+    replacements = rebuild_member_streams(plan, altered)
+    proof = publish_member_edit(plan, replacements,
+        compare=lambda src, dst: compare_candidate_udt_member_rename(
+            src, dst, type_index=type_index, name=name, renames=renames),
+        proof_check=lambda p: p['fieldlist_byte_length_changed'],
+        expected_count=plan.member_count, prefix='.wb-udt-member-rename-',
+        changed_error='UDT_MEMBER_RENAME_PRECOMMIT_SHA256_CHANGED')
+    return {'status':'validated_candidate_published','operation':'EXPERIMENTAL_SAME_INDEX_VARIABLE_LENGTH_UDT_MEMBER_RENAME',
+            'source_sha256':expected_source_sha256,'candidate_sha256':proof['candidate_sha256'],
+            'original_type_index':type_index,'original_fieldlist_index':field,
+            'renamed_member_count':len(changes),'old_fieldlist_record_bytes':proof['old_fieldlist_record_bytes'],
+            'new_fieldlist_record_bytes':proof['new_fieldlist_record_bytes'],
+            'changed_logical_streams':proof['changed_logical_streams'],
+            'independent_full_tpi_hash_sparse_differential':True,
+            'original_type_indices_preserved':True,'atomic_no_overwrite':True,
+            'native_abi_certified':False,'seed_promotion_authorized':False,
+            'general_existing_type_replacement_authorized':False}

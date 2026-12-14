@@ -29,7 +29,8 @@ def check_snapshot(snapshot, *, require_resolved=False):
                     fail('PHYSICAL_SYMBOL_IDENTITY')
             if target not in registry:
                 if require_resolved:
-                    fail('REFERENCE_UNRESOLVED:' + family + '.' + site)
+                    fail('REFERENCE_UNRESOLVED:' + family + '.' + site +
+                         ' owner=' + repr(ident) + ' target=' + repr(target))
                 unresolved.append({'family': family, 'id': ident, 'site': site,
                                    'target': {'family': target[0], 'id': target[1]}})
         if family == 'aliases':

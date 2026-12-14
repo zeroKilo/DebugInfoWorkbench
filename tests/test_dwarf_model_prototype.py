@@ -23,7 +23,7 @@ def digest(doc):
 def check_snapshot(model):
     snap = model.snapshot()
     assert snap['manifest']['payload_sha256'] == digest(snap) == model.revision()
-    assert len(canonical_utf8(snap)) == model._projected_size({}, 0)
+    assert len(canonical_utf8(snap)) == model._store.batch().projected_size(model._base_bytes, model._check_family_count)
     return snap
 
 def test_source_policy_pinned():

@@ -8,6 +8,18 @@ For **pre-E08B canonical development documents only**, the policy included a tra
 
 The metadata revision necessarily changes after the envelope is simplified. Native bytes need not change: E08B replays all 50 qualified native companions and checks byte equality and LLVM verification. Source evidence, declaration state, physical identities and semantic validation are unchanged. Retain the original checkpoint, and never reseal an unverified or unrelated source.
 
+## Current diagnostic names
+
+Development-pass numbers are no longer part of ELF/DWARF error prefixes. The underlying rejection conditions and exception classes are unchanged. If a task matches error text, update its prefix from the old development name to the current operation name. The old names are not runtime aliases.
+
+| Operation | Current prefix |
+| --- | --- |
+| ELF source reading | `ELF_READ_` |
+| DWARF reading | `DWARF_READ_` |
+| DWARF binary encoding | `DWARF_ENCODE_` |
+| ELF companion packing | `ELF_PACK_` |
+| Source Build-ID verification | `ELF_BUILD_ID_` |
+
 ## Pinned offline references
 
 These archives are separate development artifacts, not runtime dependencies. Verify the SHA-256 before extraction.

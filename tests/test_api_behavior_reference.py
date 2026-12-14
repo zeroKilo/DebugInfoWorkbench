@@ -196,8 +196,6 @@ def test_documented_journal_and_validation_fragments():
 
 def test_all_task_service_and_pe_markdown_fragments():
     import runpy
-    import pytest
-    from workbench.errors import WorkbenchError
     namespace = runpy.run_path(str(ROOT / 'examples/api_reference_basics.py'))
     counts = {}
 
@@ -208,14 +206,10 @@ def test_all_task_service_and_pe_markdown_fragments():
             counts[category] = len(parts[1::2])
             for name, body in zip(parts[1::2], parts[2::2]):
                 snippet, = re.findall(r'```python\n(.*?)\n```', body, re.S)
-                if name == 'ctx.inspect_cooked_blueprint_calls':
-                    with pytest.raises(WorkbenchError, match='PUBLIC_EDITION_OPTIONAL_COMPONENT_NOT_AVAILABLE'):
-                        exec(compile(snippet, name, 'exec'), dict(values))
-                else:
-                    exec(compile(snippet, name, 'exec'), dict(values))
+                exec(compile(snippet, name, 'exec'), dict(values))
 
     namespace['main'](check_snippets=check_snippets)
-    assert counts == {'Cache': 2, 'Context': 9, 'Files': 21, 'Output': 7,
+    assert counts == {'Cache': 2, 'Context': 8, 'Files': 21, 'Output': 7,
                       'PE': 26, 'Progress': 3, 'Reports': 3}
 
 def test_fragment_selectors_partition_the_inventory():
@@ -240,7 +234,7 @@ def test_fragment_selectors_partition_the_inventory():
         selected.extend(name for name, _ in namespace[selector]())
     inventory = json.loads((ROOT / 'doc/api/inventory.json').read_text())
     assert Counter(selected) == Counter(row['api'] for row in inventory['entries'])
-    assert len(selected) == 500
+    assert len(selected) == 499
 
 def test_documented_unified_builder_fragments():
     import runpy

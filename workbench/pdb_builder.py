@@ -1,30 +1,28 @@
 """Task-facing in-memory PDB generation, backed by the unified implementation."""
 from pathlib import Path
 
-from .archive import safe_name
+from .candidate_lifecycle import TaskOutput, admission_fields
 from .errors import PdbError
 from .util import file_sha256
-from ._pdb_model.model import MetadataModel, SCHEMA, stamp_fragment
-from ._pdb_model.admission import prepare_admission
+from .metadata_primitives import resolve_input, check_input_digest
+from ._pdb_model.model import MetadataModel, SCHEMA, stamp_fragment, load_fragment
+from ._pdb_model.admission import prepare_admission, _collection_limits
 from ._pdb_model.assemble import assemble
 from ._pdb_model.companion import check_companion
 
+
+def _reject_input(code):
+    raise PdbError('PDB_BUILDER_' + code)
 
 class PDBBuilder:
     """Use ctx.pdb.create; no physical PDB exists until save succeeds."""
     def __init__(self, ctx, source, *, detached_identity=None):
         self._ctx = ctx
-        self._model = MetadataModel(self._input(source), detached_identity=detached_identity)
-
-    def _input(self, name):
-        path = Path(name)
-        if path.is_absolute():
-            return path
-        key = path.as_posix() if isinstance(name, Path) else name
-        extracted = self._ctx.input(key)
-        if file_sha256(extracted) != self._ctx._archive.hashes[key]:
-            raise PdbError('PDB_BUILDER_ARCHIVE_INPUT_DRIFT')
-        return extracted
+        path, expected = resolve_input(ctx, source)
+        if expected is not None:
+            check_input_digest(expected, file_sha256(path), _reject_input)
+        self._model = MetadataModel(path, detached_identity=detached_identity)
+        check_input_digest(expected, self._model.source['sha256'], _reject_input)
 
     def fragment(self, **collections):
         """Seal local collection declarations against this model's source identity."""
@@ -37,7 +35,8 @@ class PDBBuilder:
     def add_metadata(self, metadata):
         """Stage a sealed dictionary or a named/absolute JSON input atomically."""
         if isinstance(metadata, (str, Path)):
-            metadata = self._input(metadata)
+            path, expected = resolve_input(self._ctx, metadata)
+            metadata = load_fragment(path, expected_sha256=expected, reject_drift=_reject_input)
         return self._model.add_metadata(metadata)
 
     def snapshot(self):
@@ -58,26 +57,17 @@ class PDBBuilder:
 
     def validate(self):
         """Check semantic admission without allocating native records or writing files."""
-        return prepare_admission(self._model).report
+        report = prepare_admission(self._model).report
+        return {**report, **admission_fields(report['status'], report['revision'], self._model.source['sha256']),
+                'resources': self._model._resource_usage(admission_limits=_collection_limits())}
 
     def save(self, output, *, compiler=None, compiler_cpu=None):
         """Assemble, validate and publish one new task output; never overwrite."""
-        name = safe_name(output)
-        if not name.lower().endswith('.pdb'):
-            raise PdbError('PDB_BUILDER_OUTPUT_EXTENSION')
-        if self._ctx.mode == 'research':
-            raise PdbError('PDB_BUILDER_RESEARCH_MODE')
-        emitter = self._ctx.emit
-        if name.casefold() in {key.casefold() for key in emitter.entries}:
-            raise PdbError('PDB_BUILDER_OUTPUT_ALREADY_DECLARED')
-        target = emitter.root.joinpath(*name.split('/'))
-        if not target.resolve().is_relative_to(emitter.root.resolve()):
-            raise PdbError('PDB_BUILDER_OUTPUT_OUTSIDE_ROOT')
-        # Do not register an output or create directories until admission/assembly passes.
+        destination = TaskOutput(self._ctx, output, '.pdb', _reject_input)
         candidate = assemble(self._model, compiler=compiler, compiler_cpu=compiler_cpu)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        report = candidate.write(self._model, target)
-        emitter.entries[name] = target
+        destination.prepare_parent()
+        report = candidate.write(self._model, destination.target, before_publish=destination.check)
+        destination.register()
         return report
 
     def verify_companion(self, source, companion, *, compiler=None, compiler_cpu=None):
@@ -86,6 +76,8 @@ class PDBBuilder:
         if not path.is_absolute() and path.as_posix() in self._ctx.emit.entries:
             path = self._ctx.emit.entries[path.as_posix()]
         else:
-            path = self._input(source)
+            path, expected = resolve_input(self._ctx, source)
+            if expected is not None:
+                check_input_digest(expected, file_sha256(path), _reject_input)
         candidate = assemble(self._model, compiler=compiler, compiler_cpu=compiler_cpu)
         return check_companion(self._model, candidate, path, companion)

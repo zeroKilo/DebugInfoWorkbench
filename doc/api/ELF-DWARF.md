@@ -11,7 +11,7 @@ workbench.dwarf_builder.DWARFBuilder.add_metadataAtomically accumulate sealed ca
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.add_metadata(metadata)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:34](../../workbench/dwarf_builder.py#L34)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:28](../../workbench/dwarf_builder.py#L28)
 
 **Inputs:** metadata: sealed dictionary, exact archive JSON member or absolute local JSON path.
 
@@ -78,7 +78,9 @@ workbench.dwarf_builder.DWARFBuilderTask-facing canonical DWARF creation object;
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder(ctx, source, *, language='c++', capacity='standard')`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:14](../../workbench/dwarf_builder.py#L14)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:16](../../workbench/dwarf_builder.py#L16)
+
+**Constructor:** explicit.
 
 **Constructor:** explicit.
 
@@ -107,6 +109,8 @@ workbench.elf_dwarf_reader.DwarfReadErrorIdentify an expected physical DWARF dec
 
 **Constructor:** inherited or implicit; inspect source.
 
+**Constructor:** inherited or implicit; inspect source.
+
 **Inputs:** Normal Exception arguments, typically a diagnostic message.
 
 **Returns:** WorkbenchError subclass instance; the exception text may contain a legacy diagnostic code.
@@ -128,6 +132,8 @@ workbench.elf.ElfErrorIdentify an expected ELF inventory or identity failure.
 **Signature:** `workbench.elf.ElfError (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf.py:20](../../workbench/elf.py#L20)
+
+**Constructor:** inherited or implicit; inspect source.
 
 **Constructor:** inherited or implicit; inspect source.
 
@@ -157,6 +163,10 @@ workbench.elf.ElfInventoryHold the parsed ELF inventory and its source identity.
 
 **Declared fields:** `sha256: str`, `file_size: int`, `machine: int`, `abi_flags: int`, `elf_type: int`, `sections: tuple`, `segments: tuple`, `symbols: tuple`, `section_header_sha256: str`, `program_header_sha256: str`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `sha256: str`, `file_size: int`, `machine: int`, `abi_flags: int`, `elf_type: int`, `sections: tuple`, `segments: tuple`, `symbols: tuple`, `section_header_sha256: str`, `program_header_sha256: str`.
+
 **Inputs:** Fields: sha256, file_size, machine (ELF e_machine), abi_flags, elf_type, sections, segments, symbols (tuples of dictionaries), section_header_sha256, program_header_sha256.
 
 **Returns:** Frozen ElfInventory dataclass; section rows contain index/name/type/flags/address/offset/size/link/alignment/entry_size; segment rows contain index/type/offset/vaddr/file_size/mem_size/flags.
@@ -177,7 +187,7 @@ workbench.dwarf_builder.DWARFBuilder.fragmentSeal locally authored metadata coll
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.fragment(**collections)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:30](../../workbench/dwarf_builder.py#L30)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:24](../../workbench/dwarf_builder.py#L24)
 
 **Inputs:** Keyword collection names and lists of canonical rows. See the [unified creation guide](../guides/elf/UNIFIED_CREATION.md).
 
@@ -420,7 +430,7 @@ workbench.dwarf_builder.DWARFBuilder.refineRefine held or forward declarations u
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.refine(*, expected_revision, changes)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:51](../../workbench/dwarf_builder.py#L51)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:45](../../workbench/dwarf_builder.py#L45)
 
 **Inputs:** expected_revision: current snapshot digest; changes: list of family, id, expected_sha256 and row (full replacement) dictionaries.
 
@@ -448,7 +458,7 @@ workbench.dwarf_builder.DWARFBuilder.row_digestGet the exact current content dig
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.row_digest(family, ident)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:47](../../workbench/dwarf_builder.py#L47)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:41](../../workbench/dwarf_builder.py#L41)
 
 **Inputs:** family: collection name; ident: row identity.
 
@@ -496,7 +506,7 @@ workbench.dwarf_builder.DWARFBuilder.snapshotReturn a deterministic detached can
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.snapshot()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:43](../../workbench/dwarf_builder.py#L43)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:37](../../workbench/dwarf_builder.py#L37)
 
 **Inputs:** No arguments.
 
@@ -565,11 +575,11 @@ workbench.dwarf_builder.DWARFBuilder.validatePerform complete supported semantic
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.validate()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:55](../../workbench/dwarf_builder.py#L55)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:49](../../workbench/dwarf_builder.py#L49)
 
 **Inputs:** No arguments.
 
-**Returns:** Report with revision, source hash, counts, held type/function/entry identities and independent_verification=False.
+**Returns:** Report with revision, source hash, counts, held type/function/entry identities, exact metadata resource usage and independent_verification=False.
 
 **Errors and limitations:** Unresolved references and invalid physical or semantic claims reject. Held unreferenced declarations may remain omitted. A successful report is not native verification.
 

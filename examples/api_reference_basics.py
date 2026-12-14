@@ -14,7 +14,6 @@ from workbench import Context
 from workbench.context import Context as DirectContext
 from workbench.archive import Archive, bundle, safe_name, write_zip
 from workbench.runner import run
-from workbench.errors import WorkbenchError
 from workbench.pe import PE, audit_allowed_changes, audit_reserved_ranges, compare_images
 from workbench.pe_target_profile import for_pe, PETargetProfile
 from workbench.aslr import validate
@@ -82,12 +81,6 @@ def main(check_snippets=None):
             ctx.report.metric('records', 2)
             ctx.report.note('Inspection complete')
             assert 'records**: 2' in ctx.report.markdown('success', {'input': 'fixture'})
-            try:
-                ctx.inspect_cooked_blueprint_calls('sample.uasset', 'sample.uexp')
-            except WorkbenchError as error:
-                assert str(error) == 'PUBLIC_EDITION_OPTIONAL_COMPONENT_NOT_AVAILABLE'
-            else:
-                raise AssertionError('Unavailable compatibility interface unexpectedly returned')
             image = PE(exe)
             assert ctx.pe.open('minimal.exe').sections == image.sections
             assert image.rva_to_offset(image.entry_point_rva) == 0x420

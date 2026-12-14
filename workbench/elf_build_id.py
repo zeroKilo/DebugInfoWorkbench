@@ -1,4 +1,4 @@
-"""R02D: preserve a uniquely witnessed GNU build ID, never synthesize one.
+"""Preserve a uniquely witnessed GNU build ID, never synthesize one.
 Bounded ELF32 note reader. The copied payload is identity metadata only.
 """
 import hashlib
@@ -10,9 +10,8 @@ NAME = '.note.gnu.build-id'
 MAX_NOTE_BYTES = 1 << 20
 MAX_NOTE_TOTAL = 4 << 20
 
-
 def fail(code):
-    raise DwarfMetadataError('ELF_R02D_'+code)
+    raise DwarfMetadataError('ELF_BUILD_ID_'+code)
 
 def notes(raw, offset):
     pos=0
@@ -27,6 +26,19 @@ def notes(raw, offset):
 def preserve(source_path,inv,expected):
     if not isinstance(expected,str) or not re.fullmatch(r'(?:[0-9a-f]{2}){1,64}',expected):
         fail('EXPECTED_BUILD_ID_INVALID')
+    return _verified_note(source_path, inv, expected)
+
+def discover(source_path, inv):
+    """Automatic association is conservative; report a held note, never guess."""
+    if not any(s['name'] == NAME for s in inv.sections):
+        return {}, 'NO_NAMED_BUILD_ID'
+    try:
+        payloads, _ = _verified_note(source_path, inv, None)
+    except DwarfMetadataError as exc:
+        return {}, 'HELD: ' + str(exc)
+    return payloads, 'SOURCE_VERIFIED'
+
+def _verified_note(source_path, inv, expected):
     named=[s for s in inv.sections if s['name']==NAME]
     if len(named)!=1:fail('BUILD_ID_SECTION_NOT_UNIQUE')
     s=named[0]
@@ -51,7 +63,7 @@ def preserve(source_path,inv,expected):
         off,owner,kind,desc,record=records[0]
         if owner!=b'GNU\0' or kind!=3 or not 1<=len(desc)<=64 or record[16+len(desc):]!=bytes((-len(desc))%4):
             fail('BUILD_ID_RECORD_INVALID')
-        if desc.hex()!=expected:fail('BUILD_ID_MISMATCH')
+        if expected is not None and desc.hex()!=expected:fail('BUILD_ID_MISMATCH')
         # Require a unique read-only file-backed LOAD and PT_NOTE mapping.
         def covers(seg):
             delta=s['offset']-seg['offset']
@@ -76,7 +88,7 @@ def preserve(source_path,inv,expected):
             if sec['index'] in (0,s['index']) or sec['type']==8 or not sec['size']:continue
             if sec['offset']<s['offset']+s['size'] and s['offset']<sec['offset']+sec['size']:
                 fail('BUILD_ID_FILE_OVERLAP_HELD')
-    return {s['index']:raw}, {'gnu_build_id':expected,'source_section_index':s['index'],
+    return {s['index']:raw}, {'gnu_build_id':desc.hex(),'source_section_index':s['index'],
         'source_section_address':s['address'],'source_section_offset':s['offset'],
         'note_bytes':len(raw),'note_sha256':hashlib.sha256(raw).hexdigest(),
         'association':'PRESERVED_GNU_BUILD_ID','source_modified':False}

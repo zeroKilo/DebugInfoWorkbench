@@ -16,6 +16,7 @@ DebugInfo Workbench for AI is a Python toolkit for inspecting compiled programs 
 - [Alphabetical signature inventory](api/INDEX.md) and [global A–Z index](api/A-Z.md) — locate an exact method, class or direct import.
 - [Data and metadata reference](schemas/INDEX.md) — source identities, schemas, profiles and validator behavior.
 - [Documentation qualification and limitations](schemas/QUALIFICATION.md) — tested scope and known legacy/native format holds.
+- [Independent native readback](guides/NATIVE_VERIFICATION.md) — common PDB and ELF verification command and reports.
 - [Task interface](guides/TASK_INTERFACE.md) — archive contract, task modes and Python-only settings.
 - [Format concepts](concepts/INDEX.md) — conceptual orientation and scope.
 
@@ -51,11 +52,12 @@ Read [AGENTS.md](../AGENTS.md) and the [AI integration guide](ai/INTEGRATION.md)
 
 ## Contributing and maintenance
 
-- [Contributing](../CONTRIBUTING.md)
+- [Contributing](CONTRIBUTING.md)
 - [Writing documentation](contributing/DOCUMENTATION.md)
 - [Changelog](CHANGELOG.md)
 - [Change requests](WORKBENCH_REQUESTS.md) and [request template](WORKBENCH_CHANGE_REQUEST_TEMPLATE.md)
-- [Public regression results](../PUBLIC_TEST_RESULTS.md)
+- [Public regression results](release/PUBLIC_TEST_RESULTS.md)
+- [Repository release maintenance](release/PACKAGING.md)
 
 ## Further reading
 

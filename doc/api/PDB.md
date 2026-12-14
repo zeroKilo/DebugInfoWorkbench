@@ -28,7 +28,7 @@ The [MSF and typed VMT examples](../../examples/api_reference_pdb_final.py) fini
 
 workbench.pdb_builder.PDBBuilder.add_metadata**Signature:** `workbench.pdb_builder.PDBBuilder.add_metadata(metadata)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:37](../../workbench/pdb_builder.py#L37)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:35](../../workbench/pdb_builder.py#L35)
 
 **Inputs:** Sealed dictionary, archive member name or absolute JSON file path.
 
@@ -1582,7 +1582,7 @@ assert "ExampleState" in {x["name"] for x in db.enum_field_audit()["enums"]}
 
 workbench.pdb_builder.PDBBuilder.export_refinement_audit**Signature:** `workbench.pdb_builder.PDBBuilder.export_refinement_audit()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:55](../../workbench/pdb_builder.py#L55)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:54](../../workbench/pdb_builder.py#L54)
 
 **Inputs:** No arguments.
 
@@ -1626,7 +1626,7 @@ assert index.find("main")[0].name == "main"
 
 workbench.pdb_builder.PDBBuilder.fragment**Signature:** `workbench.pdb_builder.PDBBuilder.fragment(**collections)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:29](../../workbench/pdb_builder.py#L29)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:27](../../workbench/pdb_builder.py#L27)
 
 **Inputs:** Named semantic row collections. The source and identity pins are supplied by the model.
 
@@ -4628,7 +4628,7 @@ with PDB(source) as opened:
 
 workbench.pdb_builder.PDBBuilder**Signature:** `workbench.pdb_builder.PDBBuilder(ctx, source, *, detached_identity=None)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:13](../../workbench/pdb_builder.py#L13)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:17](../../workbench/pdb_builder.py#L17)
 
 **Constructor:** explicit.
 
@@ -5175,7 +5175,7 @@ assert graph.id == summary["snapshot_id"] and not summary["write_authorized"]
 
 workbench.pdb_builder.PDBBuilder.refine**Signature:** `workbench.pdb_builder.PDBBuilder.refine(*, expected_revision, changes)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:51](../../workbench/pdb_builder.py#L51)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:50](../../workbench/pdb_builder.py#L50)
 
 **Inputs:** Expected snapshot manifest payload hash and explicit replacement rows with previous hashes.
 
@@ -5245,7 +5245,7 @@ reject(lambda: pdb.replace_type_namespace(source, graph, {}, root / "namespace-d
 
 workbench.pdb_builder.PDBBuilder.row_digest**Signature:** `workbench.pdb_builder.PDBBuilder.row_digest(family, ident)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:47](../../workbench/pdb_builder.py#L47)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:46](../../workbench/pdb_builder.py#L46)
 
 **Inputs:** Collection family and staged row identity.
 
@@ -5267,7 +5267,7 @@ assert len(pdb.row_digest('types', 'Demo')) == 64
 
 workbench.pdb_builder.PDBBuilder.save**Signature:** `workbench.pdb_builder.PDBBuilder.save(output, *, compiler=None, compiler_cpu=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:63](../../workbench/pdb_builder.py#L63)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:64](../../workbench/pdb_builder.py#L64)
 
 **Inputs:** New relative task output name ending in .pdb; optional compiler declarations and CPU.
 
@@ -5290,7 +5290,7 @@ assert not report['independent_verification']
 
 workbench.pdb_builder.PDBBuilder.snapshot**Signature:** `workbench.pdb_builder.PDBBuilder.snapshot()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:43](../../workbench/pdb_builder.py#L43)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:42](../../workbench/pdb_builder.py#L42)
 
 **Inputs:** No arguments.
 
@@ -5578,11 +5578,11 @@ assert db.type_find("ExampleRecord", include_forward=False)[0].size == 8
 
 workbench.pdb_builder.PDBBuilder.validate**Signature:** `workbench.pdb_builder.PDBBuilder.validate()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:59](../../workbench/pdb_builder.py#L59)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:58](../../workbench/pdb_builder.py#L58)
 
 **Inputs:** No arguments; uses the current staged model.
 
-**Returns:** Semantic admission report including revision and allocation holds.
+**Returns:** Semantic admission report including revision, allocation holds, held row identities and exact metadata resource usage.
 
 **Errors and limitations:** Invalid declarations raise PdbError; a held report cannot authorize generation. No independent readback claim.
 
@@ -5647,7 +5647,7 @@ assert report["snapshot_id"] == snapshot.id and not report["write_authorized"]
 
 workbench.pdb_builder.PDBBuilder.verify_companion**Signature:** `workbench.pdb_builder.PDBBuilder.verify_companion(source, companion, *, compiler=None, compiler_cpu=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:83](../../workbench/pdb_builder.py#L83)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:73](../../workbench/pdb_builder.py#L73)
 
 **Inputs:** Saved PDB path (registered task output, archive input or absolute path), exact sealed companion dictionary and matching compiler options.
 

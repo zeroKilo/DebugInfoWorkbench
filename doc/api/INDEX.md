@@ -9,7 +9,6 @@ Start with the [first task tutorial](../getting-started/FIRST_TASK.md), [API ove
 - `reference-scope`: included in the documentation scope, subject to the actual profile, evidence and producer limits. Not a new compatibility guarantee.
 - `fixture-limited`: restricted synthetic/compiler-fixture paths; not a generic writer.
 - `experimental`: opt-in experimental path; check the current source and guide.
-- `unavailable`: retained compatibility name that cannot be used in the public edition.
 
 Other importable declarations are implementation details or not yet classified for documentation; importability alone is not a support claim. `ctx.data` is an existing alias for `ctx.files`, not a separate service. Old CLI verbs are described in the [task interface](../guides/TASK_INTERFACE.md).
 
@@ -19,7 +18,7 @@ Other importable declarations are implementation details or not yet classified f
 | --- | ---: |
 | [Cache](Cache.md) | 2 |
 | [CodeView](CodeView.md) | 22 |
-| [Context](Context.md) | 9 |
+| [Context](Context.md) | 8 |
 | [Database](Database.md) | 31 |
 | [ELF-DWARF](ELF-DWARF.md) | 25 |
 | [Files](Files.md) | 21 |

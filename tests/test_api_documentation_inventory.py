@@ -36,8 +36,7 @@ def test_task_services_have_no_unlisted_public_methods():
                 if not name.startswith('_') and inspect.isfunction(value)}
     actual = {row['api'] for row in entries() if row['surface'] == 'task'}
     assert expected == actual
-    row = next(row for row in entries() if row['api'] == 'ctx.inspect_cooked_blueprint_calls')
-    assert row['status'] == 'unavailable'
+    assert 'ctx.inspect_cooked_blueprint_calls' not in actual
     assert next(row for row in entries() if row['api'] == 'ctx.pdb.integrate_fixture_catalog')['status'] == 'fixture-limited'
 
 def _resolve(name):

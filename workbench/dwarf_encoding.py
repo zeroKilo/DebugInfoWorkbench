@@ -27,7 +27,7 @@ ATE={'boolean':0x02,'float':0x04,'signed':0x05,'unsigned':0x07,'char':0x06,'sign
 DW_ACCESS={'public':1,'protected':2,'private':3}
 
 def uleb(value):
-    if type(value) is not int or value<0:raise DwarfMetadataError('DWARF_R03_ULEB_INVALID')
+    if type(value) is not int or value<0:raise DwarfMetadataError('DWARF_ENCODE_ULEB_INVALID')
     out=bytearray()
     while True:
         byte=value&127; value >>=7
@@ -35,7 +35,7 @@ def uleb(value):
         if not value:return bytes(out)
 
 def sleb(value):
-    if type(value) is not int:raise DwarfMetadataError('DWARF_R03_SLEB_INVALID')
+    if type(value) is not int:raise DwarfMetadataError('DWARF_ENCODE_SLEB_INVALID')
     out=bytearray()
     while True:
         byte=value&127
@@ -66,7 +66,7 @@ class _Dwarf:
         # typed native keys, never a concatenated metadata identifier.
         if ident is not None:
             require_key(ident)
-            if ident in self.offsets:raise DwarfMetadataError('DWARF_R03_DUPLICATE_DIE_ID')
+            if ident in self.offsets:raise DwarfMetadataError('DWARF_ENCODE_DUPLICATE_DIE_ID')
         for name,form,value in attrs:
             if form=='ref4':
                 require_key(value)
@@ -77,7 +77,7 @@ class _Dwarf:
         # attrs are ordered (name, form, value); duplicate names prohibited.
         spec=tuple((name,form) for name,form,_ in attrs)
         if len(set(name for name,_,_ in attrs))!=len(attrs):
-            raise DwarfMetadataError('DWARF_R03_DUPLICATE_DIE_ATTRIBUTE')
+            raise DwarfMetadataError('DWARF_ENCODE_DUPLICATE_DIE_ATTRIBUTE')
         key=(tag,children,spec)
         if key not in self.abbrevs:
             n=len(self.abbrevs)+1;self.abbrevs[key]=n
@@ -99,9 +99,9 @@ class _Dwarf:
             elif form=='udata':self.info+=uleb(value)
             elif form=='sdata':self.info+=sleb(value)
             elif form=='exprloc':
-                if not isinstance(value,bytes):raise DwarfMetadataError('DWARF_R04C_EXPRLOC_INVALID')
+                if not isinstance(value,bytes):raise DwarfMetadataError('DWARF_ENCODE_EXPRLOC_INVALID')
                 self.info+=uleb(len(value))+value
-            else:raise DwarfMetadataError('DWARF_R03_UNSUPPORTED_DIE_FORM')
+            else:raise DwarfMetadataError('DWARF_ENCODE_UNSUPPORTED_DIE_FORM')
         return offset
 
     def range_list(self, intervals):
@@ -119,7 +119,7 @@ class _Dwarf:
         self.abbrev.append(0)
         for location,target in self.refs:
             if target not in self.offsets:
-                raise DwarfMetadataError('DWARF_R03_UNRESOLVED_TYPE_REF: '+str(target))
+                raise DwarfMetadataError('DWARF_ENCODE_UNRESOLVED_TYPE_REF: '+str(target))
             struct.pack_into('<I',self.info,location,self.offsets[target])
         struct.pack_into('<IHI B',self.info,0,len(self.info)-4,4,0,4)
         return (bytes(self.abbrev),bytes(self.info),bytes(self.strings),bytes(self.ranges)) if self.ranges else (bytes(self.abbrev),bytes(self.info),bytes(self.strings))

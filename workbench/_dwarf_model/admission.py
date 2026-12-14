@@ -12,7 +12,7 @@ import json
 from workbench.elf import inspect, ElfError
 from workbench.elf_symbol_facts import _originals, _section_mapping, _string, _int, MAX_NAME_BYTES
 from workbench.errors import DwarfMetadataError
-from workbench.elf_build_id import preserve
+from workbench.elf_build_id import discover, preserve
 from workbench.metadata_primitives import canonical_utf8
 from .contract import SOURCE_KEYS, DwarfModelError, fail, reference_key
 from .projection import check_snapshot
@@ -31,6 +31,7 @@ class SymbolPlan:
     entries: tuple
     held_entries: tuple
     build_id_notes: tuple
+    build_id_status: str
 
     def symbol_rows(self):
         """Detached rows. The internal registry keys are domain/ID tuples."""
@@ -281,13 +282,15 @@ def _admit(model, snapshot):
         physical = _originals(inv, model._source_path)
         rows = _admit_symbols(snapshot, inv, physical)
         bindings = _bindings(snapshot, rows, inv)
-        notes = {}
-        for option in snapshot.get('options', ()):
-            if option['id'] == 'gnu_build_id':
-                notes, _ = preserve(model._source_path, inv, option['value'])
+        explicit = next((option for option in snapshot.get('options', ()) if option['id'] == 'gnu_build_id'), None)
+        if explicit is None:
+            notes, build_id_status = discover(model._source_path, inv)
+        else:
+            notes, _ = preserve(model._source_path, inv, explicit['value'])
+            build_id_status = 'SOURCE_VERIFIED'
     except (ElfError, DwarfMetadataError, OSError) as exc:
         raise DwarfModelError('DWARF_MODEL_ADMISSION_SOURCE: ' + str(exc)) from exc
     if model.revision() != revision:
         fail('ADMISSION_REVISION_DRIFT')
     return SymbolPlan(inv.sha256, revision, tuple((key, canonical_utf8(row)) for key, row in sorted(rows.items())),
-                      *bindings, tuple(sorted(notes.items())))
+                      *bindings, tuple(sorted(notes.items())), build_id_status)

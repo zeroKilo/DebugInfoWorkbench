@@ -64,7 +64,7 @@ ctx.inputGet a filesystem path for a member of the input archive.
 
 **Signature:** `ctx.input(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1200](../../workbench/context.py#L1200)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1193](../../workbench/context.py#L1193)
 
 **Inputs:** name: exact portable ZIP member name, not an external path.
 
@@ -81,36 +81,13 @@ ctx.input("minimal.exe")
 ```
 
 
-## `ctx.inspect_cooked_blueprint_calls`
-
-ctx.inspect_cooked_blueprint_callsReserved compatibility interface; not implemented in the public edition.
-
-**Signature:** `ctx.inspect_cooked_blueprint_calls(uasset_name, uexp_name, *, engine_profile='UE4.18.1', target_function_names=(), max_exports=4096, max_script_bytes=8000000, expected_uasset_sha256=None, expected_uexp_sha256=None)`
-
-**Kind:** method · **Scope:** `unavailable` · **Implementation:** [workbench/context.py:1179](../../workbench/context.py#L1179)
-
-**Inputs:** All listed arguments are retained solely for call compatibility.
-
-**Returns:** Never returns a report.
-
-**Errors and limitations:** Always raises WorkbenchError with PUBLIC_EDITION_OPTIONAL_COMPONENT_NOT_AVAILABLE.
-
-**Side effects:** No reader or output is invoked.
-
-**Example:**
-
-```python
-ctx.inspect_cooked_blueprint_calls("sample.uasset", "sample.uexp")  # intentionally raises
-```
-
-
 ## `ctx.output`
 
 ctx.outputReserve a named path for a new task output.
 
 **Signature:** `ctx.output(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1202](../../workbench/context.py#L1202)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1195](../../workbench/context.py#L1195)
 
 **Inputs:** name: relative portable result-archive member name.
 
@@ -133,7 +110,7 @@ ctx.require_fileAssert input member identity before using evidence.
 
 **Signature:** `ctx.require_file(name, sha256=None, size=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1214](../../workbench/context.py#L1214)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1207](../../workbench/context.py#L1207)
 
 **Inputs:** name: exact member name; sha256: optional expected digest (case-insensitive comparison); size: optional byte length.
 
@@ -156,7 +133,7 @@ ctx.require_sourceCheck caller-supplied top-level manifest fields against a vali
 
 **Signature:** `ctx.require_source(**fields)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1204](../../workbench/context.py#L1204)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1197](../../workbench/context.py#L1197)
 
 **Inputs:** Keyword names and exact expected values; comparison uses Python equality, not recursive subset matching.
 
@@ -202,7 +179,7 @@ ctx.set_modeChoose the task integrity guard before emitting files.
 
 **Signature:** `ctx.set_mode(mode)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1186](../../workbench/context.py#L1186)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1179](../../workbench/context.py#L1179)
 
 **Inputs:** mode: standard, research or integrate.
 

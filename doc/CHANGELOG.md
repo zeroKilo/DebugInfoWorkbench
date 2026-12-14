@@ -1,12 +1,24 @@
 # Changelog
 
+## 16.250.446 — release candidate (generic infrastructure and cleanup)
+
+- Relocate root documentation and manifests; repair deterministic release verification and packaging from clean Git exports.
+- Share iterative dependency algorithms and permit distinct case-sensitive C++ type identities.
+- Share strict metadata transport, immutable transactional storage, streaming revisions, and atomic publication across PDB and DWARF.
+- Align validation, save and resource reports; improve dependency-cycle and held-row diagnostics.
+- Automatically derive supported GNU Build-ID associations; add `tools/verify_native.py` for independent native checks.
+- Remove the unavailable Blueprint API, duplicate retired documentation and historical ELF/DWARF diagnostic prefixes.
+- Share the implementation of three same-size PDB member editing operations, retaining operation-specific checks.
+- Support independent x86 function public symbols without fabricated signatures. Existing typed x86 limits remain.
+- CLI protocol API_VERSION remains 1. See [current qualification](release/PUBLIC_TEST_RESULTS.md) for verified scope.
+
 ## 15.249.445 — release candidate (unified DWARF generation)
 
 - One canonical source-pinned DWARF model, unified semantic admission, domain-separated DIE identities, native DWARF4 lowering and shared ELF packaging.
 - Public `ctx.elf.create()` lifecycle: fragments, incremental ingestion, snapshots, refinement, validation and atomic save. Existing ELF readers remain available; historical generation methods and schema/profile gates are retired.
 - Preserve physical ELF symbol identities, independently evidenced extents, ARM/Thumb values, verified Build-ID, scoped types, templates, typed entries and bounded virtual-table layouts.
 - Qualify 32,768 and 262,144 recovered-symbol capacities and compiler-backed ARM32 fixtures. See [current qualification](schemas/QUALIFICATION.md) for results and limits.
-- Consolidate the API and metadata references. CLI runner API_VERSION remains 1. Hosted CI and stable promotion are pending.
+- Consolidate the API and metadata references. CLI runner API_VERSION remains 1. The maintainer reported hosted CI passing on 2026-12-15; formal stable promotion is separate.
 
 ## 14.248.444 — stable (accepted 2026-12-14; unified PDB generation)
 
@@ -32,7 +44,7 @@
 - Bounded constructor, aggregate-return, variadic and callable signatures; qualified void pointers and opaque enum parameters.
 - Scoped data and typed-address companions, read-only nested type declarations, x86 PE/PDB and ARM32 ELF/DWARF support.
 
-Each capability is subject to its metadata profile and documented limitations. The public edition does not include the optional engine-package reader. See [test results](../PUBLIC_TEST_RESULTS.md) for the verification scope.
+Each capability is subject to its metadata profile and documented limitations. The public edition does not include the optional engine-package reader. See [test results](release/PUBLIC_TEST_RESULTS.md) for the verification scope.
 
 ### Documentation update
 

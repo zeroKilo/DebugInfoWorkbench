@@ -24,7 +24,7 @@ class DwarfReadError(WorkbenchError):
 
 def _need(ok, code):
     if not ok:
-        raise DwarfReadError('DWARF_R07_' + code)
+        raise DwarfReadError('DWARF_READ_' + code)
 
 # Independent DWARF v4 constants, not imported from the emission backend.
 TAGS = {0x01:'array_type',0x02:'class_type',0x04:'enumeration_type',0x05:'formal_parameter',
@@ -66,14 +66,14 @@ class _Cursor:
                 if signed and b&64:value-=1<<(7*(i+1))
                 _need(-(1<<63)<=value<(1<<63) if signed else 0<=value<(1<<64),'LEB_OVERFLOW')
                 return value
-        raise DwarfReadError('DWARF_R07_LEB_OVERFLOW')
+        raise DwarfReadError('DWARF_READ_LEB_OVERFLOW')
 
     def string(self):
         e=self.data.find(b'\0',self.pos,min(self.end,self.pos+MAX_STRING+1))
         _need(e>=0,'STRING_UNTERMINATED_OR_LIMIT')
         raw=self.take(e-self.pos);self.take(1)
         try:return raw.decode('utf-8')
-        except UnicodeDecodeError as exc:raise DwarfReadError('DWARF_R07_STRING_UTF8') from exc
+        except UnicodeDecodeError as exc:raise DwarfReadError('DWARF_READ_STRING_UTF8') from exc
 
 def _sections(raw):
     _need(len(raw)>=52 and raw[:7]==b'\x7fELF\x01\x01\x01','UNSUPPORTED_ELF_IDENT')
@@ -88,9 +88,9 @@ def _sections(raw):
     for i,h in enumerate(headers):
         _need(h[0]<len(names),'SECTION_NAME_OFFSET'); name=_Cursor(names,h[0]).string()
         if name.startswith('.zdebug_') or (name.startswith('.debug_') and h[2]&0x800):
-            raise DwarfReadError('DWARF_R07_UNSUPPORTED_COMPRESSED_DEBUG')
+            raise DwarfReadError('DWARF_READ_UNSUPPORTED_COMPRESSED_DEBUG')
         if name in ('.debug_types','.debug_info.dwo','.debug_abbrev.dwo','.debug_str.dwo'):
-            raise DwarfReadError('DWARF_R07_UNSUPPORTED_SPLIT_OR_TYPE_UNIT')
+            raise DwarfReadError('DWARF_READ_UNSUPPORTED_SPLIT_OR_TYPE_UNIT')
         if name.startswith('.debug_') and name not in ('.debug_info','.debug_abbrev','.debug_str'):
             other_debug.append(name)
         if name in ('.debug_info','.debug_abbrev','.debug_str'):

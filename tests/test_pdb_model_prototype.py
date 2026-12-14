@@ -235,16 +235,16 @@ def test_export_refinement_audit_and_layout_completion(tmp_path):
         model.add_metadata(audit)
 
 def test_canonical_snapshot_cache_and_atomic_mutations(monkeypatch):
-    from workbench._pdb_model import model as mm
+    from workbench import metadata_primitives as shared
     calls = []
-    original = mm.stamp_fragment
-    def seal(payload):
+    original = shared._measure
+    def measure(*args):
         calls.append(True)
-        return original(payload)
+        return original(*args)
     model = MetadataModel(FIX)
     staged = fragment(model, types=[forward_row()])
     model.add_metadata(staged)
-    monkeypatch.setattr(mm, 'stamp_fragment', seal)
+    monkeypatch.setattr(shared, '_measure', measure)
     raw = model._snapshot_bytes()
     rev = model.revision()
     assert len(calls) == 1 and model._snapshot_bytes() is raw

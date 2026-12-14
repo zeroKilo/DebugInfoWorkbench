@@ -7,7 +7,7 @@ from workbench import __version__, API_VERSION
 ROOT = Path(__file__).resolve().parents[1]
 
 def test_release_candidate_identity():
-    history = json.loads((ROOT / 'VERSION_HISTORY.json').read_text())
+    history = json.loads((ROOT / 'metadata/VERSION_HISTORY.json').read_text())
     ledger = json.loads((ROOT / history['development_checkpoint']['candidate_runtime_ledger']).read_text())
     inventory = json.loads((ROOT / 'doc/schemas/inventory.json').read_text())
     assert history['version'] == ledger['version'] == inventory['runtime_version'] == __version__

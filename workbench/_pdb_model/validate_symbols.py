@@ -222,8 +222,11 @@ def validate_symbols(model):
             reject('DUPLICATE_PUBLIC', path)
         physical.add(key)
         publics[ident] = {**loc, 'flags': flags, 'function_id': link}
-    # x86 has only qualified typed-public projection, not general public inventory.
-    if ptr == 4 and (len(modules) > 1 or len(functions) > 256 or len(publics) != len(functions) or linked != functions.keys()
+    # Keep the qualified typed-function projection; independent function
+    # publics do not require a fabricated procedure or module.
+    if ptr == 4 and (len(modules) > 1 or len(functions) > 256
+                     or sum(r['function_id'] is not None for r in publics.values()) != len(functions)
+                     or linked != functions.keys()
                      or any(r['flags'] != 2 for r in publics.values()) or len({r['name'] for r in doc.get('publics', [])}) != len(publics)):
         reject('X86_PUBLIC_PROJECTION_UNQUALIFIED', 'publics')
     callable_ids = {r['id'] for r in doc.get('callable_types', [])}

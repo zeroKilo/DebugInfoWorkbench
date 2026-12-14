@@ -1176,13 +1176,6 @@ class Context:
         self.source_manifest=self._archive.manifest
         self.source_manifest_path=self._archive.manifest_path
 
-    def inspect_cooked_blueprint_calls(self, uasset_name, uexp_name, *,
-                                       engine_profile='UE4.18.1', target_function_names=(),
-                                       max_exports=4096, max_script_bytes=8_000_000,
-                                       expected_uasset_sha256=None, expected_uexp_sha256=None):
-        """Reserved compatibility entry point; unavailable in the public edition."""
-        raise WorkbenchError('PUBLIC_EDITION_OPTIONAL_COMPONENT_NOT_AVAILABLE')
-
     def set_mode(self,mode):
         """Select a task guard inside main(ctx), not at the command line.
 

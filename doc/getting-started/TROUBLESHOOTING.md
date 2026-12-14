@@ -51,4 +51,4 @@ For quick diagnosis, add `ctx.report.note(...)` or `ctx.report.metric(...)` befo
 
 Review AI-generated tasks for unsupported API names, incorrect filenames, stale pins, unsafe output paths, unsupported architectures and guessed layouts. Prefer a small read-only task first; use known fixture metadata to learn generation. The [API reference](../API_REFERENCE.md) and [metadata reference](../schemas/INDEX.md) identify available contracts.
 
-If a reproducible tooling defect remains, see [contribution guidelines](../../CONTRIBUTING.md) and submit a minimal neutral reproduction, not confidential program files.
+If a reproducible tooling defect remains, see [contribution guidelines](../CONTRIBUTING.md) and submit a minimal neutral reproduction, not confidential program files.

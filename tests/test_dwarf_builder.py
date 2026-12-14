@@ -8,6 +8,7 @@ import pytest
 from workbench.archive import Archive, ArchiveError, write_zip
 from workbench.context import Context
 from workbench import dwarf_builder as db
+from workbench import candidate_lifecycle as publication
 from workbench._dwarf_model.contract import DwarfModelError, KEYS
 from workbench._dwarf_model.refinement import HOLD, COMPLETE
 from workbench.elf_dwarf_reader import read
@@ -158,7 +159,7 @@ def test_publication_failures(ctx, monkeypatch, kind):
     else:
         def no_link(*args):
             raise OSError('link unavailable')
-        monkeypatch.setattr(db.os,'link',no_link)
+        monkeypatch.setattr(publication.os,'link',no_link)
     with pytest.raises(DwarfModelError,match={'source':'SOURCE_DRIFT','revision':'STALE_CANDIDATE','staged':'STAGED_BYTES_DRIFT','exists':'OUTPUT_MUST_BE_ABSENT','link':'ATOMIC_PUBLICATION_UNAVAILABLE'}[kind]):
         b.save('out.debug')
     assert not ctx.emit.entries and not list(ctx.emit.root.glob('.unified-dwarf-*'))
@@ -209,11 +210,11 @@ def test_output_symlink_escape(ctx,tmp_path):
 
 def test_concurrent_target_appearance(ctx,monkeypatch):
     b=ctx.elf.create('source.so')
-    link=db.os.link
+    link=publication.os.link
     def intervening(source,target):
         Path(target).write_bytes(b'intervening output')
         return link(source,target)
-    monkeypatch.setattr(db.os,'link',intervening)
+    monkeypatch.setattr(publication.os,'link',intervening)
     with pytest.raises(DwarfModelError,match='OUTPUT_MUST_BE_ABSENT'):
         b.save('out.debug')
     assert (ctx.emit.root/'out.debug').read_bytes()==b'intervening output'

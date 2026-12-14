@@ -22,15 +22,18 @@ MAX_EVIDENCE = 32
 def reject(code, path):
     raise PdbError(f'PDB_ADMISSION_{code}: {path}')
 
+def _collection_limits():
+    return {'types': 100000, 'enums': 100000, 'functions': 262144,
+            'publics': 262144, 'modules': 256, 'callable_types': MAX_CALLABLES}
+
 def check_budget(doc, section_count):
     """One combined budget for all flat collections, including extension rows."""
     if section_count > 128:
         reject('SECTION_BUDGET', 'source')
     counts = {k: len(doc.get(k, [])) for k in KEYS}
-    for key, limit in (('types', 100000), ('enums', 100000), ('functions', 262144),
-                       ('publics', 262144), ('modules', 256), ('callable_types', MAX_CALLABLES)):
+    for key, limit in _collection_limits().items():
         if counts[key] > limit:
-            reject('COLLECTION_BUDGET', key)
+            reject('COLLECTION_BUDGET', f'{key} used={counts[key]} limit={limit}')
     nested = 0
     evidence_count = 0
     stack = [(r, k, None) for k in KEYS for r in doc.get(k, [])]
@@ -196,7 +199,7 @@ def prepare_admission(model):
     holds = []
     if report['overlapping_function_starts']:
         holds.append({'code': 'OVERLAPPING_FUNCTION_EXTENTS_UNQUALIFIED', 'identities': report['overlapping_function_starts']})
-    if report['pointer_size'] == 4 and not report['modules']:
+    if report['pointer_size'] == 4 and not report['modules'] and not report['publics']:
         holds.append({'code': 'EMPTY_X86_MODULE_UNQUALIFIED', 'identities': []})
     # Recheck exact content and source after all semantic/budget processing.
     if model._snapshot_bytes() != snapshot or model.source != pin:
@@ -204,5 +207,8 @@ def prepare_admission(model):
     report.update(status='SEMANTIC_ADMISSION_HELD' if holds else 'SEMANTIC_ADMISSION_CHECKED',
                   ready_for_allocation_research=not holds, authorizes_native_output=False,
                   budget=budget, native_record_geometry=geometry, allocation_holds=holds,
+                  held_rows={**{family: [r['id'] for r in doc.get(family, ()) if r['decision'] == 'HOLD']
+                                for family in ('types', 'enums')},
+                             'ipi_holds': sorted(report['ipi']['holds'])},
                   pending=['native type and item allocation', 'native stream serialization and capacity', 'independent saved-file verification'])
     return Admission(snapshot, _encode(report), _encode(pin))

@@ -1,8 +1,8 @@
 """Independent, bounded semantic type-graph pass. Never authorizes native output."""
-import heapq
 from itertools import combinations
 from dataclasses import dataclass
 
+from workbench.dependencies import _dependency_order, _cycle_description
 from workbench.editing import BUILTINS
 from workbench.errors import PdbError
 
@@ -130,7 +130,7 @@ class TypeResolver:
         else:
             ident=text(expr['identity'],path)
             if ident not in self.identities:
-                fail('UNKNOWN_IDENTITY',path)
+                fail('UNKNOWN_IDENTITY',path + ': target ' + repr(ident)[:160])
             decision,width=self.identities[ident]
             if decision==HELD:
                 fail('HELD_IDENTITY',path)
@@ -149,23 +149,9 @@ class TypeResolver:
 
 def dependency_order(graph):
     """Stable topological order, iterative even for very deep value graphs."""
-    reverse={i:[] for i in graph}
-    counts={i:len(deps) for i,deps in graph.items()}
-    for ident,deps in graph.items():
-        for dep in deps:
-            reverse[dep].append(ident)
-    queue=[i for i,n in counts.items() if n==0]
-    heapq.heapify(queue)
-    order=[]
-    while queue:
-        ident=heapq.heappop(queue)
-        order.append(ident)
-        for parent in reverse[ident]:
-            counts[parent]-=1
-            if counts[parent]==0:
-                heapq.heappush(queue,parent)
-    if len(order)!=len(graph):
-        fail('BY_VALUE_CYCLE',min(i for i,n in counts.items() if n))
+    order, blocked = _dependency_order(graph)
+    if blocked:
+        fail('BY_VALUE_CYCLE', _cycle_description(graph, blocked))
     return order
 
 def overlay_spans(plain, groups, path):
@@ -217,7 +203,7 @@ def validate_type_graph(model):
                 keys(row,('id','name','kind','decision','size','fields','evidence'),('bases','layout_evidence','overlap_groups'),path)
             else:
                 keys(row,('id','name','decision','underlying','values','evidence'),('unique_name','opaque_underlying_evidence'),path)
-            name=text(row['name'],path).casefold()
+            name=text(row['name'],path)
             if name in names:
                 fail('DUPLICATE_NAME',path)
             names.add(name); evidence(row['evidence'],path)
@@ -251,7 +237,7 @@ def validate_type_graph(model):
                         fail('OPAQUE_ENUM_EVIDENCE',path)
                     opaque[ident]=WIDTHS[base]
                 if 'unique_name' in row:
-                    u=text(row['unique_name'],path).casefold()
+                    u=text(row['unique_name'],path)
                     if u in unique:
                         fail('DUPLICATE_UNIQUE_NAME',path)
                     unique.add(u)

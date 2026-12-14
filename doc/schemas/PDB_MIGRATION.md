@@ -49,10 +49,11 @@ The pinned archive contains `tests/test_pdb_x86_migration.py`, including free-fu
 | x64 nested IPI, parameters, data, ABI, typed-address and combined envelopes | Offline conversion, nine replay cases |
 | Linked authored x86 free and rich graphs | Separate pinned graph conversion, two replay cases |
 | x64 overlapping function extents | Preserve rows, hold allocation; no native output |
-| Empty x86 module model | Hold allocation; no native output |
-| Detached x86, overlapping x86 functions, general x86 public inventory or multiple modules | Reject outside bounded projection |
+| x86 model with neither modules nor publics | Hold allocation; no native output |
+| Linked x86 independent flags-2 function publics | Canonical metadata; module and typed declaration not required |
+| Detached x86, overlapping x86 functions, non-function x86 publics or multiple modules | Reject outside bounded projection |
 | x86 base/overlay/bitfield declarations, extra graph flags, method declarations or member-callable graphs outside admitted grammar | Unqualified; reject or require evidence-backed new declarations |
 | x86 data/static members and ABI assertions | Reject outside admitted scope |
 | Arbitrary historical schema, raw TPI, or compiler PDB as a generation input | Not accepted by the offline JSON converter |
 
-The linked x86 function/public projection is bounded to one module, 256 functions and one uniquely named flags-2 linked public per function; the current validator also requires the source code pins and signature/layout evidence. Other target-specific restrictions are enforced by the current semantic validators. Unsupported declarations are never silently dropped or auto-repaired. Full-limit capacity and actual Python 3.10 execution remain separate qualification tasks.
+The linked x86 typed-function projection remains bounded to one module, 256 typed functions and one uniquely named flags-2 linked public per function; typed declarations still require source code pins and signature/layout evidence. Additional independent flags-2 function publics are supported without a `function_id` or invented type or extent, including models with no module and no typed procedures. Public names must be unique. This is a canonical authoring capability, not a change to the pinned offline converters. Other target-specific restrictions are enforced by the current semantic validators. Unsupported declarations are never silently dropped or auto-repaired. Full-limit capacity and actual Python 3.10 execution remain separate qualification tasks.

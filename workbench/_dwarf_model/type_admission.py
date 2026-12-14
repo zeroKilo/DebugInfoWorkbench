@@ -1,9 +1,9 @@
 """Canonical ARM32 type admission; no profile switches or native emission."""
-from collections import defaultdict, deque
 from dataclasses import dataclass
 from math import prod
 from hashlib import sha256
 
+from workbench.dependencies import _dependency_order, _cycle_description
 from workbench.metadata_primitives import canonical_utf8
 
 from .admission import _admit
@@ -134,21 +134,9 @@ def _graph(rows):
             chain.add(k)
             k = wrappers[k]
         done.update(chain)
-    pending = {k: len(v) for k, v in edges.items()}
-    dependents = defaultdict(list)
-    for k in sorted(edges):
-        for dep in sorted(edges[k]):
-            dependents[dep].append(k)
-    ready = deque(k for k in sorted(rows) if not pending[k])
-    order = []
-    while ready:
-        k = ready.popleft()
-        order.append(k)
-        for child in dependents[k]:
-            pending[child] -= 1
-            if not pending[child]:
-                ready.append(child)
-    _require(len(order) == len(rows), 'BY_VALUE_CYCLE', ','.join(k for k in sorted(rows) if pending[k])[:160])
+    order, blocked = _dependency_order(edges, lexical=False)
+    if blocked:
+        fail('TYPE_ADMISSION_BY_VALUE_CYCLE:' + _cycle_description(edges, blocked))
     return order
 
 def _leaves(rows, order):

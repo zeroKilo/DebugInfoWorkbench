@@ -155,3 +155,40 @@ def test_task_runner(tmp_path,valid):
             assert 'MANIFEST_DRIFT' in archive.read('diagnostics/traceback.txt').decode()
             assert not any(n.endswith('.pdb') for n in archive.names())
     assert file_sha256(src)==before
+
+def test_metadata_archive_pin_checks_parsed_bytes(tmp_path, monkeypatch):
+    from workbench import pdb_builder as pb
+    doc = base_model().snapshot()
+    raw = json.dumps(doc).encode()
+    with Archive(write_zip(tmp_path/'input.zip', {'image.exe':FIX,'meta.json':raw})) as archive:
+        ctx = Context(archive,tmp_path/'stage',tmp_path/'outputs',tmp_path/'cache')
+        builder = ctx.pdb.create('image.exe')
+        before = builder.snapshot()
+        original = pb.load_fragment
+        def changed_before_read(path, **kwargs):
+            path.chmod(0o644)
+            path.write_bytes(raw + b' ')
+            return original(path, **kwargs)
+
+        monkeypatch.setattr(pb, 'load_fragment', changed_before_read)
+        with pytest.raises(PdbError, match='PDB_BUILDER_ARCHIVE_INPUT_DRIFT'):
+            builder.add_metadata('meta.json')
+        assert builder.snapshot() == before and not ctx.emit.entries
+        monkeypatch.setattr(pb, 'load_fragment', original)
+        path = tmp_path/'absolute.json'
+        path.write_bytes(raw + b' ')
+        assert builder.add_metadata(path) > 0
+        assert builder.snapshot() == doc
+
+def test_source_archive_pin_checks_model_identity(ctx, monkeypatch):
+    from workbench import pdb_builder as pb
+    original = pb.MetadataModel
+    def changed_before_model(path, **kwargs):
+        path.chmod(0o644)
+        path.write_bytes(path.read_bytes() + b'changed')
+        return original(path, **kwargs)
+
+    monkeypatch.setattr(pb, 'MetadataModel', changed_before_model)
+    with pytest.raises(PdbError, match='PDB_BUILDER_ARCHIVE_INPUT_DRIFT'):
+        ctx.pdb.create('image.exe')
+    assert not ctx.emit.entries

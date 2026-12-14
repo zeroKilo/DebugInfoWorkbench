@@ -14,7 +14,7 @@ workbench.dependencies.Graph.addAdd a directed edge and ensure both endpoints ex
 
 **Signature:** `workbench.dependencies.Graph.add(a, b)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:7](../../workbench/dependencies.py#L7)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:74](../../workbench/dependencies.py#L74)
 
 **Inputs:** a: dependent; b: dependency.
 
@@ -783,11 +783,11 @@ assert not ed.by_index[i].forward
 
 ## `workbench.dependencies.Graph.components`
 
-workbench.dependencies.Graph.componentsGroup strongly connected vertices, useful for detecting cycles.
+workbench.dependencies.Graph.componentsGroup strongly connected vertices in deterministic dependency-first order using iterative traversal, useful for detecting cycles.
 
 **Signature:** `workbench.dependencies.Graph.components()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:46](../../workbench/dependencies.py#L46)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:113](../../workbench/dependencies.py#L113)
 
 **Inputs:** No additional arguments.
 
@@ -905,7 +905,7 @@ workbench.dependencies.Graph.dependenciesFind all transitive dependencies of one
 
 **Signature:** `workbench.dependencies.Graph.dependencies(node)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:21](../../workbench/dependencies.py#L21)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:88](../../workbench/dependencies.py#L88)
 
 **Inputs:** node: graph key.
 
@@ -928,7 +928,7 @@ workbench.dependencies.Graph.dependentsFind all vertices transitively depending 
 
 **Signature:** `workbench.dependencies.Graph.dependents(node)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:23](../../workbench/dependencies.py#L23)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:90](../../workbench/dependencies.py#L90)
 
 **Inputs:** node: graph key.
 
@@ -1178,7 +1178,9 @@ workbench.dependencies.GraphCreate a directed dependency graph, where A → B me
 
 **Signature:** `workbench.dependencies.Graph(edges=())`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:2](../../workbench/dependencies.py#L2)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:69](../../workbench/dependencies.py#L69)
+
+**Constructor:** explicit.
 
 **Constructor:** explicit.
 
@@ -1995,7 +1997,7 @@ workbench.dependencies.Graph.unresolvedFind missing transitive dependencies of c
 
 **Signature:** `workbench.dependencies.Graph.unresolved(complete)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:25](../../workbench/dependencies.py#L25)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:92](../../workbench/dependencies.py#L92)
 
 **Inputs:** complete: iterable of identifiers considered complete; unknown identifiers are ignored.
 

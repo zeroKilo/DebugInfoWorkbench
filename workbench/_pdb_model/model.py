@@ -10,7 +10,7 @@ from pathlib import Path
 
 from workbench.errors import PdbError
 from .source_geometry import pe_identity
-from workbench.metadata_primitives import canonical_utf8, unique_object
+from workbench.metadata_primitives import encode_metadata, load_metadata, _RowStore
 from workbench.pe import PE
 from workbench.pe_target_profile import for_pe
 from workbench.util import file_sha256
@@ -30,26 +30,8 @@ KEYS.update(ipi_items='function_id', ipi_holds='function_id',
 def fail(code):
     raise PdbError('PDB_MODEL_' + code)
 
-def _check_json(value, depth=0):
-    if depth > 64:
-        fail('JSON_DEPTH')
-    if type(value) is dict:
-        for k, v in value.items():
-            if type(k) is not str:
-                fail('JSON_KEY')
-            _check_json(v, depth + 1)
-    elif type(value) is list:
-        for item in value:
-            _check_json(item, depth + 1)
-    elif type(value) not in (str, int, bool, type(None)):
-        fail('JSON_VALUE')
-
 def _encode(value):
-    _check_json(value)
-    try:
-        return canonical_utf8(value)
-    except (ValueError, UnicodeError, RecursionError) as exc:
-        raise PdbError('PDB_MODEL_JSON_VALUE') from exc
+    return encode_metadata(value, fail)
 
 def stamp_fragment(payload):
     """Seal a new fragment, not a legacy envelope or an admission token."""
@@ -63,17 +45,9 @@ def stamp_fragment(payload):
         fail('BYTE_BUDGET')
     return result
 
-def load_fragment(path):
-    with Path(path).open('rb') as f:
-        raw = f.read(MAX_BYTES + 1)
-    if len(raw) > MAX_BYTES:
-        fail('BYTE_BUDGET')
-    try:
-        return json.loads(raw.decode('utf-8'),
-                          object_pairs_hook=lambda pairs: unique_object(pairs, lambda _: fail('DUPLICATE_JSON_KEY')),
-                          parse_constant=lambda _: fail('JSON_VALUE'))
-    except (ValueError, UnicodeError, RecursionError) as exc:
-        raise PdbError('PDB_MODEL_INVALID_JSON') from exc
+def load_fragment(path, *, expected_sha256=None, reject_drift=None):
+    return load_metadata(path, MAX_BYTES, fail, expected_sha256=expected_sha256,
+                         reject_drift=reject_drift)
 
 class MetadataModel:
     """Empty source-pinned model; add fragments transactionally, resolve later.
@@ -117,11 +91,10 @@ class MetadataModel:
             identity = {'mode': 'detached_no_rsds', **detached_identity}
         self._identity = _encode(identity)
         self._history = []
-        self._rows = {family: {} for family in KEYS}
+        self._store = _RowStore(KEYS)
         self._entities = {}
-        self._bytes = 0
-        self._count = 0
-        self._snapshot_cache = None
+        self._header = {'schema': _encode(SCHEMA), 'source_sha256': _encode(pin['sha256']),
+                        'pdb_identity': self._identity}
 
     @property
     def source(self):
@@ -142,12 +115,12 @@ class MetadataModel:
     def revision(self):
         """Content revision; independent of staging order and exact replays."""
         self._snapshot_bytes()
-        return self._snapshot_cache[1]
+        return self._store.cache[0]
 
     def row_digest(self, family, ident):
-        if type(family) is not str or type(ident) not in (str, int) or family not in KEYS or ident not in self._rows[family]:
+        if type(family) is not str or type(ident) not in (str, int) or family not in KEYS:
             fail('ROW_UNKNOWN')
-        return hashlib.sha256(self._rows[family][ident]).hexdigest()
+        return self._store.row_digest(family, ident, fail)
 
     def add_metadata(self, fragment):
         if isinstance(fragment, (str, Path)):
@@ -167,10 +140,8 @@ class MetadataModel:
         if fragment['manifest'] != {'payload_sha256': hashlib.sha256(raw).hexdigest()}:
             fail('MANIFEST_DRIFT')
         del raw
-        pending = {family: {} for family in KEYS}
+        batch = self._store.batch()
         entities = {}
-        added_bytes = 0
-        added_count = 0
         for family, key in KEYS.items():
             rows = payload.get(family, [])
             if type(rows) is not list or len(rows) > MAX_ROWS:
@@ -194,38 +165,25 @@ class MetadataModel:
                         fail('ENTITY_NAMESPACE_CONFLICT')
                     entities[ident] = family
                 row_bytes = _encode(row)
-                old = self._rows[family].get(ident)
-                if old is not None:
-                    if old != row_bytes:
-                        fail('ROW_CONFLICT')
-                    continue
-                pending[family][ident] = row_bytes
-                added_bytes += len(row_bytes)
-                added_count += 1
+                batch.add(family, ident, row_bytes, fail)
         for left, right in (('ipi_items', 'ipi_holds'), ('ipi_holds', 'ipi_items')):
-            if any(k in self._rows[right] or k in pending[right] for k in pending[left]):
+            if any(k in self._store.rows[right] or k in batch.rows[right] for k in batch.rows[left]):
                 fail('IPI_STATE_CONFLICT')
-        if self._count + added_count > MAX_ROWS or self._bytes + added_bytes > MAX_BYTES:
-            fail('MODEL_BUDGET')
+        row_count = self._store.count + batch.count_delta
+        if row_count > MAX_ROWS:
+            fail(f'MODEL_BUDGET: rows used={row_count} limit={MAX_ROWS}')
+        if self._store.byte_count + batch.byte_delta > MAX_BYTES:
+            fail(f'MODEL_BUDGET: row bytes used={self._store.byte_count + batch.byte_delta} limit={MAX_BYTES}')
         # Account for the exact canonical envelope, collection keys and separators.
         # Avoid materializing the full snapshot for each incremental addition.
         envelope = {'schema': SCHEMA, 'source_sha256': self.source['sha256'],
                     'pdb_identity': self.pdb_identity, 'manifest': {'payload_sha256': '0' * 64}}
-        projected = len(_encode(envelope)) + self._bytes + added_bytes
-        for family in KEYS:
-            count = len(self._rows[family]) + len(pending[family])
-            if count:
-                projected += len(_encode(family)) + 4 + count - 1
-        if projected > MAX_BYTES:
-            fail('MODEL_BUDGET')
-        for family, rows in pending.items():
-            self._rows[family].update(rows)
+        sealed_size = batch.projected_size(len(_encode(envelope)))
+        if sealed_size > MAX_BYTES:
+            fail(f'MODEL_BUDGET: canonical bytes used={sealed_size} limit={MAX_BYTES}')
+        batch.commit()
         self._entities.update(entities)
-        self._bytes += added_bytes
-        self._count += added_count
-        if added_count:
-            self._snapshot_cache = None
-        return added_count
+        return batch.count_delta
 
     def refine(self, *, expected_revision, changes):
         """Explicit atomic replacement of forward/held declarations only.
@@ -238,7 +196,7 @@ class MetadataModel:
         if type(changes) is not list or not changes or len(changes) > MAX_ROWS:
             fail('REFINEMENT_KEYS')
         trial = copy.copy(self)
-        trial._rows = {k: dict(v) for k, v in self._rows.items()}
+        trial._store = self._store.fork()
         trial._entities = dict(self._entities)
         trial._history = list(self._history)
         seen = set()
@@ -254,7 +212,7 @@ class MetadataModel:
             seen.add((family, ident))
             if change['previous_sha256'] != trial.row_digest(family, ident):
                 fail('STALE_ROW')
-            old = json.loads(trial._rows[family][ident])
+            old = json.loads(trial._store.rows[family][ident])
             target = 'ipi_items' if family == 'ipi_holds' else family
             if replacement.get(KEYS[target]) != ident:
                 fail('REFINEMENT_IDENTITY')
@@ -278,9 +236,7 @@ class MetadataModel:
                     fail('REFINEMENT_EVIDENCE_LOSS')
             elif 'public_ids' in old and replacement.get('public_ids') != old['public_ids']:
                 fail('REFINEMENT_IDENTITY')
-            trial._bytes -= len(trial._rows[family].pop(ident))
-            trial._count -= 1
-            trial._snapshot_cache = None
+            trial._store.remove(family, ident)
             trial.add_metadata(stamp_fragment({'schema': SCHEMA, 'source_sha256': self.source['sha256'], 'pdb_identity': self.pdb_identity, target: [replacement]}))
             audit.append({'family': family, 'id': ident, 'previous': old, 'replacement': json.loads(_encode(replacement))})
         after = trial.revision()
@@ -288,10 +244,8 @@ class MetadataModel:
         trial._history.append(event)
         if len(_encode(trial._history)) > MAX_BYTES:
             fail('HISTORY_BUDGET')
-        self._rows, self._entities = trial._rows, trial._entities
-        self._bytes, self._count = trial._bytes, trial._count
+        self._store, self._entities = trial._store, trial._entities
         self._history = trial._history
-        self._snapshot_cache = trial._snapshot_cache
         return after
 
     def export_refinement_audit(self):
@@ -306,23 +260,14 @@ class MetadataModel:
                                'content_revision': self.revision(),
                                'events': self.refinement_history})
 
+    def _resource_usage(self, *, admission_limits):
+        return self._store._resource_usage(self._header, byte_limit=MAX_BYTES,
+                                           row_limit=MAX_ROWS, admission_limits=admission_limits)
+
     def _snapshot_bytes(self):
         """Reuse immutable canonical content, never a cached source check."""
         self._check_source()
-        if self._snapshot_cache is not None:
-            raw, _ = self._snapshot_cache
-            if len(raw) > MAX_BYTES:
-                fail('BYTE_BUDGET')
-            return raw
-        payload = {'schema': SCHEMA, 'source_sha256': self.source['sha256'],
-                   'pdb_identity': self.pdb_identity}
-        for family, rows in self._rows.items():
-            if rows:
-                payload[family] = [json.loads(rows[k]) for k in sorted(rows)]
-        sealed = stamp_fragment(payload)
-        raw = _encode(sealed)
-        self._snapshot_cache = (raw, sealed['manifest']['payload_sha256'])
-        return raw
+        return self._store.snapshot_token(self._header, MAX_BYTES, fail, materialize=True)[1]
 
     def snapshot(self):
         return json.loads(self._snapshot_bytes())

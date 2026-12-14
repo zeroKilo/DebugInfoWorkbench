@@ -158,11 +158,11 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Project status
 
-Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **14.248.444 STABLE** was accepted on 2026-12-14 and remains immutable. This package is **15.249.445, a release candidate**, pending hosted Python 3.10/3.13 tests and explicit stable promotion. The optional engine-specific reader is not available in this edition.
+Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **14.248.444 STABLE** was accepted on 2026-12-14 and remains immutable. **16.250.446** is the current release candidate, based on **15.249.445**, whose hosted checks the maintainer reported passing on 2026-12-15. V16 hosted checks and stable promotion remain separate. The optional engine-specific reader is not available in this edition.
 
-The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](PUBLIC_TEST_RESULTS.md) and [source provenance](SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
+The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](doc/release/PUBLIC_TEST_RESULTS.md) and [source provenance](doc/release/SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
 
-To run the included development smoke tests, install `pytest` in a virtual environment and run `python -m pytest tests -q`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the public contribution workflow.
+To run the included development smoke tests, install `pytest` in a virtual environment and run `python -m pytest tests -q`. See [CONTRIBUTING.md](doc/CONTRIBUTING.md) for the public contribution workflow.
 
 ## Author and credits
 

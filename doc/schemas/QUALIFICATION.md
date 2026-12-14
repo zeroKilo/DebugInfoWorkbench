@@ -1,18 +1,18 @@
 # Current documentation and qualification
 
-This 15.249.445 release candidate is based on immutable 14.248.444 STABLE. Historical DWARF generation paths and transitional capability gates have been removed. See [public test results](../../PUBLIC_TEST_RESULTS.md) for the current release qualification, and the historical sections below for prior PDB qualification. Hosted CI and explicit stable promotion remain pending.
+The V15.249.445 public candidate was based on immutable 14.248.444 STABLE; the V16.250.446 release candidate builds on that candidate. Historical DWARF generation paths and transitional capability gates have been removed. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for the current release qualification, and the historical sections below for prior PDB qualification. The maintainer reported V15 hosted CI passing; explicit stable promotion and hosted CI for subsequent development changes remain separate.
 
 ## Active reference coverage
 
 | Inventory | Entries | Scope |
 | --- | ---: | --- |
-| Python API | 500 | Exact signatures, behavior and runnable fragments, including explicit rejected/unavailable controls |
+| Python API | 499 | Exact signatures, behavior and runnable fragments, including explicit rejection controls |
 | Versioned input labels | 3 | One unified PDB schema, one unified DWARF schema and generic planning |
 | Versioned output labels | 25 | Source-derived report construction shapes |
 | Returned-record construction shapes | 27 | Not a closed grammar for dynamic nested mappings |
 | Dataclasses / annotated fields | 31 / 192 | Inventoried annotations, defaults and descriptions |
 
-Use the [API behavior reference](../api/INDEX.md), [data-contract coverage](CONTRACT_COVERAGE.md), [unified PDB metadata reference](PDB_METADATA.md) and [generation tutorial](../tutorials/PDB_GENERATION.md). Historical fresh-PDB APIs, input schemas and loaders are retired, not hidden compatibility routes. The optional engine-package reader remains unavailable.
+Use the [API behavior reference](../api/INDEX.md), [data-contract coverage](CONTRACT_COVERAGE.md), [unified PDB metadata reference](PDB_METADATA.md) and [generation tutorial](../tutorials/PDB_GENERATION.md). Historical fresh-PDB APIs, input schemas and loaders are retired, not hidden compatibility routes. The excluded engine-package reader has no public API.
 
 ## Reproduce the reference checks
 
@@ -25,7 +25,7 @@ python tools/build_returned_reference.py --check
 python -m pytest -q
 ```
 
-The API fragment selectors partition the active inventory; the regression executes the actual Markdown fragments in disposable shared setups. Some deliberately exercise invalid or unavailable operations. These tests are not a replay of the full private historical qualification, nor a guarantee that every producer record or arbitrary metadata graph is supported.
+The API fragment selectors partition the active inventory; the regression executes the actual Markdown fragments in disposable shared setups. Some deliberately exercise invalid or unsupported operations. These tests are not a replay of the full private historical qualification, nor a guarantee that every producer record or arbitrary metadata graph is supported.
 
 ## Native generation qualification before U10
 
@@ -45,7 +45,7 @@ The complete local regression on Python 3.13.5 passed 602 tests and four subtest
 
 ## Known holds and historical controls
 
-- The unified writer supports bounded linked x86 and linked/detached x64. See the [migration scope matrix](PDB_MIGRATION.md). Overlapping x64 extents and empty x86 module models hold allocation; detached x86 and broader x86 public/data/ABI projections are outside admitted scope. Arbitrary raw-TPI migration is not supported.
+- The unified writer supports bounded linked x86 and linked/detached x64. See the [migration scope matrix](PDB_MIGRATION.md). Overlapping x64 extents and x86 models without modules or publics hold allocation. Linked x86 function publics may be emitted independently of typed declarations (flags 2, unique names, executable source addresses). Detached x86 and broader x86 non-function public/data/ABI projections remain outside admitted scope. Arbitrary raw-TPI migration is not supported.
 - The historical x64 v1–v10 writer had module-framing errors. It has been removed. U05F compared 61 paired files: 35 historical outputs and all 61 unified outputs passed LLVM full readback; the 26 other historical outputs failed legacy module framing. This does not certify every historical producer file.
 - Historical canonical association/string-buffer and format-only projection fixtures may still serve as internal differential controls, not standards-qualified native outputs. The frozen P08A correction qualified bounded modern line-free association records with an empty global-reference trailer. Nonempty reference trailers, unsupported line substreams and ambiguous framing remain held. Existing-PDB transactions are not the fresh generation path.
 - Earlier DWARF documentation replay accepted 33 distinct payloads (52 occurrences) with LLVM/GNU tools. ELF/DWARF runtime code is unchanged by the PDB rewrite; that historical replay is not a new U10 DWARF qualification.
@@ -54,4 +54,4 @@ A successful internal save is not independent native acceptance. Check verifier 
 
 ## U11 release-candidate qualification
 
-The full U10 suite and clean Git-staged versioned candidate each passed on Python 3.13.5 (602 tests and four subtests). All 123 ordinary PDB/DWARF witnesses, including the corrupted control, are byte-identical across the version-label change. The large synthetic x64 probe has 40,000 addressed functions and linked publics, 12,000 connected complete structures, 40,000 IPI identities, 2,000 name-only parameter records and eight DBI modules. Reversed incremental ingestion reproduces all 21 logical streams and physical bytes. 89 valid PDB files pass LLVM full readback, the corrupt control rejects, and 35 DWARF files pass LLVM and GNU readback. See [public results](../../PUBLIC_TEST_RESULTS.md). The capacity is a tested representative workload, not maximum capacity or source ABI certification. The maintainer subsequently reported both hosted Python jobs passing on the original candidate. The final 14.248.444 documentation revision was accepted on 2026-12-14.
+The full U10 suite and clean Git-staged versioned candidate each passed on Python 3.13.5 (602 tests and four subtests). All 123 ordinary PDB/DWARF witnesses, including the corrupted control, are byte-identical across the version-label change. The large synthetic x64 probe has 40,000 addressed functions and linked publics, 12,000 connected complete structures, 40,000 IPI identities, 2,000 name-only parameter records and eight DBI modules. Reversed incremental ingestion reproduces all 21 logical streams and physical bytes. 89 valid PDB files pass LLVM full readback, the corrupt control rejects, and 35 DWARF files pass LLVM and GNU readback. See [public results](../release/PUBLIC_TEST_RESULTS.md). The capacity is a tested representative workload, not maximum capacity or source ABI certification. The maintainer subsequently reported both hosted Python jobs passing on the original candidate. The final 14.248.444 documentation revision was accepted on 2026-12-14.

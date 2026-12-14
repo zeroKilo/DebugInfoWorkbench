@@ -6,13 +6,13 @@ This repository provides a programmable Python toolkit for inspecting native bin
 
 Use these instructions both when working on the library itself and when using it to research a separate program. Respect the user's authorization, the surrounding environment's rules, and the provenance and permitted use of inputs. Do not execute target binaries merely to inspect them.
 
-The accepted baseline is **14.248.444 STABLE**; this package is the later 15.249.445 release candidate, pending hosted compatibility checks and explicit promotion. Check `VERSION_HISTORY.json` and the actual implementation before assuming any capability. Both formats now use unified creation workflows. The public-facing rename does not change Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
+This is the 16.250.446 release candidate, based on the 15.249.445 public candidate whose hosted checks the maintainer reported passing on 2026-12-15. V16 hosted checks and formal stable promotion remain separate. Check `metadata/VERSION_HISTORY.json` and the actual implementation before assuming any capability. Both formats now use unified creation workflows. The public-facing rename does not change Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped and has no public entry point. See [source provenance](doc/release/SOURCE_PROVENANCE.md).
 
 ## Start here
 
 1. Read [README.md](README.md) for the human-facing overview.
 2. Read [the detailed AI starting guide](doc/ai/INTEGRATION.md), [API reference](doc/API_REFERENCE.md), and [unified task interface](doc/guides/TASK_INTERFACE.md).
-3. Check [the documentation index](doc/INDEX.md), [changelog](doc/CHANGELOG.md), [version history](VERSION_HISTORY.json), and relevant source and tests for the installed release. Older guide headings may describe historical releases or experimental states; they do not establish current support.
+3. Check [the documentation index](doc/INDEX.md), [changelog](doc/CHANGELOG.md), [version history](metadata/VERSION_HISTORY.json), and relevant source and tests for the installed release. Older guide headings may describe historical releases or experimental states; they do not establish current support.
 4. Identify the input format, machine architecture, producer identity where available, and requested operation. Select an explicitly qualified operation or reader, not merely a similarly named API.
 5. Inspect a minimal relevant example in `examples/` before writing a task. If a capability is absent or unqualified, record a hold or prepare a change request rather than inventing an API or bypassing validation.
 

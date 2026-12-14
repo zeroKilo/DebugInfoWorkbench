@@ -1,7 +1,7 @@
 """Explicit, fail-closed Windows PE/CodeView target profiles.
 
-V12 R002 foundation. This module describes *validated target geometry*;
-it does not authorize x86 PDB generation by existing x64-only writers.
+This module describes *validated target geometry*;
+it does not authorize x86 operations in writers qualified only for x64.
 Compiler-produced 32-bit Clang/LLD evidence is recorded separately.
 """
 from dataclasses import dataclass
@@ -41,7 +41,7 @@ WINDOWS_X86 = PETargetProfile(
 
 
 def for_pe(pe, *, allow_x86=False):
-    """Select from a parsed PE; x86 opt-in is mandatory during V12 work.
+    """Select from a parsed PE; callers must opt in to x86 geometry.
 
     Reject architecture mismatches and unknown targets rather than treating
     arbitrary PE32 images as qualified x86 PDB-generation candidates.

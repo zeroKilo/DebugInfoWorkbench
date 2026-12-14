@@ -8,7 +8,9 @@ Run `python -m pytest tests -q` from the repository root after installing `requi
 - `fixtures/elf_arm32/`: small generic ARM32 C++ example and stripped ELF compiler output from the baseline.
 - `fixtures/elf_arm32_recovered/`: small C source and its matching full/stripped ARM32 outputs, with generic metadata used for recovered symbols and detached debug information. Source and metadata originate from the frozen baseline.
 
-The latter two fixture sets retain their historical source pins; rebuilding with another toolchain can change their hashes. The public snapshot retains these hash-pinned synthetic artifacts without editing their bytes. Some debug records contain neutral historical build-directory and toolchain paths. See [source provenance](../SOURCE_PROVENANCE.md) for source and dependency information.
+The `fixtures/elf_arm32_build_id/` fixture is the existing E06A2 Clang 17 ARM32 C++ compiler witness (unoptimized, SHA-256 `be9453a23cbcb7ab84e8b7c54885cbe2159240b50ca97cad6fdb0d65a4e9064c`), reused byte-for-byte to test source-derived Build-ID association. Its matching synthetic C++ source is included.
+
+The latter two original fixture sets retain their historical source pins; rebuilding with another toolchain can change their hashes. The public snapshot retains these hash-pinned synthetic artifacts without editing their bytes. Some debug records contain neutral historical build-directory and toolchain paths. See [source provenance](../doc/release/SOURCE_PROVENANCE.md) for source and dependency information.
 
 ## Transitional unified PDB test migration (U07A/U07B)
 
@@ -31,3 +33,5 @@ U08C: the historical generation and migration test modules are retired from the 
 ## Unified DWARF generation
 
 The active canonical fixtures and tests exercise source binding, declarations, native symbol geometry, semantic admission and the public builder. The `elf_arm32_virtuals` fixture is a synthetic compiler-backed virtual-table example; the canonical cases retain exact source hashes. Historical profile fixtures and migration implementations are retained in offline checkpoints, not the public runtime. See [DWARF metadata](../doc/schemas/DWARF_METADATA.md).
+
+`test_pdb_x86_publics.py` uses the pinned compiler-built `public_functions.dll` and its bundled C++ source to check public-only and mixed typed/untyped generation, without inventing function extents or types. The independent compiler PDB and LLVM logs are retained in the development qualification checkpoint.

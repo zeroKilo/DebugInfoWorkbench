@@ -1,10 +1,10 @@
 # Contributing to DebugInfo Workbench for AI
 
-Human and AI-assisted contributions are welcome. The project uses the [MIT License](LICENSE). Read [README.md](README.md) and [AGENTS.md](AGENTS.md) before starting.
+Human and AI-assisted contributions are welcome. The project uses the [MIT License](../LICENSE). Read [README.md](../README.md) and [AGENTS.md](../AGENTS.md) before starting.
 
 ## Report a problem or request a feature
 
-Use the [WBCR-1 template](doc/WORKBENCH_CHANGE_REQUEST_TEMPLATE.md). Include the exact tested Workbench version and relevant tool versions, the expected and observed behavior, a minimal reproducible example, and the proposed generic behavior. Distinguish observed format evidence from inferred program semantics. Never upload proprietary binaries, private data, credentials, internal paths or files you cannot redistribute.
+Use the [WBCR-1 template](WORKBENCH_CHANGE_REQUEST_TEMPLATE.md). Include the exact tested Workbench version and relevant tool versions, the expected and observed behavior, a minimal reproducible example, and the proposed generic behavior. Distinguish observed format evidence from inferred program semantics. Never upload proprietary binaries, private data, credentials, internal paths or files you cannot redistribute.
 
 ## Work on a change
 
@@ -21,7 +21,7 @@ python -m pytest tests -q
 
 The runtime has no third-party Python package requirement. Independent native verification uses LLVM or GNU tools, depending on the format. Record the verifier version, commands, actual results and relevant limitations. A passing public test subset does not substitute for broader format qualification or prove actual debugger behavior.
 
-For API or metadata changes, update the shared documentation and include a reproducible example. See [writing documentation](doc/contributing/DOCUMENTATION.md) for the reference entry format.
+For API or metadata changes, update the shared documentation and include a reproducible example. See [writing documentation](contributing/DOCUMENTATION.md) for the reference entry format.
 
 ## Python source spacing
 

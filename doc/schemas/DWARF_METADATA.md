@@ -78,7 +78,7 @@ A `vtables` row uses type references for `table_type` and `pointer_type`, an ori
 
 `options` accepts:
 
-- `gnu_build_id`: lowercase hex string of 1–64 bytes; uniquely verified against the actual source note and segment mappings. It is not synthesized.
+- `gnu_build_id`: optional assertion, lowercase hex string of 1–64 bytes; uniquely verified against the actual source note and segment mappings. Omit it for automatic discovery of a supported named note. Explicit mismatches reject; unqualified automatically discovered notes are held and reported. No ID is synthesized, and automatic discovery does not insert a metadata row or change its revision.
 - `cu_metadata`: `{synthetic_name,ranges}` where name is a string or null and ranges is an array (at most 65,536) of `{symbol_id,start,end}`. `symbol_id` is a concrete symbol ref with a known effective typed function extent; start inclusive, end exclusive. Nonempty ranges cover the typed definitions, disallow overlaps, and must cover any separately admitted `low_pc` entry identity.
 
 ## Independent acceptance and old documents

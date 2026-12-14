@@ -215,7 +215,6 @@
 | [`workbench.pdb.PDB.inspect_candidate_producer_partial`](PDB.md#workbenchpdbpdbinspect_candidate_producer_partial) | PDB | reference-scope |
 | [`ctx.pdb.inspect_complete_to_forward_plan`](PDB.md#ctxpdbinspect_complete_to_forward_plan) | PDB | reference-scope |
 | [`workbench.pdb.PDB.inspect_complete_to_forward_plan`](PDB.md#workbenchpdbpdbinspect_complete_to_forward_plan) | PDB | reference-scope |
-| [`ctx.inspect_cooked_blueprint_calls`](Context.md#ctxinspect_cooked_blueprint_calls) | Context | unavailable |
 | [`ctx.pdb.inspect_cross_stream_dependency_witness`](PDB.md#ctxpdbinspect_cross_stream_dependency_witness) | PDB | reference-scope |
 | [`workbench.pdb.PDB.inspect_cross_stream_dependency_witness`](PDB.md#workbenchpdbpdbinspect_cross_stream_dependency_witness) | PDB | reference-scope |
 | [`ctx.pdb.inspect_cross_stream_type_dependencies`](PDB.md#ctxpdbinspect_cross_stream_type_dependencies) | PDB | reference-scope |

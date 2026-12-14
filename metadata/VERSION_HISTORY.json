@@ -1,0 +1,20 @@
+{
+  "accepted_baseline": {
+    "accepted": "2026-12-14",
+    "archive": "DebugInfo_Workbench_v14.248.444_STABLE.zip",
+    "sha256": "5f8f8d4e5515ecf78e55b74ac813bc41074547bb0e38e5830c86e3a4fd63e24b",
+    "version": "14.248.444"
+  },
+  "api_version": 1,
+  "change_summary": "Shared generic metadata, dependency, publication and reporting infrastructure; release and API cleanup; bounded member-edit consolidation and independent x86 function publics.",
+  "development_checkpoint": {
+    "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
+    "id": "V16_P08",
+    "parent_archive_sha256": "d292e9a6197ff5206d310b51dc0a4a700799f26664b684a487fc773cda237169",
+    "parent_checkpoint": "V16_P07",
+    "qualification_status": "Release candidate; see public test results"
+  },
+  "distribution_status": "V16 public release candidate; hosted CI and explicit stable promotion pending",
+  "license": "MIT",
+  "version": "16.250.446"
+}

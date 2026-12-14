@@ -4,14 +4,13 @@ Shared framing helpers serialize modern streams for both target architectures.
 """
 from dataclasses import dataclass
 import json
-import os
 from pathlib import Path
 import struct
-import tempfile
 
 from workbench import compiler_identity as compiler_cv, gsi, indexed_tpi, msf, procedures
 from . import wire
 from workbench.errors import PdbError
+from workbench.candidate_lifecycle import publish_new, saved_fields
 from workbench.pdb import PDB
 from workbench.pe import PE
 from workbench.util import file_sha256, sha256 as sha
@@ -164,38 +163,33 @@ class NativeCandidate:
     def report(self):
         return json.loads(self._report)
 
-    def write(self, model, output):
+    def write(self, model, output, *, before_publish=None):
         """Validate staged bytes before atomic no-overwrite publication.
 
         Caller must not concurrently mutate the model; source and revision are
         checked again immediately before publication. LLVM remains separate.
         """
-        target = Path(output)
         report = self.report
         def current():
             if model.revision() != report['revision'] or model.source != report['source']:
                 reject('STALE_CANDIDATE')
-        current()
-        if target.exists() or target.is_symlink() or not target.parent.is_dir():
-            reject('OUTPUT_MUST_BE_ABSENT')
+            if before_publish is not None:
+                before_publish()
+
         if [sha(x) for x in self.streams] != report['stream_sha256']:
             reject('STREAM_PIN')
-        with tempfile.TemporaryDirectory(prefix='.unified-pdb-',dir=target.parent) as tmp:
-            staged = Path(tmp)/'candidate.pdb'
-            msf.rebuild(self.streams,staged)
-            observed = check_saved(staged,self.streams,report)
+
+        def stage(staged):
+            msf.rebuild(self.streams, staged)
+            observed = check_saved(staged, self.streams, report)
             digest = file_sha256(staged)
             companion = saved_companion(model, report, digest)
-            current()
-            try:
-                os.link(staged,target)
-            except FileExistsError:
-                reject('OUTPUT_MUST_BE_ABSENT')
-            except OSError as exc:
-                raise PdbError('PDB_UNIFIED_ASSEMBLY_ATOMIC_PUBLICATION_UNAVAILABLE') from exc
-        return {'status':'NATIVE_CANDIDATE_SAVED_INTERNAL_READBACK','sha256':digest,
-                'independent_verification':False,'seed_promotion_authorized':False,**observed,
-                **({'companion':companion} if companion is not None else {})}
+            return {**saved_fields('NATIVE_CANDIDATE_SAVED_INTERNAL_READBACK', report['revision'],
+                                   report['source']['sha256'], digest, staged.stat().st_size), **observed,
+                    **({'companion': companion} if companion is not None else {})}
+
+        return publish_new(output, prefix='.unified-pdb-', filename='candidate.pdb',
+                           stage=stage, current=current, reject=reject)
 
 
 def assemble(model, *, compiler=None, compiler_cpu=None):

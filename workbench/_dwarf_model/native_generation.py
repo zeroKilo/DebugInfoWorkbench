@@ -30,6 +30,7 @@ class GeneratedCompanion:
     section_map: tuple
     offsets: tuple
     build_id_notes: tuple
+    build_id_status: str
 
     @property
     def sha256(self):
@@ -73,4 +74,4 @@ def generate_companion(model, *, producer=None):
     if model.revision() != plan.revision:
         fail('GENERATION_REVISION_DRIFT')
     return GeneratedCompanion(data, plan.source_sha256, plan.revision, tuple(records),
-                              tuple(mapping.items()), lowered.offsets, plan.build_id_notes)
+                              tuple(mapping.items()), lowered.offsets, plan.build_id_notes, plan.build_id_status)
