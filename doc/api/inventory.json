@@ -621,7 +621,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1224,
+      "line": 1200,
       "implementation": "workbench.context.Context.input",
       "signature": "(name)"
     },
@@ -632,7 +632,7 @@
       "kind": "method",
       "status": "unavailable",
       "source": "workbench/context.py",
-      "line": 1203,
+      "line": 1179,
       "implementation": "workbench.context.Context.inspect_cooked_blueprint_calls",
       "signature": "(uasset_name, uexp_name, *, engine_profile='UE4.18.1', target_function_names=(), max_exports=4096, max_script_bytes=8000000, expected_uasset_sha256=None, expected_uexp_sha256=None)"
     },
@@ -643,7 +643,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1226,
+      "line": 1202,
       "implementation": "workbench.context.Context.output",
       "signature": "(name)"
     },
@@ -654,7 +654,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1238,
+      "line": 1214,
       "implementation": "workbench.context.Context.require_file",
       "signature": "(name, sha256=None, size=None)"
     },
@@ -665,7 +665,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1228,
+      "line": 1204,
       "implementation": "workbench.context.Context.require_source",
       "signature": "(**fields)"
     },
@@ -676,7 +676,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1210,
+      "line": 1186,
       "implementation": "workbench.context.Context.set_mode",
       "signature": "(mode)"
     },
@@ -687,7 +687,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1184,
+      "line": 1160,
       "implementation": "workbench.context.Context",
       "signature": "(archive, stage, outputs, cache, mode='standard')",
       "bases": [],
@@ -719,7 +719,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1184,
+      "line": 1160,
       "implementation": "workbench.context.Context",
       "signature": "(archive, stage, outputs, cache, mode='standard')",
       "bases": [],
@@ -761,7 +761,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1172,
+      "line": 1148,
       "implementation": "workbench.context.DatabaseService.open",
       "signature": "(name, read_only=True)"
     },
@@ -1158,26 +1158,15 @@
       "signature": "(changed, previous_complete, proposed_complete=(), *, holds=None)"
     },
     {
-      "api": "ctx.elf.build_fresh_dwarf",
+      "api": "ctx.elf.create",
       "category": "ELF-DWARF",
       "surface": "task",
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 192,
-      "implementation": "workbench.context.ELFService.build_fresh_dwarf",
-      "signature": "(metadata_name, elf_name, *, producer=None)"
-    },
-    {
-      "api": "ctx.elf.build_reconstructed_dwarf",
-      "category": "ELF-DWARF",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 186,
-      "implementation": "workbench.context.ELFService.build_reconstructed_dwarf",
-      "signature": "(metadata_name, elf_name, *, producer=None)"
+      "line": 170,
+      "implementation": "workbench.context.ELFService.create",
+      "signature": "(source, *, language='c++', capacity='standard')"
     },
     {
       "api": "ctx.elf.inspect",
@@ -1189,39 +1178,6 @@
       "line": 151,
       "implementation": "workbench.context.ELFService.inspect",
       "signature": "(name, *, expected_sha256=None)"
-    },
-    {
-      "api": "ctx.elf.preflight_dwarf_metadata",
-      "category": "ELF-DWARF",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 170,
-      "implementation": "workbench.context.ELFService.preflight_dwarf_metadata",
-      "signature": "(metadata_name, elf_name)"
-    },
-    {
-      "api": "ctx.elf.preflight_reconstructed_dwarf",
-      "category": "ELF-DWARF",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 181,
-      "implementation": "workbench.context.ELFService.preflight_reconstructed_dwarf",
-      "signature": "(metadata_name, elf_name)"
-    },
-    {
-      "api": "ctx.elf.preflight_recovered_symbols",
-      "category": "ELF-DWARF",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 176,
-      "implementation": "workbench.context.ELFService.preflight_recovered_symbols",
-      "signature": "(metadata_name, elf_name)"
     },
     {
       "api": "ctx.elf.read_dwarf_graph",
@@ -1255,6 +1211,99 @@
       "line": 160,
       "implementation": "workbench.context.ELFService.read_dwarf_type_catalog",
       "signature": "(name, *, expected_sha256=None, max_dies=1000000)"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "class",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 14,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder",
+      "signature": "(ctx, source, *, language='c++', capacity='standard')",
+      "bases": [],
+      "declared_fields": [],
+      "observed_init_attributes": [],
+      "context_manager": false,
+      "constructor_note": "explicit"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder.add_metadata",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 34,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder.add_metadata",
+      "signature": "(metadata)"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder.fragment",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 30,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder.fragment",
+      "signature": "(**collections)"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder.refine",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 51,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder.refine",
+      "signature": "(*, expected_revision, changes)"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder.row_digest",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 47,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder.row_digest",
+      "signature": "(family, ident)"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder.save",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 75,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder.save",
+      "signature": "(output, *, producer=None)"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder.snapshot",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 43,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder.snapshot",
+      "signature": "()"
+    },
+    {
+      "api": "workbench.dwarf_builder.DWARFBuilder.validate",
+      "category": "ELF-DWARF",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/dwarf_builder.py",
+      "line": 55,
+      "implementation": "workbench.dwarf_builder.DWARFBuilder.validate",
+      "signature": "()"
     },
     {
       "api": "workbench.elf.ElfError",
@@ -1386,46 +1435,6 @@
       "signature": "(path, *, expected_sha256=None, max_dies=1000000)"
     },
     {
-      "api": "workbench.elf_dwarf_metadata.DwarfMetadataError",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/elf_dwarf_metadata.py",
-      "line": 59,
-      "implementation": "workbench.elf_dwarf_metadata.DwarfMetadataError",
-      "signature": null,
-      "bases": [
-        "WorkbenchError"
-      ],
-      "declared_fields": [],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "inherited or implicit; inspect source"
-    },
-    {
-      "api": "workbench.elf_dwarf_metadata.load_document",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_dwarf_metadata.py",
-      "line": 68,
-      "implementation": "workbench.elf_dwarf_metadata.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.elf_dwarf_metadata.preflight",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_dwarf_metadata.py",
-      "line": 104,
-      "implementation": "workbench.elf_dwarf_metadata.preflight",
-      "signature": "(document, source_path)"
-    },
-    {
       "api": "workbench.elf_dwarf_program_catalog.project",
       "category": "ELF-DWARF",
       "surface": "direct",
@@ -1488,100 +1497,14 @@
       "signature": "(path, *, expected_sha256=None, max_dies=MAX_DIES)"
     },
     {
-      "api": "workbench.elf_dwarf_writer.build",
+      "api": "workbench.elf_symbol_facts.source_identity",
       "category": "ELF-DWARF",
       "surface": "direct",
       "kind": "function",
       "status": "reference-scope",
-      "source": "workbench/elf_dwarf_writer.py",
-      "line": 521,
-      "implementation": "workbench.elf_dwarf_writer.build",
-      "signature": "(document, source_path, *, producer=None)"
-    },
-    {
-      "api": "workbench.elf_reconstructed_dwarf.build",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_reconstructed_dwarf.py",
-      "line": 543,
-      "implementation": "workbench.elf_reconstructed_dwarf.build",
-      "signature": "(document, source_path, *, producer=None)"
-    },
-    {
-      "api": "workbench.elf_reconstructed_dwarf.load_document",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_reconstructed_dwarf.py",
-      "line": 99,
-      "implementation": "workbench.elf_reconstructed_dwarf.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.elf_reconstructed_dwarf.preflight",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_reconstructed_dwarf.py",
-      "line": 534,
-      "implementation": "workbench.elf_reconstructed_dwarf.preflight",
-      "signature": "(document, source_path)"
-    },
-    {
-      "api": "workbench.elf_recovered_symbols.DwarfMetadataError",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/elf_dwarf_metadata.py",
-      "line": 59,
-      "implementation": "workbench.elf_dwarf_metadata.DwarfMetadataError",
-      "signature": null,
-      "bases": [
-        "WorkbenchError"
-      ],
-      "declared_fields": [],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "inherited or implicit; inspect source",
-      "alias_of": "workbench.elf_dwarf_metadata.DwarfMetadataError"
-    },
-    {
-      "api": "workbench.elf_recovered_symbols.load_document",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_capacity.py",
-      "line": 19,
-      "implementation": "workbench.elf_capacity.load",
-      "signature": "(path, *, reconstructed=False)",
-      "alias_of": "workbench.elf_capacity.load"
-    },
-    {
-      "api": "workbench.elf_recovered_symbols.preflight",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_recovered_symbols.py",
-      "line": 137,
-      "implementation": "workbench.elf_recovered_symbols.preflight",
-      "signature": "(document, source_path)"
-    },
-    {
-      "api": "workbench.elf_recovered_symbols.source_identity",
-      "category": "ELF-DWARF",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/elf_recovered_symbols.py",
-      "line": 31,
-      "implementation": "workbench.elf_recovered_symbols.source_identity",
+      "source": "workbench/elf_symbol_facts.py",
+      "line": 21,
+      "implementation": "workbench.elf_symbol_facts.source_identity",
       "signature": "(inv)"
     },
     {
@@ -1834,7 +1757,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1180,
+      "line": 1156,
       "implementation": "workbench.context.JournalService.open",
       "signature": "(name='research/journal.sqlite', **kwargs)"
     },
@@ -2014,7 +1937,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 242,
+      "line": 218,
       "implementation": "workbench.context.PDBService.assess_fixture_catalog",
       "signature": "(source_name, catalog_name, *, plan, expected_source_sha256)"
     },
@@ -2025,7 +1948,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 451,
+      "line": 427,
       "implementation": "workbench.context.PDBService.assess_fixture_enum_method",
       "signature": "(source_name, *, plan, expected_source_sha256=None)"
     },
@@ -2036,7 +1959,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 427,
+      "line": 403,
       "implementation": "workbench.context.PDBService.assess_fixture_indexed_ipi_forward",
       "signature": "(name, *, plan, expected_source_sha256=None)"
     },
@@ -2047,7 +1970,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 803,
+      "line": 779,
       "implementation": "workbench.context.PDBService.assess_namespace_replacement",
       "signature": "(source_name, graph_name, mapping, *, evidence)"
     },
@@ -2058,7 +1981,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 522,
+      "line": 498,
       "implementation": "workbench.context.PDBService.check_reference_transaction",
       "signature": "(name, snapshot, changes, **options)"
     },
@@ -2069,7 +1992,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1124,
+      "line": 1100,
       "implementation": "workbench.context.PDBService.compare_candidate_dependency_batch",
       "signature": "(source_name, candidate_name, *, structures, expected_indices, expected_pointers, enums=(), expected_enums=None, expected_source_udts=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)"
     },
@@ -2080,7 +2003,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 642,
+      "line": 618,
       "implementation": "workbench.context.PDBService.compare_candidate_direct_procedure_type_patch",
       "signature": "(source_name, candidate_name, *, name, section, offset, type_index, **options)"
     },
@@ -2091,7 +2014,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 614,
+      "line": 590,
       "implementation": "workbench.context.PDBService.compare_candidate_enum_forward_completion",
       "signature": "(source_name, candidate_name, *, type_index, enumerators, **options)"
     },
@@ -2102,7 +2025,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 599,
+      "line": 575,
       "implementation": "workbench.context.PDBService.compare_candidate_forward_completion",
       "signature": "(source_name, candidate_name, *, type_index, **options)"
     },
@@ -2113,7 +2036,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 685,
+      "line": 661,
       "implementation": "workbench.context.PDBService.compare_candidate_heterogeneous_member_batch",
       "signature": "(source_name, candidate_name, *, associations)"
     },
@@ -2124,7 +2047,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 834,
+      "line": 810,
       "implementation": "workbench.context.PDBService.compare_candidate_member_type_retarget",
       "signature": "(source_name, candidate_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, **options)"
     },
@@ -2135,7 +2058,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 773,
+      "line": 749,
       "implementation": "workbench.context.PDBService.compare_candidate_pointer_referent_retarget",
       "signature": "(source_name, candidate_name, *, pointer_index, old_target_index, new_target_index, **options)"
     },
@@ -2146,7 +2069,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 605,
+      "line": 581,
       "implementation": "workbench.context.PDBService.compare_candidate_procedure_association",
       "signature": "(source_name, candidate_name, *, name, section, offset, module_index, type_index, length, **options)"
     },
@@ -2157,7 +2080,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 694,
+      "line": 670,
       "implementation": "workbench.context.PDBService.compare_candidate_procedure_batch_association",
       "signature": "(source_name, candidate_name, *, associations, **options)"
     },
@@ -2168,7 +2091,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 719,
+      "line": 695,
       "implementation": "workbench.context.PDBService.compare_candidate_producer_module_slot_batch",
       "signature": "(source_name, candidate_name, *, associations, type_index, **limits)"
     },
@@ -2179,7 +2102,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 745,
+      "line": 721,
       "implementation": "workbench.context.PDBService.compare_candidate_producer_module_type_slot",
       "signature": "(source_name, candidate_name, *, name, section, offset, type_index, **options)"
     },
@@ -2190,7 +2113,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 383,
+      "line": 359,
       "implementation": "workbench.context.PDBService.compare_candidate_public_symbol_append",
       "signature": "(source_name, candidate_name, *, symbols, expected_source_sha256=None)"
     },
@@ -2201,7 +2124,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 415,
+      "line": 391,
       "implementation": "workbench.context.PDBService.compare_candidate_synthetic_ipi_forward_batch",
       "signature": "(source_name, candidate_name, *, targets, producer_profile, expected_source_sha256=None)"
     },
@@ -2212,7 +2135,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 593,
+      "line": 569,
       "implementation": "workbench.context.PDBService.compare_candidate_tpi_append",
       "signature": "(source_name, candidate_name, **options)"
     },
@@ -2223,7 +2146,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 982,
+      "line": 958,
       "implementation": "workbench.context.PDBService.coordinate_udt_dependency_dag_candidate",
       "signature": "(source_name, output_name, *, profile, child_index, child_name, parents, new_field, evidence, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)"
     },
@@ -2234,7 +2157,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 208,
+      "line": 184,
       "implementation": "workbench.context.PDBService.create",
       "signature": "(source, *, detached_identity=None)"
     },
@@ -2245,7 +2168,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 797,
+      "line": 773,
       "implementation": "workbench.context.PDBService.edit",
       "signature": "(name)"
     },
@@ -2256,7 +2179,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 538,
+      "line": 514,
       "implementation": "workbench.context.PDBService.inspect_candidate_producer",
       "signature": "(name, **limits)"
     },
@@ -2267,7 +2190,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 782,
+      "line": 758,
       "implementation": "workbench.context.PDBService.inspect_candidate_producer_partial",
       "signature": "(name, **limits)"
     },
@@ -2278,7 +2201,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 492,
+      "line": 468,
       "implementation": "workbench.context.PDBService.inspect_complete_to_forward_plan",
       "signature": "(name, **options)"
     },
@@ -2289,7 +2212,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 507,
+      "line": 483,
       "implementation": "workbench.context.PDBService.inspect_cross_stream_dependency_witness",
       "signature": "(name, **options)"
     },
@@ -2300,7 +2223,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 497,
+      "line": 473,
       "implementation": "workbench.context.PDBService.inspect_cross_stream_type_dependencies",
       "signature": "(name, **options)"
     },
@@ -2311,7 +2234,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 269,
+      "line": 245,
       "implementation": "workbench.context.PDBService.inspect_generic_candidate_preflight",
       "signature": "(source_name, *, plan, pe_name=None, **limits)"
     },
@@ -2322,7 +2245,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 264,
+      "line": 240,
       "implementation": "workbench.context.PDBService.inspect_generic_producer_profiles",
       "signature": "(source_name, **options)"
     },
@@ -2333,7 +2256,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 328,
+      "line": 304,
       "implementation": "workbench.context.PDBService.inspect_procedure_identity_reconciliation",
       "signature": "(name, **options)"
     },
@@ -2344,7 +2267,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 792,
+      "line": 768,
       "implementation": "workbench.context.PDBService.inspect_producer_compatibility",
       "signature": "(name, **options)"
     },
@@ -2355,7 +2278,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 307,
+      "line": 283,
       "implementation": "workbench.context.PDBService.inspect_producer_geometry",
       "signature": "(name, **limits)"
     },
@@ -2366,7 +2289,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 787,
+      "line": 763,
       "implementation": "workbench.context.PDBService.inspect_producer_global_index",
       "signature": "(name, **options)"
     },
@@ -2377,7 +2300,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 317,
+      "line": 293,
       "implementation": "workbench.context.PDBService.inspect_producer_module_reference_compat",
       "signature": "(name, **options)"
     },
@@ -2388,7 +2311,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 392,
+      "line": 368,
       "implementation": "workbench.context.PDBService.inspect_producer_public_index",
       "signature": "(name, **budgets)"
     },
@@ -2399,7 +2322,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 358,
+      "line": 334,
       "implementation": "workbench.context.PDBService.inspect_public_symbol_append_plan",
       "signature": "(name, *, pe_name=None, **options)"
     },
@@ -2410,7 +2333,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 353,
+      "line": 329,
       "implementation": "workbench.context.PDBService.inspect_public_symbol_counts",
       "signature": "(name, **options)"
     },
@@ -2421,7 +2344,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 527,
+      "line": 503,
       "implementation": "workbench.context.PDBService.inspect_resource_envelope",
       "signature": "(name, **options)"
     },
@@ -2432,7 +2355,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 502,
+      "line": 478,
       "implementation": "workbench.context.PDBService.inspect_scoped_cross_stream_dependencies",
       "signature": "(name, **options)"
     },
@@ -2443,7 +2366,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1116,
+      "line": 1092,
       "implementation": "workbench.context.PDBService.inspect_source_udt_closure",
       "signature": "(source_name, index, *, forward_mappings=None, layout_witnesses=None, allow_tail_padding=False, max_depth=8, max_nodes=64)"
     },
@@ -2454,7 +2377,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 312,
+      "line": 288,
       "implementation": "workbench.context.PDBService.inspect_tpi_sparse_offsets",
       "signature": "(name, **limits)"
     },
@@ -2465,7 +2388,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 348,
+      "line": 324,
       "implementation": "workbench.context.PDBService.inspect_type_record_views",
       "signature": "(name, **options)"
     },
@@ -2476,7 +2399,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1003,
+      "line": 979,
       "implementation": "workbench.context.PDBService.inspect_udt_byvalue_branch_chain",
       "signature": "(source_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name)"
     },
@@ -2487,7 +2410,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 940,
+      "line": 916,
       "implementation": "workbench.context.PDBService.inspect_udt_byvalue_chain",
       "signature": "(source_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name)"
     },
@@ -2498,7 +2421,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 917,
+      "line": 893,
       "implementation": "workbench.context.PDBService.inspect_udt_byvalue_fanout",
       "signature": "(source_name, *, child_index, child_name, parents)"
     },
@@ -2509,7 +2432,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 967,
+      "line": 943,
       "implementation": "workbench.context.PDBService.inspect_udt_dependency_dag",
       "signature": "(source_name, *, profile, child_index, child_name, parents, new_field, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)"
     },
@@ -2520,7 +2443,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 889,
+      "line": 865,
       "implementation": "workbench.context.PDBService.inspect_udt_forward_mapping",
       "signature": "(source_name, *, forward_index, complete_index)"
     },
@@ -2531,7 +2454,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 882,
+      "line": 858,
       "implementation": "workbench.context.PDBService.inspect_udt_resize_dependency_paths",
       "signature": "(source_name, *, type_index, name, **limits)"
     },
@@ -2542,7 +2465,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 875,
+      "line": 851,
       "implementation": "workbench.context.PDBService.inspect_udt_resize_impact",
       "signature": "(source_name, *, type_index, name, **limits)"
     },
@@ -2553,7 +2476,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 841,
+      "line": 817,
       "implementation": "workbench.context.PDBService.integrate_complete_udt_correction",
       "signature": "(source_name, output_name, *, type_index, name, corrections, evidence, expected_source_sha256=None)"
     },
@@ -2564,7 +2487,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1096,
+      "line": 1072,
       "implementation": "workbench.context.PDBService.integrate_dependency_batch",
       "signature": "(source_name, output_name, *, structures, enums=(), expected_source_sha256=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)"
     },
@@ -2575,7 +2498,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 622,
+      "line": 598,
       "implementation": "workbench.context.PDBService.integrate_direct_procedure_type_patch",
       "signature": "(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)"
     },
@@ -2586,7 +2509,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 474,
+      "line": 450,
       "implementation": "workbench.context.PDBService.integrate_disposable_forward_format",
       "signature": "(source_name, output_name, *, plan, expected_plan_sha256, explicit_format_only_opt_in=False)"
     },
@@ -2597,7 +2520,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 575,
+      "line": 551,
       "implementation": "workbench.context.PDBService.integrate_enum_forward_completion",
       "signature": "(source_name, output_name, *, name, type_index, enumerators, underlying, evidence, expected_source_sha256=None)"
     },
@@ -2608,7 +2531,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 250,
+      "line": 226,
       "implementation": "workbench.context.PDBService.integrate_fixture_catalog",
       "signature": "(source_name, catalog_name, output_name, *, plan, expected_source_sha256)"
     },
@@ -2619,7 +2542,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 459,
+      "line": 435,
       "implementation": "workbench.context.PDBService.integrate_fixture_enum_method",
       "signature": "(source_name, output_name, *, plan, expected_source_sha256=None)"
     },
@@ -2630,7 +2553,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 291,
+      "line": 267,
       "implementation": "workbench.context.PDBService.integrate_fixture_forward_completion",
       "signature": "(source_name, output_name, *, profile, expected_target_record_sha256, expected_source_sha256=None)"
     },
@@ -2641,7 +2564,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 436,
+      "line": 412,
       "implementation": "workbench.context.PDBService.integrate_fixture_indexed_ipi_forward",
       "signature": "(source_name, output_name, *, plan, expected_source_sha256=None)"
     },
@@ -2652,7 +2575,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 277,
+      "line": 253,
       "implementation": "workbench.context.PDBService.integrate_fixture_mixed_candidate",
       "signature": "(source_name, output_name, *, profile, expected_source_sha256=None)"
     },
@@ -2663,7 +2586,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 559,
+      "line": 535,
       "implementation": "workbench.context.PDBService.integrate_forward_completion",
       "signature": "(source_name, output_name, *, name, type_index, size, fields, expected_source_sha256=None)"
     },
@@ -2674,7 +2597,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 669,
+      "line": 645,
       "implementation": "workbench.context.PDBService.integrate_heterogeneous_member_batch",
       "signature": "(source_name, output_name, *, associations, expected_source_sha256=None)"
     },
@@ -2685,7 +2608,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 816,
+      "line": 792,
       "implementation": "workbench.context.PDBService.integrate_member_type_retarget",
       "signature": "(source_name, output_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, evidence=(), expected_source_sha256=None)"
     },
@@ -2696,7 +2619,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 754,
+      "line": 730,
       "implementation": "workbench.context.PDBService.integrate_pointer_referent_retarget",
       "signature": "(source_name, output_name, *, pointer_index, old_target_index, new_target_index, evidence=(), expected_source_sha256=None)"
     },
@@ -2707,7 +2630,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 650,
+      "line": 626,
       "implementation": "workbench.context.PDBService.integrate_procedure_batch_association",
       "signature": "(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)"
     },
@@ -2718,7 +2641,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 701,
+      "line": 677,
       "implementation": "workbench.context.PDBService.integrate_producer_module_slot_batch",
       "signature": "(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)"
     },
@@ -2729,7 +2652,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 726,
+      "line": 702,
       "implementation": "workbench.context.PDBService.integrate_producer_module_type_slot",
       "signature": "(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)"
     },
@@ -2740,7 +2663,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 365,
+      "line": 341,
       "implementation": "workbench.context.PDBService.integrate_public_symbol_append",
       "signature": "(source_name, output_name, *, symbols, producer_profile, evidence, expected_source_sha256=None)"
     },
@@ -2751,7 +2674,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 397,
+      "line": 373,
       "implementation": "workbench.context.PDBService.integrate_synthetic_ipi_forward_batch",
       "signature": "(source_name, output_name, *, producer_profile, targets, evidence, expected_source_sha256=None)"
     },
@@ -2762,7 +2685,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 543,
+      "line": 519,
       "implementation": "workbench.context.PDBService.integrate_tpi_append",
       "signature": "(source_name, output_name, *, name, size, fields, expected_source_sha256=None)"
     },
@@ -2773,7 +2696,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1080,
+      "line": 1056,
       "implementation": "workbench.context.PDBService.integrate_tpi_typed_append",
       "signature": "(source_name, output_name, *, name, size, fields, evidence, expected_source_sha256=None)"
     },
@@ -2784,7 +2707,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1065,
+      "line": 1041,
       "implementation": "workbench.context.PDBService.integrate_typed_vmt_batch",
       "signature": "(source_name, output_name, *, tables, expected_source_sha256=None)"
     },
@@ -2795,7 +2718,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1011,
+      "line": 987,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_branch_chain",
       "signature": "(source_name, output_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)"
     },
@@ -2806,7 +2729,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 948,
+      "line": 924,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_chain",
       "signature": "(source_name, output_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)"
     },
@@ -2817,7 +2740,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 923,
+      "line": 899,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_fanout",
       "signature": "(source_name, output_name, *, child_index, child_name, parents, new_field, evidence, expected_source_sha256=None)"
     },
@@ -2828,7 +2751,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 896,
+      "line": 872,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_growth",
       "signature": "(source_name, output_name, *, child_index, child_name, parent_index, parent_name, new_field, evidence, expected_source_sha256=None, child_forward_index=None)"
     },
@@ -2839,7 +2762,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 858,
+      "line": 834,
       "implementation": "workbench.context.PDBService.integrate_udt_member_rename",
       "signature": "(source_name, output_name, *, type_index, name, renames, evidence, expected_source_sha256=None)"
     },
@@ -2850,7 +2773,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1048,
+      "line": 1024,
       "implementation": "workbench.context.PDBService.integrate_udt_member_split",
       "signature": "(source_name, output_name, *, type_index, name, split, evidence, expected_source_sha256=None)"
     },
@@ -2861,7 +2784,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1030,
+      "line": 1006,
       "implementation": "workbench.context.PDBService.integrate_udt_tail_growth",
       "signature": "(source_name, output_name, *, type_index, name, new_field, evidence, expected_source_sha256=None, allow_observed_pointer_only=False)"
     },
@@ -2872,7 +2795,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 533,
+      "line": 509,
       "implementation": "workbench.context.PDBService.integrated_candidate_capabilities",
       "signature": "(operation=None)"
     },
@@ -2883,7 +2806,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 203,
+      "line": 179,
       "implementation": "workbench.context.PDBService.open",
       "signature": "(name)"
     },
@@ -2894,7 +2817,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 233,
+      "line": 209,
       "implementation": "workbench.context.PDBService.plan_catalog_edits",
       "signature": "(source_name, catalog_name, *, expected_source_sha256, **options)"
     },
@@ -2905,7 +2828,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 213,
+      "line": 189,
       "implementation": "workbench.context.PDBService.plan_edit",
       "signature": "(source_name, *, expected_source_sha256, intents, source_evidence, producer_profile=None, pe_name=None, expected_pe_sha256=None, max_intents=64, max_source_bytes=256 * 1024 * 1024)"
     },
@@ -2916,7 +2839,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 226,
+      "line": 202,
       "implementation": "workbench.context.PDBService.plan_edit_dependencies",
       "signature": "(source_name, *, pe_name=None, **options)"
     },
@@ -2927,7 +2850,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 517,
+      "line": 493,
       "implementation": "workbench.context.PDBService.plan_reference_change",
       "signature": "(name, snapshot, changes, **options)"
     },
@@ -2938,7 +2861,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 323,
+      "line": 299,
       "implementation": "workbench.context.PDBService.procedure_reference_inventory",
       "signature": "(name, **limits)"
     },
@@ -2949,7 +2872,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 343,
+      "line": 319,
       "implementation": "workbench.context.PDBService.reference_graph_symbols",
       "signature": "(name, **options)"
     },
@@ -2960,7 +2883,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 333,
+      "line": 309,
       "implementation": "workbench.context.PDBService.reference_graph_tpi",
       "signature": "(name, **options)"
     },
@@ -2971,7 +2894,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 338,
+      "line": 314,
       "implementation": "workbench.context.PDBService.reference_graph_types",
       "signature": "(name, **options)"
     },
@@ -2982,7 +2905,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 808,
+      "line": 784,
       "implementation": "workbench.context.PDBService.replace_type_namespace",
       "signature": "(source_name, graph_name, mapping, output_name, *, evidence)"
     },
@@ -2993,7 +2916,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 512,
+      "line": 488,
       "implementation": "workbench.context.PDBService.validate_reference_graph",
       "signature": "(name, snapshot, *, require_complete=False)"
     },
@@ -4690,7 +4613,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1157,
+      "line": 1133,
       "implementation": "workbench.context.PEService.audit_allowed_changes",
       "signature": "(original_name, candidate_name, **options)"
     },
@@ -4701,7 +4624,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1163,
+      "line": 1139,
       "implementation": "workbench.context.PEService.audit_reserved_ranges",
       "signature": "(source_name, **options)"
     },
@@ -4712,7 +4635,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1152,
+      "line": 1128,
       "implementation": "workbench.context.PEService.compare_images",
       "signature": "(left_name, right_name, **options)"
     },
@@ -4723,7 +4646,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1143,
+      "line": 1119,
       "implementation": "workbench.context.PEService.open",
       "signature": "(name)"
     },
@@ -4734,7 +4657,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1147,
+      "line": 1123,
       "implementation": "workbench.context.PEService.validate_aslr_addresses",
       "signature": "(pe_name, pdb_name, **options)"
     },
@@ -6704,6 +6627,24 @@
       "constructor_note": "inherited or implicit; inspect source"
     },
     {
+      "api": "workbench.errors.DwarfMetadataError",
+      "category": "Utilities",
+      "surface": "direct",
+      "kind": "class",
+      "status": "reference-scope",
+      "source": "workbench/errors.py",
+      "line": 7,
+      "implementation": "workbench.errors.DwarfMetadataError",
+      "signature": null,
+      "bases": [
+        "WorkbenchError"
+      ],
+      "declared_fields": [],
+      "observed_init_attributes": [],
+      "context_manager": false,
+      "constructor_note": "inherited or implicit; inspect source"
+    },
+    {
       "api": "workbench.errors.PdbError",
       "category": "Utilities",
       "surface": "direct",
@@ -6994,11 +6935,11 @@
     }
   ],
   "discovery": {
-    "modules": 147,
-    "named_declarations": 717,
-    "selected_declarations": 503,
-    "unclassified_declarations": 214,
-    "excluded_names_sha256": "d1aa878b4d67c480993335e53591a15908f32aa61d5a5bdd3620d39e5e10d797"
+    "modules": 139,
+    "named_declarations": 696,
+    "selected_declarations": 499,
+    "unclassified_declarations": 197,
+    "excluded_names_sha256": "98e1c231c2ff375c172614d089488e825ac58a9fab84544bd9ffccd2ecb8a9dd"
   },
   "service_aliases": {
     "ctx.data": "ctx.files"

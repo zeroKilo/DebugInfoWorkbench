@@ -1,0 +1,320 @@
+{
+  "functions": [
+    {
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "fn_probe",
+      "name": "wbcr_probe",
+      "parameters": [
+        {
+          "name": "object",
+          "type": {
+            "family": "types",
+            "id": "t_derived_ptr"
+          }
+        },
+        {
+          "name": "count",
+          "type": {
+            "family": "types",
+            "id": "t_u32"
+          }
+        }
+      ],
+      "return_type": {
+        "family": "types",
+        "id": "function:fn_probe"
+      },
+      "state": "RETAIN_COMPLETE",
+      "symbol": {
+        "family": "original_symbols",
+        "id": "original:1:4"
+      },
+      "unit": {
+        "family": "units",
+        "id": "u_compiler_fixture"
+      }
+    }
+  ],
+  "manifest": {
+    "payload_sha256": "4e2f9090d1cc14859db2c1ab8c5704d9307ae8ccc991be54b2362777039ec50d"
+  },
+  "original_symbols": [
+    {
+      "address": 5052,
+      "binding": 1,
+      "id": "original:1:4",
+      "isa": "arm",
+      "kind": "function",
+      "name": "wbcr_probe",
+      "raw_other": 0,
+      "raw_value": 5052,
+      "section_index": 8,
+      "size": 124,
+      "symbol_index": 4,
+      "table": ".dynsym",
+      "table_section_index": 1,
+      "visibility": 0
+    },
+    {
+      "address": 9356,
+      "binding": 1,
+      "id": "original:1:6",
+      "isa": "data",
+      "kind": "object",
+      "name": "_ZTVN4wbcr7DerivedE",
+      "raw_other": 0,
+      "raw_value": 9356,
+      "section_index": 10,
+      "size": 12,
+      "symbol_index": 6,
+      "table": ".dynsym",
+      "table_section_index": 1,
+      "visibility": 0
+    }
+  ],
+  "policy": {
+    "capacity": "standard",
+    "language": "c++"
+  },
+  "publics": [
+    {
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "pub_probe",
+      "symbol": {
+        "family": "original_symbols",
+        "id": "original:1:4"
+      }
+    },
+    {
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "pub_vtable_derived",
+      "symbol": {
+        "family": "original_symbols",
+        "id": "original:1:6"
+      }
+    }
+  ],
+  "schema": "workbench.dwarf.metadata.v1",
+  "source": {
+    "abi_flags": 83886592,
+    "elf_class": 32,
+    "elf_type": 3,
+    "endianness": "little",
+    "file_size": 2936,
+    "machine": 40,
+    "program_header_sha256": "80ce1358c7f31c9ae396bc7981a187e2c15870070296c07f9f158aaf319785b2",
+    "section_header_sha256": "0eeeff34c2d58984ec5c12b7e5f2819aeadd97c63f46ee7778e0d39f0e9d933d",
+    "sha256": "e1b005c45d1566d37d02e721a3833c427bb6a7a791d6b00069a2e043abd6de8b"
+  },
+  "types": [
+    {
+      "encoding": "signed",
+      "evidence": [
+        "Hypothetical documentation declaration; not an original source ABI assertion."
+      ],
+      "id": "function:fn_probe",
+      "kind": "base",
+      "name": "DocCollisionType",
+      "size": 4,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "evidence": [
+        "compiler fixture class name; full virtual layout intentionally not admitted until R04"
+      ],
+      "id": "t_derived",
+      "kind": "class",
+      "name": "wbcr::Derived",
+      "state": "EMIT_TRUE_EMPTY_FORWARD"
+    },
+    {
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "t_derived_ptr",
+      "kind": "pointer",
+      "size": 4,
+      "state": "RETAIN_COMPLETE",
+      "target": {
+        "family": "types",
+        "id": "t_derived"
+      }
+    },
+    {
+      "encoding": "float",
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "t_f32",
+      "kind": "base",
+      "name": "float",
+      "size": 4,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "evidence": [
+        "R04 pending virtual layout provenance"
+      ],
+      "id": "t_held_virtual",
+      "kind": "class",
+      "state": "HOLD"
+    },
+    {
+      "encoding": "signed",
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "t_int",
+      "kind": "base",
+      "name": "int",
+      "size": 4,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "enumerators": [
+        {
+          "name": "Idle",
+          "value": 0
+        },
+        {
+          "name": "Active",
+          "value": 2
+        },
+        {
+          "name": "Failed",
+          "value": 7
+        }
+      ],
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "t_mode",
+      "kind": "enum",
+      "name": "wbcr::Mode",
+      "size": 1,
+      "state": "RETAIN_COMPLETE",
+      "underlying": {
+        "family": "types",
+        "id": "t_u8"
+      }
+    },
+    {
+      "count": 3,
+      "element": {
+        "family": "types",
+        "id": "t_u32"
+      },
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "t_samples3",
+      "kind": "array",
+      "size": 12,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "encoding": "unsigned",
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "t_u32",
+      "kind": "base",
+      "name": "unsigned int",
+      "size": 4,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "encoding": "unsigned",
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "id": "t_u8",
+      "kind": "base",
+      "name": "unsigned char",
+      "size": 1,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "fields": [
+        {
+          "evidence": [
+            "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+          ],
+          "name": "raw",
+          "offset": 0,
+          "type": {
+            "family": "types",
+            "id": "t_u32"
+          }
+        },
+        {
+          "evidence": [
+            "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+          ],
+          "name": "fraction",
+          "offset": 0,
+          "type": {
+            "family": "types",
+            "id": "t_f32"
+          }
+        }
+      ],
+      "id": "t_value",
+      "kind": "union",
+      "layout_evidence": "SOURCE_VERIFIED",
+      "name": "wbcr::Value",
+      "size": 4,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "evidence": [
+        "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+      ],
+      "fields": [
+        {
+          "evidence": [
+            "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+          ],
+          "name": "x",
+          "offset": 0,
+          "type": {
+            "family": "types",
+            "id": "t_f32"
+          }
+        },
+        {
+          "evidence": [
+            "synthetic compiler fixture source: fixture.cpp; explicit original C++ declarations"
+          ],
+          "name": "y",
+          "offset": 4,
+          "type": {
+            "family": "types",
+            "id": "t_f32"
+          }
+        }
+      ],
+      "id": "t_vector2",
+      "kind": "struct",
+      "layout_evidence": "SOURCE_VERIFIED",
+      "name": "wbcr::Vector2",
+      "size": 8,
+      "state": "RETAIN_COMPLETE"
+    }
+  ],
+  "units": [
+    {
+      "id": "u_compiler_fixture",
+      "name": "fixture_unit"
+    }
+  ]
+}

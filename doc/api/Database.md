@@ -4,7 +4,7 @@ Read-only SQLite access and in-memory evidence-aware dependency indexing. The [d
 
 ## `workbench.research.DependencyIndex.add`
 
-Insert a dependency record into the mutable index.
+workbench.research.DependencyIndex.addInsert a dependency record into the mutable index.
 
 **Signature:** `workbench.research.DependencyIndex.add(dep)`
 
@@ -30,7 +30,7 @@ reject(lambda: r.add({}))
 
 ## `workbench.research.DependencyIndex.affected`
 
-Compute changed IDs plus all transitively dependent owners.
+workbench.research.DependencyIndex.affectedCompute changed IDs plus all transitively dependent owners.
 
 **Signature:** `workbench.research.DependencyIndex.affected(changed)`
 
@@ -54,7 +54,7 @@ assert index.affected({"Ptr"}) == {"Ptr", "Root"}
 
 ## `workbench.database.Database.assert_schema`
 
-Check required table presence, optional schema version and quick integrity result.
+workbench.database.Database.assert_schemaCheck required table presence, optional schema version and quick integrity result.
 
 **Signature:** `workbench.database.Database.assert_schema(*, required_tables=(), user_version=None, integrity=True)`
 
@@ -78,7 +78,7 @@ reject(lambda: db.assert_schema(user_version=4))
 
 ## `workbench.research.DependencyIndex.blockers`
 
-Find direct required dependencies that are unverified or incomplete.
+workbench.research.DependencyIndex.blockersFind direct required dependencies that are unverified or incomplete.
 
 **Signature:** `workbench.research.DependencyIndex.blockers(owner, complete)`
 
@@ -102,7 +102,7 @@ assert index.blockers("Root", {"Leaf"})[0]["target"] == "Mid"
 
 ## `workbench.database.Database.cached_query`
 
-Cache a small deterministic query result in the configured JSON cache.
+workbench.database.Database.cached_queryCache a small deterministic query result in the configured JSON cache.
 
 **Signature:** `workbench.database.Database.cached_query(sql, parameters=(), namespace='sqlite-query')`
 
@@ -126,7 +126,7 @@ assert cached.cached_query("SELECT id FROM types WHERE status=? ORDER BY id", ("
 
 ## `workbench.database.Database.catalog`
 
-Construct a schema-configured read-only research catalog.
+workbench.database.Database.catalogConstruct a schema-configured read-only research catalog.
 
 **Signature:** `workbench.database.Database.catalog(table, key, *, status=None, provenance=None)`
 
@@ -150,7 +150,7 @@ assert r.get("Leaf")["status"] == "complete"
 
 ## `workbench.research.Catalog`
 
-Configure key/status/provenance column mapping over one arbitrary research table.
+workbench.research.CatalogConfigure key/status/provenance column mapping over one arbitrary research table.
 
 **Signature:** `workbench.research.Catalog(db, table, key, *, status=None, provenance=None)`
 
@@ -176,7 +176,7 @@ assert r.fields == {"id", "status", "source"}
 
 ## `workbench.database.Database.close`
 
-Close the SQLite connection.
+workbench.database.Database.closeClose the SQLite connection.
 
 **Signature:** `workbench.database.Database.close()`
 
@@ -201,7 +201,7 @@ reject(lambda: r.query("SELECT 1"))
 
 ## `workbench.database.Database.columns`
 
-Read SQLite PRAGMA table_info for a table.
+workbench.database.Database.columnsRead SQLite PRAGMA table_info for a table.
 
 **Signature:** `workbench.database.Database.columns(table)`
 
@@ -225,7 +225,7 @@ reject(lambda: db.columns("types; DROP TABLE types"))
 
 ## `workbench.research.Catalog.counts`
 
-Count rows by configured status, or count all rows if no status column configured.
+workbench.research.Catalog.countsCount rows by configured status, or count all rows if no status column configured.
 
 **Signature:** `workbench.research.Catalog.counts()`
 
@@ -249,7 +249,7 @@ assert Catalog(db, "types", "id").counts() == {"total": 5}
 
 ## `workbench.database.Database`
 
-Read-only SQLite connection wrapper, including schema inspection, row streaming and optional JSON caching.
+workbench.database.DatabaseRead-only SQLite connection wrapper, including schema inspection, row streaming and optional JSON caching.
 
 **Signature:** `workbench.database.Database(path, read_only=True, cache=None, source_hash=None)`
 
@@ -276,7 +276,7 @@ reject(lambda: Database(source, read_only=False))
 
 ## `workbench.research.Dependency`
 
-Frozen record describing one directed owner-to-target dependency.
+workbench.research.DependencyFrozen record describing one directed owner-to-target dependency.
 
 **Signature:** `workbench.research.Dependency (record class)`
 
@@ -304,7 +304,7 @@ assert r.owner == "Root" and r.target == "Mid" and r.verified
 
 ## `workbench.database.Database.dependency_graph`
 
-Project owner-to-target edges from explicitly named SQLite columns.
+workbench.database.Database.dependency_graphProject owner-to-target edges from explicitly named SQLite columns.
 
 **Signature:** `workbench.database.Database.dependency_graph(table, owner_column, dependency_column, where='', parameters=())`
 
@@ -328,7 +328,7 @@ assert r.dependencies("Root") == {"Mid", "Leaf", "Ptr"}
 
 ## `workbench.research.DependencyIndex`
 
-Build an in-memory forward/reverse index of declared dependency records.
+workbench.research.DependencyIndexBuild an in-memory forward/reverse index of declared dependency records.
 
 **Signature:** `workbench.research.DependencyIndex(dependencies=(), *, require_complete=('by_value', 'base', 'array_element'))`
 
@@ -354,7 +354,7 @@ assert r.affected({"B"}) == {"A", "B"}
 
 ## `workbench.research.DependencyIndex.eligible_by_dependencies`
 
-Find not-yet-complete owners with all required direct dependencies satisfied.
+workbench.research.DependencyIndex.eligible_by_dependenciesFind not-yet-complete owners with all required direct dependencies satisfied.
 
 **Signature:** `workbench.research.DependencyIndex.eligible_by_dependencies(complete, *, owners=None, holds=None, include_held=False)`
 
@@ -379,7 +379,7 @@ assert index.eligible_by_dependencies({"Leaf"}, holds={"Mid": ["layout"]}, inclu
 
 ## `workbench.research.DependencyIndex.from_database`
 
-Load declared owner/target relations and optional evidence fields from SQLite.
+workbench.research.DependencyIndex.from_databaseLoad declared owner/target relations and optional evidence fields from SQLite.
 
 **Signature:** `workbench.research.DependencyIndex.from_database(db, table, owner, target, *, relationship=None, verified=None, source=None, require_complete=('by_value', 'base', 'array_element'))`
 
@@ -403,7 +403,7 @@ assert r.blockers("Held", {"Leaf"})[0]["source"] == "synthetic"
 
 ## `workbench.research.Catalog.get`
 
-Look up a single catalog key.
+workbench.research.Catalog.getLook up a single catalog key.
 
 **Signature:** `workbench.research.Catalog.get(key)`
 
@@ -428,7 +428,7 @@ reject(lambda: Catalog(db, "duplicate_keys", "id").get("dup"))
 
 ## `workbench.database.Database.indexes`
 
-Read SQLite PRAGMA index_list for a table.
+workbench.database.Database.indexesRead SQLite PRAGMA index_list for a table.
 
 **Signature:** `workbench.database.Database.indexes(table)`
 
@@ -451,7 +451,7 @@ assert "types_status" in {r["name"] for r in db.indexes("types")}
 
 ## `workbench.research.Catalog.iter`
 
-Stream catalog rows sorted by key, with optional status and limit.
+workbench.research.Catalog.iterStream catalog rows sorted by key, with optional status and limit.
 
 **Signature:** `workbench.research.Catalog.iter(*, status=None, limit=None)`
 
@@ -475,7 +475,7 @@ reject(lambda: list(catalog.iter(limit=-1)))
 
 ## `workbench.database.Database.iter_rows`
 
-Stream dictionary rows from a trusted SQL statement.
+workbench.database.Database.iter_rowsStream dictionary rows from a trusted SQL statement.
 
 **Signature:** `workbench.database.Database.iter_rows(sql, parameters=())`
 
@@ -498,7 +498,7 @@ assert list(db.iter_rows("SELECT id FROM types WHERE status=? ORDER BY id", ("co
 
 ## `workbench.database.Database.manifest_query`
 
-Resolve a named query from a caller-authenticated source manifest and run it.
+workbench.database.Database.manifest_queryResolve a named query from a caller-authenticated source manifest and run it.
 
 **Signature:** `workbench.database.Database.manifest_query(manifest, query_name, parameters=())`
 
@@ -522,11 +522,11 @@ reject(lambda: db.manifest_query(manifest, "unknown"))
 
 ## `ctx.db.open`
 
-Open an archived research SQLite database read-only, with task cache integration.
+ctx.db.openOpen an archived research SQLite database read-only, with task cache integration.
 
 **Signature:** `ctx.db.open(name, read_only=True)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1172](../../workbench/context.py#L1172)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1148](../../workbench/context.py#L1148)
 
 **Inputs:** name: archive member; read_only must be true.
 
@@ -547,7 +547,7 @@ reject(lambda: ctx.db.open("research.sqlite", read_only=False))
 
 ## `workbench.database.open`
 
-Convenience constructor for a read-only Database.
+workbench.database.openConvenience constructor for a read-only Database.
 
 **Signature:** `workbench.database.open(path, read_only=True, cache=None, source_hash=None)`
 
@@ -571,7 +571,7 @@ with database_open(source, source_hash=pin) as r:
 
 ## `workbench.database.Database.query`
 
-Materialize all result rows into a list.
+workbench.database.Database.queryMaterialize all result rows into a list.
 
 **Signature:** `workbench.database.Database.query(sql, parameters=())`
 
@@ -594,7 +594,7 @@ assert db.query("SELECT id FROM types WHERE id=:key", {"key": "Mid"}) == [{"id":
 
 ## `workbench.database.Database.quick_check`
 
-Read the first result of SQLite PRAGMA quick_check.
+workbench.database.Database.quick_checkRead the first result of SQLite PRAGMA quick_check.
 
 **Signature:** `workbench.database.Database.quick_check()`
 
@@ -617,7 +617,7 @@ assert db.quick_check() == "ok"
 
 ## `workbench.research.DependencyIndex.reevaluate`
 
-Report affected owners after combining prior and proposed complete IDs.
+workbench.research.DependencyIndex.reevaluateReport affected owners after combining prior and proposed complete IDs.
 
 **Signature:** `workbench.research.DependencyIndex.reevaluate(changed, previous_complete, proposed_complete=(), *, holds=None)`
 
@@ -642,7 +642,7 @@ assert r["Held"]["status"] == "HELD_DEPENDENCY"
 
 ## `workbench.research.Catalog.related`
 
-Query a related table using a bound relationship field and optional ordering column.
+workbench.research.Catalog.relatedQuery a related table using a bound relationship field and optional ordering column.
 
 **Signature:** `workbench.research.Catalog.related(table, foreign_key, key, *, order_by=None)`
 
@@ -665,7 +665,7 @@ assert [r["target"] for r in catalog.related("deps", "owner", "Root", order_by="
 
 ## `workbench.database.Database.scalar`
 
-Return the first column of the first matching row.
+workbench.database.Database.scalarReturn the first column of the first matching row.
 
 **Signature:** `workbench.database.Database.scalar(sql, parameters=(), default=None)`
 
@@ -689,7 +689,7 @@ assert db.scalar("SELECT NULL", default="missing") is None
 
 ## `workbench.database.Database.schema`
 
-Inspect noninternal SQLite schema records.
+workbench.database.Database.schemaInspect noninternal SQLite schema records.
 
 **Signature:** `workbench.database.Database.schema()`
 
@@ -712,7 +712,7 @@ assert any(r["name"] == "types" and r["type"] == "table" for r in db.schema())
 
 ## `workbench.database.Database.tables`
 
-List SQLite table names.
+workbench.database.Database.tablesList SQLite table names.
 
 **Signature:** `workbench.database.Database.tables(include_internal=False)`
 
@@ -736,7 +736,7 @@ assert set(db.tables()) <= set(db.tables(include_internal=True))
 
 ## `workbench.database.Database.user_version`
 
-Read the application-managed SQLite user_version integer.
+workbench.database.Database.user_versionRead the application-managed SQLite user_version integer.
 
 **Signature:** `workbench.database.Database.user_version()`
 

@@ -21,7 +21,7 @@ Other importable declarations are implementation details or not yet classified f
 | [CodeView](CodeView.md) | 22 |
 | [Context](Context.md) | 9 |
 | [Database](Database.md) | 31 |
-| [ELF-DWARF](ELF-DWARF.md) | 31 |
+| [ELF-DWARF](ELF-DWARF.md) | 25 |
 | [Files](Files.md) | 21 |
 | [Journal](Journal.md) | 8 |
 | [Output](Output.md) | 7 |
@@ -30,7 +30,7 @@ Other importable declarations are implementation details or not yet classified f
 | [Progress](Progress.md) | 3 |
 | [Reports](Reports.md) | 3 |
 | [Types](Types.md) | 82 |
-| [Utilities](Utilities.md) | 11 |
+| [Utilities](Utilities.md) | 12 |
 | [Validation](Validation.md) | 12 |
 
 [Machine-readable inventory](inventory.json) · [Global A–Z index](A-Z.md) · [Documentation standards](../contributing/DOCUMENTATION.md)

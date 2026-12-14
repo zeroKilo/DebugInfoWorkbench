@@ -40,8 +40,10 @@ These guides describe precise, bounded operations. A qualified reader does not i
 
 ### ELF and DWARF
 
-- [Metadata preflight](guides/elf/DWARF_METADATA_PREFLIGHT.md)
-- [Fresh DWARF generation](guides/elf/DWARF_GENERATION.md)
+- [Unified DWARF creation](guides/elf/UNIFIED_CREATION.md)
+- [Canonical DWARF metadata](schemas/DWARF_METADATA.md)
+- [Offline DWARF migration](schemas/DWARF_MIGRATION.md)
+
 
 ## AI-assisted use
 

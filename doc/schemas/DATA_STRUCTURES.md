@@ -123,19 +123,6 @@ Parsed ELF identity and geometry snapshot.
 | `section_header_sha256` | `str` | Required | Section-header digest |
 | `program_header_sha256` | `str` | Required | Program-header digest |
 
-## elf_dwarf_schema._Schema
-
-Internal immutable schema registry descriptor, not a document.
-
-[Definition](../../workbench/elf_dwarf_schema.py#L11) · Internal record.
-
-| Field | Annotation | Default | Meaning |
-| --- | --- | --- | --- |
-| `schema` | `str` | Required | Schema literal |
-| `profile` | `str` | Required | Profile literal |
-| `capabilities` | `frozenset` | Required | Enabled capability set |
-| `fields` | `frozenset` | Required | Permitted field set |
-
 ## generic_edit_plan.EditIntent
 
 Use from_mapping to validate and freeze requested edit data.

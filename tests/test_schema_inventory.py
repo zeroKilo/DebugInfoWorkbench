@@ -7,10 +7,11 @@ import subprocess
 import sys
 
 import pytest
-from workbench import elf_dwarf_metadata as dm
 from workbench._pdb_model.model import MetadataModel, load_fragment, stamp_fragment
 from workbench._pdb_model.admission import prepare_admission
-from workbench import elf_recovered_symbols as rs, elf_reconstructed_dwarf as rd
+from workbench._dwarf_model.model import MetadataModel as DwarfModel
+from workbench._dwarf_model.contract import DwarfModelError
+from workbench._dwarf_model.virtual_admission import admit_model
 from workbench.errors import PdbError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,13 +26,6 @@ def test_schema_inventory_is_reproducible():
 def test_registered_profiles_match_runtime():
     inv = json.loads((ROOT/'doc/schemas/inventory.json').read_text())
     rows = {r['schema']: r for r in inv['schemas']}
-    for registry in (dm._FRESH_SCHEMAS, rd._RECONSTRUCTED_SCHEMAS):
-        for schema, entry in registry.items():
-            row = rows[schema]
-            assert row['role'] == 'input'
-            assert row['profiles'] == [entry.profile]
-            assert row['registry_capabilities'] == sorted(entry.capabilities)
-            assert row['registry_fields'] == sorted(entry.fields)
     for item in inv['fixture_schema_occurrences']:
         if item['schema'] == 'workbench.minimal-pe-pdb-fixture.v1':
             assert item['schema'] not in rows
@@ -42,28 +36,32 @@ def test_registered_profiles_match_runtime():
             assert item['profile'] in row['profiles']
         else:
             assert item['profile'] is None and not row['profiles']
-    assert sum(r['role']=='input' for r in rows.values()) == 29
+    from workbench._dwarf_model.contract import SCHEMA
+    canonical = rows[SCHEMA]
+    assert canonical['role'] == 'input' and canonical['profiles'] == []
+    assert canonical['admission'] == 'DWARFBuilder.add_metadata / validate'
+    assert canonical['writer_or_use'] == 'DWARFBuilder.save'
+    assert sum(r['role']=='input' for r in rows.values()) == 3
     assert sum(r['role']=='output' for r in rows.values()) == 25
-    assert sum(len(r['profiles']) for r in rows.values()) == 27
+    assert sum(len(r['profiles']) for r in rows.values()) == 0
 
-
-CASES = [
-    (dm,'elf_arm32/elf_dwarf_metadata.json','elf_arm32/fixture.stripped.so','READY_WITH_HELDS'),
-    (rs,'elf_arm32_recovered/recovered.json','elf_arm32_recovered/witness.stripped.so','READY_FOR_R02_SYMBOL_EMISSION'),
-    (rd,'elf_arm32_recovered/reconstructed_symbols.json','elf_arm32_recovered/witness.stripped.so','READY_FOR_RECONSTRUCTED_EMISSION'),
-    (rd,'elf_arm32_recovered/reconstructed_typed.json','elf_arm32_recovered/witness.stripped.so','READY_FOR_RECONSTRUCTED_EMISSION'),
-]
-
-@pytest.mark.parametrize('module,metadata,source,status', CASES, ids=[x[1] for x in CASES])
-def test_fixture_profiles_and_wrong_profile_rejection(module,metadata,source,status):
-    m,s = FIX/metadata,FIX/source
-    before = [hashlib.sha256(p.read_bytes()).digest() for p in (m,s)]
-    doc = module.load_document(m)
-    assert module.preflight(doc,s)['status'] == status
-    invalid = copy.deepcopy(doc)
-    invalid['profile'] = 'not_a_registered_profile'
-    assert module.preflight(invalid,s)['status'] == 'REJECTED'
-    assert before == [hashlib.sha256(p.read_bytes()).digest() for p in (m,s)]
+@pytest.mark.parametrize('name', ['recovered_c11','symbols_only','collision','experimental_combined'])
+def test_canonical_dwarf_fixture_and_wrong_schema_rejection(name):
+    from dwarf_canonical_fixtures import catalog, SOURCE, FRESH
+    from workbench._dwarf_model.contract import KEYS
+    from workbench._dwarf_model.model import _encode
+    doc=catalog(name)
+    source=FRESH if name=='collision' else SOURCE
+    model=DwarfModel(source, language=doc['policy']['language'], capacity=doc['policy']['capacity'])
+    model.add_metadata(doc)
+    assert admit_model(model).revision == model.revision()
+    invalid=copy.deepcopy(doc)
+    invalid['schema']='workbench.elf_dwarf.fresh_metadata.v7'
+    invalid['manifest']['payload_sha256']=hashlib.sha256(_encode({k:v for k,v in invalid.items() if k!='manifest'})).hexdigest()
+    before=model.snapshot()
+    with pytest.raises(DwarfModelError,match='SCHEMA'):
+        model.add_metadata(invalid)
+    assert model.snapshot()==before
 
 def test_unified_fixture_schema_and_wrong_schema_rejection():
     m,s = FIX/'unified_pdb_preflight.json',FIX/'minimal_pe_pdb/minimal.exe'

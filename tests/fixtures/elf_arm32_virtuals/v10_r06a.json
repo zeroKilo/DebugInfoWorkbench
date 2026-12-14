@@ -1,0 +1,548 @@
+{
+  "function_contracts": [
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "measure",
+      "namespace": null,
+      "prototype": "fixed"
+    },
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "probe",
+      "namespace": null,
+      "prototype": "fixed"
+    },
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "shift",
+      "namespace": null,
+      "prototype": "fixed"
+    }
+  ],
+  "functions": [
+    {
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "id": "measure",
+      "method": {
+        "access": "public",
+        "const": true,
+        "evidence": [
+          "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+        ],
+        "kind": "instance",
+        "slot_evidence": [
+          "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+        ],
+        "this_type": {
+          "family": "types",
+          "id": "t_const_this"
+        },
+        "virtuality": "virtual",
+        "vtable_slot": 1
+      },
+      "name": "measure",
+      "owner": {
+        "family": "types",
+        "id": "t_virtual"
+      },
+      "parameters": [
+        {
+          "name": "delta",
+          "type": {
+            "family": "types",
+            "id": "t_int"
+          }
+        }
+      ],
+      "return_type": {
+        "family": "types",
+        "id": "t_int"
+      },
+      "state": "RETAIN_COMPLETE",
+      "symbol": {
+        "family": "original_symbols",
+        "id": "original:1:2"
+      },
+      "unit": {
+        "family": "units",
+        "id": "compiler_fixture"
+      }
+    },
+    {
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "id": "probe",
+      "name": "virtual_probe",
+      "parameters": [
+        {
+          "name": "a",
+          "type": {
+            "family": "types",
+            "id": "t_int"
+          }
+        }
+      ],
+      "return_type": {
+        "family": "types",
+        "id": "t_int"
+      },
+      "state": "RETAIN_COMPLETE",
+      "symbol": {
+        "family": "original_symbols",
+        "id": "original:1:3"
+      },
+      "unit": {
+        "family": "units",
+        "id": "compiler_fixture"
+      }
+    },
+    {
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "id": "shift",
+      "method": {
+        "access": "public",
+        "const": false,
+        "evidence": [
+          "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+        ],
+        "kind": "instance",
+        "slot_evidence": [
+          "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+        ],
+        "this_type": {
+          "family": "types",
+          "id": "t_this"
+        },
+        "virtuality": "virtual",
+        "vtable_slot": 0
+      },
+      "name": "shift",
+      "owner": {
+        "family": "types",
+        "id": "t_virtual"
+      },
+      "parameters": [
+        {
+          "name": "delta",
+          "type": {
+            "family": "types",
+            "id": "t_int"
+          }
+        }
+      ],
+      "return_type": {
+        "family": "types",
+        "id": "t_int"
+      },
+      "state": "RETAIN_COMPLETE",
+      "symbol": {
+        "family": "original_symbols",
+        "id": "original:1:1"
+      },
+      "unit": {
+        "family": "units",
+        "id": "compiler_fixture"
+      }
+    }
+  ],
+  "manifest": {
+    "payload_sha256": "7e8373010e2b830fb96e7aca39ea79078ac163872ccd80c6a8cf83f7bfc2bd29"
+  },
+  "original_symbols": [
+    {
+      "address": 66232,
+      "binding": 1,
+      "id": "original:1:1",
+      "isa": "arm",
+      "kind": "function",
+      "name": "_ZN14VirtualWitness5shiftEi",
+      "raw_other": 0,
+      "raw_value": 66232,
+      "section_index": 7,
+      "size": 36,
+      "symbol_index": 1,
+      "table": ".dynsym",
+      "table_section_index": 1,
+      "visibility": 0
+    },
+    {
+      "address": 66268,
+      "binding": 1,
+      "id": "original:1:2",
+      "isa": "arm",
+      "kind": "function",
+      "name": "_ZNK14VirtualWitness7measureEi",
+      "raw_other": 0,
+      "raw_value": 66268,
+      "section_index": 7,
+      "size": 36,
+      "symbol_index": 2,
+      "table": ".dynsym",
+      "table_section_index": 1,
+      "visibility": 0
+    },
+    {
+      "address": 66304,
+      "binding": 1,
+      "id": "original:1:3",
+      "isa": "arm",
+      "kind": "function",
+      "name": "virtual_probe",
+      "raw_other": 0,
+      "raw_value": 66304,
+      "section_index": 7,
+      "size": 80,
+      "symbol_index": 3,
+      "table": ".dynsym",
+      "table_section_index": 1,
+      "visibility": 0
+    },
+    {
+      "address": 132048,
+      "binding": 1,
+      "id": "original:1:5",
+      "isa": "data",
+      "kind": "object",
+      "name": "_ZTV14VirtualWitness",
+      "raw_other": 0,
+      "raw_value": 132048,
+      "section_index": 9,
+      "size": 16,
+      "symbol_index": 5,
+      "table": ".dynsym",
+      "table_section_index": 1,
+      "visibility": 0
+    }
+  ],
+  "policy": {
+    "capacity": "standard",
+    "language": "c++"
+  },
+  "schema": "workbench.dwarf.metadata.v1",
+  "source": {
+    "abi_flags": 83887104,
+    "elf_class": 32,
+    "elf_type": 3,
+    "endianness": "little",
+    "file_size": 2764,
+    "machine": 40,
+    "program_header_sha256": "5ae6b5901e6d38fd29ccb24bf30d5cf72c95a7c8373f1ade8a8fa4add53b1253",
+    "section_header_sha256": "afd4bbdeb5e70d0d4fc89c4b851286fe67b16907fd29629b73bba4fccea40ab9",
+    "sha256": "b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+  },
+  "type_placements": [
+    {
+      "access": null,
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "address_point",
+      "parent": null
+    },
+    {
+      "access": null,
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "t_virtual",
+      "parent": null
+    }
+  ],
+  "types": [
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "fields": [
+        {
+          "access": "public",
+          "evidence": [
+            "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+            "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+            "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+          ],
+          "name": "shift",
+          "offset": 0,
+          "type": {
+            "family": "types",
+            "id": "slot0_ptr"
+          }
+        },
+        {
+          "access": "public",
+          "evidence": [
+            "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+            "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+            "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+          ],
+          "name": "measure",
+          "offset": 4,
+          "type": {
+            "family": "types",
+            "id": "slot1_ptr"
+          }
+        }
+      ],
+      "id": "address_point",
+      "kind": "struct",
+      "layout_evidence": "SOURCE_VERIFIED",
+      "name": "VirtualWitness_address_point",
+      "size": 8,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "slot0_fn",
+      "kind": "subroutine",
+      "parameters": [
+        {
+          "family": "types",
+          "id": "t_this"
+        },
+        {
+          "family": "types",
+          "id": "t_int"
+        }
+      ],
+      "return_type": {
+        "family": "types",
+        "id": "t_int"
+      },
+      "state": "RETAIN_COMPLETE",
+      "variadic": false
+    },
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "slot0_ptr",
+      "kind": "pointer",
+      "size": 4,
+      "state": "RETAIN_COMPLETE",
+      "target": {
+        "family": "types",
+        "id": "slot0_fn"
+      }
+    },
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "slot1_fn",
+      "kind": "subroutine",
+      "parameters": [
+        {
+          "family": "types",
+          "id": "t_const_this"
+        },
+        {
+          "family": "types",
+          "id": "t_int"
+        }
+      ],
+      "return_type": {
+        "family": "types",
+        "id": "t_int"
+      },
+      "state": "RETAIN_COMPLETE",
+      "variadic": false
+    },
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "slot1_ptr",
+      "kind": "pointer",
+      "size": 4,
+      "state": "RETAIN_COMPLETE",
+      "target": {
+        "family": "types",
+        "id": "slot1_fn"
+      }
+    },
+    {
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "id": "t_const_this",
+      "kind": "pointer",
+      "size": 4,
+      "state": "RETAIN_COMPLETE",
+      "target": {
+        "family": "types",
+        "id": "t_const_virtual"
+      }
+    },
+    {
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "id": "t_const_virtual",
+      "kind": "const",
+      "size": 8,
+      "state": "RETAIN_COMPLETE",
+      "target": {
+        "family": "types",
+        "id": "t_virtual"
+      }
+    },
+    {
+      "encoding": "signed",
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "id": "t_int",
+      "kind": "base",
+      "name": "int",
+      "size": 4,
+      "state": "RETAIN_COMPLETE"
+    },
+    {
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "id": "t_this",
+      "kind": "pointer",
+      "size": 4,
+      "state": "RETAIN_COMPLETE",
+      "target": {
+        "family": "types",
+        "id": "t_virtual"
+      }
+    },
+    {
+      "evidence": [
+        "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+      ],
+      "fields": [
+        {
+          "access": "public",
+          "evidence": [
+            "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+          ],
+          "name": "value",
+          "offset": 4,
+          "type": {
+            "family": "types",
+            "id": "t_int"
+          }
+        }
+      ],
+      "id": "t_virtual",
+      "kind": "struct",
+      "layout_evidence": "SOURCE_VERIFIED",
+      "name": "VirtualWitness",
+      "size": 8,
+      "state": "RETAIN_COMPLETE",
+      "vfptr": {
+        "evidence": [
+          "Clang ARM32 -fPIC -gdwarf-4 compiler fixture virtuals.cpp; original readelf verified hidden vptr and exact virtual slot values"
+        ],
+        "offset": 0,
+        "size": 4
+      }
+    },
+    {
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "id": "vptr",
+      "kind": "pointer",
+      "size": 4,
+      "state": "RETAIN_COMPLETE",
+      "target": {
+        "family": "types",
+        "id": "address_point"
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "compiler_fixture",
+      "name": "Clang ARM32 virtual witness"
+    }
+  ],
+  "vtables": [
+    {
+      "address_point_offset": 8,
+      "evidence": [
+        "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+        "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+        "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+      ],
+      "name": "_vptr_VirtualWitness",
+      "owner": "t_virtual",
+      "pointer_type": {
+        "family": "types",
+        "id": "vptr"
+      },
+      "slots": [
+        {
+          "evidence": [
+            "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+            "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+            "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+          ],
+          "method": {
+            "family": "functions",
+            "id": "shift"
+          }
+        },
+        {
+          "evidence": [
+            "Synthetic virtuals.cpp SHA256 7c8483ca2bcefe7152761c878593facdac77fdf310cc5ebbabf5ffa392e62b02",
+            "Compiler DWARF SHA256 4ceb094a0deee4d3f5cd0e2c9d126a5714436894bfbbc3031da55d15fef55821",
+            "Original ARM32 REL source SHA256 b6e62e50d2893b351bd0629a80e8ad807530463d8c8db84c3b527fdc27c5d760"
+          ],
+          "method": {
+            "family": "functions",
+            "id": "measure"
+          }
+        }
+      ],
+      "symbol_id": {
+        "family": "original_symbols",
+        "id": "original:1:5"
+      },
+      "table_type": {
+        "family": "types",
+        "id": "address_point"
+      }
+    }
+  ]
+}

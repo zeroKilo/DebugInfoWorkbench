@@ -89,7 +89,6 @@ def test_inventory_names_and_parameter_shapes_resolve_in_python():
 def test_inherited_and_reexported_names_are_present():
     rows = {r['api']: r for r in entries()}
     for name in ('workbench.pe.PE.read_rva', 'workbench.pe.compare_images',
-                 'workbench.elf_recovered_symbols.load_document',
                  'workbench.Context'):
         row = rows[name]
         assert row['alias_of'] == row['implementation']

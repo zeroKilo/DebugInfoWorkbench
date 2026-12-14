@@ -7,19 +7,18 @@ The [inventory](INVENTORY.md) defines a reproducible baseline for the versioned 
 | Family | Input schema IDs | Detailed field reference |
 | --- | ---: | --- |
 | Unified PDB | 1 | [Unified metadata](PDB_METADATA.md); base, extension and x86 semantic fixtures |
-| Fresh DWARF and recovered symbols | 9 | [Documented](ELF_FRESH.md), all nine pairs exercised |
-| Reconstructed DWARF | 18 | [Documented](ELF_RECONSTRUCTED.md); representative envelopes and historical feature witnesses exercised |
+| Unified DWARF | 1 | [Unified DWARF metadata](DWARF_METADATA.md); canonical metadata and public lifecycle fixtures |
 | Generic edit catalog | 1 | [Documented](SHARED.md); four row families and held planning exercised |
-| Total | 29 | One unified PDB schema, unchanged ELF and planning families |
+| Total | 3 | One canonical PDB schema, one canonical DWARF schema and generic planning |
 
-25 additional schema labels identify returned records; see the [returned-record reference](RETURNED_RECORDS.md). The [data structure reference](DATA_STRUCTURES.md) covers current inventoried dataclasses. Historical schemas and qualification remain in the pinned migration checkpoint, not in runtime. The `workbench.minimal-pe-pdb-fixture.v1` label remains fixture data.
+25 additional schema labels identify returned records; see the [returned-record reference](RETURNED_RECORDS.md). The [data structure reference](DATA_STRUCTURES.md) covers current inventoried dataclasses. Historical PDB and DWARF generation schemas are retired. Offline migration and qualification are preserved in their pinned checkpoints. The `workbench.minimal-pe-pdb-fixture.v1` label remains fixture data.
 
 ## Detailed reference and source map
 
 | Batch | Scope | Source of truth |
 | --- | --- | --- |
 | PDB generation | Flat x86/x64 metadata, types, IPI, parameters, scoped data and ABI assertions | [Unified model](../../workbench/_pdb_model/model.py), [admission](../../workbench/_pdb_model/admission.py) |
-| ELF/DWARF (documented) | Seven fresh and eighteen reconstructed schema generations, two recovered-symbol schemas, nested metadata | [Fresh validator](../../workbench/elf_dwarf_metadata.py), [reconstructed validator](../../workbench/elf_reconstructed_dwarf.py), [recovered symbols](../../workbench/elf_recovered_symbols.py), [capacity](../../workbench/elf_capacity.py) |
+| Unified ELF/DWARF | Canonical evidence, declarations, source binding and native output | [Canonical contract](../../workbench/_dwarf_model/contract.py), [public builder](../../workbench/dwarf_builder.py) |
 | Shared contracts | [Evidence, type expressions, graph identities and planning](SHARED.md) | [Graph contract](../../workbench/graph_contract.py), [edit plan](../../workbench/generic_edit_plan.py), [catalog](../../workbench/generic_catalog_import.py) |
 | Returned data (documented) | [Reports, plans, admission states, record views, raw mapping and record fields](RETURNED_RECORDS.md) | [API behavioral reference](../api/INDEX.md), [capabilities](../../workbench/capability_matrix.py), [seed audit](../../workbench/seed_audit.py) |
 | Consolidation | Positive and rejected examples, semantic constraints, navigation, independent native readback where applicable | [Existing tutorials](../tutorials/INDEX.md), [public tests](../../tests/README.md) |

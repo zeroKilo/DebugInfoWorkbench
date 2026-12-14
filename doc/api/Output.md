@@ -8,7 +8,7 @@ For the ordinary runner workflow, see [first task](../getting-started/FIRST_TASK
 
 ## `ctx.emit.add_file`
 
-Include a previously generated file in the task results.
+ctx.emit.add_fileInclude a previously generated file in the task results.
 
 **Signature:** `ctx.emit.add_file(name, source)`
 
@@ -31,7 +31,7 @@ ctx.emit.add_file("findings/copy.txt", source_text)
 
 ## `ctx.emit.bytes`
 
-Emit binary bytes as a result file.
+ctx.emit.bytesEmit binary bytes as a result file.
 
 **Signature:** `ctx.emit.bytes(name, data)`
 
@@ -54,7 +54,7 @@ ctx.emit.bytes("findings/raw.bin", b"abc")
 
 ## `ctx.emit.json`
 
-Emit deterministic JSON suitable for machine-readable findings.
+ctx.emit.jsonEmit deterministic JSON suitable for machine-readable findings.
 
 **Signature:** `ctx.emit.json(name, value)`
 
@@ -77,7 +77,7 @@ ctx.emit.json("findings/result.json", {"count": 2})
 
 ## `ctx.emit.json_stream`
 
-Serialize JSON incrementally to a temporary file before publishing to stage.
+ctx.emit.json_streamSerialize JSON incrementally to a temporary file before publishing to stage.
 
 **Signature:** `ctx.emit.json_stream(name, value)`
 
@@ -100,7 +100,7 @@ ctx.emit.json_stream("findings/stream.json", {"count": 2})
 
 ## `ctx.emit.path`
 
-Reserve output path for a writer that expects a filename.
+ctx.emit.pathReserve output path for a writer that expects a filename.
 
 **Signature:** `ctx.emit.path(name)`
 
@@ -123,7 +123,7 @@ ctx.emit.path("findings/custom.txt").write_text("ok", encoding="utf-8")
 
 ## `ctx.emit.text`
 
-Emit a UTF-8 text document.
+ctx.emit.textEmit a UTF-8 text document.
 
 **Signature:** `ctx.emit.text(name, value)`
 
@@ -146,7 +146,7 @@ ctx.emit.text("findings/notes.txt", "hello")
 
 ## `ctx.emit.tsv`
 
-Write tabular rows with a header.
+ctx.emit.tsvWrite tabular rows with a header.
 
 **Signature:** `ctx.emit.tsv(name, rows, fieldnames=None)`
 

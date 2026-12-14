@@ -304,34 +304,6 @@
         {
           "annotation": "str",
           "default": null,
-          "name": "schema"
-        },
-        {
-          "annotation": "str",
-          "default": null,
-          "name": "profile"
-        },
-        {
-          "annotation": "frozenset",
-          "default": null,
-          "name": "capabilities"
-        },
-        {
-          "annotation": "frozenset",
-          "default": null,
-          "name": "fields"
-        }
-      ],
-      "internal": true,
-      "line": 11,
-      "name": "elf_dwarf_schema._Schema",
-      "source": "workbench/elf_dwarf_schema.py"
-    },
-    {
-      "fields": [
-        {
-          "annotation": "str",
-          "default": null,
           "name": "intent_id"
         },
         {
@@ -1239,46 +1211,112 @@
   ],
   "fixture_schema_occurrences": [
     {
-      "file": "tests/fixtures/elf_arm32/elf_dwarf_metadata.json",
+      "file": "tests/fixtures/dwarf_canonical_cases/alias.json",
       "path": "/",
-      "profile": "elf32_arm_eabi5_dwarf4_detached",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v1"
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
     },
     {
-      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_symbols.json",
+      "file": "tests/fixtures/dwarf_canonical_cases/collision.json",
       "path": "/",
-      "profile": "elf32_arm_eabi5_dwarf4_detached_recovered",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v1"
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
     },
     {
-      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_symbols.json",
-      "path": "/symbols",
-      "profile": "elf32_arm_eabi5_link_time_symbols",
-      "schema": "workbench.elf_recovered_symbols.v1"
-    },
-    {
-      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_typed.json",
+      "file": "tests/fixtures/dwarf_canonical_cases/entries_entry_pc.json",
       "path": "/",
-      "profile": "elf32_arm_eabi5_dwarf4_detached_recovered",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v1"
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
     },
     {
-      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_typed.json",
-      "path": "/symbols",
-      "profile": "elf32_arm_eabi5_link_time_symbols",
-      "schema": "workbench.elf_recovered_symbols.v1"
-    },
-    {
-      "file": "tests/fixtures/elf_arm32_recovered/reconstructed_typed.json",
-      "path": "/dwarf",
-      "profile": "elf32_arm_eabi5_dwarf4_detached_verified_forward_kinds",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v7"
-    },
-    {
-      "file": "tests/fixtures/elf_arm32_recovered/recovered.json",
+      "file": "tests/fixtures/dwarf_canonical_cases/entries_low_pc.json",
       "path": "/",
-      "profile": "elf32_arm_eabi5_link_time_symbols",
-      "schema": "workbench.elf_recovered_symbols.v1"
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/experimental_anonymous_struct.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/experimental_anonymous_union.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/experimental_combined.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/experimental_template_signed.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/experimental_template_unsigned.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/experimental_typed_entry.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/function_contracts.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/ranged.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/recovered_cpp.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/scoped_objects.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/dwarf_canonical_cases/symbols_only.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_recovered/canonical_dwarf.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_virtuals/v10_r06a.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
+    },
+    {
+      "file": "tests/fixtures/elf_arm32_virtuals/v10_r06b.json",
+      "path": "/",
+      "profile": null,
+      "schema": "workbench.dwarf.metadata.v1"
     },
     {
       "file": "tests/fixtures/minimal_pe_pdb/fixture_manifest.json",
@@ -1299,7 +1337,7 @@
       "schema": "workbench.pdb.metadata.v1"
     }
   ],
-  "runtime_version": "14.248.444",
+  "runtime_version": "15.249.445",
   "schemas": [
     {
       "admission": null,
@@ -1590,171 +1628,20 @@
       "writer_or_use": null
     },
     {
-      "admission": "elf_dwarf_metadata.preflight",
+      "admission": "DWARFBuilder.add_metadata / validate",
       "experimental_identifier": false,
-      "group": "ELF/DWARF",
+      "group": "DWARF unified",
       "occurrences": [
         {
-          "line": 17,
-          "source": "workbench/elf_dwarf_metadata.py"
+          "line": 9,
+          "source": "workbench/_dwarf_model/contract.py"
         }
       ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached"
-      ],
-      "registry_capabilities": [],
-      "registry_fields": [],
+      "profile_declared": false,
+      "profiles": [],
       "role": "input",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v1",
-      "writer_or_use": "elf_dwarf_writer.build"
-    },
-    {
-      "admission": "elf_dwarf_metadata.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 19,
-          "source": "workbench/elf_dwarf_metadata.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_access_bases"
-      ],
-      "registry_capabilities": [
-        "r04a"
-      ],
-      "registry_fields": [],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v2",
-      "writer_or_use": "elf_dwarf_writer.build"
-    },
-    {
-      "admission": "elf_dwarf_metadata.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 21,
-          "source": "workbench/elf_dwarf_metadata.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_access_bases_bitfields"
-      ],
-      "registry_capabilities": [
-        "r04a",
-        "r04b"
-      ],
-      "registry_fields": [],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v3",
-      "writer_or_use": "elf_dwarf_writer.build"
-    },
-    {
-      "admission": "elf_dwarf_metadata.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 23,
-          "source": "workbench/elf_dwarf_metadata.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_cxx_methods"
-      ],
-      "registry_capabilities": [
-        "r04a",
-        "r04b",
-        "r04c"
-      ],
-      "registry_fields": [],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v4",
-      "writer_or_use": "elf_dwarf_writer.build"
-    },
-    {
-      "admission": "elf_dwarf_metadata.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 25,
-          "source": "workbench/elf_dwarf_metadata.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_cxx_virtual_slots"
-      ],
-      "registry_capabilities": [
-        "r04a",
-        "r04b",
-        "r04c",
-        "r04c2"
-      ],
-      "registry_fields": [],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v5",
-      "writer_or_use": "elf_dwarf_writer.build"
-    },
-    {
-      "admission": "elf_dwarf_metadata.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 27,
-          "source": "workbench/elf_dwarf_metadata.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_exact_enum_identity"
-      ],
-      "registry_capabilities": [
-        "r04a",
-        "r04b",
-        "r04c",
-        "r04c2",
-        "r05b"
-      ],
-      "registry_fields": [],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v6",
-      "writer_or_use": "elf_dwarf_writer.build"
-    },
-    {
-      "admission": "elf_dwarf_metadata.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 29,
-          "source": "workbench/elf_dwarf_metadata.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_verified_forward_kinds"
-      ],
-      "registry_capabilities": [
-        "r04a",
-        "r04b",
-        "r04c",
-        "r04c2",
-        "r05b",
-        "r06b"
-      ],
-      "registry_fields": [],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.fresh_metadata.v7",
-      "writer_or_use": "elf_dwarf_writer.build"
+      "schema": "workbench.dwarf.metadata.v1",
+      "writer_or_use": "DWARFBuilder.save"
     },
     {
       "admission": null,
@@ -1803,821 +1690,6 @@
       "role": "output",
       "schema": "workbench.elf_dwarf.program_catalog.v1",
       "writer_or_use": null
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": true,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 94,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 52,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_typed_entry_experimental"
-      ],
-      "registry_capabilities": [
-        "base_overlaps",
-        "callables",
-        "entry_enabled",
-        "extended",
-        "extended_types",
-        "full_vtables",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "typed_entry_enabled",
-        "union_bitfields",
-        "vtables_enabled"
-      ],
-      "registry_fields": [
-        "aliases",
-        "cu_metadata",
-        "dwarf",
-        "entry_identities",
-        "extent_supplements",
-        "full_vtables",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols",
-        "typed_entry_only",
-        "vtables"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v1",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": true,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 94,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 99,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 162,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 56,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_typed_entry_anonymous_experimental"
-      ],
-      "registry_capabilities": [
-        "anonymous_enabled",
-        "base_overlaps",
-        "callables",
-        "entry_enabled",
-        "extended",
-        "extended_types",
-        "full_vtables",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "typed_entry_enabled",
-        "union_bitfields",
-        "vtables_enabled"
-      ],
-      "registry_fields": [
-        "aliases",
-        "cu_metadata",
-        "dwarf",
-        "entry_identities",
-        "extent_supplements",
-        "full_vtables",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols",
-        "typed_entry_only",
-        "vtables"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v2",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": true,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 24,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 94,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 99,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 162,
-          "source": "workbench/elf_dwarf_scopes.py"
-        },
-        {
-          "line": 60,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_typed_entry_templates_experimental"
-      ],
-      "registry_capabilities": [
-        "anonymous_enabled",
-        "base_overlaps",
-        "callables",
-        "entry_enabled",
-        "extended",
-        "extended_types",
-        "full_vtables",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "template_enabled",
-        "typed_entry_enabled",
-        "union_bitfields",
-        "vtables_enabled"
-      ],
-      "registry_fields": [
-        "aliases",
-        "cu_metadata",
-        "dwarf",
-        "entry_identities",
-        "extent_supplements",
-        "full_vtables",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols",
-        "typed_entry_only",
-        "vtables"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v3",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 21,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered"
-      ],
-      "registry_capabilities": [],
-      "registry_fields": [
-        "dwarf",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v1",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 39,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_packed_bitfields"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended",
-        "extended_types",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v10",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 41,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_union_bitfields"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended",
-        "extended_types",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "union_bitfields"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v11",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 43,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_base_overlaps"
-      ],
-      "registry_capabilities": [
-        "base_overlaps",
-        "callables",
-        "extended",
-        "extended_types",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "union_bitfields"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v12",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 45,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_typed_vptrs"
-      ],
-      "registry_capabilities": [
-        "base_overlaps",
-        "callables",
-        "extended",
-        "extended_types",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "union_bitfields",
-        "vtables_enabled"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols",
-        "vtables"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v13",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 47,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_full_vtables"
-      ],
-      "registry_capabilities": [
-        "base_overlaps",
-        "callables",
-        "extended",
-        "extended_types",
-        "full_vtables",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "union_bitfields",
-        "vtables_enabled"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "full_vtables",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols",
-        "vtables"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v14",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 49,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_entry_identities"
-      ],
-      "registry_capabilities": [
-        "base_overlaps",
-        "callables",
-        "entry_enabled",
-        "extended",
-        "extended_types",
-        "full_vtables",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "packed_bitfields",
-        "scoped",
-        "union_bitfields",
-        "vtables_enabled"
-      ],
-      "registry_fields": [
-        "aliases",
-        "cu_metadata",
-        "dwarf",
-        "entry_identities",
-        "extent_supplements",
-        "full_vtables",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols",
-        "vtables"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v15",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 23,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_alias_extents"
-      ],
-      "registry_capabilities": [
-        "extended"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v2",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 25,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_alias_extents_build_id"
-      ],
-      "registry_capabilities": [
-        "extended"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "gnu_build_id",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v3",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 27,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_callables"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "gnu_build_id",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v4",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 29,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_extended_types"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended",
-        "extended_types"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "gnu_build_id",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v5",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 31,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_scoped_types"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended",
-        "extended_types",
-        "scoped"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "gnu_build_id",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v6",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 33,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_function_contracts"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended",
-        "extended_types",
-        "function_contracts",
-        "scoped"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v7",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 35,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_methods"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended",
-        "extended_types",
-        "function_contracts",
-        "methods",
-        "scoped"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v8",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_reconstructed_dwarf.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 37,
-          "source": "workbench/elf_reconstructed_dwarf.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_dwarf4_detached_recovered_globals"
-      ],
-      "registry_capabilities": [
-        "callables",
-        "extended",
-        "extended_types",
-        "function_contracts",
-        "globals_enabled",
-        "methods",
-        "scoped"
-      ],
-      "registry_fields": [
-        "aliases",
-        "dwarf",
-        "extent_supplements",
-        "function_contracts",
-        "gnu_build_id",
-        "language",
-        "objects",
-        "original_ids",
-        "profile",
-        "schema",
-        "scopes",
-        "symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_dwarf.reconstructed_metadata.v9",
-      "writer_or_use": "elf_reconstructed_dwarf.build"
-    },
-    {
-      "admission": "elf_recovered_symbols.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 19,
-          "source": "workbench/elf_recovered_symbols.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_link_time_symbols"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_recovered_symbols.v1",
-      "writer_or_use": "nested in elf_reconstructed_dwarf.build; no standalone writer"
-    },
-    {
-      "admission": "elf_recovered_symbols.preflight",
-      "experimental_identifier": false,
-      "group": "ELF/DWARF",
-      "occurrences": [
-        {
-          "line": 10,
-          "source": "workbench/elf_capacity.py"
-        }
-      ],
-      "profile_declared": true,
-      "profiles": [
-        "elf32_arm_eabi5_link_time_symbols_large"
-      ],
-      "role": "input",
-      "schema": "workbench.elf_recovered_symbols.v2",
-      "writer_or_use": "nested in elf_reconstructed_dwarf.build; no standalone writer"
     },
     {
       "admission": null,
@@ -2716,5 +1788,5 @@
       "writer_or_use": null
     }
   ],
-  "scope": "Literal versioned Workbench schema identifiers in immediate runtime modules and the unified PDB model; explicit input profile pairs; top-level annotated dataclasses. Nonversioned mapping shapes and semantic field contracts are tracked separately."
+  "scope": "Literal versioned Workbench schema identifiers in immediate runtime modules and the unified PDB and DWARF models; explicit input profile pairs; top-level annotated dataclasses. Nonversioned mapping shapes and semantic field contracts are tracked separately."
 }

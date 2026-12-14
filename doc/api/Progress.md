@@ -6,7 +6,7 @@ Entries are alphabetical by callable name, then qualified name. These examples u
 
 ## `ctx.progress.advance`
 
-Increase a previously declared phase counter.
+ctx.progress.advanceIncrease a previously declared phase counter.
 
 **Signature:** `ctx.progress.advance(name, amount=1)`
 
@@ -29,7 +29,7 @@ ctx.progress.advance("scan")
 
 ## `ctx.progress.phase`
 
-Create or replace a named progress counter.
+ctx.progress.phaseCreate or replace a named progress counter.
 
 **Signature:** `ctx.progress.phase(name, total, completed=0)`
 
@@ -52,7 +52,7 @@ ctx.progress.phase("scan", 2)
 
 ## `ctx.progress.snapshots`
 
-Copy current phase counts for reports.
+ctx.progress.snapshotsCopy current phase counts for reports.
 
 **Signature:** `ctx.progress.snapshots()`
 

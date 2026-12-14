@@ -1,6 +1,6 @@
 # Schema and record inventory
 
-Source-pinned inventory for runtime 14.248.444. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
+Source-pinned inventory for runtime 15.249.445. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
 
 [Machine-readable inventory](inventory.json) · [Data contract roadmap](CONTRACT_COVERAGE.md)
 
@@ -9,36 +9,10 @@ Source-pinned inventory for runtime 14.248.444. This is a navigation map, not a 
 | Schema | Accepted profile identifier(s) | Admission / dispatch | Source |
 | --- | --- | --- | --- |
 | `pe_pdb_workbench.generic_catalog.v1` | — | `generic_catalog_import.normalize` → `read-only plan; exact fixture adapter separately bounded` | [source](../../workbench/generic_catalog_import.py#L13) |
-| `workbench.elf_dwarf.fresh_metadata.v1` | `elf32_arm_eabi5_dwarf4_detached` | `elf_dwarf_metadata.preflight` → `elf_dwarf_writer.build` | [source](../../workbench/elf_dwarf_metadata.py#L17) |
-| `workbench.elf_dwarf.fresh_metadata.v2` | `elf32_arm_eabi5_dwarf4_detached_access_bases` | `elf_dwarf_metadata.preflight` → `elf_dwarf_writer.build` | [source](../../workbench/elf_dwarf_metadata.py#L19) |
-| `workbench.elf_dwarf.fresh_metadata.v3` | `elf32_arm_eabi5_dwarf4_detached_access_bases_bitfields` | `elf_dwarf_metadata.preflight` → `elf_dwarf_writer.build` | [source](../../workbench/elf_dwarf_metadata.py#L21) |
-| `workbench.elf_dwarf.fresh_metadata.v4` | `elf32_arm_eabi5_dwarf4_detached_cxx_methods` | `elf_dwarf_metadata.preflight` → `elf_dwarf_writer.build` | [source](../../workbench/elf_dwarf_metadata.py#L23) |
-| `workbench.elf_dwarf.fresh_metadata.v5` | `elf32_arm_eabi5_dwarf4_detached_cxx_virtual_slots` | `elf_dwarf_metadata.preflight` → `elf_dwarf_writer.build` | [source](../../workbench/elf_dwarf_metadata.py#L25) |
-| `workbench.elf_dwarf.fresh_metadata.v6` | `elf32_arm_eabi5_dwarf4_detached_exact_enum_identity` | `elf_dwarf_metadata.preflight` → `elf_dwarf_writer.build` | [source](../../workbench/elf_dwarf_metadata.py#L27) |
-| `workbench.elf_dwarf.fresh_metadata.v7` | `elf32_arm_eabi5_dwarf4_detached_verified_forward_kinds` | `elf_dwarf_metadata.preflight` → `elf_dwarf_writer.build` | [source](../../workbench/elf_dwarf_metadata.py#L29) |
-| `workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v1` | `elf32_arm_eabi5_dwarf4_detached_typed_entry_experimental` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_dwarf_scopes.py#L94) |
-| `workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v2` | `elf32_arm_eabi5_dwarf4_detached_typed_entry_anonymous_experimental` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_dwarf_scopes.py#L94) |
-| `workbench.elf_dwarf.reconstructed_metadata.experimental_typed_entry_v3` | `elf32_arm_eabi5_dwarf4_detached_typed_entry_templates_experimental` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_dwarf_scopes.py#L24) |
-| `workbench.elf_dwarf.reconstructed_metadata.v1` | `elf32_arm_eabi5_dwarf4_detached_recovered` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L21) |
-| `workbench.elf_dwarf.reconstructed_metadata.v10` | `elf32_arm_eabi5_dwarf4_detached_recovered_packed_bitfields` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L39) |
-| `workbench.elf_dwarf.reconstructed_metadata.v11` | `elf32_arm_eabi5_dwarf4_detached_recovered_union_bitfields` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L41) |
-| `workbench.elf_dwarf.reconstructed_metadata.v12` | `elf32_arm_eabi5_dwarf4_detached_recovered_base_overlaps` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L43) |
-| `workbench.elf_dwarf.reconstructed_metadata.v13` | `elf32_arm_eabi5_dwarf4_detached_recovered_typed_vptrs` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L45) |
-| `workbench.elf_dwarf.reconstructed_metadata.v14` | `elf32_arm_eabi5_dwarf4_detached_recovered_full_vtables` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L47) |
-| `workbench.elf_dwarf.reconstructed_metadata.v15` | `elf32_arm_eabi5_dwarf4_detached_recovered_entry_identities` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L49) |
-| `workbench.elf_dwarf.reconstructed_metadata.v2` | `elf32_arm_eabi5_dwarf4_detached_recovered_alias_extents` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L23) |
-| `workbench.elf_dwarf.reconstructed_metadata.v3` | `elf32_arm_eabi5_dwarf4_detached_recovered_alias_extents_build_id` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L25) |
-| `workbench.elf_dwarf.reconstructed_metadata.v4` | `elf32_arm_eabi5_dwarf4_detached_recovered_callables` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L27) |
-| `workbench.elf_dwarf.reconstructed_metadata.v5` | `elf32_arm_eabi5_dwarf4_detached_recovered_extended_types` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L29) |
-| `workbench.elf_dwarf.reconstructed_metadata.v6` | `elf32_arm_eabi5_dwarf4_detached_recovered_scoped_types` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L31) |
-| `workbench.elf_dwarf.reconstructed_metadata.v7` | `elf32_arm_eabi5_dwarf4_detached_recovered_function_contracts` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L33) |
-| `workbench.elf_dwarf.reconstructed_metadata.v8` | `elf32_arm_eabi5_dwarf4_detached_recovered_methods` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L35) |
-| `workbench.elf_dwarf.reconstructed_metadata.v9` | `elf32_arm_eabi5_dwarf4_detached_recovered_globals` | `elf_reconstructed_dwarf.preflight` → `elf_reconstructed_dwarf.build` | [source](../../workbench/elf_reconstructed_dwarf.py#L37) |
-| `workbench.elf_recovered_symbols.v1` | `elf32_arm_eabi5_link_time_symbols` | `elf_recovered_symbols.preflight` → `nested in elf_reconstructed_dwarf.build; no standalone writer` | [source](../../workbench/elf_recovered_symbols.py#L19) |
-| `workbench.elf_recovered_symbols.v2` | `elf32_arm_eabi5_link_time_symbols_large` | `elf_recovered_symbols.preflight` → `nested in elf_reconstructed_dwarf.build; no standalone writer` | [source](../../workbench/elf_capacity.py#L10) |
+| `workbench.dwarf.metadata.v1` | — | `DWARFBuilder.add_metadata / validate` → `DWARFBuilder.save` | [source](../../workbench/_dwarf_model/contract.py#L9) |
 | `workbench.pdb.metadata.v1` | — | `PDBBuilder.add_metadata / validate` → `PDBBuilder.save` | [source](../../workbench/_pdb_model/model.py#L18) |
 
-The reconstructed DWARF registry accumulates capability flags and allowed extension-field names. Its field list is not the complete required document shape. Experimental typed-entry, anonymous aggregate and template schemas are opt-in; a later numeric version or an unknown profile cannot be inferred. Unified PDB metadata has one architecture-aware input schema and no profile ladder.
+Unified PDB and DWARF generation each use one canonical input schema. Historical generation schemas are retired and may be migrated offline using pinned development checkpoints.
 
 ## Returned schema labels
 
@@ -86,7 +60,6 @@ These are Python record definitions, not necessarily public APIs or serializable
 | `editing.Reference` | 3 | [source](../../workbench/editing.py#L65) |
 | `editing.Base` | 4 | [source](../../workbench/editing.py#L76) |
 | `elf.ElfInventory` | 10 | [source](../../workbench/elf.py#L40) |
-| `elf_dwarf_schema._Schema` | 4 | [source](../../workbench/elf_dwarf_schema.py#L11) |
 | `generic_edit_plan.EditIntent` | 3 | [source](../../workbench/generic_edit_plan.py#L190) |
 | `generic_edit_plan.EditPlan` | 2 | [source](../../workbench/generic_edit_plan.py#L212) |
 | `generic_edit_plan.ProducerRegistry` | 1 | [source](../../workbench/generic_edit_plan.py#L236) |

@@ -37,3 +37,6 @@ private/
 !tests/fixtures/unified_pdb_detached.exe
 !tests/fixtures/unified_pdb_x86/x86_free.dll
 !tests/fixtures/unified_pdb_x86/x86_rich.dll
+
+# Compiler-backed synthetic ARM32 virtual-table fixture
+!tests/fixtures/elf_arm32_virtuals/virtuals.stripped.so

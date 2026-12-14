@@ -4,7 +4,7 @@ Bounded ELF32 note reader. The copied payload is identity metadata only.
 import hashlib
 import re
 import struct
-from .elf_dwarf_metadata import DwarfMetadataError
+from .errors import DwarfMetadataError
 
 NAME = '.note.gnu.build-id'
 MAX_NOTE_BYTES = 1 << 20

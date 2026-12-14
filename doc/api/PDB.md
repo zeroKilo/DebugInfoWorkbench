@@ -26,7 +26,7 @@ The [MSF and typed VMT examples](../../examples/api_reference_pdb_final.py) fini
 
 ## `workbench.pdb_builder.PDBBuilder.add_metadata`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.add_metadata(metadata)`
+workbench.pdb_builder.PDBBuilder.add_metadata**Signature:** `workbench.pdb_builder.PDBBuilder.add_metadata(metadata)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:37](../../workbench/pdb_builder.py#L37)
 
@@ -48,7 +48,7 @@ assert pdb.add_metadata(pdb.fragment(types=[complete])) == 0
 
 ## `workbench.symbols.SymbolIndex.aliases`
 
-Look up all records at the supplied public record’s location.
+workbench.symbols.SymbolIndex.aliasesLook up all records at the supplied public record’s location.
 
 **Signature:** `workbench.symbols.SymbolIndex.aliases(p)`
 
@@ -71,7 +71,7 @@ assert index.aliases(index.find("main")[0]) == index.at(1, 32)
 
 ## `workbench.generic_edit_plan.ProducerRegistry.assess`
 
-Classify an intent against the declared operation set.
+workbench.generic_edit_plan.ProducerRegistry.assessClassify an intent against the declared operation set.
 
 **Signature:** `workbench.generic_edit_plan.ProducerRegistry.assess(intent)`
 
@@ -95,11 +95,11 @@ assert not registry.assess(intent)["write_admitted"]
 
 ## `ctx.pdb.assess_fixture_catalog`
 
-Check exact GW12 fixed 20-intent fixture catalog and regenerated held plan.
+ctx.pdb.assess_fixture_catalogCheck exact GW12 fixed 20-intent fixture catalog and regenerated held plan.
 
 **Signature:** `ctx.pdb.assess_fixture_catalog(source_name, catalog_name, *, plan, expected_source_sha256)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:242](../../workbench/context.py#L242)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:218](../../workbench/context.py#L218)
 
 **Inputs:** source_name and catalog_name: archive members; plan: exact recomputed catalog plan, expected_source_sha256: pinned fixture digest.
 
@@ -119,7 +119,7 @@ assert r["intent_count"] == 20 and not r["writer_admission_via_plan"]
 
 ## `workbench.pdb.PDB.assess_fixture_catalog`
 
-Check exact GW12 fixed 20-intent fixture catalog and regenerated held plan.
+workbench.pdb.PDB.assess_fixture_catalogCheck exact GW12 fixed 20-intent fixture catalog and regenerated held plan.
 
 **Signature:** `workbench.pdb.PDB.assess_fixture_catalog(*, plan, catalog, expected_source_sha256)`
 
@@ -143,11 +143,11 @@ assert r["intent_count"] == 20 and not r["writer_admission_via_plan"]
 
 ## `ctx.pdb.assess_fixture_enum_method`
 
-Assess GW11 exact enum and near64 member fixture adapter.
+ctx.pdb.assess_fixture_enum_methodAssess GW11 exact enum and near64 member fixture adapter.
 
 **Signature:** `ctx.pdb.assess_fixture_enum_method(source_name, *, plan, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:451](../../workbench/context.py#L451)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:427](../../workbench/context.py#L427)
 
 **Inputs:** source_name: archived PDB; plan: digest-verified read-only plan; expected_source_sha256: exact source digest. The exact producer profile GW11_EXACT_ENUM_METHOD_FIXTURE_V1 and fixed two intents, enum_add and method_associate.
 
@@ -166,7 +166,7 @@ reject(lambda: ctx.pdb.assess_fixture_enum_method("minimal.pdb", plan=plan, expe
 
 ## `workbench.pdb.PDB.assess_fixture_enum_method`
 
-Assess GW11 exact enum and near64 member fixture adapter.
+workbench.pdb.PDB.assess_fixture_enum_methodAssess GW11 exact enum and near64 member fixture adapter.
 
 **Signature:** `workbench.pdb.PDB.assess_fixture_enum_method(*, plan, expected_source_sha256)`
 
@@ -189,11 +189,11 @@ reject(lambda: db.assess_fixture_enum_method(plan=plan, expected_source_sha256=p
 
 ## `ctx.pdb.assess_fixture_indexed_ipi_forward`
 
-Assess GW10 exact indexed nonempty-IPI scratch UDT adapter.
+ctx.pdb.assess_fixture_indexed_ipi_forwardAssess GW10 exact indexed nonempty-IPI scratch UDT adapter.
 
 **Signature:** `ctx.pdb.assess_fixture_indexed_ipi_forward(name, *, plan, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:427](../../workbench/context.py#L427)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:403](../../workbench/context.py#L403)
 
 **Inputs:** source_name: archived PDB; plan: digest-verified read-only plan; expected_source_sha256: exact source digest. The exact producer profile GW10_EXACT_INDEXED_NONEMPTY_IPI_FIXTURE_V1 and one or two original unreferenced targets 0x100d, 0x100f; no PE dependency.
 
@@ -212,7 +212,7 @@ reject(lambda: ctx.pdb.assess_fixture_indexed_ipi_forward("minimal.pdb", plan=pl
 
 ## `workbench.pdb.PDB.assess_fixture_indexed_ipi_forward`
 
-Assess GW10 exact indexed nonempty-IPI scratch UDT adapter.
+workbench.pdb.PDB.assess_fixture_indexed_ipi_forwardAssess GW10 exact indexed nonempty-IPI scratch UDT adapter.
 
 **Signature:** `workbench.pdb.PDB.assess_fixture_indexed_ipi_forward(*, plan, expected_source_sha256)`
 
@@ -235,11 +235,11 @@ reject(lambda: db.assess_fixture_indexed_ipi_forward(plan=plan, expected_source_
 
 ## `ctx.pdb.assess_namespace_replacement`
 
-Assess fixed-slot indexed TPI namespace replacement.
+ctx.pdb.assess_namespace_replacementAssess fixed-slot indexed TPI namespace replacement.
 
 **Signature:** `ctx.pdb.assess_namespace_replacement(source_name, graph_name, mapping, *, evidence)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:803](../../workbench/context.py#L803)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:779](../../workbench/context.py#L779)
 
 **Inputs:** source_name and graph_name: archived PDB and TPI stream; mapping: bijection fresh integer TypeIndex to original integer TypeIndex; evidence: source, abi, mapping strings and indices mapping for changed records.
 
@@ -259,7 +259,7 @@ assert r["status"] == "held"
 
 ## `workbench.pdb.assess_namespace_replacement`
 
-Assess fixed-slot indexed TPI namespace replacement.
+workbench.pdb.assess_namespace_replacementAssess fixed-slot indexed TPI namespace replacement.
 
 **Signature:** `workbench.pdb.assess_namespace_replacement(source, graph_tpi, mapping, *, evidence)`
 
@@ -283,7 +283,7 @@ assert r["status"] == "held"
 
 ## `workbench.symbols.SymbolIndex.at`
 
-Find all public records at one section-relative location.
+workbench.symbols.SymbolIndex.atFind all public records at one section-relative location.
 
 **Signature:** `workbench.symbols.SymbolIndex.at(segment, offset)`
 
@@ -306,11 +306,11 @@ assert index.at(1, 32)[0].name == "main"
 
 ## `ctx.pdb.check_reference_transaction`
 
-Audit proposed index mappings, stream rebuild declarations and draft assignments against observed graph impact. Task wrapper for an archived input PDB.
+ctx.pdb.check_reference_transactionAudit proposed index mappings, stream rebuild declarations and draft assignments against observed graph impact. Task wrapper for an archived input PDB.
 
 **Signature:** `ctx.pdb.check_reference_transaction(name, snapshot, changes, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:522](../../workbench/context.py#L522)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:498](../../workbench/context.py#L498)
 
 **Inputs:** Input member name first; snapshot and changes as for plan_reference_change; index_maps=None or mapping of tpi/ipi to canonical decimal-string original indices and integer destination indices; stream_rebuilds=None or decimal-string stream IDs mapped to rebuild/preserve; draft_assignments=None or draft IDs mapped to planned slots; max_nodes=50000, max_edges=200000.
 
@@ -330,7 +330,7 @@ assert not r["serializer_eligible"] and not r["write_authorized"]
 
 ## `workbench.pdb.PDB.check_reference_transaction`
 
-Audit proposed index mappings, stream rebuild declarations and draft assignments against observed graph impact.
+workbench.pdb.PDB.check_reference_transactionAudit proposed index mappings, stream rebuild declarations and draft assignments against observed graph impact.
 
 **Signature:** `workbench.pdb.PDB.check_reference_transaction(snapshot, changes, *, index_maps=None, stream_rebuilds=None, draft_assignments=None, max_nodes=50000, max_edges=200000)`
 
@@ -354,7 +354,7 @@ assert not r["serializer_eligible"] and not r["write_authorized"]
 
 ## `workbench.msf.clone_with_replacements`
 
-Clone an MSF container, replacing selected logical streams and streaming the rest.
+workbench.msf.clone_with_replacementsClone an MSF container, replacing selected logical streams and streaming the rest.
 
 **Signature:** `workbench.msf.clone_with_replacements(source, output, replacements=None)`
 
@@ -379,7 +379,7 @@ with MSF(path) as r:
 
 ## `workbench.msf.MSF.close`
 
-Close the MSF input file.
+workbench.msf.MSF.closeClose the MSF input file.
 
 **Signature:** `workbench.msf.MSF.close()`
 
@@ -403,7 +403,7 @@ container.close()
 
 ## `workbench.pdb.PDB.close`
 
-Release the underlying MSF file handle.
+workbench.pdb.PDB.closeRelease the underlying MSF file handle.
 
 **Signature:** `workbench.pdb.PDB.close()`
 
@@ -427,7 +427,7 @@ opened.close()
 
 ## `workbench.pdb.PDB.compare_candidate_complete_udt_correction`
 
-Independently compare the original PDB with a candidate for same-index scalar corrections to one complete UDT.
+workbench.pdb.PDB.compare_candidate_complete_udt_correctionIndependently compare the original PDB with a candidate for same-index scalar corrections to one complete UDT.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_complete_udt_correction(candidate, *, type_index, name, corrections)`
 
@@ -451,11 +451,11 @@ assert r["corrected_members"] == 2 and r["exact_record_byte_differential"]
 
 ## `ctx.pdb.compare_candidate_dependency_batch`
 
-Read back an append-only dependency batch using independent exact native record checks. Task archive wrapper.
+ctx.pdb.compare_candidate_dependency_batchRead back an append-only dependency batch using independent exact native record checks. Task archive wrapper.
 
 **Signature:** `ctx.pdb.compare_candidate_dependency_batch(source_name, candidate_name, *, structures, expected_indices, expected_pointers, enums=(), expected_enums=None, expected_source_udts=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1124](../../workbench/context.py#L1124)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1100](../../workbench/context.py#L1100)
 
 **Inputs:** source_name and candidate_name: immutable input archive members; structures: 2–16 declarations with name, kind (struct/class/union), size 1–65536, 1–32 fields and evidence (1–8 nonempty strings); optional nonvirtual bases. Fields declare name, type, offset, optional access. Supported type grammar includes primitives, pointer_to, by_value, source_by_value, enum, bounded array_of and integral bitfield. enums: 0–16 integral declarations with name/underlying/values/evidence (up to 64 values). Optional transitive-source admission, forward mappings, layout witnesses and tail-padding opt-in must match actual existing source types. expected_indices and expected_pointers: exact name-to-index maps for all structures and referenced pointer targets; expected_enums: exact enum map when present; expected_source_udts: optional exact index-to-provenance mapping.
 
@@ -475,7 +475,7 @@ assert r["appended_records"] == 6 and r["exact_member_and_pointer_references"]
 
 ## `workbench.pdb.PDB.compare_candidate_dependency_batch`
 
-Read back an append-only dependency batch using independent exact native record checks.
+workbench.pdb.PDB.compare_candidate_dependency_batchRead back an append-only dependency batch using independent exact native record checks.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_dependency_batch(candidate, *, structures, expected_indices, expected_pointers, enums=(), expected_enums=None, expected_source_udts=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)`
 
@@ -499,11 +499,11 @@ assert r["appended_records"] == 6 and r["exact_member_and_pointer_references"]
 
 ## `ctx.pdb.compare_candidate_direct_procedure_type_patch`
 
-Independently verify the declared saved-record differential for: Fill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record.
+ctx.pdb.compare_candidate_direct_procedure_type_patchIndependently verify the declared saved-record differential for: Fill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record.
 
 **Signature:** `ctx.pdb.compare_candidate_direct_procedure_type_patch(source_name, candidate_name, *, name, section, offset, type_index, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:642](../../workbench/context.py#L642)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:618](../../workbench/context.py#L618)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. type_index: appended procedure index. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -523,7 +523,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['direct'])
 
 ## `workbench.pdb.PDB.compare_candidate_direct_procedure_type_patch`
 
-Independently verify the declared saved-record differential for: Fill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record.
+workbench.pdb.PDB.compare_candidate_direct_procedure_type_patchIndependently verify the declared saved-record differential for: Fill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_direct_procedure_type_patch(candidate, *, name, section, offset, type_index, **options)`
 
@@ -547,11 +547,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['direct'])
 
 ## `ctx.pdb.compare_candidate_enum_forward_completion`
 
-Independently verify one same-index enum completion and its exact ordered enumerators. Task archive wrapper.
+ctx.pdb.compare_candidate_enum_forward_completionIndependently verify one same-index enum completion and its exact ordered enumerators. Task archive wrapper.
 
 **Signature:** `ctx.pdb.compare_candidate_enum_forward_completion(source_name, candidate_name, *, type_index, enumerators, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:614](../../workbench/context.py#L614)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:590](../../workbench/context.py#L590)
 
 **Inputs:** source_name and candidate_name: immutable input archive members; type_index: original enum index; enumerators: caller supplied nonempty list/tuple of up to 65535 distinct (name, integer) pairs; Optional limits: max_streams=4096, max_type_bytes=64 MiB, max_records=200000, max_total_bytes=512 MiB.
 
@@ -571,7 +571,7 @@ assert r["enumerator_count"] == 2 and r["completed_type_index"] == enum_index
 
 ## `workbench.pdb.PDB.compare_candidate_enum_forward_completion`
 
-Independently verify one same-index enum completion and its exact ordered enumerators.
+workbench.pdb.PDB.compare_candidate_enum_forward_completionIndependently verify one same-index enum completion and its exact ordered enumerators.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_enum_forward_completion(candidate, *, type_index, enumerators, **options)`
 
@@ -595,11 +595,11 @@ assert r["enumerator_count"] == 2 and r["completed_type_index"] == enum_index
 
 ## `ctx.pdb.compare_candidate_forward_completion`
 
-Compare a same-index UDT forward completion with the original independently of the writer. Task archive wrapper.
+ctx.pdb.compare_candidate_forward_completionCompare a same-index UDT forward completion with the original independently of the writer. Task archive wrapper.
 
 **Signature:** `ctx.pdb.compare_candidate_forward_completion(source_name, candidate_name, *, type_index, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:599](../../workbench/context.py#L599)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:575](../../workbench/context.py#L575)
 
 **Inputs:** source_name and candidate_name: immutable input archive members; type_index: original forward index; Optional limits: max_streams=4096, max_type_bytes=64 MiB, max_records=200000, max_total_bytes=512 MiB.
 
@@ -619,7 +619,7 @@ assert r["same_index_identity_preserved"] and not r["native_layout_verified"]
 
 ## `workbench.pdb.PDB.compare_candidate_forward_completion`
 
-Compare a same-index UDT forward completion with the original independently of the writer.
+workbench.pdb.PDB.compare_candidate_forward_completionCompare a same-index UDT forward completion with the original independently of the writer.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_forward_completion(candidate, *, type_index, **options)`
 
@@ -643,11 +643,11 @@ assert r["same_index_identity_preserved"] and not r["native_layout_verified"]
 
 ## `ctx.pdb.compare_candidate_heterogeneous_member_batch`
 
-Independently verify the declared saved-record differential for: Associate one to four existing publics with independently declared nonstatic near64 member methods.
+ctx.pdb.compare_candidate_heterogeneous_member_batchIndependently verify the declared saved-record differential for: Associate one to four existing publics with independently declared nonstatic near64 member methods.
 
 **Signature:** `ctx.pdb.compare_candidate_heterogeneous_member_batch(source_name, candidate_name, *, associations)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:685](../../workbench/context.py#L685)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:661](../../workbench/context.py#L661)
 
 **Inputs:** source_name: original archive member; candidate_name: input archive member if present, otherwise task output. associations: original rows augmented by each exact appended type_index, preserving owner, receiver and signature expectations.
 
@@ -667,7 +667,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['member'])
 
 ## `workbench.pdb.PDB.compare_candidate_heterogeneous_member_batch`
 
-Independently verify the declared saved-record differential for: Associate one to four existing publics with independently declared nonstatic near64 member methods.
+workbench.pdb.PDB.compare_candidate_heterogeneous_member_batchIndependently verify the declared saved-record differential for: Associate one to four existing publics with independently declared nonstatic near64 member methods.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_heterogeneous_member_batch(candidate, *, associations)`
 
@@ -691,11 +691,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['member'])
 
 ## `ctx.pdb.compare_candidate_member_type_retarget`
 
-Independently compare the original PDB with a candidate for one existing LF_MEMBER signedness slot rewrite.
+ctx.pdb.compare_candidate_member_type_retargetIndependently compare the original PDB with a candidate for one existing LF_MEMBER signedness slot rewrite.
 
 **Signature:** `ctx.pdb.compare_candidate_member_type_retarget(source_name, candidate_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:834](../../workbench/context.py#L834)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:810](../../workbench/context.py#L810)
 
 **Inputs:** source_name and candidate_name: immutable archive members; fieldlist_index: existing TPI field-list index; member_type_byte_offset: byte offset of the four-byte type slot in the full serialized CodeView record (including length and leaf, minimum 8; not the member object offset); old_type_index and new_type_index must be 0x74 and 0x75 in either order (T_INT4/T_UINT4). Optional max_streams=4096, max_total_bytes=512 MiB.
 
@@ -715,7 +715,7 @@ assert r["exact_member_slot_verified"] and r["tpi_indices_and_record_lengths_pre
 
 ## `workbench.pdb.PDB.compare_candidate_member_type_retarget`
 
-Independently compare the original PDB with a candidate for one existing LF_MEMBER signedness slot rewrite.
+workbench.pdb.PDB.compare_candidate_member_type_retargetIndependently compare the original PDB with a candidate for one existing LF_MEMBER signedness slot rewrite.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_member_type_retarget(candidate, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, **options)`
 
@@ -739,11 +739,11 @@ assert r["exact_member_slot_verified"] and r["tpi_indices_and_record_lengths_pre
 
 ## `ctx.pdb.compare_candidate_pointer_referent_retarget`
 
-Independently compare the original PDB with a candidate for one existing LF_POINTER referent slot rewrite.
+ctx.pdb.compare_candidate_pointer_referent_retargetIndependently compare the original PDB with a candidate for one existing LF_POINTER referent slot rewrite.
 
 **Signature:** `ctx.pdb.compare_candidate_pointer_referent_retarget(source_name, candidate_name, *, pointer_index, old_target_index, new_target_index, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:773](../../workbench/context.py#L773)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:749](../../workbench/context.py#L749)
 
 **Inputs:** source_name and candidate_name: immutable archive members; pointer_index, old_target_index, new_target_index: existing TPI indices >=0x1000, distinct old/new indices. Old and new targets must be existing LF_MODIFIER records with matching raw modifier attributes; the pointer must have the admitted 12-byte record shape. Optional max_streams=4096, max_total_bytes=512 MiB.
 
@@ -763,7 +763,7 @@ assert r["exact_single_four_byte_type_slot_rewrite"] and r["no_type_index_reloca
 
 ## `workbench.pdb.PDB.compare_candidate_pointer_referent_retarget`
 
-Independently compare the original PDB with a candidate for one existing LF_POINTER referent slot rewrite.
+workbench.pdb.PDB.compare_candidate_pointer_referent_retargetIndependently compare the original PDB with a candidate for one existing LF_POINTER referent slot rewrite.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_pointer_referent_retarget(candidate, *, pointer_index, old_target_index, new_target_index, **options)`
 
@@ -787,11 +787,11 @@ assert r["exact_single_four_byte_type_slot_rewrite"] and r["no_type_index_reloca
 
 ## `ctx.pdb.compare_candidate_procedure_association`
 
-Independently compare one canonical public-to-module procedure/S_PROCREF association staged using Editor.
+ctx.pdb.compare_candidate_procedure_associationIndependently compare one canonical public-to-module procedure/S_PROCREF association staged using Editor.
 
 **Signature:** `ctx.pdb.compare_candidate_procedure_association(source_name, candidate_name, *, name, section, offset, module_index, type_index, length, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:605](../../workbench/context.py#L605)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:581](../../workbench/context.py#L581)
 
 **Inputs:** source_name and candidate_name: archived PDB members; name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. module_index: zero-based owning module; type_index: appended procedure index; length: positive exact extent. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -811,7 +811,7 @@ assert r["candidate_sha256"] == file_sha256(candidates["single"])
 
 ## `workbench.pdb.PDB.compare_candidate_procedure_association`
 
-Independently compare one canonical public-to-module procedure/S_PROCREF association staged using Editor.
+workbench.pdb.PDB.compare_candidate_procedure_associationIndependently compare one canonical public-to-module procedure/S_PROCREF association staged using Editor.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_procedure_association(candidate, *, name, section, offset, module_index, type_index, length, **options)`
 
@@ -835,11 +835,11 @@ assert r["candidate_sha256"] == file_sha256(candidates["single"])
 
 ## `ctx.pdb.compare_candidate_procedure_batch_association`
 
-Independently verify the declared saved-record differential for: Associate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature.
+ctx.pdb.compare_candidate_procedure_batch_associationIndependently verify the declared saved-record differential for: Associate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature.
 
 **Signature:** `ctx.pdb.compare_candidate_procedure_batch_association(source_name, candidate_name, *, associations, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:694](../../workbench/context.py#L694)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:670](../../workbench/context.py#L670)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. associations: rows with name, section, offset, module_index, length, appended type_index; comparison allows 1–256 rows. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -859,7 +859,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['batch'])
 
 ## `workbench.pdb.PDB.compare_candidate_procedure_batch_association`
 
-Independently verify the declared saved-record differential for: Associate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature.
+workbench.pdb.PDB.compare_candidate_procedure_batch_associationIndependently verify the declared saved-record differential for: Associate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_procedure_batch_association(candidate, *, associations, **options)`
 
@@ -883,11 +883,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['batch'])
 
 ## `ctx.pdb.compare_candidate_producer_module_slot_batch`
 
-Independently verify the declared saved-record differential for: Fill two to four existing zero module procedure slots with one shared primitive signature.
+ctx.pdb.compare_candidate_producer_module_slot_batchIndependently verify the declared saved-record differential for: Fill two to four existing zero module procedure slots with one shared primitive signature.
 
 **Signature:** `ctx.pdb.compare_candidate_producer_module_slot_batch(source_name, candidate_name, *, associations, type_index, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:719](../../workbench/context.py#L719)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:695](../../workbench/context.py#L695)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. associations: two to four exact dictionaries with name, section, offset, module_index, reference_offset (no evidence field); type_index: shared appended procedure index. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -907,7 +907,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['slots'])
 
 ## `workbench.pdb.PDB.compare_candidate_producer_module_slot_batch`
 
-Independently verify the declared saved-record differential for: Fill two to four existing zero module procedure slots with one shared primitive signature.
+workbench.pdb.PDB.compare_candidate_producer_module_slot_batchIndependently verify the declared saved-record differential for: Fill two to four existing zero module procedure slots with one shared primitive signature.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_producer_module_slot_batch(candidate, *, associations, type_index, **limits)`
 
@@ -931,11 +931,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['slots'])
 
 ## `ctx.pdb.compare_candidate_producer_module_type_slot`
 
-Independently verify the declared saved-record differential for: Fill one existing zero procedure type slot in an original S_PROCREF-backed module.
+ctx.pdb.compare_candidate_producer_module_type_slotIndependently verify the declared saved-record differential for: Fill one existing zero procedure type slot in an original S_PROCREF-backed module.
 
 **Signature:** `ctx.pdb.compare_candidate_producer_module_type_slot(source_name, candidate_name, *, name, section, offset, type_index, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:745](../../workbench/context.py#L745)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:721](../../workbench/context.py#L721)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. type_index: appended procedure index. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -955,7 +955,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['slot'])
 
 ## `workbench.pdb.PDB.compare_candidate_producer_module_type_slot`
 
-Independently verify the declared saved-record differential for: Fill one existing zero procedure type slot in an original S_PROCREF-backed module.
+workbench.pdb.PDB.compare_candidate_producer_module_type_slotIndependently verify the declared saved-record differential for: Fill one existing zero procedure type slot in an original S_PROCREF-backed module.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_producer_module_type_slot(candidate, *, name, section, offset, type_index, **options)`
 
@@ -979,11 +979,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['slot'])
 
 ## `ctx.pdb.compare_candidate_public_symbol_append`
 
-Independently verify the declared saved-record differential for: Append public names and update the PSI in the admitted small synthetic canonical producer.
+ctx.pdb.compare_candidate_public_symbol_appendIndependently verify the declared saved-record differential for: Append public names and update the PSI in the admitted small synthetic canonical producer.
 
 **Signature:** `ctx.pdb.compare_candidate_public_symbol_append(source_name, candidate_name, *, symbols, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:383](../../workbench/context.py#L383)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:359](../../workbench/context.py#L359)
 
 **Inputs:** source_name: original archive member; candidate_name: input archive member if present, otherwise task output. symbols: same exact expected rows; expected_source_sha256: optional original digest.
 
@@ -1003,7 +1003,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['public'])
 
 ## `workbench.pdb.PDB.compare_candidate_public_symbol_append`
 
-Independently verify the declared saved-record differential for: Append public names and update the PSI in the admitted small synthetic canonical producer.
+workbench.pdb.PDB.compare_candidate_public_symbol_appendIndependently verify the declared saved-record differential for: Append public names and update the PSI in the admitted small synthetic canonical producer.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_public_symbol_append(candidate, *, symbols, expected_source_sha256=None)`
 
@@ -1027,11 +1027,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['public'])
 
 ## `ctx.pdb.compare_candidate_synthetic_ipi_forward_batch`
 
-Independently compare a saved synthetic indexed IPI forward candidate.
+ctx.pdb.compare_candidate_synthetic_ipi_forward_batchIndependently compare a saved synthetic indexed IPI forward candidate.
 
 **Signature:** `ctx.pdb.compare_candidate_synthetic_ipi_forward_batch(source_name, candidate_name, *, targets, producer_profile, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:415](../../workbench/context.py#L415)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:391](../../workbench/context.py#L391)
 
 **Inputs:** source_name and candidate_name: archive input or candidate output; targets and producer_profile: same exact declarations as writer; expected_source_sha256: original pin.
 
@@ -1050,7 +1050,7 @@ reject(lambda: ctx.pdb.compare_candidate_synthetic_ipi_forward_batch("minimal.pd
 
 ## `workbench.pdb.PDB.compare_candidate_synthetic_ipi_forward_batch`
 
-Independently compare a saved synthetic indexed IPI forward candidate.
+workbench.pdb.PDB.compare_candidate_synthetic_ipi_forward_batchIndependently compare a saved synthetic indexed IPI forward candidate.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_synthetic_ipi_forward_batch(candidate, *, expected_source_sha256, targets, producer_profile)`
 
@@ -1073,11 +1073,11 @@ reject(lambda: db.compare_candidate_synthetic_ipi_forward_batch(source, targets=
 
 ## `ctx.pdb.compare_candidate_tpi_append`
 
-Compare two immutable input members with the append-only differential.
+ctx.pdb.compare_candidate_tpi_appendCompare two immutable input members with the append-only differential.
 
 **Signature:** `ctx.pdb.compare_candidate_tpi_append(source_name, candidate_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:593](../../workbench/context.py#L593)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:569](../../workbench/context.py#L569)
 
 **Inputs:** source_name and candidate_name: input archive member names, not generated output paths; require_changes=True requires at least one appended record; max_streams=4096, max_type_bytes=64 MiB, max_records=200000. Source and candidate must be distinct paths.
 
@@ -1097,7 +1097,7 @@ assert r["appended_tpi_records"] == 2
 
 ## `workbench.pdb.PDB.compare_candidate_tpi_append`
 
-Independently compare the original PDB against an append-only TPI candidate.
+workbench.pdb.PDB.compare_candidate_tpi_appendIndependently compare the original PDB against an append-only TPI candidate.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_tpi_append(candidate, **options)`
 
@@ -1121,7 +1121,7 @@ assert r["appended_tpi_records"] == 2 and r["historical_tpi_records_byte_identic
 
 ## `workbench.pdb.PDB.compare_candidate_tpi_typed_append`
 
-Verify exact appended member names, offsets, type indices and original UDT provenance using a separate reader.
+workbench.pdb.PDB.compare_candidate_tpi_typed_appendVerify exact appended member names, offsets, type indices and original UDT provenance using a separate reader.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_tpi_typed_append(candidate, *, name, size, fields, expected_new_index, expected_source_udts)`
 
@@ -1146,7 +1146,7 @@ assert r["exact_member_type_indices_and_offsets"]
 
 ## `workbench.pdb.PDB.compare_candidate_typed_vmt_batch`
 
-Independently verify the exact appended VMT pointer, member field-list and UDT record bytes.
+workbench.pdb.PDB.compare_candidate_typed_vmt_batchIndependently verify the exact appended VMT pointer, member field-list and UDT record bytes.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_typed_vmt_batch(candidate, *, tables, expected_indices)`
 
@@ -1170,7 +1170,7 @@ assert r["status"] == "PASS" and r["original_type_records_preserved"]
 
 ## `workbench.pdb.PDB.compare_candidate_udt_byvalue_branch_chain`
 
-Independently verify the exact declared record differential for: Grow one child, exactly two parents and one grandparent.
+workbench.pdb.PDB.compare_candidate_udt_byvalue_branch_chainIndependently verify the exact declared record differential for: Grow one child, exactly two parents and one grandparent.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_udt_byvalue_branch_chain(candidate, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field)`
 
@@ -1194,7 +1194,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['branch_chain'])
 
 ## `workbench.pdb.PDB.compare_candidate_udt_byvalue_chain`
 
-Independently verify the exact declared record differential for: Grow a terminal three-owner by-value chain.
+workbench.pdb.PDB.compare_candidate_udt_byvalue_chainIndependently verify the exact declared record differential for: Grow a terminal three-owner by-value chain.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_udt_byvalue_chain(candidate, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field)`
 
@@ -1218,7 +1218,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['chain'])
 
 ## `workbench.pdb.PDB.compare_candidate_udt_byvalue_fanout`
 
-Independently verify the exact declared record differential for: Grow one child and two to four terminal by-value parents.
+workbench.pdb.PDB.compare_candidate_udt_byvalue_fanoutIndependently verify the exact declared record differential for: Grow one child and two to four terminal by-value parents.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_udt_byvalue_fanout(candidate, *, child_index, child_name, parents, new_field)`
 
@@ -1242,7 +1242,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['fanout'])
 
 ## `workbench.pdb.PDB.compare_candidate_udt_byvalue_growth`
 
-Independently verify the exact declared record differential for: Grow a child and one terminal by-value parent.
+workbench.pdb.PDB.compare_candidate_udt_byvalue_growthIndependently verify the exact declared record differential for: Grow a child and one terminal by-value parent.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_udt_byvalue_growth(candidate, *, child_index, child_name, parent_index, parent_name, new_field, child_forward_index=None)`
 
@@ -1266,7 +1266,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['growth'])
 
 ## `workbench.pdb.PDB.compare_candidate_udt_member_rename`
 
-Independently compare the original PDB with a candidate for same-index variable-length member renaming.
+workbench.pdb.PDB.compare_candidate_udt_member_renameIndependently compare the original PDB with a candidate for same-index variable-length member renaming.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_udt_member_rename(candidate, *, type_index, name, renames)`
 
@@ -1290,7 +1290,7 @@ assert r["fieldlist_byte_length_changed"] and r["exact_original_record_indices_r
 
 ## `workbench.pdb.PDB.compare_candidate_udt_member_split`
 
-Independently verify the exact declared record differential for: Split one scalar member into exactly two contiguous scalar members without resizing the owner.
+workbench.pdb.PDB.compare_candidate_udt_member_splitIndependently verify the exact declared record differential for: Split one scalar member into exactly two contiguous scalar members without resizing the owner.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_udt_member_split(candidate, *, type_index, name, split)`
 
@@ -1314,7 +1314,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['split'])
 
 ## `workbench.pdb.PDB.compare_candidate_udt_tail_growth`
 
-Independently verify the exact declared record differential for: Append one scalar at the end of one complete UDT.
+workbench.pdb.PDB.compare_candidate_udt_tail_growthIndependently verify the exact declared record differential for: Append one scalar at the end of one complete UDT.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_udt_tail_growth(candidate, *, type_index, name, new_field)`
 
@@ -1338,11 +1338,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['tail'])
 
 ## `ctx.pdb.coordinate_udt_dependency_dag_candidate`
 
-Coordinate a disposable candidate by delegating exactly one admitted historical topology to its original writer and independent differential.
+ctx.pdb.coordinate_udt_dependency_dag_candidateCoordinate a disposable candidate by delegating exactly one admitted historical topology to its original writer and independent differential.
 
 **Signature:** `ctx.pdb.coordinate_udt_dependency_dag_candidate(source_name, output_name, *, profile, child_index, child_name, parents, new_field, evidence, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:982](../../workbench/context.py#L982)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:958](../../workbench/context.py#L958)
 
 **Inputs:** source_name: archive PDB member; expected_source_sha256: exact lowercase digest (defaults to archive digest in task wrapper). output_name: new safe .pdb member; child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64. profile: growth (one parent), fanout (two–four), chain (one plus grandparent), branch_chain (two plus grandparent). chain_parent_index, grandparent_index and grandparent_name are required only for chain and branch_chain; otherwise leave None. evidence: exact profile-specific evidence mapping required by the corresponding original writer.
 
@@ -1362,7 +1362,7 @@ assert r["independent_raw_stream_oracle"] and not r["native_abi_certified"]
 
 ## `workbench.pdb.PDB.coordinate_udt_dependency_dag_candidate`
 
-Coordinate a disposable candidate by delegating exactly one admitted historical topology to its original writer and independent differential.
+workbench.pdb.PDB.coordinate_udt_dependency_dag_candidateCoordinate a disposable candidate by delegating exactly one admitted historical topology to its original writer and independent differential.
 
 **Signature:** `workbench.pdb.PDB.coordinate_udt_dependency_dag_candidate(output, *, expected_source_sha256, profile, child_index, child_name, parents, new_field, evidence, chain_parent_index=None, grandparent_index=None, grandparent_name=None)`
 
@@ -1386,9 +1386,9 @@ assert r["independent_raw_stream_oracle"] and not r["native_abi_certified"]
 
 ## `ctx.pdb.create`
 
-**Signature:** `ctx.pdb.create(source, *, detached_identity=None)`
+ctx.pdb.create**Signature:** `ctx.pdb.create(source, *, detached_identity=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:208](../../workbench/context.py#L208)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:184](../../workbench/context.py#L184)
 
 **Inputs:** Source archive member or absolute PE path; explicit detached identity only for qualified no-RSDS x64.
 
@@ -1408,7 +1408,7 @@ assert pdb.snapshot()['schema'] == 'workbench.pdb.metadata.v1'
 
 ## `workbench.pdb.PDB.dbi`
 
-Read the fixed DBI header and its global, public and symbol stream numbers.
+workbench.pdb.PDB.dbiRead the fixed DBI header and its global, public and symbol stream numbers.
 
 **Signature:** `workbench.pdb.PDB.dbi()`
 
@@ -1431,11 +1431,11 @@ assert db.dbi()["symbol_stream"] < db.info()["stream_count"]
 
 ## `ctx.pdb.edit`
 
-Open a conservative candidate Editor for a task input PDB. Prefer the narrower integration methods when their contracts fit.
+ctx.pdb.editOpen a conservative candidate Editor for a task input PDB. Prefer the narrower integration methods when their contracts fit.
 
 **Signature:** `ctx.pdb.edit(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:797](../../workbench/context.py#L797)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:773](../../workbench/context.py#L773)
 
 **Inputs:** name: relative input archive member or absolute filesystem path (trusted task only).
 
@@ -1455,7 +1455,7 @@ assert editor.next_index == db.tpi()["end_index"]
 
 ## `workbench.pdb.edit`
 
-Create a conservative candidate Editor for an existing PDB.
+workbench.pdb.editCreate a conservative candidate Editor for an existing PDB.
 
 **Signature:** `workbench.pdb.edit(source)`
 
@@ -1479,7 +1479,7 @@ assert e is not None and file_sha256(source) == pin
 
 ## `workbench.pdb.edit_capabilities`
 
-Report the conservative Editor capability set.
+workbench.pdb.edit_capabilitiesReport the conservative Editor capability set.
 
 **Signature:** `workbench.pdb.edit_capabilities(source)`
 
@@ -1503,7 +1503,7 @@ assert r["status"] == "supported" and r["candidate_only"] and not r["ipi_remappi
 
 ## `workbench.generic_edit_plan.EditIntent`
 
-Immutable typed intent, holding canonical JSON bytes.
+workbench.generic_edit_plan.EditIntentImmutable typed intent, holding canonical JSON bytes.
 
 **Signature:** `workbench.generic_edit_plan.EditIntent (record class)`
 
@@ -1530,7 +1530,7 @@ assert isinstance(intent, EditIntent) and intent.kind == "udt_add"
 
 ## `workbench.generic_edit_plan.EditPlan`
 
-Immutable canonical snapshot of a read-only generic plan.
+workbench.generic_edit_plan.EditPlanImmutable canonical snapshot of a read-only generic plan.
 
 **Signature:** `workbench.generic_edit_plan.EditPlan (record class)`
 
@@ -1557,7 +1557,7 @@ assert isinstance(snapshot, EditPlan) and snapshot.plan_sha256 == plan["plan_sha
 
 ## `workbench.pdb.PDB.enum_field_audit`
 
-Inspect enum headers and field dependencies.
+workbench.pdb.PDB.enum_field_auditInspect enum headers and field dependencies.
 
 **Signature:** `workbench.pdb.PDB.enum_field_audit()`
 
@@ -1580,7 +1580,7 @@ assert "ExampleState" in {x["name"] for x in db.enum_field_audit()["enums"]}
 
 ## `workbench.pdb_builder.PDBBuilder.export_refinement_audit`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.export_refinement_audit()`
+workbench.pdb_builder.PDBBuilder.export_refinement_audit**Signature:** `workbench.pdb_builder.PDBBuilder.export_refinement_audit()`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:55](../../workbench/pdb_builder.py#L55)
 
@@ -1601,7 +1601,7 @@ assert pdb.export_refinement_audit()['events'] == []
 
 ## `workbench.symbols.SymbolIndex.find`
 
-Find public records with an exact name.
+workbench.symbols.SymbolIndex.findFind public records with an exact name.
 
 **Signature:** `workbench.symbols.SymbolIndex.find(name)`
 
@@ -1624,7 +1624,7 @@ assert index.find("main")[0].name == "main"
 
 ## `workbench.pdb_builder.PDBBuilder.fragment`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.fragment(**collections)`
+workbench.pdb_builder.PDBBuilder.fragment**Signature:** `workbench.pdb_builder.PDBBuilder.fragment(**collections)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:29](../../workbench/pdb_builder.py#L29)
 
@@ -1646,7 +1646,7 @@ assert 'manifest' in fragment
 
 ## `workbench.generic_edit_plan.EditPlan.from_dict`
 
-Rehydrate a canonical held plan and check its digest.
+workbench.generic_edit_plan.EditPlan.from_dictRehydrate a canonical held plan and check its digest.
 
 **Signature:** `workbench.generic_edit_plan.EditPlan.from_dict(document)`
 
@@ -1670,7 +1670,7 @@ reject(lambda: EditPlan.from_dict(dict(plan, plan_sha256="0"*64)))
 
 ## `workbench.generic_edit_plan.EditIntent.from_mapping`
 
-Validate and freeze one intent.
+workbench.generic_edit_plan.EditIntent.from_mappingValidate and freeze one intent.
 
 **Signature:** `workbench.generic_edit_plan.EditIntent.from_mapping(row)`
 
@@ -1694,7 +1694,7 @@ assert r.to_dict() == intent_row
 
 ## `workbench.generic_edit_plan.ProducerRegistry.from_mapping`
 
-Validate a producer declaration against the caller-supplied source pin.
+workbench.generic_edit_plan.ProducerRegistry.from_mappingValidate a producer declaration against the caller-supplied source pin.
 
 **Signature:** `workbench.generic_edit_plan.ProducerRegistry.from_mapping(profile, source_sha256)`
 
@@ -1718,7 +1718,7 @@ assert ProducerRegistry.from_mapping(None, pin).to_dict()["family"] == "UNPROFIL
 
 ## `workbench.pdb.PDB.info`
 
-Read PDB identity and MSF geometry.
+workbench.pdb.PDB.infoRead PDB identity and MSF geometry.
 
 **Signature:** `workbench.pdb.PDB.info()`
 
@@ -1741,11 +1741,11 @@ assert db.info()["stream_count"] == len(db.msf.streams)
 
 ## `ctx.pdb.inspect_candidate_producer`
 
-Report producer read capabilities from the actual original PDB bytes, not a proposed candidate. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_candidate_producerReport producer read capabilities from the actual original PDB bytes, not a proposed candidate. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_candidate_producer(name, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:538](../../workbench/context.py#L538)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:514](../../workbench/context.py#L514)
 
 **Inputs:** source PDB member name (first argument); Same budgets as inspect_producer_compatibility: max_type_bytes=64 MiB, max_modules=100000, plus GSI reader budgets max_global_bytes=64 MiB, max_gsi_bytes=64 MiB, max_entries=50000, max_symbols=100000.
 
@@ -1765,7 +1765,7 @@ assert r["source_sha256"] == pin and not r["canonical_rebuild_authorized"]
 
 ## `workbench.pdb.PDB.inspect_candidate_producer`
 
-Report producer read capabilities from the actual original PDB bytes, not a proposed candidate.
+workbench.pdb.PDB.inspect_candidate_producerReport producer read capabilities from the actual original PDB bytes, not a proposed candidate.
 
 **Signature:** `workbench.pdb.PDB.inspect_candidate_producer(**limits)`
 
@@ -1789,11 +1789,11 @@ assert r["source_sha256"] == pin and not r["canonical_rebuild_authorized"]
 
 ## `ctx.pdb.inspect_candidate_producer_partial`
 
-Audit original producer components independently; return holds for unsupported components instead of conflating their status. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_candidate_producer_partialAudit original producer components independently; return holds for unsupported components instead of conflating their status. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_candidate_producer_partial(name, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:782](../../workbench/context.py#L782)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:758](../../workbench/context.py#L758)
 
 **Inputs:** source PDB member name (first argument); max_source_bytes=256 MiB; max_type_bytes, max_global_bytes, max_gsi_bytes, max_psi_bytes each 64 MiB; max_modules=100000, max_entries/max_symbols/max_publics=200000. Positive integers, no unknown limit keys.
 
@@ -1813,7 +1813,7 @@ assert not r["held_components"] and not r["write_authorized"]
 
 ## `workbench.pdb.PDB.inspect_candidate_producer_partial`
 
-Audit original producer components independently; return holds for unsupported components instead of conflating their status.
+workbench.pdb.PDB.inspect_candidate_producer_partialAudit original producer components independently; return holds for unsupported components instead of conflating their status.
 
 **Signature:** `workbench.pdb.PDB.inspect_candidate_producer_partial(**limits)`
 
@@ -1837,11 +1837,11 @@ assert not r["held_components"] and not r["write_authorized"]
 
 ## `ctx.pdb.inspect_complete_to_forward_plan`
 
-Inspect exact complete-class/structure targets and their observed dependency impact before a possible forward-only representation. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_complete_to_forward_planInspect exact complete-class/structure targets and their observed dependency impact before a possible forward-only representation. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_complete_to_forward_plan(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:492](../../workbench/context.py#L492)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:468](../../workbench/context.py#L468)
 
 **Inputs:** source PDB member name (first argument); targets: 1–16 by default; each dict contains type_index, kind (integer CodeView leaf), name, raw_record_sha256, evidence (nonempty caller string). expected_source_sha256 required; max_source_bytes=256 MiB, max_hits=1024, max_targets=16, max_symbol_records=200000.
 
@@ -1860,7 +1860,7 @@ expect_error(lambda: ctx.pdb.inspect_complete_to_forward_plan("minimal.pdb", tar
 
 ## `workbench.pdb.PDB.inspect_complete_to_forward_plan`
 
-Inspect exact complete-class/structure targets and their observed dependency impact before a possible forward-only representation.
+workbench.pdb.PDB.inspect_complete_to_forward_planInspect exact complete-class/structure targets and their observed dependency impact before a possible forward-only representation.
 
 **Signature:** `workbench.pdb.PDB.inspect_complete_to_forward_plan(**options)`
 
@@ -1883,11 +1883,11 @@ expect_error(lambda: db.inspect_complete_to_forward_plan(targets=[{"type_index":
 
 ## `ctx.pdb.inspect_cross_stream_dependency_witness`
 
-Re-read physical raw fields and hashes for bounded original TPI-reference witnesses. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_cross_stream_dependency_witnessRe-read physical raw fields and hashes for bounded original TPI-reference witnesses. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_cross_stream_dependency_witness(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:507](../../workbench/context.py#L507)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:483](../../workbench/context.py#L483)
 
 **Inputs:** source PDB member name (first argument); target_type_indices: 1–32 distinct original TPI indices; expected_source_sha256 required; max_hits=512, max_source_bytes=256 MiB, max_symbol_bytes/max_type_bytes=64 MiB, max_symbol_records=200000, max_modules=10000.
 
@@ -1907,7 +1907,7 @@ assert r["witnessed_direct_count"] == 1 and not r["whole_pdb_dependency_closure_
 
 ## `workbench.pdb.PDB.inspect_cross_stream_dependency_witness`
 
-Re-read physical raw fields and hashes for bounded original TPI-reference witnesses.
+workbench.pdb.PDB.inspect_cross_stream_dependency_witnessRe-read physical raw fields and hashes for bounded original TPI-reference witnesses.
 
 **Signature:** `workbench.pdb.PDB.inspect_cross_stream_dependency_witness(**options)`
 
@@ -1931,11 +1931,11 @@ assert r["witnessed_direct_count"] == 1 and not r["whole_pdb_dependency_closure_
 
 ## `ctx.pdb.inspect_cross_stream_type_dependencies`
 
-Inventory physical TPI references in TPI, IPI and supported symbol records across source streams. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_cross_stream_type_dependenciesInventory physical TPI references in TPI, IPI and supported symbol records across source streams. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_cross_stream_type_dependencies(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:497](../../workbench/context.py#L497)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:473](../../workbench/context.py#L473)
 
 **Inputs:** source PDB member name (first argument); target_type_indices=() selects original TPI indices only (not IPI); max_source_bytes=256 MiB, max_symbol_bytes/max_type_bytes=64 MiB, max_symbol_records=200000, max_modules=10000, max_hits=128, max_targets=32.
 
@@ -1955,7 +1955,7 @@ assert r["match_count"] == 1 and not r["whole_pdb_dependency_closure_certified"]
 
 ## `workbench.pdb.PDB.inspect_cross_stream_type_dependencies`
 
-Inventory physical TPI references in TPI, IPI and supported symbol records across source streams.
+workbench.pdb.PDB.inspect_cross_stream_type_dependenciesInventory physical TPI references in TPI, IPI and supported symbol records across source streams.
 
 **Signature:** `workbench.pdb.PDB.inspect_cross_stream_type_dependencies(**options)`
 
@@ -1979,11 +1979,11 @@ assert r["match_count"] == 1 and not r["whole_pdb_dependency_closure_certified"]
 
 ## `ctx.pdb.inspect_generic_candidate_preflight`
 
-Recheck a previously produced base generic edit plan against its original source and optional PE pins. Task wrapper for an archived input PDB.
+ctx.pdb.inspect_generic_candidate_preflightRecheck a previously produced base generic edit plan against its original source and optional PE pins. Task wrapper for an archived input PDB.
 
 **Signature:** `ctx.pdb.inspect_generic_candidate_preflight(source_name, *, plan, pe_name=None, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:269](../../workbench/context.py#L269)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:245](../../workbench/context.py#L245)
 
 **Inputs:** Input member name first; plan: original plan_edit dictionary including plan_sha256; pe_name (input member name)=None must match plan PE presence; max_source_bytes=256 MiB.
 
@@ -2003,7 +2003,7 @@ assert r["status"] == "HELD_VERIFIED_PREFLIGHT" and not r["writer_admission"]
 
 ## `workbench.pdb.PDB.inspect_generic_candidate_preflight`
 
-Recheck a previously produced base generic edit plan against its original source and optional PE pins.
+workbench.pdb.PDB.inspect_generic_candidate_preflightRecheck a previously produced base generic edit plan against its original source and optional PE pins.
 
 **Signature:** `workbench.pdb.PDB.inspect_generic_candidate_preflight(*, plan, pe_path=None, max_source_bytes=256 * 1024 * 1024)`
 
@@ -2027,11 +2027,11 @@ assert r["status"] == "HELD_VERIFIED_PREFLIGHT" and not r["writer_admission"]
 
 ## `ctx.pdb.inspect_generic_producer_profiles`
 
-Observe physical producer profiles for bounded generic edit duties without admitting a writer. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_generic_producer_profilesObserve physical producer profiles for bounded generic edit duties without admitting a writer. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_generic_producer_profiles(source_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:264](../../workbench/context.py#L264)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:240](../../workbench/context.py#L240)
 
 **Inputs:** source PDB member name (first argument); expected_source_sha256: exact original lowercase SHA-256; plan=None or compatible generic edit plan; max_source_bytes=256 MiB, max_type_bytes/max_symbol_bytes=64 MiB, max_symbol_records=200000.
 
@@ -2051,7 +2051,7 @@ assert r["status"] == "HELD_READ_ONLY_PHYSICAL_PROFILES" and not r["writer_admis
 
 ## `workbench.pdb.PDB.inspect_generic_producer_profiles`
 
-Observe physical producer profiles for bounded generic edit duties without admitting a writer.
+workbench.pdb.PDB.inspect_generic_producer_profilesObserve physical producer profiles for bounded generic edit duties without admitting a writer.
 
 **Signature:** `workbench.pdb.PDB.inspect_generic_producer_profiles(**options)`
 
@@ -2075,11 +2075,11 @@ assert r["status"] == "HELD_READ_ONLY_PHYSICAL_PROFILES" and not r["writer_admis
 
 ## `ctx.pdb.inspect_procedure_identity_reconciliation`
 
-Compare original public and module-procedure identities by exact name and address. Task-service form of [`PDB.inspect_procedure_identity_reconciliation`](#workbenchpdbpdbinspect_procedure_identity_reconciliation).
+ctx.pdb.inspect_procedure_identity_reconciliationCompare original public and module-procedure identities by exact name and address. Task-service form of [`PDB.inspect_procedure_identity_reconciliation`](#workbenchpdbpdbinspect_procedure_identity_reconciliation).
 
 **Signature:** `ctx.pdb.inspect_procedure_identity_reconciliation(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:328](../../workbench/context.py#L328)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:304](../../workbench/context.py#L304)
 
 **Inputs:** name: PDB input member or absolute path. options: expected_source_sha256 (optional); max_source_bytes, max_global_symbol_bytes, max_publics, max_references, max_report_entries, max_public_candidates_per_address.
 
@@ -2098,7 +2098,7 @@ assert ctx.pdb.inspect_procedure_identity_reconciliation("minimal.pdb", expected
 
 ## `workbench.pdb.PDB.inspect_procedure_identity_reconciliation`
 
-Compare original public and module-procedure identities by exact name and address.
+workbench.pdb.PDB.inspect_procedure_identity_reconciliationCompare original public and module-procedure identities by exact name and address.
 
 **Signature:** `workbench.pdb.PDB.inspect_procedure_identity_reconciliation(**options)`
 
@@ -2122,11 +2122,11 @@ assert report["reference_count"] == 2 and not report["write_authorized"]
 
 ## `ctx.pdb.inspect_producer_compatibility`
 
-Combine strict GSI verification, indexed TPI/IPI readback and DBI module line-substream inventory. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_producer_compatibilityCombine strict GSI verification, indexed TPI/IPI readback and DBI module line-substream inventory. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_producer_compatibility(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:792](../../workbench/context.py#L792)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:768](../../workbench/context.py#L768)
 
 **Inputs:** source PDB member name (first argument); max_type_bytes=64 MiB, max_modules=100000, plus GSI reader budgets max_global_bytes=64 MiB, max_gsi_bytes=64 MiB, max_entries=50000, max_symbols=100000.
 
@@ -2146,7 +2146,7 @@ assert r["gsi"]["source_index_consistent"] and not r["gsi_rebuild_authorized"]
 
 ## `workbench.pdb.PDB.inspect_producer_compatibility`
 
-Combine strict GSI verification, indexed TPI/IPI readback and DBI module line-substream inventory.
+workbench.pdb.PDB.inspect_producer_compatibilityCombine strict GSI verification, indexed TPI/IPI readback and DBI module line-substream inventory.
 
 **Signature:** `workbench.pdb.PDB.inspect_producer_compatibility(**options)`
 
@@ -2170,11 +2170,11 @@ assert r["gsi"]["source_index_consistent"] and not r["gsi_rebuild_authorized"]
 
 ## `ctx.pdb.inspect_producer_geometry`
 
-Inspect original MSF stream and TPI/IPI header geometry, with GSI and sparse-index observations. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_producer_geometryInspect original MSF stream and TPI/IPI header geometry, with GSI and sparse-index observations. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_producer_geometry(name, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:307](../../workbench/context.py#L307)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:283](../../workbench/context.py#L283)
 
 **Inputs:** source PDB member name (first argument); max_source_bytes=256 MiB; max_type_bytes=64 MiB (at least 56 bytes). Both positive integers.
 
@@ -2194,7 +2194,7 @@ assert r["msf_stream_count"] == 15 and not r["writer_admission"]
 
 ## `workbench.pdb.PDB.inspect_producer_geometry`
 
-Inspect original MSF stream and TPI/IPI header geometry, with GSI and sparse-index observations.
+workbench.pdb.PDB.inspect_producer_geometryInspect original MSF stream and TPI/IPI header geometry, with GSI and sparse-index observations.
 
 **Signature:** `workbench.pdb.PDB.inspect_producer_geometry(**limits)`
 
@@ -2218,11 +2218,11 @@ assert r["msf_stream_count"] == 15 and not r["writer_admission"]
 
 ## `ctx.pdb.inspect_producer_global_index`
 
-Validate the compiler global-symbol index against the original physical global symbol records. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_producer_global_indexValidate the compiler global-symbol index against the original physical global symbol records. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_producer_global_index(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:787](../../workbench/context.py#L787)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:763](../../workbench/context.py#L763)
 
 **Inputs:** source PDB member name (first argument); max_global_bytes=64 MiB, max_gsi_bytes=64 MiB, max_entries=50000, max_symbols=100000. These bound bytes and record counts.
 
@@ -2242,7 +2242,7 @@ assert r["source_index_consistent"] and not r["canonical_gsi_writer_compatible"]
 
 ## `workbench.pdb.PDB.inspect_producer_global_index`
 
-Validate the compiler global-symbol index against the original physical global symbol records.
+workbench.pdb.PDB.inspect_producer_global_indexValidate the compiler global-symbol index against the original physical global symbol records.
 
 **Signature:** `workbench.pdb.PDB.inspect_producer_global_index(**options)`
 
@@ -2266,11 +2266,11 @@ assert r["source_index_consistent"] and not r["canonical_gsi_writer_compatible"]
 
 ## `ctx.pdb.inspect_producer_module_reference_compat`
 
-Compare direct imod and one-based imod-minus-one module link interpretations using original procedure reference bytes. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_producer_module_reference_compatCompare direct imod and one-based imod-minus-one module link interpretations using original procedure reference bytes. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_producer_module_reference_compat(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:317](../../workbench/context.py#L317)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:293](../../workbench/context.py#L293)
 
 **Inputs:** source PDB member name (first argument); expected_source_sha256=None or exact source hash; target_type_indices=() selects TPI identities for additional counts; max_global_bytes=32 MiB, max_references=100000.
 
@@ -2291,11 +2291,11 @@ assert not r["original_pdb_write_authorized"]
 
 ## `ctx.pdb.inspect_producer_public_index`
 
-Validate physical PSI name-hash entries and address-map permutation against original S_PUB32 records. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_producer_public_indexValidate physical PSI name-hash entries and address-map permutation against original S_PUB32 records. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_producer_public_index(name, **budgets)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:392](../../workbench/context.py#L392)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:368](../../workbench/context.py#L368)
 
 **Inputs:** source PDB member name (first argument); max_psi_bytes=64 MiB, max_symbol_bytes=64 MiB, max_publics=200000, max_symbols=200000, max_source_bytes=256 MiB; positive integer budgets.
 
@@ -2316,7 +2316,7 @@ assert not r["producer_index_writer_authorized"]
 
 ## `workbench.pdb.PDB.inspect_producer_public_index`
 
-Validate physical PSI name-hash entries and address-map permutation against original S_PUB32 records.
+workbench.pdb.PDB.inspect_producer_public_indexValidate physical PSI name-hash entries and address-map permutation against original S_PUB32 records.
 
 **Signature:** `workbench.pdb.PDB.inspect_producer_public_index(**budgets)`
 
@@ -2341,11 +2341,11 @@ assert not r["producer_index_writer_authorized"]
 
 ## `ctx.pdb.inspect_public_symbol_append_plan`
 
-Check a proposed public-name append against existing records and source index families without writing anything. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_public_symbol_append_planCheck a proposed public-name append against existing records and source index families without writing anything. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_public_symbol_append_plan(name, *, pe_name=None, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:358](../../workbench/context.py#L358)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:334](../../workbench/context.py#L334)
 
 **Inputs:** source PDB member name (first argument); expected_source_sha256; symbols: list of dicts with name, segment, offset, flags. Optional PE path and expected_pe_sha256 require explicit pe_section_index and caller evidence per row; task wrapper uses pe_name for the archived PE. Budgets: max_source_bytes=256 MiB, max_symbols=64, max_existing_publics/max_existing_symbols=200000, max_pe_bytes=1 GiB.
 
@@ -2365,7 +2365,7 @@ assert r["requested_count"] == 1 and not r["candidate_emitted"]
 
 ## `workbench.pdb.PDB.inspect_public_symbol_append_plan`
 
-Check a proposed public-name append against existing records and source index families without writing anything.
+workbench.pdb.PDB.inspect_public_symbol_append_planCheck a proposed public-name append against existing records and source index families without writing anything.
 
 **Signature:** `workbench.pdb.PDB.inspect_public_symbol_append_plan(**options)`
 
@@ -2389,11 +2389,11 @@ assert r["requested_count"] == 1 and not r["candidate_emitted"]
 
 ## `ctx.pdb.inspect_public_symbol_counts`
 
-Count global symbol records without creating Public objects. Task-service form of [`PDB.inspect_public_symbol_counts`](#workbenchpdbpdbinspect_public_symbol_counts).
+ctx.pdb.inspect_public_symbol_countsCount global symbol records without creating Public objects. Task-service form of [`PDB.inspect_public_symbol_counts`](#workbenchpdbpdbinspect_public_symbol_counts).
 
 **Signature:** `ctx.pdb.inspect_public_symbol_counts(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:353](../../workbench/context.py#L353)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:329](../../workbench/context.py#L329)
 
 **Inputs:** name: PDB input member or absolute path. expected_source_sha256: optional lowercase SHA-256 pin; max_source_bytes, max_symbol_bytes, max_symbols, max_publics: positive budgets (record limits at most ten million).
 
@@ -2412,7 +2412,7 @@ assert ctx.pdb.inspect_public_symbol_counts("minimal.pdb", expected_source_sha25
 
 ## `workbench.pdb.PDB.inspect_public_symbol_counts`
 
-Count global symbol records without creating Public objects.
+workbench.pdb.PDB.inspect_public_symbol_countsCount global symbol records without creating Public objects.
 
 **Signature:** `workbench.pdb.PDB.inspect_public_symbol_counts(*, expected_source_sha256=None, max_source_bytes=256 * 1024 * 1024, max_symbol_bytes=128 * 1024 * 1024, max_symbols=1000000, max_publics=1000000)`
 
@@ -2436,11 +2436,11 @@ assert (counts["public_symbols"], counts["total_symbol_records"]) == (2, 5)
 
 ## `ctx.pdb.inspect_resource_envelope`
 
-Check bounded file, MSF superblock and declared stream sizes before type decoding. Prefer the task wrapper for a pre-open inspection. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_resource_envelopeCheck bounded file, MSF superblock and declared stream sizes before type decoding. Prefer the task wrapper for a pre-open inspection. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_resource_envelope(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:527](../../workbench/context.py#L527)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:503](../../workbench/context.py#L503)
 
 **Inputs:** source PDB member name (first argument); include_producer=False; optional positive integer budgets max_file_bytes=512 MiB, max_directory_bytes=16 MiB, max_streams=50000, max_stream_bytes=256 MiB, max_declared_bytes=1 GiB. Unknown keys rejected.
 
@@ -2460,7 +2460,7 @@ assert r["inventory"]["stream_count"] == 15 and not r["producer_readback_verifie
 
 ## `workbench.pdb.PDB.inspect_resource_envelope`
 
-Check bounded file, MSF superblock and declared stream sizes before type decoding. Prefer the task wrapper for a pre-open inspection.
+workbench.pdb.PDB.inspect_resource_envelopeCheck bounded file, MSF superblock and declared stream sizes before type decoding. Prefer the task wrapper for a pre-open inspection.
 
 **Signature:** `workbench.pdb.PDB.inspect_resource_envelope(**options)`
 
@@ -2484,11 +2484,11 @@ assert r["inventory"]["stream_count"] == 15 and not r["producer_readback_verifie
 
 ## `ctx.pdb.inspect_scoped_cross_stream_dependencies`
 
-Inspect explicitly selected original stream families without scanning omitted module streams. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_scoped_cross_stream_dependenciesInspect explicitly selected original stream families without scanning omitted module streams. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_scoped_cross_stream_dependencies(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:502](../../workbench/context.py#L502)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:478](../../workbench/context.py#L478)
 
 **Inputs:** source PDB member name (first argument); target_type_indices and expected_source_sha256 required. include_tpi=True, include_ipi=True, include_global_symbols=False, module_indices=() (zero-based DBI module indices); max_source_bytes=256 MiB, max_type_bytes/max_symbol_bytes=64 MiB, max_records=200000, max_hits=256, max_selected_modules=16.
 
@@ -2508,7 +2508,7 @@ assert r["match_count"] == 1 and not r["all_pdb_streams_inspected"]
 
 ## `workbench.pdb.PDB.inspect_scoped_cross_stream_dependencies`
 
-Inspect explicitly selected original stream families without scanning omitted module streams.
+workbench.pdb.PDB.inspect_scoped_cross_stream_dependenciesInspect explicitly selected original stream families without scanning omitted module streams.
 
 **Signature:** `workbench.pdb.PDB.inspect_scoped_cross_stream_dependencies(**options)`
 
@@ -2532,11 +2532,11 @@ assert r["match_count"] == 1 and not r["all_pdb_streams_inspected"]
 
 ## `ctx.pdb.inspect_source_udt_closure`
 
-Inspect a bounded x64 by-value source layout closure, with explicit forward mappings and optional layout witnesses. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_source_udt_closureInspect a bounded x64 by-value source layout closure, with explicit forward mappings and optional layout witnesses. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_source_udt_closure(source_name, index, *, forward_mappings=None, layout_witnesses=None, allow_tail_padding=False, max_depth=8, max_nodes=64)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1116](../../workbench/context.py#L1116)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1092](../../workbench/context.py#L1092)
 
 **Inputs:** source PDB member name (first argument); index: exact complete original class/structure TPI index; forward_mappings maps original forward indices to complete indices; layout_witnesses maps complete index to size, alignment, members ([name, encoded type index, offset, width, alignment] rows), evidence list; allow_tail_padding=False, max_depth=8, max_nodes=64.
 
@@ -2555,7 +2555,7 @@ expect_error(lambda: ctx.pdb.inspect_source_udt_closure("minimal.pdb", index=0x1
 
 ## `workbench.pdb.PDB.inspect_source_udt_closure`
 
-Inspect a bounded x64 by-value source layout closure, with explicit forward mappings and optional layout witnesses.
+workbench.pdb.PDB.inspect_source_udt_closureInspect a bounded x64 by-value source layout closure, with explicit forward mappings and optional layout witnesses.
 
 **Signature:** `workbench.pdb.PDB.inspect_source_udt_closure(index, *, forward_mappings=None, layout_witnesses=None, allow_tail_padding=False, max_depth=8, max_nodes=64)`
 
@@ -2578,11 +2578,11 @@ expect_error(lambda: db.inspect_source_udt_closure(index=0x1009))
 
 ## `ctx.pdb.inspect_tpi_sparse_offsets`
 
-Inspect existing producer TPI sparse record-offset schemes. Task-service form of [`PDB.inspect_tpi_sparse_offsets`](#workbenchpdbpdbinspect_tpi_sparse_offsets).
+ctx.pdb.inspect_tpi_sparse_offsetsInspect existing producer TPI sparse record-offset schemes. Task-service form of [`PDB.inspect_tpi_sparse_offsets`](#workbenchpdbpdbinspect_tpi_sparse_offsets).
 
 **Signature:** `ctx.pdb.inspect_tpi_sparse_offsets(name, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:312](../../workbench/context.py#L312)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:288](../../workbench/context.py#L288)
 
 **Inputs:** name: PDB input member or absolute path. limits: max_type_bytes (64 MiB), max_records (one million).
 
@@ -2601,7 +2601,7 @@ assert not ctx.pdb.inspect_tpi_sparse_offsets("minimal.pdb")["writer_admission"]
 
 ## `workbench.pdb.PDB.inspect_tpi_sparse_offsets`
 
-Inspect existing producer TPI sparse record-offset schemes.
+workbench.pdb.PDB.inspect_tpi_sparse_offsetsInspect existing producer TPI sparse record-offset schemes.
 
 **Signature:** `workbench.pdb.PDB.inspect_tpi_sparse_offsets(**limits)`
 
@@ -2625,11 +2625,11 @@ assert report["record_count"] == 12 and not report["writer_admission"]
 
 ## `ctx.pdb.inspect_type_record_views`
 
-Index a bounded TPI or IPI stream and decode only selected records. Task-service form of [`PDB.inspect_type_record_views`](#workbenchpdbpdbinspect_type_record_views).
+ctx.pdb.inspect_type_record_viewsIndex a bounded TPI or IPI stream and decode only selected records. Task-service form of [`PDB.inspect_type_record_views`](#workbenchpdbpdbinspect_type_record_views).
 
 **Signature:** `ctx.pdb.inspect_type_record_views(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:348](../../workbench/context.py#L348)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:324](../../workbench/context.py#L324)
 
 **Inputs:** name: PDB input member or absolute path. stream: TPI or IPI; indices: selected TypeIndices; expected_source_sha256: required lowercase digest; include_raw: include raw_hex; max_source_bytes, max_stream_bytes, max_records, window_bytes, max_selected, max_output_bytes: resource bounds.
 
@@ -2648,7 +2648,7 @@ assert ctx.pdb.inspect_type_record_views("minimal.pdb", expected_source_sha256=p
 
 ## `workbench.pdb.PDB.inspect_type_record_views`
 
-Index a bounded TPI or IPI stream and decode only selected records.
+workbench.pdb.PDB.inspect_type_record_viewsIndex a bounded TPI or IPI stream and decode only selected records.
 
 **Signature:** `workbench.pdb.PDB.inspect_type_record_views(*, stream='TPI', indices=(), expected_source_sha256, include_raw=False, max_source_bytes=256 * 1024 * 1024, max_stream_bytes=128 * 1024 * 1024, max_records=200000, window_bytes=64 * 1024, max_selected=32, max_output_bytes=1024 * 1024)`
 
@@ -2672,11 +2672,11 @@ assert view["records"][0]["type_index"] == 0x1000
 
 ## `ctx.pdb.inspect_udt_byvalue_branch_chain`
 
-Inspect original physical TPI inbound observations for the bounded branch_chain shape.
+ctx.pdb.inspect_udt_byvalue_branch_chainInspect original physical TPI inbound observations for the bounded branch_chain shape.
 
 **Signature:** `ctx.pdb.inspect_udt_byvalue_branch_chain(source_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1003](../../workbench/context.py#L1003)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:979](../../workbench/context.py#L979)
 
 **Inputs:** source_name: archive PDB member; child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; chain_parent_index selects the parent embedded in the grandparent; grandparent_index and grandparent_name identify the complete grandparent; 
 
@@ -2696,7 +2696,7 @@ assert not r["write_authorized"]
 
 ## `workbench.pdb.PDB.inspect_udt_byvalue_branch_chain`
 
-Inspect original physical TPI inbound observations for the bounded branch_chain shape.
+workbench.pdb.PDB.inspect_udt_byvalue_branch_chainInspect original physical TPI inbound observations for the bounded branch_chain shape.
 
 **Signature:** `workbench.pdb.PDB.inspect_udt_byvalue_branch_chain(*, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name)`
 
@@ -2720,11 +2720,11 @@ assert not r["write_authorized"]
 
 ## `ctx.pdb.inspect_udt_byvalue_chain`
 
-Inspect original physical TPI inbound observations for the bounded chain shape.
+ctx.pdb.inspect_udt_byvalue_chainInspect original physical TPI inbound observations for the bounded chain shape.
 
 **Signature:** `ctx.pdb.inspect_udt_byvalue_chain(source_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:940](../../workbench/context.py#L940)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:916](../../workbench/context.py#L916)
 
 **Inputs:** source_name: archive PDB member; child_index and child_name identify the original complete child by TPI index and exact name; parent_index and parent_name identify one complete parent; grandparent_index and grandparent_name identify the complete grandparent; 
 
@@ -2744,7 +2744,7 @@ assert not r["write_authorized"]
 
 ## `workbench.pdb.PDB.inspect_udt_byvalue_chain`
 
-Inspect original physical TPI inbound observations for the bounded chain shape.
+workbench.pdb.PDB.inspect_udt_byvalue_chainInspect original physical TPI inbound observations for the bounded chain shape.
 
 **Signature:** `workbench.pdb.PDB.inspect_udt_byvalue_chain(*, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name)`
 
@@ -2768,11 +2768,11 @@ assert not r["write_authorized"]
 
 ## `ctx.pdb.inspect_udt_byvalue_fanout`
 
-Inspect original physical TPI inbound observations for the bounded fanout shape.
+ctx.pdb.inspect_udt_byvalue_fanoutInspect original physical TPI inbound observations for the bounded fanout shape.
 
 **Signature:** `ctx.pdb.inspect_udt_byvalue_fanout(source_name, *, child_index, child_name, parents)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:917](../../workbench/context.py#L917)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:893](../../workbench/context.py#L893)
 
 **Inputs:** source_name: archive PDB member; child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; 
 
@@ -2792,7 +2792,7 @@ assert not r["write_authorized"]
 
 ## `workbench.pdb.PDB.inspect_udt_byvalue_fanout`
 
-Inspect original physical TPI inbound observations for the bounded fanout shape.
+workbench.pdb.PDB.inspect_udt_byvalue_fanoutInspect original physical TPI inbound observations for the bounded fanout shape.
 
 **Signature:** `workbench.pdb.PDB.inspect_udt_byvalue_fanout(*, child_index, child_name, parents)`
 
@@ -2816,11 +2816,11 @@ assert not r["write_authorized"]
 
 ## `ctx.pdb.inspect_udt_dependency_dag`
 
-Plan original owner-size deltas and exact physical TPI dependency edges without authorizing writing.
+ctx.pdb.inspect_udt_dependency_dagPlan original owner-size deltas and exact physical TPI dependency edges without authorizing writing.
 
 **Signature:** `ctx.pdb.inspect_udt_dependency_dag(source_name, *, profile, child_index, child_name, parents, new_field, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:967](../../workbench/context.py#L967)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:943](../../workbench/context.py#L943)
 
 **Inputs:** source_name: archive PDB member; expected_source_sha256: exact lowercase digest (defaults to archive digest in task wrapper). child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64. profile: growth (one parent), fanout (two–four), chain (one plus grandparent), branch_chain (two plus grandparent). chain_parent_index, grandparent_index and grandparent_name are required only for chain and branch_chain; otherwise leave None. 
 
@@ -2840,7 +2840,7 @@ assert r["observed_tpi_owner_edges_exact"] and not r["write_authorized"]
 
 ## `workbench.pdb.PDB.inspect_udt_dependency_dag`
 
-Plan original owner-size deltas and exact physical TPI dependency edges without authorizing writing.
+workbench.pdb.PDB.inspect_udt_dependency_dagPlan original owner-size deltas and exact physical TPI dependency edges without authorizing writing.
 
 **Signature:** `workbench.pdb.PDB.inspect_udt_dependency_dag(*, expected_source_sha256, profile, child_index, child_name, parents, new_field, chain_parent_index=None, grandparent_index=None, grandparent_name=None)`
 
@@ -2864,11 +2864,11 @@ assert r["observed_tpi_owner_edges_exact"] and not r["write_authorized"]
 
 ## `ctx.pdb.inspect_udt_forward_mapping`
 
-Inspect an explicit original forward/complete class or structure identity pair. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_udt_forward_mappingInspect an explicit original forward/complete class or structure identity pair. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_udt_forward_mapping(source_name, *, forward_index, complete_index)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:889](../../workbench/context.py#L889)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:865](../../workbench/context.py#L865)
 
 **Inputs:** source PDB member name (first argument); forward_index, complete_index: exact original TPI indices, one forward and one complete of the matching kind/name/properties.
 
@@ -2888,7 +2888,7 @@ assert r["name"] == "ExampleRecord" and not r["mapping_equivalence_abi_certified
 
 ## `workbench.pdb.PDB.inspect_udt_forward_mapping`
 
-Inspect an explicit original forward/complete class or structure identity pair.
+workbench.pdb.PDB.inspect_udt_forward_mappingInspect an explicit original forward/complete class or structure identity pair.
 
 **Signature:** `workbench.pdb.PDB.inspect_udt_forward_mapping(*, forward_index, complete_index)`
 
@@ -2912,11 +2912,11 @@ assert r["name"] == "ExampleRecord" and not r["mapping_equivalence_abi_certified
 
 ## `ctx.pdb.inspect_udt_resize_dependency_paths`
 
-Classify bounded reverse TPI routes as value storage, pointer indirection, metadata or unresolved. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_udt_resize_dependency_pathsClassify bounded reverse TPI routes as value storage, pointer indirection, metadata or unresolved. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_udt_resize_dependency_paths(source_name, *, type_index, name, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:882](../../workbench/context.py#L882)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:858](../../workbench/context.py#L858)
 
 **Inputs:** source PDB member name (first argument); type_index and name; max_nodes=50000, max_edges=200000, max_states=20000, max_depth=20, max_report_paths=128.
 
@@ -2935,7 +2935,7 @@ expect_error(lambda: ctx.pdb.inspect_udt_resize_dependency_paths("minimal.pdb", 
 
 ## `workbench.pdb.PDB.inspect_udt_resize_dependency_paths`
 
-Classify bounded reverse TPI routes as value storage, pointer indirection, metadata or unresolved.
+workbench.pdb.PDB.inspect_udt_resize_dependency_pathsClassify bounded reverse TPI routes as value storage, pointer indirection, metadata or unresolved.
 
 **Signature:** `workbench.pdb.PDB.inspect_udt_resize_dependency_paths(*, type_index, name, **limits)`
 
@@ -2958,11 +2958,11 @@ expect_error(lambda: db.inspect_udt_resize_dependency_paths(type_index=0x1009, n
 
 ## `ctx.pdb.inspect_udt_resize_impact`
 
-Observe direct inbound TPI links to an exact complete scalar-layout UDT before considering a resize. Task-side entry point operating on an input ZIP member.
+ctx.pdb.inspect_udt_resize_impactObserve direct inbound TPI links to an exact complete scalar-layout UDT before considering a resize. Task-side entry point operating on an input ZIP member.
 
 **Signature:** `ctx.pdb.inspect_udt_resize_impact(source_name, *, type_index, name, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:875](../../workbench/context.py#L875)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:851](../../workbench/context.py#L851)
 
 **Inputs:** source PDB member name (first argument); type_index and name identify the exact complete original UDT; max_nodes=50000, max_edges=200000, max_report_edges=256.
 
@@ -2981,7 +2981,7 @@ expect_error(lambda: ctx.pdb.inspect_udt_resize_impact("minimal.pdb", type_index
 
 ## `workbench.pdb.PDB.inspect_udt_resize_impact`
 
-Observe direct inbound TPI links to an exact complete scalar-layout UDT before considering a resize.
+workbench.pdb.PDB.inspect_udt_resize_impactObserve direct inbound TPI links to an exact complete scalar-layout UDT before considering a resize.
 
 **Signature:** `workbench.pdb.PDB.inspect_udt_resize_impact(*, type_index, name, **limits)`
 
@@ -3004,11 +3004,11 @@ expect_error(lambda: db.inspect_udt_resize_impact(type_index=0x1009, name="Examp
 
 ## `ctx.pdb.integrate_complete_udt_correction`
 
-Publish a separately validated candidate for same-index scalar corrections to one complete UDT.
+ctx.pdb.integrate_complete_udt_correctionPublish a separately validated candidate for same-index scalar corrections to one complete UDT.
 
 **Signature:** `ctx.pdb.integrate_complete_udt_correction(source_name, output_name, *, type_index, name, corrections, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:841](../../workbench/context.py#L841)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:817](../../workbench/context.py#L817)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; type_index: existing complete class/structure TPI index; name: exact owner name; corrections: 1–8 distinct dictionaries with name, offset (object byte offset), old_type and new_type (supported primitive names of identical width, different native type index; bool8 excluded). evidence: exactly declaration and layout strings, nonempty, at most 2048 UTF-8 bytes each.
 
@@ -3028,7 +3028,7 @@ assert r["corrected_member_count"] == 2 and r["original_type_index"] == udt_inde
 
 ## `workbench.pdb.PDB.integrate_complete_udt_correction`
 
-Publish a separately validated candidate for same-index scalar corrections to one complete UDT.
+workbench.pdb.PDB.integrate_complete_udt_correctionPublish a separately validated candidate for same-index scalar corrections to one complete UDT.
 
 **Signature:** `workbench.pdb.PDB.integrate_complete_udt_correction(output, *, expected_source_sha256, type_index, name, corrections, evidence)`
 
@@ -3052,11 +3052,11 @@ assert r["corrected_member_count"] == 2 and r["original_type_index"] == udt_inde
 
 ## `ctx.pdb.integrate_dependency_batch`
 
-Append a bounded set of complete dependent native types in one transaction. Task archive wrapper.
+ctx.pdb.integrate_dependency_batchAppend a bounded set of complete dependent native types in one transaction. Task archive wrapper.
 
 **Signature:** `ctx.pdb.integrate_dependency_batch(source_name, output_name, *, structures, enums=(), expected_source_sha256=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1096](../../workbench/context.py#L1096)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1072](../../workbench/context.py#L1072)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; source pin defaults to archive hash; expected_source_sha256: exact source digest; structures: 2–16 declarations with name, kind (struct/class/union), size 1–65536, 1–32 fields and evidence (1–8 nonempty strings); optional nonvirtual bases. Fields declare name, type, offset, optional access. Supported type grammar includes primitives, pointer_to, by_value, source_by_value, enum, bounded array_of and integral bitfield. enums: 0–16 integral declarations with name/underlying/values/evidence (up to 64 values). Optional transitive-source admission, forward mappings, layout witnesses and tail-padding opt-in must match actual existing source types.
 
@@ -3076,7 +3076,7 @@ assert r["appended_type_records"] == 6 and not r["native_abi_certified"]
 
 ## `workbench.pdb.PDB.integrate_dependency_batch`
 
-Append a bounded set of complete dependent native types in one transaction.
+workbench.pdb.PDB.integrate_dependency_batchAppend a bounded set of complete dependent native types in one transaction.
 
 **Signature:** `workbench.pdb.PDB.integrate_dependency_batch(output, *, expected_source_sha256, structures, enums=(), allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)`
 
@@ -3100,11 +3100,11 @@ assert r["appended_type_records"] == 6 and not r["native_abi_certified"]
 
 ## `ctx.pdb.integrate_direct_procedure_type_patch`
 
-Fill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record and publish a disposable candidate.
+ctx.pdb.integrate_direct_procedure_type_patchFill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_direct_procedure_type_patch(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:622](../../workbench/context.py#L622)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:598](../../workbench/context.py#L598)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -3124,7 +3124,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['direct'])
 
 ## `workbench.pdb.PDB.integrate_direct_procedure_type_patch`
 
-Fill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record and publish a disposable candidate.
+workbench.pdb.PDB.integrate_direct_procedure_type_patchFill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 record and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_direct_procedure_type_patch(output, *, expected_source_sha256, name, section, offset, return_type, parameters=(), evidence=())`
 
@@ -3148,11 +3148,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['direct'])
 
 ## `ctx.pdb.integrate_disposable_forward_format`
 
-Explicitly opt in to a one-record size-preserving format-only candidate.
+ctx.pdb.integrate_disposable_forward_formatExplicitly opt in to a one-record size-preserving format-only candidate.
 
 **Signature:** `ctx.pdb.integrate_disposable_forward_format(source_name, output_name, *, plan, expected_plan_sha256, explicit_format_only_opt_in=False)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:474](../../workbench/context.py#L474)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:450](../../workbench/context.py#L450)
 
 **Inputs:** source_name, output_name; plan: exact disposable_same_size_forward.v1 plan with source, target record, expected candidate and IPI SHA-256, source size, stream roles and expected physical diff offsets; expected_plan_sha256: canonical plan digest; explicit_format_only_opt_in must be True.
 
@@ -3171,11 +3171,11 @@ reject(lambda: ctx.pdb.integrate_disposable_forward_format("minimal.pdb", "forma
 
 ## `ctx.pdb.integrate_enum_forward_completion`
 
-Complete one existing LF_ENUM forward without changing its type index or underlying type. Task archive wrapper.
+ctx.pdb.integrate_enum_forward_completionComplete one existing LF_ENUM forward without changing its type index or underlying type. Task archive wrapper.
 
 **Signature:** `ctx.pdb.integrate_enum_forward_completion(source_name, output_name, *, name, type_index, enumerators, underlying, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:575](../../workbench/context.py#L575)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:551](../../workbench/context.py#L551)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; source pin defaults to archive hash; expected_source_sha256: exact lowercase hash; name and type_index: unique enum forward identity; enumerators: 1–32 distinct (name, integer) pairs; underlying: matching supported integral primitive (including supported CodeView aliases); evidence: nonempty source and enumerators strings, each at most 2048 UTF-8 bytes.
 
@@ -3195,7 +3195,7 @@ assert r["completed_type_index"] == enum_index and r["enumerator_count"] == 2
 
 ## `workbench.pdb.PDB.integrate_enum_forward_completion`
 
-Complete one existing LF_ENUM forward without changing its type index or underlying type.
+workbench.pdb.PDB.integrate_enum_forward_completionComplete one existing LF_ENUM forward without changing its type index or underlying type.
 
 **Signature:** `workbench.pdb.PDB.integrate_enum_forward_completion(output, *, expected_source_sha256, name, type_index, enumerators, underlying, evidence)`
 
@@ -3219,11 +3219,11 @@ assert r["completed_type_index"] == enum_index and r["enumerator_count"] == 2
 
 ## `ctx.pdb.integrate_fixture_catalog`
 
-Publish the exact GW12 mixed catalog transaction.
+ctx.pdb.integrate_fixture_catalogPublish the exact GW12 mixed catalog transaction.
 
 **Signature:** `ctx.pdb.integrate_fixture_catalog(source_name, catalog_name, output_name, *, plan, expected_source_sha256)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:250](../../workbench/context.py#L250)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:226](../../workbench/context.py#L226)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. catalog_name: archive JSON; plan: exact freshly rebuilt catalog plan; expected_source_sha256: pinned source.
 
@@ -3243,7 +3243,7 @@ assert r["exact_fixture_only"]
 
 ## `workbench.pdb.PDB.integrate_fixture_catalog`
 
-Publish the exact GW12 mixed catalog transaction.
+workbench.pdb.PDB.integrate_fixture_catalogPublish the exact GW12 mixed catalog transaction.
 
 **Signature:** `workbench.pdb.PDB.integrate_fixture_catalog(output, *, plan, catalog, expected_source_sha256)`
 
@@ -3267,11 +3267,11 @@ assert r["exact_fixture_only"]
 
 ## `ctx.pdb.integrate_fixture_enum_method`
 
-Publish GW11 exact enum and near64 member fixture adapter.
+ctx.pdb.integrate_fixture_enum_methodPublish GW11 exact enum and near64 member fixture adapter.
 
 **Signature:** `ctx.pdb.integrate_fixture_enum_method(source_name, output_name, *, plan, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:459](../../workbench/context.py#L459)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:435](../../workbench/context.py#L435)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. plan: exact held plan; expected_source_sha256: source digest. The exact producer profile GW11_EXACT_ENUM_METHOD_FIXTURE_V1 and fixed two intents, enum_add and method_associate.
 
@@ -3290,7 +3290,7 @@ reject(lambda: ctx.pdb.integrate_fixture_enum_method("minimal.pdb", "enum_method
 
 ## `workbench.pdb.PDB.integrate_fixture_enum_method`
 
-Publish GW11 exact enum and near64 member fixture adapter.
+workbench.pdb.PDB.integrate_fixture_enum_methodPublish GW11 exact enum and near64 member fixture adapter.
 
 **Signature:** `workbench.pdb.PDB.integrate_fixture_enum_method(output, *, plan, expected_source_sha256)`
 
@@ -3313,11 +3313,11 @@ reject(lambda: db.integrate_fixture_enum_method(root / "enum_method-direct.pdb",
 
 ## `ctx.pdb.integrate_fixture_forward_completion`
 
-Complete the exact GW09 fixture forward in its existing slot and append the fixed by-value owner.
+ctx.pdb.integrate_fixture_forward_completionComplete the exact GW09 fixture forward in its existing slot and append the fixed by-value owner.
 
 **Signature:** `ctx.pdb.integrate_fixture_forward_completion(source_name, output_name, *, profile, expected_target_record_sha256, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:291](../../workbench/context.py#L291)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:267](../../workbench/context.py#L267)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. profile: GW09_FIXTURE_CANONICAL_INDEXED_FWD_POINTER_V1; expected_target_record_sha256: exact raw target pin; expected_source_sha256: exact fixture pin.
 
@@ -3336,7 +3336,7 @@ reject(lambda: ctx.pdb.integrate_fixture_forward_completion("minimal.pdb", "forw
 
 ## `workbench.pdb.PDB.integrate_fixture_forward_completion`
 
-Complete the exact GW09 fixture forward in its existing slot and append the fixed by-value owner.
+workbench.pdb.PDB.integrate_fixture_forward_completionComplete the exact GW09 fixture forward in its existing slot and append the fixed by-value owner.
 
 **Signature:** `workbench.pdb.PDB.integrate_fixture_forward_completion(output, *, expected_source_sha256, profile, expected_target_record_sha256)`
 
@@ -3359,11 +3359,11 @@ reject(lambda: db.integrate_fixture_forward_completion(root / "forward-direct.pd
 
 ## `ctx.pdb.integrate_fixture_indexed_ipi_forward`
 
-Publish GW10 exact indexed nonempty-IPI scratch UDT adapter.
+ctx.pdb.integrate_fixture_indexed_ipi_forwardPublish GW10 exact indexed nonempty-IPI scratch UDT adapter.
 
 **Signature:** `ctx.pdb.integrate_fixture_indexed_ipi_forward(source_name, output_name, *, plan, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:436](../../workbench/context.py#L436)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:412](../../workbench/context.py#L412)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. plan: exact held plan; expected_source_sha256: source digest. The exact producer profile GW10_EXACT_INDEXED_NONEMPTY_IPI_FIXTURE_V1 and one or two original unreferenced targets 0x100d, 0x100f; no PE dependency.
 
@@ -3382,7 +3382,7 @@ reject(lambda: ctx.pdb.integrate_fixture_indexed_ipi_forward("minimal.pdb", "ind
 
 ## `workbench.pdb.PDB.integrate_fixture_indexed_ipi_forward`
 
-Publish GW10 exact indexed nonempty-IPI scratch UDT adapter.
+workbench.pdb.PDB.integrate_fixture_indexed_ipi_forwardPublish GW10 exact indexed nonempty-IPI scratch UDT adapter.
 
 **Signature:** `workbench.pdb.PDB.integrate_fixture_indexed_ipi_forward(output, *, plan, expected_source_sha256)`
 
@@ -3405,11 +3405,11 @@ reject(lambda: db.integrate_fixture_indexed_ipi_forward(root / "indexed_ipi_forw
 
 ## `ctx.pdb.integrate_fixture_mixed_candidate`
 
-Publish the fixed GW08 mixed type/public candidate in one clone.
+ctx.pdb.integrate_fixture_mixed_candidatePublish the fixed GW08 mixed type/public candidate in one clone.
 
 **Signature:** `ctx.pdb.integrate_fixture_mixed_candidate(source_name, output_name, *, profile, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:277](../../workbench/context.py#L277)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:253](../../workbench/context.py#L253)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. expected_source_sha256: exact fixture pin; profile: SYNTHETIC_CANONICAL_2_PUBLICS_INDEXED_V80 or COMPILER_NATIVE_7_PUBLICS_INDEXED_V80, matching the source.
 
@@ -3429,7 +3429,7 @@ assert r["new_type_records"] == 6 and r["new_public_symbols"] == 1
 
 ## `workbench.pdb.PDB.integrate_fixture_mixed_candidate`
 
-Publish the fixed GW08 mixed type/public candidate in one clone.
+workbench.pdb.PDB.integrate_fixture_mixed_candidatePublish the fixed GW08 mixed type/public candidate in one clone.
 
 **Signature:** `workbench.pdb.PDB.integrate_fixture_mixed_candidate(output, *, expected_source_sha256, profile)`
 
@@ -3453,11 +3453,11 @@ assert r["new_type_records"] == 6 and r["new_public_symbols"] == 1
 
 ## `ctx.pdb.integrate_forward_completion`
 
-Complete one pre-existing UDT forward at its original TPI index. Task archive wrapper.
+ctx.pdb.integrate_forward_completionComplete one pre-existing UDT forward at its original TPI index. Task archive wrapper.
 
 **Signature:** `ctx.pdb.integrate_forward_completion(source_name, output_name, *, name, type_index, size, fields, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:559](../../workbench/context.py#L559)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:535](../../workbench/context.py#L535)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; source pin defaults to archive hash; expected_source_sha256: exact lowercase hash; name: unique existing LF_CLASS/LF_STRUCTURE forward name; type_index >=0x1000; size 1–65536; fields: 1–32 named editing.Field primitive scalar entries, contiguous layout without gaps, matching widths.
 
@@ -3477,7 +3477,7 @@ assert r["completed_type_index"] == udt_index and not r["seed_promotion_authoriz
 
 ## `workbench.pdb.PDB.integrate_forward_completion`
 
-Complete one pre-existing UDT forward at its original TPI index.
+workbench.pdb.PDB.integrate_forward_completionComplete one pre-existing UDT forward at its original TPI index.
 
 **Signature:** `workbench.pdb.PDB.integrate_forward_completion(output, *, expected_source_sha256, name, type_index, size, fields)`
 
@@ -3501,11 +3501,11 @@ assert r["completed_type_index"] == udt_index and not r["seed_promotion_authoriz
 
 ## `ctx.pdb.integrate_heterogeneous_member_batch`
 
-Associate one to four existing publics with independently declared nonstatic near64 member methods and publish a disposable candidate.
+ctx.pdb.integrate_heterogeneous_member_batchAssociate one to four existing publics with independently declared nonstatic near64 member methods and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_heterogeneous_member_batch(source_name, output_name, *, associations, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:669](../../workbench/context.py#L669)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:645](../../workbench/context.py#L645)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. associations: sequence of exact dictionaries containing name, section, offset, zero-based module_index, positive length, and evidence (exact prototype/range/abi string mapping). Each row additionally requires exact original owner_index and owner_name, this_const boolean, return_type (primitive or void), parameters (up to 8 primitives) and signature_evidence (1–8 nonblank strings).
 
@@ -3525,7 +3525,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['member'])
 
 ## `workbench.pdb.PDB.integrate_heterogeneous_member_batch`
 
-Associate one to four existing publics with independently declared nonstatic near64 member methods and publish a disposable candidate.
+workbench.pdb.PDB.integrate_heterogeneous_member_batchAssociate one to four existing publics with independently declared nonstatic near64 member methods and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_heterogeneous_member_batch(output, *, expected_source_sha256, associations)`
 
@@ -3549,11 +3549,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['member'])
 
 ## `ctx.pdb.integrate_member_type_retarget`
 
-Publish a separately validated candidate for one existing LF_MEMBER signedness slot rewrite.
+ctx.pdb.integrate_member_type_retargetPublish a separately validated candidate for one existing LF_MEMBER signedness slot rewrite.
 
 **Signature:** `ctx.pdb.integrate_member_type_retarget(source_name, output_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, evidence=(), expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:816](../../workbench/context.py#L816)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:792](../../workbench/context.py#L792)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; fieldlist_index: existing TPI field-list index; member_type_byte_offset: byte offset of the four-byte type slot in the full serialized CodeView record (including length and leaf, minimum 8; not the member object offset); old_type_index and new_type_index must be 0x74 and 0x75 in either order (T_INT4/T_UINT4). evidence: 1–8 nonempty strings, each <=2048 UTF-8 bytes (the default empty tuple is rejected).
 
@@ -3573,7 +3573,7 @@ assert r["independent_differential_verified"] and r["new_type_index"] == 0x74
 
 ## `workbench.pdb.PDB.integrate_member_type_retarget`
 
-Publish a separately validated candidate for one existing LF_MEMBER signedness slot rewrite.
+workbench.pdb.PDB.integrate_member_type_retargetPublish a separately validated candidate for one existing LF_MEMBER signedness slot rewrite.
 
 **Signature:** `workbench.pdb.PDB.integrate_member_type_retarget(output, *, expected_source_sha256, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, evidence=())`
 
@@ -3597,11 +3597,11 @@ assert r["independent_differential_verified"] and r["new_type_index"] == 0x74
 
 ## `ctx.pdb.integrate_pointer_referent_retarget`
 
-Publish a separately validated candidate for one existing LF_POINTER referent slot rewrite.
+ctx.pdb.integrate_pointer_referent_retargetPublish a separately validated candidate for one existing LF_POINTER referent slot rewrite.
 
 **Signature:** `ctx.pdb.integrate_pointer_referent_retarget(source_name, output_name, *, pointer_index, old_target_index, new_target_index, evidence=(), expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:754](../../workbench/context.py#L754)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:730](../../workbench/context.py#L730)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; pointer_index, old_target_index, new_target_index: existing TPI indices >=0x1000, distinct old/new indices. Old and new targets must be existing LF_MODIFIER records with matching raw modifier attributes; the pointer must have the admitted 12-byte record shape. evidence: 1–8 nonempty strings, each <=2048 UTF-8 bytes (the default empty tuple is rejected).
 
@@ -3621,7 +3621,7 @@ assert r["exact_slot_and_hash_differential_passed"] and r["new_target_index"] ==
 
 ## `workbench.pdb.PDB.integrate_pointer_referent_retarget`
 
-Publish a separately validated candidate for one existing LF_POINTER referent slot rewrite.
+workbench.pdb.PDB.integrate_pointer_referent_retargetPublish a separately validated candidate for one existing LF_POINTER referent slot rewrite.
 
 **Signature:** `workbench.pdb.PDB.integrate_pointer_referent_retarget(output, *, expected_source_sha256, pointer_index, old_target_index, new_target_index, evidence=())`
 
@@ -3645,11 +3645,11 @@ assert r["exact_slot_and_hash_differential_passed"] and r["new_target_index"] ==
 
 ## `ctx.pdb.integrate_procedure_batch_association`
 
-Associate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature and publish a disposable candidate. **P08A candidate:** the modern line-free zero-reference trailer is preserved outside the symbol region; see the [qualification record](../schemas/QUALIFICATION.md). The historical fixture in this example is still an internal control.
+ctx.pdb.integrate_procedure_batch_associationAssociate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature and publish a disposable candidate. **P08A candidate:** the modern line-free zero-reference trailer is preserved outside the symbol region; see the [qualification record](../schemas/QUALIFICATION.md). The historical fixture in this example is still an internal control.
 
 **Signature:** `ctx.pdb.integrate_procedure_batch_association(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:650](../../workbench/context.py#L650)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:626](../../workbench/context.py#L626)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. associations: sequence of exact dictionaries containing name, section, offset, zero-based module_index, positive length, and evidence (exact prototype/range/abi string mapping). return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. signature_evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -3669,7 +3669,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['batch'])
 
 ## `workbench.pdb.PDB.integrate_procedure_batch_association`
 
-Associate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature and publish a disposable candidate.
+workbench.pdb.PDB.integrate_procedure_batch_associationAssociate two to 100 distinct existing publics with canonical module procedures using one shared primitive signature and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_procedure_batch_association(output, *, expected_source_sha256, associations, return_type, parameters=(), signature_evidence=())`
 
@@ -3693,11 +3693,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['batch'])
 
 ## `ctx.pdb.integrate_producer_module_slot_batch`
 
-Fill two to four existing zero module procedure slots with one shared primitive signature and publish a disposable candidate.
+ctx.pdb.integrate_producer_module_slot_batchFill two to four existing zero module procedure slots with one shared primitive signature and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_producer_module_slot_batch(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:701](../../workbench/context.py#L701)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:677](../../workbench/context.py#L677)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. associations: two to four dictionaries with exact name, section, offset, zero-based module_index, reference_offset (original global-record byte offset), evidence (nonblank string). return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. signature_evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -3717,7 +3717,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['slots'])
 
 ## `workbench.pdb.PDB.integrate_producer_module_slot_batch`
 
-Fill two to four existing zero module procedure slots with one shared primitive signature and publish a disposable candidate.
+workbench.pdb.PDB.integrate_producer_module_slot_batchFill two to four existing zero module procedure slots with one shared primitive signature and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_producer_module_slot_batch(output, *, expected_source_sha256, associations, return_type, parameters=(), signature_evidence=())`
 
@@ -3741,11 +3741,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['slots'])
 
 ## `ctx.pdb.integrate_producer_module_type_slot`
 
-Fill one existing zero procedure type slot in an original S_PROCREF-backed module and publish a disposable candidate.
+ctx.pdb.integrate_producer_module_type_slotFill one existing zero procedure type slot in an original S_PROCREF-backed module and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_producer_module_type_slot(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:726](../../workbench/context.py#L726)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:702](../../workbench/context.py#L702)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -3765,7 +3765,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['slot'])
 
 ## `workbench.pdb.PDB.integrate_producer_module_type_slot`
 
-Fill one existing zero procedure type slot in an original S_PROCREF-backed module and publish a disposable candidate.
+workbench.pdb.PDB.integrate_producer_module_type_slotFill one existing zero procedure type slot in an original S_PROCREF-backed module and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_producer_module_type_slot(output, *, expected_source_sha256, name, section, offset, return_type, parameters=(), evidence=())`
 
@@ -3789,11 +3789,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['slot'])
 
 ## `ctx.pdb.integrate_public_symbol_append`
 
-Append public names and update the PSI in the admitted small synthetic canonical producer and publish a disposable candidate.
+ctx.pdb.integrate_public_symbol_appendAppend public names and update the PSI in the admitted small synthetic canonical producer and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_public_symbol_append(source_name, output_name, *, symbols, producer_profile, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:365](../../workbench/context.py#L365)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:341](../../workbench/context.py#L341)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. symbols: one to sixteen exact dictionaries with printable ASCII name (1–128 characters), segment (positive one-based), offset (uint32), flags (0–3); producer_profile must equal SYNTHETIC_CANONICAL_PSI_V1; evidence: 12–2048 character nonblank synthetic-profile claim.
 
@@ -3813,7 +3813,7 @@ assert r["candidate_sha256"] == file_sha256(candidates['public'])
 
 ## `workbench.pdb.PDB.integrate_public_symbol_append`
 
-Append public names and update the PSI in the admitted small synthetic canonical producer and publish a disposable candidate.
+workbench.pdb.PDB.integrate_public_symbol_appendAppend public names and update the PSI in the admitted small synthetic canonical producer and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_public_symbol_append(output, *, expected_source_sha256, symbols, producer_profile, evidence)`
 
@@ -3837,11 +3837,11 @@ assert r["candidate_sha256"] == file_sha256(candidates['public'])
 
 ## `ctx.pdb.integrate_synthetic_ipi_forward_batch`
 
-Convert explicitly selected scratch complete UDTs to forward records in a synthetic indexed nonempty-IPI fixture.
+ctx.pdb.integrate_synthetic_ipi_forward_batchConvert explicitly selected scratch complete UDTs to forward records in a synthetic indexed nonempty-IPI fixture.
 
 **Signature:** `ctx.pdb.integrate_synthetic_ipi_forward_batch(source_name, output_name, *, producer_profile, targets, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:397](../../workbench/context.py#L397)
+**Kind:** method · **Scope:** `fixture-limited` · **Implementation:** [workbench/context.py:373](../../workbench/context.py#L373)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. producer_profile: exact name SYNTHETIC_COMPILER_INDEXED_NONEMPTY_IPI_V1, source_sha256, ipi_udt_source_type_indices and compiler_fixture_provenance; targets: type_index, kind, name, raw_record_sha256 rows; evidence: synthetic provenance; expected_source_sha256: exact digest.
 
@@ -3860,7 +3860,7 @@ reject(lambda: ctx.pdb.integrate_synthetic_ipi_forward_batch("minimal.pdb", "ipi
 
 ## `workbench.pdb.PDB.integrate_synthetic_ipi_forward_batch`
 
-Convert explicitly selected scratch complete UDTs to forward records in a synthetic indexed nonempty-IPI fixture.
+workbench.pdb.PDB.integrate_synthetic_ipi_forward_batchConvert explicitly selected scratch complete UDTs to forward records in a synthetic indexed nonempty-IPI fixture.
 
 **Signature:** `workbench.pdb.PDB.integrate_synthetic_ipi_forward_batch(output, *, expected_source_sha256, producer_profile, targets, evidence)`
 
@@ -3883,11 +3883,11 @@ reject(lambda: db.integrate_synthetic_ipi_forward_batch(root / "ipi-direct.pdb",
 
 ## `ctx.pdb.integrate_tpi_append`
 
-Task wrapper for the bounded primitive TPI append transaction.
+ctx.pdb.integrate_tpi_appendTask wrapper for the bounded primitive TPI append transaction.
 
 **Signature:** `ctx.pdb.integrate_tpi_append(source_name, output_name, *, name, size, fields, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:543](../../workbench/context.py#L543)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:519](../../workbench/context.py#L519)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; name: new structure name; size: 1–65536 bytes; fields: 1–32 editing.Field objects with supported scalar primitive names, nonnegative offsets and optional exact widths. expected_source_sha256 is an exact lowercase hash of the source. Layout must be contiguous, without unproven gaps or overlaps. If omitted, the pin comes from the verified input archive.
 
@@ -3907,7 +3907,7 @@ assert r["candidate_sha256"] == file_sha256(scalar_pdb)
 
 ## `workbench.pdb.PDB.integrate_tpi_append`
 
-Append a single synthetic or independently evidenced primitive structure and its field list to a separate candidate.
+workbench.pdb.PDB.integrate_tpi_appendAppend a single synthetic or independently evidenced primitive structure and its field list to a separate candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_tpi_append(output, *, expected_source_sha256, name, size, fields)`
 
@@ -3931,11 +3931,11 @@ assert r["appended_type_records"] == 2
 
 ## `ctx.pdb.integrate_tpi_typed_append`
 
-Task wrapper for the experimental exact-index existing-UDT append.
+ctx.pdb.integrate_tpi_typed_appendTask wrapper for the experimental exact-index existing-UDT append.
 
 **Signature:** `ctx.pdb.integrate_tpi_typed_append(source_name, output_name, *, name, size, fields, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1080](../../workbench/context.py#L1080)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1056](../../workbench/context.py#L1056)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb member; name and size as for primitive append; fields: 1–32 editing.Field objects, at least one with integer original complete TPI index >=0x1000 instead of a primitive string; evidence: exactly declaration and layout keys, each nonempty string up to 2048 UTF-8 bytes; expected_source_sha256 exact source digest. Referenced UDTs must be uniquely named complete plain scalar-member structures/classes, gap-free with supported properties and canonical raw member framing. Source pin may default to archive hash.
 
@@ -3955,7 +3955,7 @@ assert r["candidate_sha256"] == file_sha256(typed_pdb)
 
 ## `workbench.pdb.PDB.integrate_tpi_typed_append`
 
-Append one structure embedding an exact original complete UDT by value.
+workbench.pdb.PDB.integrate_tpi_typed_appendAppend one structure embedding an exact original complete UDT by value.
 
 **Signature:** `workbench.pdb.PDB.integrate_tpi_typed_append(output, *, expected_source_sha256, name, size, fields, evidence)`
 
@@ -3980,11 +3980,11 @@ assert r["source_type_indices"] == [scalar_index]
 
 ## `ctx.pdb.integrate_typed_vmt_batch`
 
-Task-scoped entrypoint for the same append-only typed x64 VMT candidate.
+ctx.pdb.integrate_typed_vmt_batchTask-scoped entrypoint for the same append-only typed x64 VMT candidate.
 
 **Signature:** `ctx.pdb.integrate_typed_vmt_batch(source_name, output_name, *, tables, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1065](../../workbench/context.py#L1065)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1041](../../workbench/context.py#L1041)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb archive member; expected_source_sha256: optional explicit pin (defaults to archived input hash); tables: 1–4 mappings with exact name, owner_index, owner_name, slots, evidence keys; 1–16 slots per table, at most 32 total. Each slot contains name, offset (= 8 × zero-based position), signature_index of an original LF_MFUNCTION for the unique original complete owner. Evidence requires declaration, layout, slot_order, owner_identity (nonempty text).
 
@@ -4004,7 +4004,7 @@ assert r["appended_tpi_records"] == 4 and not r["native_abi_certified"]
 
 ## `workbench.pdb.PDB.integrate_typed_vmt_batch`
 
-Publish an append-only batch of complete x64 method-pointer table UDTs.
+workbench.pdb.PDB.integrate_typed_vmt_batchPublish an append-only batch of complete x64 method-pointer table UDTs.
 
 **Signature:** `workbench.pdb.PDB.integrate_typed_vmt_batch(output, *, expected_source_sha256, tables)`
 
@@ -4028,11 +4028,11 @@ assert r["appended_tpi_records"] == 4 and r["tables"][0]["size"] == 16
 
 ## `ctx.pdb.integrate_udt_byvalue_branch_chain`
 
-Grow one child, exactly two parents and one grandparent and publish a disposable candidate.
+ctx.pdb.integrate_udt_byvalue_branch_chainGrow one child, exactly two parents and one grandparent and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_branch_chain(source_name, output_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1011](../../workbench/context.py#L1011)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:987](../../workbench/context.py#L987)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; chain_parent_index selects the parent embedded in the grandparent; grandparent_index and grandparent_name identify the complete grandparent; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review, fanout_review, chain_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -4052,7 +4052,7 @@ assert sorted(r["candidate_sizes"].values()) == [12,16,20,20]
 
 ## `workbench.pdb.PDB.integrate_udt_byvalue_branch_chain`
 
-Grow one child, exactly two parents and one grandparent and publish a disposable candidate.
+workbench.pdb.PDB.integrate_udt_byvalue_branch_chainGrow one child, exactly two parents and one grandparent and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_udt_byvalue_branch_chain(output, *, expected_source_sha256, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field, evidence)`
 
@@ -4076,11 +4076,11 @@ assert sorted(r["candidate_sizes"].values()) == [12,16,20,20]
 
 ## `ctx.pdb.integrate_udt_byvalue_chain`
 
-Grow a terminal three-owner by-value chain and publish a disposable candidate.
+ctx.pdb.integrate_udt_byvalue_chainGrow a terminal three-owner by-value chain and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_chain(source_name, output_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:948](../../workbench/context.py#L948)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:924](../../workbench/context.py#L924)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parent_index and parent_name identify one complete parent; grandparent_index and grandparent_name identify the complete grandparent; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review, chain_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -4100,7 +4100,7 @@ assert r["candidate_sizes"] == [12,16,20]
 
 ## `workbench.pdb.PDB.integrate_udt_byvalue_chain`
 
-Grow a terminal three-owner by-value chain and publish a disposable candidate.
+workbench.pdb.PDB.integrate_udt_byvalue_chainGrow a terminal three-owner by-value chain and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_udt_byvalue_chain(output, *, expected_source_sha256, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field, evidence)`
 
@@ -4124,11 +4124,11 @@ assert r["candidate_sizes"] == [12,16,20]
 
 ## `ctx.pdb.integrate_udt_byvalue_fanout`
 
-Grow one child and two to four terminal by-value parents and publish a disposable candidate.
+ctx.pdb.integrate_udt_byvalue_fanoutGrow one child and two to four terminal by-value parents and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_fanout(source_name, output_name, *, child_index, child_name, parents, new_field, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:923](../../workbench/context.py#L923)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:899](../../workbench/context.py#L899)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review, fanout_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -4148,7 +4148,7 @@ assert r["new_child_size"] == 12 and len(r["parents"]) == 2
 
 ## `workbench.pdb.PDB.integrate_udt_byvalue_fanout`
 
-Grow one child and two to four terminal by-value parents and publish a disposable candidate.
+workbench.pdb.PDB.integrate_udt_byvalue_fanoutGrow one child and two to four terminal by-value parents and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_udt_byvalue_fanout(output, *, expected_source_sha256, child_index, child_name, parents, new_field, evidence)`
 
@@ -4172,11 +4172,11 @@ assert r["new_child_size"] == 12 and len(r["parents"]) == 2
 
 ## `ctx.pdb.integrate_udt_byvalue_growth`
 
-Grow a child and one terminal by-value parent and publish a disposable candidate.
+ctx.pdb.integrate_udt_byvalue_growthGrow a child and one terminal by-value parent and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_growth(source_name, output_name, *, child_index, child_name, parent_index, parent_name, new_field, evidence, expected_source_sha256=None, child_forward_index=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:896](../../workbench/context.py#L896)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:872](../../workbench/context.py#L872)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parent_index and parent_name identify one complete parent; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64. Optional child_forward_index is the exact original forward alias referenced by the parent; default None uses the complete index. Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review (plus forward_mapping when child_forward_index is supplied); nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -4196,7 +4196,7 @@ assert r["new_child_size"] == 12 and r["new_parent_size"] == 16
 
 ## `workbench.pdb.PDB.integrate_udt_byvalue_growth`
 
-Grow a child and one terminal by-value parent and publish a disposable candidate.
+workbench.pdb.PDB.integrate_udt_byvalue_growthGrow a child and one terminal by-value parent and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_udt_byvalue_growth(output, *, expected_source_sha256, child_index, child_name, parent_index, parent_name, new_field, evidence, child_forward_index=None)`
 
@@ -4220,11 +4220,11 @@ assert r["new_child_size"] == 12 and r["new_parent_size"] == 16
 
 ## `ctx.pdb.integrate_udt_member_rename`
 
-Publish a separately validated candidate for same-index variable-length member renaming.
+ctx.pdb.integrate_udt_member_renamePublish a separately validated candidate for same-index variable-length member renaming.
 
 **Signature:** `ctx.pdb.integrate_udt_member_rename(source_name, output_name, *, type_index, name, renames, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:858](../../workbench/context.py#L858)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:834](../../workbench/context.py#L834)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; type_index: existing complete UDT index; name: exact owner; renames: 1–8 dictionaries with old_name, new_name (nonempty, distinct, NUL-free, <=128 UTF-8 bytes) and offset (object byte offset). Final names must be distinct. evidence: exactly declaration and layout strings, nonempty, at most 2048 UTF-8 bytes each.
 
@@ -4244,7 +4244,7 @@ assert r["renamed_member_count"] == 1 and r["original_type_indices_preserved"]
 
 ## `workbench.pdb.PDB.integrate_udt_member_rename`
 
-Publish a separately validated candidate for same-index variable-length member renaming.
+workbench.pdb.PDB.integrate_udt_member_renamePublish a separately validated candidate for same-index variable-length member renaming.
 
 **Signature:** `workbench.pdb.PDB.integrate_udt_member_rename(output, *, expected_source_sha256, type_index, name, renames, evidence)`
 
@@ -4268,11 +4268,11 @@ assert r["renamed_member_count"] == 1 and r["original_type_indices_preserved"]
 
 ## `ctx.pdb.integrate_udt_member_split`
 
-Split one scalar member into exactly two contiguous scalar members without resizing the owner and publish a disposable candidate.
+ctx.pdb.integrate_udt_member_splitSplit one scalar member into exactly two contiguous scalar members without resizing the owner and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_udt_member_split(source_name, output_name, *, type_index, name, split, evidence, expected_source_sha256=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1048](../../workbench/context.py#L1048)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1024](../../workbench/context.py#L1024)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. type_index and name identify the owner; split is a mapping with old_name, offset (object byte offset), old_type and exactly two parts (name/type mappings). Old width must be 2, 4 or 8 bytes; total part widths must match it; distinct new names cannot reuse the old name. Primitive integers and float32/float64 are supported. Evidence: exact mapping with declaration, layout; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -4292,7 +4292,7 @@ assert r["new_member_count"] == 3
 
 ## `workbench.pdb.PDB.integrate_udt_member_split`
 
-Split one scalar member into exactly two contiguous scalar members without resizing the owner and publish a disposable candidate.
+workbench.pdb.PDB.integrate_udt_member_splitSplit one scalar member into exactly two contiguous scalar members without resizing the owner and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_udt_member_split(output, *, expected_source_sha256, type_index, name, split, evidence)`
 
@@ -4316,11 +4316,11 @@ assert r["new_member_count"] == 3
 
 ## `ctx.pdb.integrate_udt_tail_growth`
 
-Append one scalar at the end of one complete UDT and publish a disposable candidate.
+ctx.pdb.integrate_udt_tail_growthAppend one scalar at the end of one complete UDT and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_udt_tail_growth(source_name, output_name, *, type_index, name, new_field, evidence, expected_source_sha256=None, allow_observed_pointer_only=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1030](../../workbench/context.py#L1030)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1006](../../workbench/context.py#L1006)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. type_index and name identify the complete original owner; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependency_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -4340,7 +4340,7 @@ assert r["candidate_size"] == 12
 
 ## `workbench.pdb.PDB.integrate_udt_tail_growth`
 
-Append one scalar at the end of one complete UDT and publish a disposable candidate.
+workbench.pdb.PDB.integrate_udt_tail_growthAppend one scalar at the end of one complete UDT and publish a disposable candidate.
 
 **Signature:** `workbench.pdb.PDB.integrate_udt_tail_growth(output, *, expected_source_sha256, type_index, name, new_field, evidence, allow_observed_pointer_only=False)`
 
@@ -4364,11 +4364,11 @@ assert r["candidate_size"] == 12
 
 ## `ctx.pdb.integrated_candidate_capabilities`
 
-List descriptive evidence for integrated candidate-operation families.
+ctx.pdb.integrated_candidate_capabilitiesList descriptive evidence for integrated candidate-operation families.
 
 **Signature:** `ctx.pdb.integrated_candidate_capabilities(operation=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:533](../../workbench/context.py#L533)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:509](../../workbench/context.py#L509)
 
 **Inputs:** operation: optional exact registered operation ID; None lists all.
 
@@ -4387,7 +4387,7 @@ assert ctx.pdb.integrated_candidate_capabilities()["status"] == "DESCRIPTIVE_ONL
 
 ## `workbench.pdb.PDB.integrated_candidate_capabilities`
 
-List descriptive evidence for integrated candidate-operation families.
+workbench.pdb.PDB.integrated_candidate_capabilitiesList descriptive evidence for integrated candidate-operation families.
 
 **Signature:** `workbench.pdb.PDB.integrated_candidate_capabilities(operation=None)`
 
@@ -4410,7 +4410,7 @@ assert db.integrated_candidate_capabilities()["status"] == "DESCRIPTIVE_ONLY_NOT
 
 ## `workbench.pdb.PDB.ipi`
 
-Decode the item identity stream (4).
+workbench.pdb.PDB.ipiDecode the item identity stream (4).
 
 **Signature:** `workbench.pdb.PDB.ipi()`
 
@@ -4434,7 +4434,7 @@ assert len(data["records"]) == data["end_index"] - data["first_index"]
 
 ## `workbench.msf.MSF.iter_stream_chunks`
 
-Yield logical stream bytes incrementally in order.
+workbench.msf.MSF.iter_stream_chunksYield logical stream bytes incrementally in order.
 
 **Signature:** `workbench.msf.MSF.iter_stream_chunks(index, chunk_size=1 << 20)`
 
@@ -4457,7 +4457,7 @@ assert b"".join(db.msf.iter_stream_chunks(2, chunk_size=512)) == db.msf.read_str
 
 ## `workbench.pdb.PDB.modules`
 
-Read the DBI module descriptors.
+workbench.pdb.PDB.modulesRead the DBI module descriptors.
 
 **Signature:** `workbench.pdb.PDB.modules()`
 
@@ -4480,7 +4480,7 @@ assert [x.index for x in db.modules()] == [0, 1]
 
 ## `workbench.msf.MSF`
 
-Open an MSF 7.00 container and parse its stream directory.
+workbench.msf.MSFOpen an MSF 7.00 container and parse its stream directory.
 
 **Signature:** `workbench.msf.MSF(path)`
 
@@ -4506,7 +4506,7 @@ with MSF(source) as container:
 
 ## `workbench.pdb.PDB.native_layout_audit`
 
-Inspect encoded members, bases, enum dependencies and layout holds per UDT.
+workbench.pdb.PDB.native_layout_auditInspect encoded members, bases, enum dependencies and layout holds per UDT.
 
 **Signature:** `workbench.pdb.PDB.native_layout_audit()`
 
@@ -4529,11 +4529,11 @@ assert db.native_layout_audit()["cannot_certify_from_codeview_alone"]
 
 ## `ctx.pdb.open`
 
-Open a PDB from a task input or absolute filesystem path.
+ctx.pdb.openOpen a PDB from a task input or absolute filesystem path.
 
 **Signature:** `ctx.pdb.open(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:203](../../workbench/context.py#L203)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:179](../../workbench/context.py#L179)
 
 **Inputs:** name: input ZIP member for relative path, or absolute path (trusted task).
 
@@ -4553,7 +4553,7 @@ with ctx.pdb.open("minimal.pdb") as opened:
 
 ## `workbench.pdb.open`
 
-Convenience constructor for the PDB reader.
+workbench.pdb.openConvenience constructor for the PDB reader.
 
 **Signature:** `workbench.pdb.open(path)`
 
@@ -4577,7 +4577,7 @@ with pdb_module.open(source) as opened:
 
 ## `workbench.msf.MSF.overview`
 
-Summarize parsed container geometry.
+workbench.msf.MSF.overviewSummarize parsed container geometry.
 
 **Signature:** `workbench.msf.MSF.overview()`
 
@@ -4600,7 +4600,7 @@ assert db.msf.overview()["block_size"] == 4096
 
 ## `workbench.pdb.PDB`
 
-Open an existing MSF 7.00 PDB for inspection.
+workbench.pdb.PDBOpen an existing MSF 7.00 PDB for inspection.
 
 **Signature:** `workbench.pdb.PDB(path)`
 
@@ -4626,7 +4626,7 @@ with PDB(source) as opened:
 
 ## `workbench.pdb_builder.PDBBuilder`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder(ctx, source, *, detached_identity=None)`
+workbench.pdb_builder.PDBBuilder**Signature:** `workbench.pdb_builder.PDBBuilder(ctx, source, *, detached_identity=None)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:13](../../workbench/pdb_builder.py#L13)
 
@@ -4650,11 +4650,11 @@ assert not pdb.snapshot().get('types')
 
 ## `ctx.pdb.plan_catalog_edits`
 
-Normalize a JSON catalog of requested edits and produce a base plan plus a dependency plan. Task wrapper for an archived input PDB.
+ctx.pdb.plan_catalog_editsNormalize a JSON catalog of requested edits and produce a base plan plus a dependency plan. Task wrapper for an archived input PDB.
 
 **Signature:** `ctx.pdb.plan_catalog_edits(source_name, catalog_name, *, expected_source_sha256, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:233](../../workbench/context.py#L233)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:209](../../workbench/context.py#L209)
 
 **Inputs:** Input member name first; catalog: dict with schema pe_pdb_workbench.generic_catalog.v1, source_sha256, source_evidence and lists types/enums/publics/methods; type entries contain id/name/udt_kind/size/fields (optional bases). expected_source_sha256 required. max_intents=50, max_catalog_bytes=512 KiB, max_source_bytes=256 MiB, producer_profile=None. For the task wrapper, supply catalog_name (archive JSON member) instead of the dictionary.
 
@@ -4674,7 +4674,7 @@ assert r["intent_count"] == 1 and not r["catalog_admission"]
 
 ## `workbench.pdb.PDB.plan_catalog_edits`
 
-Normalize a JSON catalog of requested edits and produce a base plan plus a dependency plan.
+workbench.pdb.PDB.plan_catalog_editsNormalize a JSON catalog of requested edits and produce a base plan plus a dependency plan.
 
 **Signature:** `workbench.pdb.PDB.plan_catalog_edits(*, catalog, expected_source_sha256, **options)`
 
@@ -4698,11 +4698,11 @@ assert r["intent_count"] == 1 and not r["catalog_admission"]
 
 ## `ctx.pdb.plan_edit`
 
-Construct a digest-pinned read-only plan for requested existing-PDB edits. This is the generic intent grammar, not the graph_contract.ChangeSet grammar. Task wrapper for an archived input PDB.
+ctx.pdb.plan_editConstruct a digest-pinned read-only plan for requested existing-PDB edits. This is the generic intent grammar, not the graph_contract.ChangeSet grammar. Task wrapper for an archived input PDB.
 
 **Signature:** `ctx.pdb.plan_edit(source_name, *, expected_source_sha256, intents, source_evidence, producer_profile=None, pe_name=None, expected_pe_sha256=None, max_intents=64, max_source_bytes=256 * 1024 * 1024)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:213](../../workbench/context.py#L213)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:189](../../workbench/context.py#L189)
 
 **Inputs:** Input member name first; expected_source_sha256: exact lowercase source digest; intents: 1–64 by default, list/tuple of intent mappings (intent_id, kind, data) or immutable generic EditIntent objects; source_evidence: nonempty explanatory string, 24–2048 trimmed characters; producer_profile=None (optional source-pinned declaration, not writer certification); pe_name (input member name)=None and expected_pe_sha256=None (both required together for PE-location assertions); max_intents=64, max_source_bytes=256 MiB.
 
@@ -4722,7 +4722,7 @@ assert r["status"] == "HELD_READ_ONLY_PLAN" and not r["writer_admission"]
 
 ## `workbench.pdb.PDB.plan_edit`
 
-Construct a digest-pinned read-only plan for requested existing-PDB edits. This is the generic intent grammar, not the graph_contract.ChangeSet grammar.
+workbench.pdb.PDB.plan_editConstruct a digest-pinned read-only plan for requested existing-PDB edits. This is the generic intent grammar, not the graph_contract.ChangeSet grammar.
 
 **Signature:** `workbench.pdb.PDB.plan_edit(*, expected_source_sha256, intents, source_evidence, producer_profile=None, pe_path=None, expected_pe_sha256=None, max_intents=64, max_source_bytes=256 * 1024 * 1024)`
 
@@ -4746,11 +4746,11 @@ assert r["status"] == "HELD_READ_ONLY_PLAN" and not r["writer_admission"]
 
 ## `ctx.pdb.plan_edit_dependencies`
 
-Extend a generic edit plan with bounded TPI/IPI dependency and physical producer observations. Task wrapper for an archived input PDB.
+ctx.pdb.plan_edit_dependenciesExtend a generic edit plan with bounded TPI/IPI dependency and physical producer observations. Task wrapper for an archived input PDB.
 
 **Signature:** `ctx.pdb.plan_edit_dependencies(source_name, *, pe_name=None, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:226](../../workbench/context.py#L226)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:202](../../workbench/context.py#L202)
 
 **Inputs:** Input member name first; expected_source_sha256: exact lowercase source digest; intents: 1–64 by default, list/tuple of intent mappings (intent_id, kind, data) or immutable generic EditIntent objects; source_evidence: nonempty explanatory string, 24–2048 trimmed characters; producer_profile=None (optional source-pinned declaration, not writer certification); pe_name (input member name)=None and expected_pe_sha256=None (both required together for PE-location assertions); max_intents=64, max_source_bytes=256 MiB. Additional limits: max_graph_nodes=200000, max_graph_edges=1000000, max_inbound_hits=256, max_walk_depth=32, max_symbol_bytes/max_type_bytes=64 MiB, max_symbol_records=200000.
 
@@ -4770,7 +4770,7 @@ assert r["intent_execution_order"] == ["sample"] and not r["complete_dependency_
 
 ## `workbench.pdb.PDB.plan_edit_dependencies`
 
-Extend a generic edit plan with bounded TPI/IPI dependency and physical producer observations.
+workbench.pdb.PDB.plan_edit_dependenciesExtend a generic edit plan with bounded TPI/IPI dependency and physical producer observations.
 
 **Signature:** `workbench.pdb.PDB.plan_edit_dependencies(**options)`
 
@@ -4794,11 +4794,11 @@ assert r["intent_execution_order"] == ["sample"] and not r["complete_dependency_
 
 ## `ctx.pdb.plan_reference_change`
 
-Validate a source-backed graph and report the observed dependency impact of graph-contract edit intents. Task wrapper for an archived input PDB.
+ctx.pdb.plan_reference_changeValidate a source-backed graph and report the observed dependency impact of graph-contract edit intents. Task wrapper for an archived input PDB.
 
 **Signature:** `ctx.pdb.plan_reference_change(name, snapshot, changes, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:517](../../workbench/context.py#L517)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:493](../../workbench/context.py#L493)
 
 **Inputs:** Input member name first; snapshot: graph_contract.Snapshot returned from a reference graph reader; changes: graph_contract.ChangeSet pinned to the snapshot ID, using evidence IDs and expected revisions; max_nodes=50000, max_edges=200000.
 
@@ -4818,7 +4818,7 @@ assert r["source_sha256"] == pin and not r["write_authorized"]
 
 ## `workbench.pdb.PDB.plan_reference_change`
 
-Validate a source-backed graph and report the observed dependency impact of graph-contract edit intents.
+workbench.pdb.PDB.plan_reference_changeValidate a source-backed graph and report the observed dependency impact of graph-contract edit intents.
 
 **Signature:** `workbench.pdb.PDB.plan_reference_change(snapshot, changes, *, max_nodes=50000, max_edges=200000)`
 
@@ -4842,11 +4842,11 @@ assert r["source_sha256"] == pin and not r["write_authorized"]
 
 ## `ctx.pdb.procedure_reference_inventory`
 
-List historical global procedure references, including held unbacked references. Task-service form of [`PDB.procedure_reference_inventory`](#workbenchpdbpdbprocedure_reference_inventory).
+ctx.pdb.procedure_reference_inventoryList historical global procedure references, including held unbacked references. Task-service form of [`PDB.procedure_reference_inventory`](#workbenchpdbpdbprocedure_reference_inventory).
 
 **Signature:** `ctx.pdb.procedure_reference_inventory(name, **limits)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:323](../../workbench/context.py#L323)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:299](../../workbench/context.py#L299)
 
 **Inputs:** name: PDB input member or absolute path. limits forwarded to legacy_procedure_inventory.inspect: max_references (100000), max_symbol_bytes (64 MiB).
 
@@ -4865,7 +4865,7 @@ assert ctx.pdb.procedure_reference_inventory("minimal.pdb")["reference_count"] =
 
 ## `workbench.pdb.PDB.procedure_reference_inventory`
 
-List historical global procedure references, including held unbacked references.
+workbench.pdb.PDB.procedure_reference_inventoryList historical global procedure references, including held unbacked references.
 
 **Signature:** `workbench.pdb.PDB.procedure_reference_inventory(**limits)`
 
@@ -4888,7 +4888,7 @@ assert db.procedure_reference_inventory()["reference_count"] == 2
 
 ## `workbench.pdb.PDB.procedure_references`
 
-Resolve existing global S_PROCREF records to existing module procedures.
+workbench.pdb.PDB.procedure_referencesResolve existing global S_PROCREF records to existing module procedures.
 
 **Signature:** `workbench.pdb.PDB.procedure_references(*, require_public=False)`
 
@@ -4912,7 +4912,7 @@ expect_error(lambda: db.procedure_references(require_public=True))
 
 ## `workbench.generic_edit_plan.ProducerRegistry`
 
-Frozen declaration registry for per-operation producer profiles.
+workbench.generic_edit_plan.ProducerRegistryFrozen declaration registry for per-operation producer profiles.
 
 **Signature:** `workbench.generic_edit_plan.ProducerRegistry (record class)`
 
@@ -4937,7 +4937,7 @@ assert isinstance(registry, ProducerRegistry)
 
 ## `workbench.pdb.PDB.publics`
 
-Read S_PUB32 public records from the DBI symbol stream.
+workbench.pdb.PDB.publicsRead S_PUB32 public records from the DBI symbol stream.
 
 **Signature:** `workbench.pdb.PDB.publics()`
 
@@ -4960,7 +4960,7 @@ assert len(db.publics()) == 2
 
 ## `workbench.msf.MSF.read_stream`
 
-Read the complete logical stream using its physical block map.
+workbench.msf.MSF.read_streamRead the complete logical stream using its physical block map.
 
 **Signature:** `workbench.msf.MSF.read_stream(index)`
 
@@ -4983,7 +4983,7 @@ assert db.msf.read_stream(0) == b""
 
 ## `workbench.msf.MSF.read_stream_range`
 
-Read a logical byte range without materializing the entire stream.
+workbench.msf.MSF.read_stream_rangeRead a logical byte range without materializing the entire stream.
 
 **Signature:** `workbench.msf.MSF.read_stream_range(index, offset, length)`
 
@@ -5007,7 +5007,7 @@ expect_error(lambda: db.msf.read_stream_range(2, 0, 10**9))
 
 ## `workbench.msf.rebuild`
 
-Serialize raw logical streams into an MSF7 container; does not establish a valid native PDB.
+workbench.msf.rebuildSerialize raw logical streams into an MSF7 container; does not establish a valid native PDB.
 
 **Signature:** `workbench.msf.rebuild(streams, output, block_size=4096)`
 
@@ -5032,11 +5032,11 @@ with MSF(path) as r:
 
 ## `ctx.pdb.reference_graph_symbols`
 
-Build a source-byte-backed graph for TPI, IPI, DBI modules and existing global procedure references. Task-service form of [`PDB.reference_graph_symbols`](#workbenchpdbpdbreference_graph_symbols).
+ctx.pdb.reference_graph_symbolsBuild a source-byte-backed graph for TPI, IPI, DBI modules and existing global procedure references. Task-service form of [`PDB.reference_graph_symbols`](#workbenchpdbpdbreference_graph_symbols).
 
 **Signature:** `ctx.pdb.reference_graph_symbols(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:343](../../workbench/context.py#L343)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:319](../../workbench/context.py#L319)
 
 **Inputs:** name: PDB input member or absolute path. producer: descriptive label; provenance: description of input origin; require_public: request exact public association.
 
@@ -5055,7 +5055,7 @@ assert not ctx.pdb.reference_graph_symbols("minimal.pdb")[1]["write_authorized"]
 
 ## `workbench.pdb.PDB.reference_graph_symbols`
 
-Build a source-byte-backed graph for TPI, IPI, DBI modules and existing global procedure references.
+workbench.pdb.PDB.reference_graph_symbolsBuild a source-byte-backed graph for TPI, IPI, DBI modules and existing global procedure references.
 
 **Signature:** `workbench.pdb.PDB.reference_graph_symbols(*, producer='unknown', provenance='workbench PDB input', require_public=False)`
 
@@ -5079,11 +5079,11 @@ assert graph.id == summary["snapshot_id"] and not summary["write_authorized"]
 
 ## `ctx.pdb.reference_graph_tpi`
 
-Build a source-byte-backed graph for TPI records and bounded type edges. Task-service form of [`PDB.reference_graph_tpi`](#workbenchpdbpdbreference_graph_tpi).
+ctx.pdb.reference_graph_tpiBuild a source-byte-backed graph for TPI records and bounded type edges. Task-service form of [`PDB.reference_graph_tpi`](#workbenchpdbpdbreference_graph_tpi).
 
 **Signature:** `ctx.pdb.reference_graph_tpi(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:333](../../workbench/context.py#L333)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:309](../../workbench/context.py#L309)
 
 **Inputs:** name: PDB input member or absolute path. producer: descriptive label; provenance: description of input origin.
 
@@ -5102,7 +5102,7 @@ assert ctx.pdb.reference_graph_tpi("minimal.pdb")[0].id == snapshot.id
 
 ## `workbench.pdb.PDB.reference_graph_tpi`
 
-Build a source-byte-backed graph for TPI records and bounded type edges.
+workbench.pdb.PDB.reference_graph_tpiBuild a source-byte-backed graph for TPI records and bounded type edges.
 
 **Signature:** `workbench.pdb.PDB.reference_graph_tpi(*, producer='unknown', provenance='workbench PDB input')`
 
@@ -5126,11 +5126,11 @@ assert graph.id == summary["snapshot_id"] and not summary["write_authorized"]
 
 ## `ctx.pdb.reference_graph_types`
 
-Build a source-byte-backed graph for TPI and IPI records in distinct namespaces. Task-service form of [`PDB.reference_graph_types`](#workbenchpdbpdbreference_graph_types).
+ctx.pdb.reference_graph_typesBuild a source-byte-backed graph for TPI and IPI records in distinct namespaces. Task-service form of [`PDB.reference_graph_types`](#workbenchpdbpdbreference_graph_types).
 
 **Signature:** `ctx.pdb.reference_graph_types(name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:338](../../workbench/context.py#L338)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:314](../../workbench/context.py#L314)
 
 **Inputs:** name: PDB input member or absolute path. producer: descriptive label; provenance: description of input origin.
 
@@ -5149,7 +5149,7 @@ assert not ctx.pdb.reference_graph_types("minimal.pdb")[1]["write_authorized"]
 
 ## `workbench.pdb.PDB.reference_graph_types`
 
-Build a source-byte-backed graph for TPI and IPI records in distinct namespaces.
+workbench.pdb.PDB.reference_graph_typesBuild a source-byte-backed graph for TPI and IPI records in distinct namespaces.
 
 **Signature:** `workbench.pdb.PDB.reference_graph_types(*, producer='unknown', provenance='workbench PDB input')`
 
@@ -5173,7 +5173,7 @@ assert graph.id == summary["snapshot_id"] and not summary["write_authorized"]
 
 ## `workbench.pdb_builder.PDBBuilder.refine`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.refine(*, expected_revision, changes)`
+workbench.pdb_builder.PDBBuilder.refine**Signature:** `workbench.pdb_builder.PDBBuilder.refine(*, expected_revision, changes)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:51](../../workbench/pdb_builder.py#L51)
 
@@ -5197,11 +5197,11 @@ assert pdb.snapshot()['types'] == [complete]
 
 ## `ctx.pdb.replace_type_namespace`
 
-Write a validated same-slot indexed TPI candidate without index relocation.
+ctx.pdb.replace_type_namespaceWrite a validated same-slot indexed TPI candidate without index relocation.
 
 **Signature:** `ctx.pdb.replace_type_namespace(source_name, graph_name, mapping, output_name, *, evidence)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:808](../../workbench/context.py#L808)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:784](../../workbench/context.py#L784)
 
 **Inputs:** source_name and graph_name: archived PDB and TPI stream; mapping and evidence as assessment; output_name: new archive member.
 
@@ -5220,7 +5220,7 @@ reject(lambda: ctx.pdb.replace_type_namespace("minimal.pdb", "graph.tpi", {}, "n
 
 ## `workbench.pdb.replace_type_namespace`
 
-Write a validated same-slot indexed TPI candidate without index relocation.
+workbench.pdb.replace_type_namespaceWrite a validated same-slot indexed TPI candidate without index relocation.
 
 **Signature:** `workbench.pdb.replace_type_namespace(source, graph_tpi, mapping, candidate, *, evidence)`
 
@@ -5243,7 +5243,7 @@ reject(lambda: pdb.replace_type_namespace(source, graph, {}, root / "namespace-d
 
 ## `workbench.pdb_builder.PDBBuilder.row_digest`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.row_digest(family, ident)`
+workbench.pdb_builder.PDBBuilder.row_digest**Signature:** `workbench.pdb_builder.PDBBuilder.row_digest(family, ident)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:47](../../workbench/pdb_builder.py#L47)
 
@@ -5265,7 +5265,7 @@ assert len(pdb.row_digest('types', 'Demo')) == 64
 
 ## `workbench.pdb_builder.PDBBuilder.save`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.save(output, *, compiler=None, compiler_cpu=None)`
+workbench.pdb_builder.PDBBuilder.save**Signature:** `workbench.pdb_builder.PDBBuilder.save(output, *, compiler=None, compiler_cpu=None)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:63](../../workbench/pdb_builder.py#L63)
 
@@ -5288,7 +5288,7 @@ assert not report['independent_verification']
 
 ## `workbench.pdb_builder.PDBBuilder.snapshot`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.snapshot()`
+workbench.pdb_builder.PDBBuilder.snapshot**Signature:** `workbench.pdb_builder.PDBBuilder.snapshot()`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:43](../../workbench/pdb_builder.py#L43)
 
@@ -5310,7 +5310,7 @@ assert pdb.snapshot()['types'] == [complete]
 
 ## `workbench.symbols.SymbolIndex.stats`
 
-Summarize public record, unique name and unique location counts.
+workbench.symbols.SymbolIndex.statsSummarize public record, unique name and unique location counts.
 
 **Signature:** `workbench.symbols.SymbolIndex.stats()`
 
@@ -5333,7 +5333,7 @@ assert index.stats() == {"public_records": 2, "unique_locations": 2, "unique_nam
 
 ## `workbench.msf.MSF.stream_size`
 
-Get the logical size of one stream.
+workbench.msf.MSF.stream_sizeGet the logical size of one stream.
 
 **Signature:** `workbench.msf.MSF.stream_size(index)`
 
@@ -5356,7 +5356,7 @@ assert db.msf.stream_size(2) == len(db.msf.read_stream(2))
 
 ## `workbench.msf.StreamSource`
 
-Declare a reusable streamed MSF logical payload without materializing it in memory.
+workbench.msf.StreamSourceDeclare a reusable streamed MSF logical payload without materializing it in memory.
 
 **Signature:** `workbench.msf.StreamSource(size, chunks)`
 
@@ -5383,7 +5383,7 @@ assert b"".join(r.chunks()) == b"abcdef"
 
 ## `workbench.pdb.PDB.symbol_record_count`
 
-Count records in the global symbol stream used by publics().
+workbench.pdb.PDB.symbol_record_countCount records in the global symbol stream used by publics().
 
 **Signature:** `workbench.pdb.PDB.symbol_record_count()`
 
@@ -5406,7 +5406,7 @@ assert db.symbol_record_count() == 5
 
 ## `workbench.symbols.SymbolIndex`
 
-Build name and location indexes from decoded publics without discarding aliases.
+workbench.symbols.SymbolIndexBuild name and location indexes from decoded publics without discarding aliases.
 
 **Signature:** `workbench.symbols.SymbolIndex(publics)`
 
@@ -5431,7 +5431,7 @@ assert SymbolIndex(db.publics()).stats()["public_records"] == 2
 
 ## `workbench.generic_edit_plan.EditIntent.to_dict`
 
-Decode the frozen intent into a fresh mapping.
+workbench.generic_edit_plan.EditIntent.to_dictDecode the frozen intent into a fresh mapping.
 
 **Signature:** `workbench.generic_edit_plan.EditIntent.to_dict()`
 
@@ -5456,7 +5456,7 @@ assert intent.to_dict() == intent_row
 
 ## `workbench.generic_edit_plan.EditPlan.to_dict`
 
-Return a fresh decoded plan with its digest.
+workbench.generic_edit_plan.EditPlan.to_dictReturn a fresh decoded plan with its digest.
 
 **Signature:** `workbench.generic_edit_plan.EditPlan.to_dict()`
 
@@ -5481,7 +5481,7 @@ assert snapshot.to_dict() == plan
 
 ## `workbench.generic_edit_plan.ProducerRegistry.to_dict`
 
-Decode the immutable profile declaration.
+workbench.generic_edit_plan.ProducerRegistry.to_dictDecode the immutable profile declaration.
 
 **Signature:** `workbench.generic_edit_plan.ProducerRegistry.to_dict()`
 
@@ -5506,7 +5506,7 @@ assert registry.to_dict() == profile
 
 ## `workbench.pdb.PDB.tpi`
 
-Decode the type stream (2).
+workbench.pdb.PDB.tpiDecode the type stream (2).
 
 **Signature:** `workbench.pdb.PDB.tpi()`
 
@@ -5530,7 +5530,7 @@ assert len(data["records"]) == data["end_index"] - data["first_index"]
 
 ## `workbench.pdb.PDB.type_count`
 
-Count all records in the decoded TPI stream.
+workbench.pdb.PDB.type_countCount all records in the decoded TPI stream.
 
 **Signature:** `workbench.pdb.PDB.type_count()`
 
@@ -5553,7 +5553,7 @@ assert db.type_count() == 12
 
 ## `workbench.pdb.PDB.type_find`
 
-Find records by exact type name using a lazily cached TypeIndex.
+workbench.pdb.PDB.type_findFind records by exact type name using a lazily cached TypeIndex.
 
 **Signature:** `workbench.pdb.PDB.type_find(name, include_forward=True)`
 
@@ -5576,7 +5576,7 @@ assert db.type_find("ExampleRecord", include_forward=False)[0].size == 8
 
 ## `workbench.pdb_builder.PDBBuilder.validate`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.validate()`
+workbench.pdb_builder.PDBBuilder.validate**Signature:** `workbench.pdb_builder.PDBBuilder.validate()`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:59](../../workbench/pdb_builder.py#L59)
 
@@ -5598,11 +5598,11 @@ assert pdb.validate()['ready_for_allocation_research']
 
 ## `ctx.pdb.validate_reference_graph`
 
-Recheck a previously obtained Snapshot against the original source bytes. Task-service form of [`PDB.validate_reference_graph`](#workbenchpdbpdbvalidate_reference_graph).
+ctx.pdb.validate_reference_graphRecheck a previously obtained Snapshot against the original source bytes. Task-service form of [`PDB.validate_reference_graph`](#workbenchpdbpdbvalidate_reference_graph).
 
 **Signature:** `ctx.pdb.validate_reference_graph(name, snapshot, *, require_complete=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:512](../../workbench/context.py#L512)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:488](../../workbench/context.py#L488)
 
 **Inputs:** name: PDB input member or absolute path. snapshot: Snapshot object, not serialized JSON; require_complete: reject any node or edge holds when true.
 
@@ -5621,7 +5621,7 @@ assert not ctx.pdb.validate_reference_graph("minimal.pdb", snapshot)["write_auth
 
 ## `workbench.pdb.PDB.validate_reference_graph`
 
-Recheck a previously obtained Snapshot against the original source bytes.
+workbench.pdb.PDB.validate_reference_graphRecheck a previously obtained Snapshot against the original source bytes.
 
 **Signature:** `workbench.pdb.PDB.validate_reference_graph(snapshot, *, require_complete=False)`
 
@@ -5645,7 +5645,7 @@ assert report["snapshot_id"] == snapshot.id and not report["write_authorized"]
 
 ## `workbench.pdb_builder.PDBBuilder.verify_companion`
 
-**Signature:** `workbench.pdb_builder.PDBBuilder.verify_companion(source, companion, *, compiler=None, compiler_cpu=None)`
+workbench.pdb_builder.PDBBuilder.verify_companion**Signature:** `workbench.pdb_builder.PDBBuilder.verify_companion(source, companion, *, compiler=None, compiler_cpu=None)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_builder.py:83](../../workbench/pdb_builder.py#L83)
 

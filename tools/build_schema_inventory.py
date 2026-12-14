@@ -11,9 +11,7 @@ PREFIX = re.compile(r'(?:pe_pdb_workbench|workbench)\.[\w.]+(?:v\d+|experimental
 # Roles are reviewed classifications, not inferred from a version number.
 INPUTS = {
     'workbench.pdb.metadata': ('PDB unified', 'PDBBuilder.add_metadata / validate', 'PDBBuilder.save'),
-    'workbench.elf_dwarf.fresh_metadata': ('ELF/DWARF', 'elf_dwarf_metadata.preflight', 'elf_dwarf_writer.build'),
-    'workbench.elf_dwarf.reconstructed_metadata': ('ELF/DWARF', 'elf_reconstructed_dwarf.preflight', 'elf_reconstructed_dwarf.build'),
-    'workbench.elf_recovered_symbols': ('ELF/DWARF', 'elf_recovered_symbols.preflight', 'nested in elf_reconstructed_dwarf.build; no standalone writer'),
+    'workbench.dwarf.metadata': ('DWARF unified', 'DWARFBuilder.add_metadata / validate', 'DWARFBuilder.save'),
     'pe_pdb_workbench.generic_catalog': ('Planning', 'generic_catalog_import.normalize', 'read-only plan; exact fixture adapter separately bounded'),
 }
 # These IDs label returned records, not incoming generation schemas.
@@ -51,19 +49,12 @@ def inventory():
             if not any((isinstance(d,ast.Call) and isinstance(d.func,ast.Name) and d.func.id=='dataclass') or (isinstance(d,ast.Name) and d.id=='dataclass') for d in n.decorator_list):continue
             fields=[{'name':f.target.id,'annotation':ast.unparse(f.annotation),'default':ast.unparse(f.value) if f.value is not None else None} for f in n.body if isinstance(f,ast.AnnAssign) and isinstance(f.target,ast.Name)]
             records.append({'name':mod+'.'+n.name,'source':path,'line':n.lineno,'internal':n.name.startswith('_'),'fields':fields})
-    # The unified schema lives in an internal runtime subpackage.
-    for model_path in ('workbench/_pdb_model/model.py','workbench/_pdb_model/companion.py'):
+    # The unified schemas live in internal runtime subpackages.
+    for model_path in ('workbench/_pdb_model/model.py','workbench/_pdb_model/companion.py',
+                       'workbench/_dwarf_model/contract.py'):
         for node in ast.walk(ast.parse((ROOT/model_path).read_text(encoding='utf-8'))):
             if isinstance(node,ast.Constant) and isinstance(node.value,str) and PREFIX.fullmatch(node.value):
                 found.setdefault(node.value,set()).add((model_path,node.lineno))
-    for mod,reg in [('elf_dwarf_metadata','_FRESH_SCHEMAS'),('elf_reconstructed_dwarf','_RECONSTRUCTED_SCHEMAS')]:
-        c=constants(trees[mod]);node=next(n.value for n in trees[mod].body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id==reg)
-        caps=set();fields=set()
-        for row in node.args[0].elts:
-            a,b=[c[x.id] for x in row.elts[:2]];pairs[a]=[b];caps.update(ast.literal_eval(row.elts[2]));fields.update(ast.literal_eval(row.elts[3]));features[a]={'registry_capabilities':sorted(caps),'registry_fields':sorted(fields)}
-    for mod,bindings in {'elf_recovered_symbols':[('SCHEMA','PROFILE')], 'elf_capacity':[('RECOVERED_SCHEMA','RECOVERED_PROFILE')]}.items():
-        c=constants(trees[mod]);
-        for a,b in bindings:pairs[c[a]]=[c[b]]
     result=[]
     for ident,locs in sorted(found.items()):
         family=ident.rsplit('.',1)[0]
@@ -84,7 +75,7 @@ def inventory():
     for p in sorted((ROOT/'tests/fixtures').rglob('*.json')):
         for loc,schema,profile in walk(json.loads(p.read_text()),''):
             fixture_ids.append({'file':p.relative_to(ROOT).as_posix(),'path':loc or '/', 'schema':schema,'profile':profile})
-    return {'scope':'Literal versioned Workbench schema identifiers in immediate runtime modules and the unified PDB model; explicit input profile pairs; top-level annotated dataclasses. Nonversioned mapping shapes and semantic field contracts are tracked separately.', 'runtime_version':ast.literal_eval(next(n.value for n in trees['__init__'].body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='__version__' for t in n.targets))),'schemas':result,'dataclasses':records,'fixture_schema_occurrences':fixture_ids}
+    return {'scope':'Literal versioned Workbench schema identifiers in immediate runtime modules and the unified PDB and DWARF models; explicit input profile pairs; top-level annotated dataclasses. Nonversioned mapping shapes and semantic field contracts are tracked separately.', 'runtime_version':ast.literal_eval(next(n.value for n in trees['__init__'].body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='__version__' for t in n.targets))),'schemas':result,'dataclasses':records,'fixture_schema_occurrences':fixture_ids}
 
 def markdown(data):
     rows=data['schemas']; out=['# Schema and record inventory','',f'Source-pinned inventory for runtime {data["runtime_version"]}. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.','','[Machine-readable inventory](inventory.json) · [Data contract roadmap](CONTRACT_COVERAGE.md)','','## Input schemas','','| Schema | Accepted profile identifier(s) | Admission / dispatch | Source |','| --- | --- | --- | --- |']
@@ -92,7 +83,7 @@ def markdown(data):
         if r['role']!='input':continue
         loc=r['occurrences'][0];p=loc['source'];line=loc['line']
         out.append(f"| `{r['schema']}` | "+(' / '.join('`'+x+'`' for x in r['profiles']) or '—')+f" | `{r['admission']}` → `{r['writer_or_use']}` | [source](../../{p}#L{line}) |")
-    out+=['','The reconstructed DWARF registry accumulates capability flags and allowed extension-field names. Its field list is not the complete required document shape. Experimental typed-entry, anonymous aggregate and template schemas are opt-in; a later numeric version or an unknown profile cannot be inferred. Unified PDB metadata has one architecture-aware input schema and no profile ladder.','','## Returned schema labels','','These identify reports, plans, catalogs or transaction results. Do not feed them into fresh-generation validators. A returned report can itself have requirements for later operations; those are documented separately.','','| Label | Definition or occurrence |','| --- | --- |']
+    out+=['','Unified PDB and DWARF generation each use one canonical input schema. Historical generation schemas are retired and may be migrated offline using pinned development checkpoints.','','## Returned schema labels','','These identify reports, plans, catalogs or transaction results. Do not feed them into fresh-generation validators. A returned report can itself have requirements for later operations; those are documented separately.','','| Label | Definition or occurrence |','| --- | --- |']
     for r in rows:
         if r['role']!='output':continue
         loc=r['occurrences'][0];out.append(f"| `{r['schema']}` | [source](../../{loc['source']}#L{loc['line']}) |")

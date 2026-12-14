@@ -13,9 +13,11 @@ from workbench.archive import Archive, write_zip
 from workbench.context import Context
 from pdb_base_fixture import extension_model, base_rows
 from workbench import elf_dwarf_reader, elf_dwarf_catalog, elf_dwarf_program_catalog
-from workbench import elf_dwarf_writer, graph_contract, module_reference_compat, seed_audit
+from workbench import graph_contract, module_reference_compat, seed_audit
+from workbench._dwarf_model.native_generation import generate_companion
+from test_dwarf_source_admission import make as dwarf_model
 from test_shared_contracts import catalog
-from test_dwarf_fresh_contracts import fresh, FRESH
+from dwarf_canonical_fixtures import catalog as frozen, FRESH
 from test_aslr_address_validation import make_pair
 from workbench.aslr import validate
 
@@ -132,7 +134,8 @@ def test_side_catalogs(tmp_path, name):
         assert pdb.verify_companion('side.pdb',side)['counts']==side['counts']
 
 def test_dwarf_projection_stages(tmp_path):
-    data,report=elf_dwarf_writer.build(fresh(7),FRESH)
+    native_result=generate_companion(dwarf_model(frozen("collision"), source=FRESH))
+    data=native_result.data
     path=tmp_path/'doc.debug';path.write_bytes(data)
     physical=check(elf_dwarf_reader.read(path))
     native=check(elf_dwarf_catalog.read_catalog(path))
@@ -141,7 +144,7 @@ def test_dwarf_projection_stages(tmp_path):
     assert native['held']['layout_completeness']=='NOT_VERIFIED'
     assert program['held']['symbol_association']=='NOT_VERIFIED'
     assert program['held']['expression_semantics']=='SINGLE_DW_OP_ADDR_ONLY'
-    assert report['schema']==fresh(7)['schema']
+    assert native_result.source_sha256 == frozen('collision')['source']['sha256']
 
 def test_seed_audit_is_not_promotion():
     report=check(seed_audit.audit_seed_candidate(SOURCE,SOURCE))

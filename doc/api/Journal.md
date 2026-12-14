@@ -4,7 +4,7 @@ The [journal and validation example](../../examples/api_reference_journal_valida
 
 ## `workbench.journal.Journal.close`
 
-Finish or discard the current journal transaction and close its connection.
+workbench.journal.Journal.closeFinish or discard the current journal transaction and close its connection.
 
 **Signature:** `workbench.journal.Journal.close(commit=True)`
 
@@ -32,7 +32,7 @@ assert count_rows(root / "rollback.sqlite", "entities") == 0
 
 ## `workbench.journal.Journal.counts`
 
-Flush buffered rows and count stored entities grouped by status.
+workbench.journal.Journal.countsFlush buffered rows and count stored entities grouped by status.
 
 **Signature:** `workbench.journal.Journal.counts()`
 
@@ -59,7 +59,7 @@ with Journal(root / "counts.sqlite", source_sha256=pin, vacuum=False) as j:
 
 ## `workbench.journal.Journal.dependency`
 
-Record an owner-to-dependency relationship for a source identity.
+workbench.journal.Journal.dependencyRecord an owner-to-dependency relationship for a source identity.
 
 **Signature:** `workbench.journal.Journal.dependency(kind, identifier, dependency_kind, dependency_id, requirement='complete')`
 
@@ -86,7 +86,7 @@ assert count_rows(root / "deps.sqlite", "dependencies") == 1
 
 ## `workbench.journal.Journal.evidence`
 
-Attach a caller-described evidence reference and optional JSON details.
+workbench.journal.Journal.evidenceAttach a caller-described evidence reference and optional JSON details.
 
 **Signature:** `workbench.journal.Journal.evidence(kind, identifier, evidence_kind, evidence_ref, details=None)`
 
@@ -113,7 +113,7 @@ assert count_rows(root / "evidence.sqlite", "evidence") == 1
 
 ## `workbench.journal.Journal.flush`
 
-Execute buffered entity, evidence and dependency writes.
+workbench.journal.Journal.flushExecute buffered entity, evidence and dependency writes.
 
 **Signature:** `workbench.journal.Journal.flush()`
 
@@ -142,7 +142,7 @@ reject(j.flush)
 
 ## `workbench.journal.Journal`
 
-Open a buffered output-only SQLite research journal.
+workbench.journal.JournalOpen a buffered output-only SQLite research journal.
 
 **Signature:** `workbench.journal.Journal(path, *, source_sha256, read_only=False, mode='full', include_statuses=('REVIEW_READY', 'VERIFIED_STATIC'), batch_size=2000, vacuum=True)`
 
@@ -170,11 +170,11 @@ reject(lambda: Journal(root / "bad.sqlite", source_sha256=pin, read_only=True))
 
 ## `ctx.journal.open`
 
-Open an output journal in the task output directory.
+ctx.journal.openOpen an output journal in the task output directory.
 
 **Signature:** `ctx.journal.open(name='research/journal.sqlite', **kwargs)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1180](../../workbench/context.py#L1180)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1156](../../workbench/context.py#L1156)
 
 **Inputs:** name: relative output path; kwargs forwarded to Journal except source_sha256, which is supplied by the context archive identity.
 
@@ -195,7 +195,7 @@ with ctx.journal.open("research/task.sqlite", vacuum=False) as j:
 
 ## `workbench.journal.Journal.record`
 
-Queue an entity status and its supporting reason/signature data.
+workbench.journal.Journal.recordQueue an entity status and its supporting reason/signature data.
 
 **Signature:** `workbench.journal.Journal.record(kind, identifier, status, *, reasons=(), signature=None, force=False)`
 

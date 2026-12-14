@@ -27,3 +27,7 @@ U08C: the historical generation and migration test modules are retired from the 
 ## Unified public generation tutorial
 
 `test_unified_pdb_tutorial.py` runs the two actual command pairs from [the PDB generation tutorial](../doc/tutorials/PDB_GENERATION.md) in disposable directories. The rich x86 sealed `fixtures/unified_pdb_x86/rich_metadata.json` is derived from the exact frozen `x86_rich` extension recipe, not newly inferred ABI. Both outputs are checked against saved metadata and native expectations; the x86 projection is compared in full. Source and metadata files remain unchanged.
+
+## Unified DWARF generation
+
+The active canonical fixtures and tests exercise source binding, declarations, native symbol geometry, semantic admission and the public builder. The `elf_arm32_virtuals` fixture is a synthetic compiler-backed virtual-table example; the canonical cases retain exact source hashes. Historical profile fixtures and migration implementations are retained in offline checkpoints, not the public runtime. See [DWARF metadata](../doc/schemas/DWARF_METADATA.md).

@@ -8,11 +8,11 @@ Before starting, read [PE headers](../concepts/PE.md), [address spaces](../conce
 
 ## `ctx.pe.audit_allowed_changes`
 
-Audit two archive PE members for exact declared file differences.
+ctx.pe.audit_allowed_changesAudit two archive PE members for exact declared file differences.
 
 **Signature:** `ctx.pe.audit_allowed_changes(original_name, candidate_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1157](../../workbench/context.py#L1157)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1133](../../workbench/context.py#L1133)
 
 **Inputs:** original_name,candidate_name: archive members. Required keyword allowed: list/tuple of exact coordinate,start,size,before_hex,after_hex dictionaries (coordinate=file_offset, rva or preferred va; byte lengths exact); expected_source_sha256: lowercase 64-digit hash; optional expected_candidate_sha256. Budgets: chunk_size=65536, max_regions=1024, max_allowed_bytes=16 MiB, max_file_bytes=2 GiB, max_report_runs=256.
 
@@ -31,7 +31,7 @@ ctx.pe.audit_allowed_changes("minimal.exe", "minimal.exe", allowed=[], expected_
 
 ## `workbench.pe.audit_allowed_changes`
 
-Audit an existing candidate against an exact, source-pinned list of expected differences over the entire physical PE file.
+workbench.pe.audit_allowed_changesAudit an existing candidate against an exact, source-pinned list of expected differences over the entire physical PE file.
 
 **Signature:** `workbench.pe.audit_allowed_changes(original, candidate, **options)`
 
@@ -54,7 +54,7 @@ audit_allowed_changes(exe, exe, allowed=[], expected_source_sha256=pin)
 
 ## `workbench.pe.PE.audit_exception_directory`
 
-Summarize every AMD64 exception row while retaining only bounded detail.
+workbench.pe.PE.audit_exception_directorySummarize every AMD64 exception row while retaining only bounded detail.
 
 **Signature:** `workbench.pe.PE.audit_exception_directory(*, limit=1000)`
 
@@ -77,11 +77,11 @@ image.audit_exception_directory(limit=1)
 
 ## `ctx.pe.audit_reserved_ranges`
 
-Audit named caller-declared ranges against an archive PE.
+ctx.pe.audit_reserved_rangesAudit named caller-declared ranges against an archive PE.
 
 **Signature:** `ctx.pe.audit_reserved_ranges(source_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1163](../../workbench/context.py#L1163)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1139](../../workbench/context.py#L1139)
 
 **Inputs:** source_name: archive member. Required expected_source_sha256 lowercase hash; reservations, occupied, candidates: named interval lists with name,namespace,coordinate,start,size,provenance (pe_file coordinates file_offset/rva/va; ram_stub requires VA). Limits max_intervals=1024, max_interval_bytes=16 MiB, max_report_collisions=256.
 
@@ -100,7 +100,7 @@ ctx.pe.audit_reserved_ranges("minimal.exe", expected_source_sha256=pin, reservat
 
 ## `workbench.pe.audit_reserved_ranges`
 
-Report collisions between caller-declared ranges; separate file coordinates from caller-provided memory coordinates.
+workbench.pe.audit_reserved_rangesReport collisions between caller-declared ranges; separate file coordinates from caller-provided memory coordinates.
 
 **Signature:** `workbench.pe.audit_reserved_ranges(source, **options)`
 
@@ -123,11 +123,11 @@ audit_reserved_ranges(exe, expected_source_sha256=pin, reservations=[], occupied
 
 ## `ctx.pe.compare_images`
 
-Compare two archive PE members at equal RVAs.
+ctx.pe.compare_imagesCompare two archive PE members at equal RVAs.
 
 **Signature:** `ctx.pe.compare_images(left_name, right_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1152](../../workbench/context.py#L1152)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1128](../../workbench/context.py#L1128)
 
 **Inputs:** left_name,right_name: archive members. start_rva and size: byte interval (default to largest image end); view: raw or mapped; normalize_relocations: optional validated DIR64 comparison; max_regions: retained changed runs; chunk_size: 8 bytes to 1 MiB; max_relocation_blocks/max_relocation_entries: scan budgets.
 
@@ -146,7 +146,7 @@ ctx.pe.compare_images("minimal.exe", "minimal.exe", start_rva=0x1000, size=8)
 
 ## `workbench.pe.compare_images`
 
-Compare two PE images at equal RVAs, irrespective of differing file offsets.
+workbench.pe.compare_imagesCompare two PE images at equal RVAs, irrespective of differing file offsets.
 
 **Signature:** `workbench.pe.compare_images(left, right, *, start_rva=0, size=None, view='mapped', normalize_relocations=False, max_regions=1000, chunk_size=65536, max_relocation_blocks=100000, max_relocation_entries=250000)`
 
@@ -171,7 +171,7 @@ compare_images(image, image, start_rva=image.entry_point_rva, size=8)
 
 ## `workbench.pe.PE.directory_inventory`
 
-Describe data directories and their on-disk mapping status.
+workbench.pe.PE.directory_inventoryDescribe data directories and their on-disk mapping status.
 
 **Signature:** `workbench.pe.PE.directory_inventory()`
 
@@ -196,7 +196,7 @@ image.directory_inventory()
 
 ## `workbench.pe.PE.exception_table_location`
 
-Find the raw AMD64 RUNTIME_FUNCTION table without certifying entries.
+workbench.pe.PE.exception_table_locationFind the raw AMD64 RUNTIME_FUNCTION table without certifying entries.
 
 **Signature:** `workbench.pe.PE.exception_table_location()`
 
@@ -219,7 +219,7 @@ image.exception_table_location()
 
 ## `workbench.pe_target_profile.for_pe`
 
-Select the validated target geometry used by profile-aware PE/CodeView operations.
+workbench.pe_target_profile.for_peSelect the validated target geometry used by profile-aware PE/CodeView operations.
 
 **Signature:** `workbench.pe_target_profile.for_pe(pe, *, allow_x86=False)`
 
@@ -242,7 +242,7 @@ for_pe(image, allow_x86=True)
 
 ## `workbench.pe.PE.iter_base_relocations`
 
-Inspect ordinary AMD64 PE32+ base relocation metadata, not apply relocations.
+workbench.pe.PE.iter_base_relocationsInspect ordinary AMD64 PE32+ base relocation metadata, not apply relocations.
 
 **Signature:** `workbench.pe.PE.iter_base_relocations(*, max_blocks=100000, max_entries=250000)`
 
@@ -267,7 +267,7 @@ list(image.iter_base_relocations())
 
 ## `workbench.pe.PE.iter_exception_records`
 
-Inspect physical AMD64 exception table rows, retaining invalid rows for diagnostics.
+workbench.pe.PE.iter_exception_recordsInspect physical AMD64 exception table rows, retaining invalid rows for diagnostics.
 
 **Signature:** `workbench.pe.PE.iter_exception_records()`
 
@@ -290,7 +290,7 @@ list(image.iter_exception_records())
 
 ## `workbench.pe.PE.iter_imports`
 
-Inspect ordinary AMD64 PE32+ import table entries.
+workbench.pe.PE.iter_importsInspect ordinary AMD64 PE32+ import table entries.
 
 **Signature:** `workbench.pe.PE.iter_imports(*, max_descriptors=4096, max_thunks=200000)`
 
@@ -315,7 +315,7 @@ list(image.iter_imports())
 
 ## `workbench.pe.PE.iter_rva_runs`
 
-Describe mapping provenance across an RVA interval without reading its contents. AMD64 PE32+ only.
+workbench.pe.PE.iter_rva_runsDescribe mapping provenance across an RVA interval without reading its contents. AMD64 PE32+ only.
 
 **Signature:** `workbench.pe.PE.iter_rva_runs(rva, size, *, view='mapped')`
 
@@ -340,11 +340,11 @@ list(image.iter_rva_runs(image.entry_point_rva, 8))
 
 ## `ctx.pe.open`
 
-Parse a PE member of the verified task archive.
+ctx.pe.openParse a PE member of the verified task archive.
 
 **Signature:** `ctx.pe.open(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1143](../../workbench/context.py#L1143)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1119](../../workbench/context.py#L1119)
 
 **Inputs:** name: exact archive member; not a host path.
 
@@ -363,7 +363,7 @@ ctx.pe.open("minimal.exe")
 
 ## `workbench.pe.PE`
 
-Parse the on-disk PE header and section table, without executing the program.
+workbench.pe.PEParse the on-disk PE header and section table, without executing the program.
 
 **Signature:** `workbench.pe.PE(path)`
 
@@ -388,7 +388,7 @@ PE(exe)
 
 ## `workbench.pe_target_profile.PETargetProfile`
 
-Immutable record describing a target profile. Prefer selecting it with for_pe.
+workbench.pe_target_profile.PETargetProfileImmutable record describing a target profile. Prefer selecting it with for_pe.
 
 **Signature:** `workbench.pe_target_profile.PETargetProfile (record class)`
 
@@ -415,7 +415,7 @@ assert isinstance(for_pe(image), PETargetProfile)
 
 ## `workbench.pe.PE.read_rva`
 
-Read an RVA interval with provenance instead of guessing unavailable bytes. AMD64 PE32+ only.
+workbench.pe.PE.read_rvaRead an RVA interval with provenance instead of guessing unavailable bytes. AMD64 PE32+ only.
 
 **Signature:** `workbench.pe.PE.read_rva(rva, size, *, view='mapped', max_read=16 << 20)`
 
@@ -440,7 +440,7 @@ image.read_rva(image.entry_point_rva, 8)
 
 ## `workbench.pe.PE.runtime_function_at`
 
-Find a runtime-function range at an RVA using a cached sorted table.
+workbench.pe.PE.runtime_function_atFind a runtime-function range at an RVA using a cached sorted table.
 
 **Signature:** `workbench.pe.PE.runtime_function_at(rva, *, exact_start=False)`
 
@@ -463,7 +463,7 @@ image.runtime_function_at(image.entry_point_rva, exact_start=True)
 
 ## `workbench.pe.PE.runtime_functions`
 
-Read strict AMD64 runtime-function intervals from exception metadata.
+workbench.pe.PE.runtime_functionsRead strict AMD64 runtime-function intervals from exception metadata.
 
 **Signature:** `workbench.pe.PE.runtime_functions()`
 
@@ -486,7 +486,7 @@ image.runtime_functions()
 
 ## `workbench.pe.PE.rva_to_offset`
 
-Convert a section-backed RVA to its raw file offset.
+workbench.pe.PE.rva_to_offsetConvert a section-backed RVA to its raw file offset.
 
 **Signature:** `workbench.pe.PE.rva_to_offset(rva)`
 
@@ -509,7 +509,7 @@ image.rva_to_offset(image.entry_point_rva)
 
 ## `workbench.pe.PE.sections_by_name`
 
-Find all section headers matching a display name.
+workbench.pe.PE.sections_by_nameFind all section headers matching a display name.
 
 **Signature:** `workbench.pe.PE.sections_by_name(name)`
 
@@ -532,7 +532,7 @@ image.sections_by_name(".text")
 
 ## `workbench.pe.PE.unwind_chain`
 
-Inspect chained Windows x64 UNWIND_INFO for an exact function start.
+workbench.pe.PE.unwind_chainInspect chained Windows x64 UNWIND_INFO for an exact function start.
 
 **Signature:** `workbench.pe.PE.unwind_chain(begin_rva, *, max_depth=16)`
 
@@ -555,7 +555,7 @@ image.unwind_chain(image.entry_point_rva)
 
 ## `workbench.pe.PE.va_to_rva`
 
-Subtract the preferred image base from a virtual address.
+workbench.pe.PE.va_to_rvaSubtract the preferred image base from a virtual address.
 
 **Signature:** `workbench.pe.PE.va_to_rva(va)`
 
@@ -578,7 +578,7 @@ image.va_to_rva(image.image_base + image.entry_point_rva)
 
 ## `workbench.aslr.validate`
 
-Validate section-relative debug-record address arithmetic at simulated load bases.
+workbench.aslr.validateValidate section-relative debug-record address arithmetic at simulated load bases.
 
 **Signature:** `workbench.aslr.validate(pe_path, pdb_path, *, load_bases, expected_rvas=None, max_records=1000000, max_symbol_bytes=128 * 1024 * 1024, expected_pe_sha256=None, expected_pdb_sha256=None)`
 
@@ -601,11 +601,11 @@ validate(exe, pdb, load_bases=[0x180000000, 0x7ff6a8fc0000])
 
 ## `ctx.pe.validate_aslr_addresses`
 
-Validate a matching PE/PDB pair in the input archive at simulated load bases.
+ctx.pe.validate_aslr_addressesValidate a matching PE/PDB pair in the input archive at simulated load bases.
 
 **Signature:** `ctx.pe.validate_aslr_addresses(pe_name, pdb_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1147](../../workbench/context.py#L1147)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1123](../../workbench/context.py#L1123)
 
 **Inputs:** pe_name,pdb_name: exact archive members. Required load_bases: list/tuple of 1–32 unsigned integer bases; preferred base prepended and duplicates removed. expected_rvas: optional dict keyed by (stream,record_offset) tuple. max_records=1,000,000 (up to 2,000,000); max_symbol_bytes=128 MiB (up to 512 MiB). Optional lowercase SHA-256 pins; both required for detached PE without RSDS.
 

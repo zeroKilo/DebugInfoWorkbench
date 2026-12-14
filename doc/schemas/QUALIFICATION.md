@@ -1,16 +1,16 @@
 # Current documentation and qualification
 
-This package is the 14.248.444 release candidate of the unified PDB rewrite, based on the immutable 13.247.443 STABLE release accepted on 2026-12-10. The local Python 3.13.5 qualification is complete; the maintainer reported Python 3.10 and 3.13 hosted CI passing for the original candidate. The documentation-only revision has unchanged runtime bytes and awaits its own CI replay. No new stable promotion is implied. The [changelog](../CHANGELOG.md) distinguishes the two, and [test history](../../PUBLIC_TEST_RESULTS.md) retains the historical qualification details.
+This 15.249.445 release candidate is based on immutable 14.248.444 STABLE. Historical DWARF generation paths and transitional capability gates have been removed. See [public test results](../../PUBLIC_TEST_RESULTS.md) for the current release qualification, and the historical sections below for prior PDB qualification. Hosted CI and explicit stable promotion remain pending.
 
 ## Active reference coverage
 
 | Inventory | Entries | Scope |
 | --- | ---: | --- |
-| Python API | 505 | Exact signatures, behavior and runnable fragments, including explicit rejected/unavailable controls |
-| Versioned input labels | 29 | One unified PDB schema, unchanged ELF/DWARF and generic planning families |
+| Python API | 500 | Exact signatures, behavior and runnable fragments, including explicit rejected/unavailable controls |
+| Versioned input labels | 3 | One unified PDB schema, one unified DWARF schema and generic planning |
 | Versioned output labels | 25 | Source-derived report construction shapes |
 | Returned-record construction shapes | 27 | Not a closed grammar for dynamic nested mappings |
-| Dataclasses / annotated fields | 32 / 196 | Inventoried annotations, defaults and descriptions |
+| Dataclasses / annotated fields | 31 / 192 | Inventoried annotations, defaults and descriptions |
 
 Use the [API behavior reference](../api/INDEX.md), [data-contract coverage](CONTRACT_COVERAGE.md), [unified PDB metadata reference](PDB_METADATA.md) and [generation tutorial](../tutorials/PDB_GENERATION.md). Historical fresh-PDB APIs, input schemas and loaders are retired, not hidden compatibility routes. The optional engine-package reader remains unavailable.
 
@@ -54,4 +54,4 @@ A successful internal save is not independent native acceptance. Check verifier 
 
 ## U11 release-candidate qualification
 
-The full U10 suite and clean Git-staged versioned candidate each passed on Python 3.13.5 (602 tests and four subtests). All 123 ordinary PDB/DWARF witnesses, including the corrupted control, are byte-identical across the version-label change. The large synthetic x64 probe has 40,000 addressed functions and linked publics, 12,000 connected complete structures, 40,000 IPI identities, 2,000 name-only parameter records and eight DBI modules. Reversed incremental ingestion reproduces all 21 logical streams and physical bytes. 89 valid PDB files pass LLVM full readback, the corrupt control rejects, and 35 DWARF files pass LLVM and GNU readback. See [public results](../../PUBLIC_TEST_RESULTS.md). The capacity is a tested representative workload, not maximum capacity or source ABI certification. The maintainer subsequently reported both hosted Python jobs passing on the original candidate. Explicit promotion remains pending.
+The full U10 suite and clean Git-staged versioned candidate each passed on Python 3.13.5 (602 tests and four subtests). All 123 ordinary PDB/DWARF witnesses, including the corrupted control, are byte-identical across the version-label change. The large synthetic x64 probe has 40,000 addressed functions and linked publics, 12,000 connected complete structures, 40,000 IPI identities, 2,000 name-only parameter records and eight DBI modules. Reversed incremental ingestion reproduces all 21 logical streams and physical bytes. 89 valid PDB files pass LLVM full readback, the corrupt control rejects, and 35 DWARF files pass LLVM and GNU readback. See [public results](../../PUBLIC_TEST_RESULTS.md). The capacity is a tested representative workload, not maximum capacity or source ABI certification. The maintainer subsequently reported both hosted Python jobs passing on the original candidate. The final 14.248.444 documentation revision was accepted on 2026-12-14.

@@ -1,12 +1,20 @@
 # Changelog
 
-## 14.248.444 — release candidate (unified PDB generation)
+## 15.249.445 — release candidate (unified DWARF generation)
+
+- One canonical source-pinned DWARF model, unified semantic admission, domain-separated DIE identities, native DWARF4 lowering and shared ELF packaging.
+- Public `ctx.elf.create()` lifecycle: fragments, incremental ingestion, snapshots, refinement, validation and atomic save. Existing ELF readers remain available; historical generation methods and schema/profile gates are retired.
+- Preserve physical ELF symbol identities, independently evidenced extents, ARM/Thumb values, verified Build-ID, scoped types, templates, typed entries and bounded virtual-table layouts.
+- Qualify 32,768 and 262,144 recovered-symbol capacities and compiler-backed ARM32 fixtures. See [current qualification](schemas/QUALIFICATION.md) for results and limits.
+- Consolidate the API and metadata references. CLI runner API_VERSION remains 1. Hosted CI and stable promotion are pending.
+
+## 14.248.444 — stable (accepted 2026-12-14; unified PDB generation)
 
 - One in-memory source-pinned model, one input schema and one shared native x86/x64 generation implementation; independent native output qualification within the documented scope.
 - Incremental staging, explicit refinement, saved-file validation, optional typed-address/ABI companion and isolated historical migration.
 - Retire historical fresh-generation builders, graph authoring interfaces and their schema ladders. This is an intentional API change; use the [migration guide](schemas/PDB_MIGRATION.md), not a runtime fallback.
 - New public [generation tutorial](tutorials/PDB_GENERATION.md) and [metadata reference](schemas/PDB_METADATA.md). Existing-PDB editing and ELF/DWARF generation remain separate.
-- Local qualification includes 40,000 addressed functions, 12,000 connected structures, 40,000 IPI items, and 2,000 named parameters; the maintainer reported Python 3.10 and 3.13 CI passing on the original candidate. Explicit stable promotion remains pending.
+- Local qualification includes 40,000 addressed functions, 12,000 connected structures, 40,000 IPI items, and 2,000 named parameters; the maintainer reported Python 3.10 and 3.13 CI passing on the original candidate. The final documentation revision was explicitly promoted on 2026-12-14.
 
 - Consolidate the duplicate API signature and behavior trees into one alphabetical category reference per API family; keep machine-readable discovery and executable examples. Runtime bytes unchanged.
 

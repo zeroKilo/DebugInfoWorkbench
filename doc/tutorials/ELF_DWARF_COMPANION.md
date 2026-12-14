@@ -7,13 +7,13 @@ This example starts with an ARM32 shared library stripped of its internal names 
 Use unused input and output filenames. Run from the repository root:
 
 ```sh
-python -c "from zipfile import ZipFile; z=ZipFile('companion-input.zip','w'); z.write('tests/fixtures/elf_arm32_recovered/witness.stripped.so','witness.stripped.so'); z.write('tests/fixtures/elf_arm32_recovered/reconstructed_typed.json','reconstructed.json'); z.close()"
-python workbench.py companion-input.zip examples/elf_reconstructed_dwarf_task.py companion-output.zip
+python -c "from zipfile import ZipFile; z=ZipFile('companion-input.zip','w'); z.write('tests/fixtures/elf_arm32_recovered/witness.stripped.so','witness.stripped.so'); z.write('tests/fixtures/elf_arm32_recovered/canonical_dwarf.json','canonical_dwarf.json'); z.close()"
+python workbench.py companion-input.zip examples/unified_dwarf_task.py companion-output.zip
 ```
 
-The first command puts the binary and metadata in the archive under the names the task expects. The [metadata](../../tests/fixtures/elf_arm32_recovered/reconstructed_typed.json) contains source identities and evidence-backed declarations. Its addresses and hashes apply only to this fixture; do not reuse them with another build.
+The first command puts the binary and metadata in the archive under the names the task expects. The [metadata](../../tests/fixtures/elf_arm32_recovered/canonical_dwarf.json) contains source identities and evidence-backed declarations. Its addresses and hashes apply only to this fixture; do not reuse them with another build.
 
-The [task](../../examples/elf_reconstructed_dwarf_task.py) calls `ctx.elf.build_reconstructed_dwarf('reconstructed.json', 'witness.stripped.so')`, which returns companion bytes and a report. `ctx.emit.bytes` writes the bytes, and `ctx.emit.json` writes the structured report. The result archive contains `candidates/witness.so.debug` and `findings/reconstructed_dwarf.json`.
+The [task](../../examples/unified_dwarf_task.py) creates a canonical builder, accumulates the sealed metadata, validates and saves the detached companion. The result archive contains `candidate/witness.so.debug` and the admission, metadata and save reports under `findings/`.
 
 ## Examine and verify the result
 
@@ -28,13 +28,13 @@ The fixture's stripped input has one named defined symbol; the generated compani
 With GNU binutils installed, run:
 
 ```sh
-readelf -Ws companion-result/candidates/witness.so.debug
-readelf --debug-dump=info companion-result/candidates/witness.so.debug
+readelf -Ws companion-result/candidate/witness.so.debug
+readelf --debug-dump=info companion-result/candidate/witness.so.debug
 ```
 
 The first command shows the symbol table; the second shows DWARF debug entries, including named subprograms and parameters. Check that the actual records match the prepared metadata. A zero exit status alone is not evidence that every record is correct.
 
-A compatible analysis tool must associate the companion with the original library separately. The example does not execute the binary, fabricate a debuglink or build ID, or establish that a specific debugger imports all records. Consult [DWARF generation](../guides/elf/DWARF_GENERATION.md) for the separate fresh-metadata workflow and its profile constraints.
+A compatible analysis tool must associate the companion with the original library separately. The example does not execute the binary, fabricate a debuglink or build ID, or establish that a specific debugger imports all records. Consult [DWARF generation](../guides/elf/UNIFIED_CREATION.md) for the unified workflow and its constraints.
 
 ## Background reading
 

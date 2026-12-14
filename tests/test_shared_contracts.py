@@ -138,4 +138,4 @@ def test_data_structure_reference_matches_inventory():
             assert row.startswith(f"| `{field['name']}` | `{field['annotation'].replace('|',chr(92)+'|')}` | ")
             default='Required' if field['default'] is None else '`'+field['default'].replace('|',chr(92)+'|')+'`'
             assert f' | {default} | ' in row
-    assert sum(len(x['fields']) for x in inv['dataclasses'])==196
+    assert sum(len(x['fields']) for x in inv['dataclasses'])==192

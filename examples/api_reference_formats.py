@@ -4,6 +4,7 @@ Run from the repository root: python examples/api_reference_formats.py
 Uses bundled compiler fixtures, plus clearly synthetic record controls.
 No executable is run. All generated companions and caches are temporary.
 """
+import json
 from pathlib import Path
 import struct
 import sys
@@ -12,10 +13,13 @@ import tempfile
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from workbench import Context, codeview as cv, procedures as pr, module_symbols as ms
-from workbench import elf, elf_dwarf_metadata as dm, elf_dwarf_writer as dw
+from workbench import elf
+from workbench.elf_symbol_facts import source_identity
+from workbench._dwarf_model.model import MetadataModel
+from workbench._dwarf_model.native_generation import generate_companion
 from workbench import elf_dwarf_reader as dr, elf_dwarf_catalog as dc
-from workbench import elf_dwarf_program_catalog as pc, elf_recovered_symbols as rs
-from workbench import elf_reconstructed_dwarf as rd, errors, util, textscan
+from workbench import elf_dwarf_program_catalog as pc
+from workbench import errors, util, textscan
 from workbench.errors import WorkbenchError
 from workbench.util import file_sha256
 from workbench.archive import Archive, bundle
@@ -25,39 +29,29 @@ from workbench.pdb import PDB
 def main(check_snippets=None):
     fix = REPO / 'tests/fixtures'
     source = fix / 'elf_arm32/fixture.stripped.so'
-    fresh_metadata = fix / 'elf_arm32/elf_dwarf_metadata.json'
+    fresh_metadata = fix / 'dwarf_canonical_cases/collision.json'
     witness = fix / 'elf_arm32_recovered/witness.stripped.so'
-    recovered_metadata = fix / 'elf_arm32_recovered/recovered.json'
-    reconstructed_metadata = fix / 'elf_arm32_recovered/reconstructed_typed.json'
+    canonical_metadata = fix / 'elf_arm32_recovered/canonical_dwarf.json'
+    canonical_dwarf_doc = json.loads((fix / 'elf_arm32_recovered/canonical_dwarf.json').read_text(encoding='utf-8'))
     pdb_path = fix / 'minimal_pe_pdb/minimal.pdb'
-    paths = [source, fresh_metadata, witness, recovered_metadata, reconstructed_metadata, pdb_path]
+    paths = [source, fresh_metadata, witness, canonical_metadata, pdb_path]
     pins = {path: file_sha256(path) for path in paths}
     source_pin, witness_pin = pins[source], pins[witness]
     inv = elf.inspect(source, expected_sha256=source_pin)
     witness_inv = elf.inspect(witness, expected_sha256=witness_pin)
     assert inv.summary()['elf_class'] == 32
-    assert rs.source_identity(witness_inv)['sha256'] == witness_pin
-    fresh_doc = dm.load_document(fresh_metadata)
-    recovered_doc = rs.load_document(recovered_metadata)
-    reconstructed_doc = rd.load_document(reconstructed_metadata)
-    fresh_pre = dm.preflight(fresh_doc, source)
-    assert fresh_pre['status'] == 'READY_WITH_HELDS' and not fresh_pre['issues']
-    recovered_pre = rs.preflight(recovered_doc, witness)
-    assert recovered_pre['status'] == 'READY_FOR_R02_SYMBOL_EMISSION'
-    reconstructed_pre = rd.preflight(reconstructed_doc, witness)
-    assert reconstructed_pre['status'] == 'READY_FOR_RECONSTRUCTED_EMISSION'
-    fresh_bytes, fresh_report = dw.build(fresh_doc, source)
-    reconstructed_bytes, reconstructed_report = rd.build(reconstructed_doc, witness)
-    assert fresh_report['counts']['typed_functions'] == 1
-    assert fresh_report['held_types_not_emitted']
-    assert reconstructed_report['physical_symbols_written'] == 5
-    assert reconstructed_report['dwarf_counts']['typed_functions'] == 3
-    assert rd.build(reconstructed_doc, witness) == (reconstructed_bytes, reconstructed_report)
+    assert source_identity(witness_inv)['sha256'] == witness_pin
+    fresh_doc = util.load_json(fresh_metadata)
+    model = MetadataModel(witness, language='c11')
+    model.add_metadata(canonical_dwarf_doc)
+    native = generate_companion(model)
+    assert generate_companion(model) == native
+    reconstructed_bytes = native.data
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
         companion = root / 'companion.debug'
         companion.write_bytes(reconstructed_bytes)
-        graph = dr.read(companion, expected_sha256=reconstructed_report['companion_sha256'])
+        graph = dr.read(companion, expected_sha256=native.sha256)
         assert graph['counts'] == {'units': 1, 'dies': 8, 'references': 6}
         types = dc.project(graph)
         program = pc.project(graph)
@@ -80,11 +74,11 @@ def main(check_snippets=None):
             assert ctx.elf.read_dwarf_graph('companion.debug') == graph
             assert ctx.elf.read_dwarf_type_catalog('companion.debug') == types
             assert ctx.elf.read_dwarf_program_catalog('companion.debug') == program
-            assert ctx.elf.preflight_dwarf_metadata('elf_dwarf_metadata.json', 'fixture.stripped.so') == fresh_pre
-            assert ctx.elf.preflight_recovered_symbols('recovered.json', 'witness.stripped.so') == recovered_pre
-            assert ctx.elf.preflight_reconstructed_dwarf('reconstructed_typed.json', 'witness.stripped.so') == reconstructed_pre
-            assert ctx.elf.build_fresh_dwarf('elf_dwarf_metadata.json', 'fixture.stripped.so') == (fresh_bytes, fresh_report)
-            assert ctx.elf.build_reconstructed_dwarf('reconstructed_typed.json', 'witness.stripped.so') == (reconstructed_bytes, reconstructed_report)
+            builder = ctx.elf.create('witness.stripped.so', language='c11')
+            assert builder.add_metadata('canonical_dwarf.json') > 0
+            assert builder.validate()['counts']['functions'] == 3
+            builder.save('example.debug')
+            assert ctx.emit.entries['example.debug'].read_bytes() == reconstructed_bytes
             tpi_bytes = pdb.msf.read_stream(2)
             symbol_bytes = pdb.msf.read_stream(pdb.dbi()['symbol_stream'])
             type_map = {r.index: r for r in cv.parse_tpi(tpi_bytes)['records']}

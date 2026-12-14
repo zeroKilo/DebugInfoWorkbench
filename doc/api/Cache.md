@@ -6,7 +6,7 @@ Entries are alphabetical by callable name, then qualified name. These examples u
 
 ## `ctx.cache.get_json`
 
-Reuse previously computed JSON for the same input archive, tool version and task parameters.
+ctx.cache.get_jsonReuse previously computed JSON for the same input archive, tool version and task parameters.
 
 **Signature:** `ctx.cache.get_json(namespace, parameters=None)`
 
@@ -29,7 +29,7 @@ ctx.cache.get_json("sample", {"revision": 1})
 
 ## `ctx.cache.put_json`
 
-Store a reusable intermediate result, not a result-archive member.
+ctx.cache.put_jsonStore a reusable intermediate result, not a result-archive member.
 
 **Signature:** `ctx.cache.put_json(namespace, value, parameters=None)`
 

@@ -4,7 +4,7 @@ The [journal and validation example](../../examples/api_reference_journal_valida
 
 ## `workbench.seed_audit.audit_seed_candidate`
 
-Collect a deterministic evidence-neutral pre-promotion report for a PDB pair.
+workbench.seed_audit.audit_seed_candidateCollect a deterministic evidence-neutral pre-promotion report for a PDB pair.
 
 **Signature:** `workbench.seed_audit.audit_seed_candidate(source_pdb, candidate_pdb, evidence_manifest=None, ida_types_export=None)`
 
@@ -30,7 +30,7 @@ assert row["external_claims"]["independent_reader_passed"] and not row["statuses
 
 ## `workbench.validation.certified_type_regression`
 
-Check preservation of selected unique complete declarations, field-list bytes and original publics.
+workbench.validation.certified_type_regressionCheck preservation of selected unique complete declarations, field-list bytes and original publics.
 
 **Signature:** `workbench.validation.certified_type_regression(source, candidate, type_names, *, expected_publics=None)`
 
@@ -54,7 +54,7 @@ assert not certified_type_regression(source, type_candidate, ["NoSuchDocumentati
 
 ## `workbench.validation.check_pdb`
 
-Run selected internal MSF/TPI/field-list/public record checks.
+workbench.validation.check_pdbRun selected internal MSF/TPI/field-list/public record checks.
 
 **Signature:** `workbench.validation.check_pdb(path, expected_sha256=None, expected_publics=None)`
 
@@ -78,7 +78,7 @@ assert not check_pdb(source, expected_publics=public_count+1)["passed"]
 
 ## `workbench.validation.compare_pdb`
 
-Compare logical stream bytes, not MSF physical allocation.
+workbench.validation.compare_pdbCompare logical stream bytes, not MSF physical allocation.
 
 **Signature:** `workbench.validation.compare_pdb(left, right)`
 
@@ -102,7 +102,7 @@ assert not compare_pdb(source, type_candidate)["identical_streams"]
 
 ## `workbench.capability_matrix.integrated_capabilities`
 
-Read the descriptive registry of bounded integrated candidate operation families.
+workbench.capability_matrix.integrated_capabilitiesRead the descriptive registry of bounded integrated candidate operation families.
 
 **Signature:** `workbench.capability_matrix.integrated_capabilities(operation=None)`
 
@@ -129,7 +129,7 @@ reject(lambda: integrated_capabilities("unknown"))
 
 ## `workbench.capability_matrix.producer_readonly_capabilities`
 
-Inspect actual producer geometry and report the scope of readback without granting writes.
+workbench.capability_matrix.producer_readonly_capabilitiesInspect actual producer geometry and report the scope of readback without granting writes.
 
 **Signature:** `workbench.capability_matrix.producer_readonly_capabilities(pdb, **limits)`
 
@@ -154,7 +154,7 @@ assert r["source_sha256"] == pin and not r["canonical_rebuild_authorized"]
 
 ## `workbench.validation.require_metrics`
 
-Check caller-provided expected metrics against actual mapping.
+workbench.validation.require_metricsCheck caller-provided expected metrics against actual mapping.
 
 **Signature:** `workbench.validation.require_metrics(actual, expected)`
 
@@ -178,7 +178,7 @@ assert not require_metrics({}, {"types": 2})["passed"]
 
 ## `workbench.validation.validate_procedure_candidate`
 
-Apply the type-candidate guard with explicitly staged direct or module procedure type-slot links.
+workbench.validation.validate_procedure_candidateApply the type-candidate guard with explicitly staged direct or module procedure type-slot links.
 
 **Signature:** `workbench.validation.validate_procedure_candidate(source, candidate, *, allow_changed_indices=(), direct_links=(), module_links=(), allowed_repairs=None)`
 
@@ -202,7 +202,7 @@ assert not validate_procedure_candidate(direct_source, direct_candidate)["passed
 
 ## `workbench.validation.validate_public_procedure_batch_candidate`
 
-Validate saved canonical procedure associations and original record preservation for a whole batch.
+workbench.validation.validate_public_procedure_batch_candidateValidate saved canonical procedure associations and original record preservation for a whole batch.
 
 **Signature:** `workbench.validation.validate_public_procedure_batch_candidate(source, candidate, links, *, allowed_repairs=None)`
 
@@ -226,7 +226,7 @@ assert not validate_public_procedure_batch_candidate(canonical, batch_candidate,
 
 ## `workbench.validation.validate_public_procedure_candidate`
 
-Check a saved single canonical public-to-procedure association.
+workbench.validation.validate_public_procedure_candidateCheck a saved single canonical public-to-procedure association.
 
 **Signature:** `workbench.validation.validate_public_procedure_candidate(source, candidate, link)`
 
@@ -250,7 +250,7 @@ assert not validate_public_procedure_candidate(canonical, canonical, single_link
 
 ## `workbench.validation.validate_type_candidate`
 
-Check narrow candidate TPI edits against preserved source records and explicitly allowed slots.
+workbench.validation.validate_type_candidateCheck narrow candidate TPI edits against preserved source records and explicitly allowed slots.
 
 **Signature:** `workbench.validation.validate_type_candidate(source, candidate, allow_changed_indices=(), allowed_symbol_patches=(), allowed_module_patches=(), allowed_repairs=None)`
 
@@ -274,7 +274,7 @@ assert not validate_type_candidate(direct_source, direct_candidate)["passed"]
 
 ## `workbench.seed_audit.write_audit`
 
-Serialize a seed audit to deterministic JSON and optional Markdown summary.
+workbench.seed_audit.write_auditSerialize a seed audit to deterministic JSON and optional Markdown summary.
 
 **Signature:** `workbench.seed_audit.write_audit(report, json_path, markdown_path=None)`
 

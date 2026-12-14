@@ -38,6 +38,7 @@ DIRECT = {
     'symbols': ('PDB', 'SymbolIndex'),
     'editing': ('Types', 'Field BitField Reference Base Editor edit'),
     'pdb_builder': ('PDB', 'PDBBuilder'),
+    'dwarf_builder': ('ELF-DWARF', 'DWARFBuilder'),
     'procedures': ('CodeView', 'Prototype DirectProcedure ReferenceType decode_modifier decode_reference decode_type direct_records'),
     'module_symbols': ('CodeView', 'ModuleInfo ProcedureReference modules references association_candidates'),
     'signatures': ('Types', 'Signature decode_member decode_extended classify review_decompiler'),
@@ -55,23 +56,18 @@ DIRECT = {
     'elf_dwarf_reader': ('ELF-DWARF', 'DwarfReadError read decode_sections'),
     'elf_dwarf_catalog': ('ELF-DWARF', 'project read_catalog'),
     'elf_dwarf_program_catalog': ('ELF-DWARF', 'project read_catalog'),
-    'elf_dwarf_metadata': ('ELF-DWARF', 'DwarfMetadataError load_document preflight'),
-    'elf_dwarf_writer': ('ELF-DWARF', 'build'),
-    'elf_recovered_symbols': ('ELF-DWARF', 'source_identity preflight'),
-    'elf_reconstructed_dwarf': ('ELF-DWARF', 'load_document preflight build'),
+    'elf_symbol_facts': ('ELF-DWARF', 'source_identity'),
     'database': ('Database', 'Database open'),
     'research': ('Database', 'Catalog Dependency DependencyIndex'),
     'journal': ('Journal', 'Journal'),
     'textscan': ('Utilities', 'LineHit iter_matches collect_index'),
     'util': ('Utilities', 'sha256 file_sha256 json_bytes load_json'),
-    'errors': ('Utilities', 'WorkbenchError ArchiveError PdbError ValidationError'),
+    'errors': ('Utilities', 'WorkbenchError ArchiveError PdbError ValidationError DwarfMetadataError'),
 }
 # Verify re-export bindings against actual imports, not guessed aliases.
 ALIASES = {
     'workbench.Context': ('workbench.context.Context', 'workbench/__init__.py', 'Context'),
     'workbench.pe.compare_images': ('workbench.pe_image.compare_images', 'workbench/pe.py', 'compare_images'),
-    'workbench.elf_recovered_symbols.load_document': ('workbench.elf_capacity.load', 'workbench/elf_recovered_symbols.py', 'load_document'),
-    'workbench.elf_recovered_symbols.DwarfMetadataError': ('workbench.elf_dwarf_metadata.DwarfMetadataError', 'workbench/elf_recovered_symbols.py', 'DwarfMetadataError'),
 }
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 

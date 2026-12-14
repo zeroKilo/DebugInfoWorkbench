@@ -8,7 +8,7 @@ For the ordinary runner workflow, see [first task](../getting-started/FIRST_TASK
 
 ## `workbench.archive.Archive`
 
-Open a bounded ZIP reader. Use with for resource management.
+workbench.archive.ArchiveOpen a bounded ZIP reader. Use with for resource management.
 
 **Signature:** `workbench.archive.Archive(path, verify=True, max_files=MAX_FILES, max_uncompressed=MAX_UNCOMPRESSED)`
 
@@ -33,7 +33,7 @@ with Archive(input_zip) as archive: assert archive.has("minimal.exe")
 
 ## `workbench.archive.bundle`
 
-Create a Workbench input ZIP from ordinary local files with hashes and sizes.
+workbench.archive.bundleCreate a Workbench input ZIP from ordinary local files with hashes and sizes.
 
 **Signature:** `workbench.archive.bundle(output, paths)`
 
@@ -56,7 +56,7 @@ bundle(root / "bundled.zip", [exe])
 
 ## `workbench.archive.Archive.close`
 
-Release the open ZIP handle.
+workbench.archive.Archive.closeRelease the open ZIP handle.
 
 **Signature:** `workbench.archive.Archive.close()`
 
@@ -79,7 +79,7 @@ child.close()
 
 ## `ctx.files.exists`
 
-Test for an exact member name.
+ctx.files.existsTest for an exact member name.
 
 **Signature:** `ctx.files.exists(name)`
 
@@ -102,7 +102,7 @@ ctx.files.exists("minimal.exe")
 
 ## `ctx.files.extract`
 
-Stage an archive member for an API expecting a filesystem path.
+ctx.files.extractStage an archive member for an API expecting a filesystem path.
 
 **Signature:** `ctx.files.extract(name)`
 
@@ -125,7 +125,7 @@ ctx.files.extract("minimal.pdb")
 
 ## `workbench.archive.Archive.extract_one`
 
-Extract one member to a chosen staging directory.
+workbench.archive.Archive.extract_oneExtract one member to a chosen staging directory.
 
 **Signature:** `workbench.archive.Archive.extract_one(name, directory)`
 
@@ -148,7 +148,7 @@ archive.extract_one("minimal.exe", root / "extracted")
 
 ## `workbench.archive.Archive.has`
 
-Check membership by exact name.
+workbench.archive.Archive.hasCheck membership by exact name.
 
 **Signature:** `workbench.archive.Archive.has(name)`
 
@@ -171,7 +171,7 @@ archive.has("minimal.exe")
 
 ## `ctx.files.json`
 
-Parse one JSON document.
+ctx.files.jsonParse one JSON document.
 
 **Signature:** `ctx.files.json(name)`
 
@@ -194,7 +194,7 @@ ctx.files.json("sample.json")
 
 ## `ctx.files.list`
 
-List input member names.
+ctx.files.listList input member names.
 
 **Signature:** `ctx.files.list()`
 
@@ -217,7 +217,7 @@ ctx.files.list()
 
 ## `workbench.archive.Archive.names`
 
-List admitted regular member names.
+workbench.archive.Archive.namesList admitted regular member names.
 
 **Signature:** `workbench.archive.Archive.names()`
 
@@ -240,7 +240,7 @@ archive.names()
 
 ## `ctx.files.ndjson`
 
-Stream one JSON value per nonblank line.
+ctx.files.ndjsonStream one JSON value per nonblank line.
 
 **Signature:** `ctx.files.ndjson(name)`
 
@@ -263,7 +263,7 @@ list(ctx.files.ndjson("rows.ndjson"))
 
 ## `ctx.files.nested`
 
-Open a ZIP stored as a member of another ZIP.
+ctx.files.nestedOpen a ZIP stored as a member of another ZIP.
 
 **Signature:** `ctx.files.nested(name, verify=True)`
 
@@ -286,7 +286,7 @@ with ctx.files.nested("nested.zip") as child: assert child.names() == ["a.txt"]
 
 ## `ctx.files.open`
 
-Stream a member instead of loading the whole file.
+ctx.files.openStream a member instead of loading the whole file.
 
 **Signature:** `ctx.files.open(name)`
 
@@ -309,7 +309,7 @@ with ctx.files.open("minimal.exe") as f: assert f.read(2) == b"MZ"
 
 ## `workbench.archive.Archive.open`
 
-Obtain a streaming member reader.
+workbench.archive.Archive.openObtain a streaming member reader.
 
 **Signature:** `workbench.archive.Archive.open(name)`
 
@@ -332,7 +332,7 @@ with archive.open("minimal.exe") as f: assert f.read(2) == b"MZ"
 
 ## `ctx.files.read`
 
-Read bounded binary data into memory.
+ctx.files.readRead bounded binary data into memory.
 
 **Signature:** `ctx.files.read(name, max_bytes=64 * 1024 * 1024)`
 
@@ -355,7 +355,7 @@ ctx.files.read("minimal.exe", max_bytes=4096)
 
 ## `workbench.archive.Archive.read`
 
-Return one bounded member as bytes.
+workbench.archive.Archive.readReturn one bounded member as bytes.
 
 **Signature:** `workbench.archive.Archive.read(name, max_bytes=64 * 1024 * 1024)`
 
@@ -378,7 +378,7 @@ archive.read("minimal.exe", max_bytes=4096)
 
 ## `workbench.archive.safe_name`
 
-Validate canonical portable archive-member spelling.
+workbench.archive.safe_nameValidate canonical portable archive-member spelling.
 
 **Signature:** `workbench.archive.safe_name(name)`
 
@@ -401,7 +401,7 @@ safe_name("findings/report.json")
 
 ## `ctx.files.text`
 
-Decode a small UTF-8 text member, stripping a leading BOM.
+ctx.files.textDecode a small UTF-8 text member, stripping a leading BOM.
 
 **Signature:** `ctx.files.text(name)`
 
@@ -424,7 +424,7 @@ ctx.files.text("notes.txt")
 
 ## `ctx.files.tsv`
 
-Read tab-separated rows with the first row as field names.
+ctx.files.tsvRead tab-separated rows with the first row as field names.
 
 **Signature:** `ctx.files.tsv(name)`
 
@@ -447,7 +447,7 @@ list(ctx.files.tsv("rows.tsv"))
 
 ## `workbench.archive.Archive.verify`
 
-Recompute member hashes and check any recognized manifest.
+workbench.archive.Archive.verifyRecompute member hashes and check any recognized manifest.
 
 **Signature:** `workbench.archive.Archive.verify()`
 
@@ -470,7 +470,7 @@ archive.verify()
 
 ## `workbench.archive.write_zip`
 
-Write a sorted, fixed-metadata ZIP from explicit members.
+workbench.archive.write_zipWrite a sorted, fixed-metadata ZIP from explicit members.
 
 **Signature:** `workbench.archive.write_zip(path, data)`
 

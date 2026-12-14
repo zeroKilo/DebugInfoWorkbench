@@ -8,7 +8,7 @@ Read [PDB concepts](../concepts/PDB.md), [CodeView records](../concepts/CODEVIEW
 
 ## `workbench.module_symbols.association_candidates`
 
-Return existing reference-backed procedure identities with a required exact public match.
+workbench.module_symbols.association_candidatesReturn existing reference-backed procedure identities with a required exact public match.
 
 **Signature:** `workbench.module_symbols.association_candidates(pdb, identity=None)`
 
@@ -36,7 +36,7 @@ else:
 
 ## `workbench.codeview.count_symbols`
 
-Count physical publics without allocating decoded names and objects.
+workbench.codeview.count_symbolsCount physical publics without allocating decoded names and objects.
 
 **Signature:** `workbench.codeview.count_symbols(data, *, max_symbols=1000000, max_publics=1000000)`
 
@@ -59,7 +59,7 @@ assert cv.count_symbols(symbol_bytes)["public_symbols"] == len(publics)
 
 ## `workbench.procedures.decode_modifier`
 
-Read a strict supported LF_MODIFIER body.
+workbench.procedures.decode_modifierRead a strict supported LF_MODIFIER body.
 
 **Signature:** `workbench.procedures.decode_modifier(type_index, type_map)`
 
@@ -82,7 +82,7 @@ assert pr.decode_modifier(0x1001, type_map) == (0x1000, True, False)
 
 ## `workbench.procedures.decode_reference`
 
-Interpret an explicit near64 C++ lvalue or rvalue reference record.
+workbench.procedures.decode_referenceInterpret an explicit near64 C++ lvalue or rvalue reference record.
 
 **Signature:** `workbench.procedures.decode_reference(type_index, type_map)`
 
@@ -105,7 +105,7 @@ assert pr.decode_reference(ref_index, ref_map).is_const
 
 ## `workbench.codeview.decode_type`
 
-Decode common summary fields for a single record body, preserving raw payload.
+workbench.codeview.decode_typeDecode common summary fields for a single record body, preserving raw payload.
 
 **Signature:** `workbench.codeview.decode_type(index, kind, payload)`
 
@@ -128,7 +128,7 @@ assert cv.decode_type(rec.index, rec.kind, rec.payload) == rec
 
 ## `workbench.procedures.decode_type`
 
-Validate and decode a bounded LF_PROCEDURE or LF_MFUNCTION and its argument list.
+workbench.procedures.decode_typeValidate and decode a bounded LF_PROCEDURE or LF_MFUNCTION and its argument list.
 
 **Signature:** `workbench.procedures.decode_type(index, type_map, *, verified_unique_forward=False, allow_static_member=False, allow_forward_static_member=False, allow_function_options=False, allow_variadic=False)`
 
@@ -151,7 +151,7 @@ assert pr.decode_type(0x1004, type_map).parameters == (0x1002,)
 
 ## `workbench.procedures.direct_records`
 
-Find existing inline procedure records, not module reference targets.
+workbench.procedures.direct_recordsFind existing inline procedure records, not module reference targets.
 
 **Signature:** `workbench.procedures.direct_records(data)`
 
@@ -174,7 +174,7 @@ assert pr.direct_records(direct_bytes)[0].name == "example"
 
 ## `workbench.procedures.DirectProcedure`
 
-Represent an existing inline S_GPROC32/S_LPROC32 record from a supplied stream.
+workbench.procedures.DirectProcedureRepresent an existing inline S_GPROC32/S_LPROC32 record from a supplied stream.
 
 **Signature:** `workbench.procedures.DirectProcedure (record class)`
 
@@ -201,7 +201,7 @@ assert isinstance(pr.direct_records(direct_bytes)[0], pr.DirectProcedure)
 
 ## `workbench.codeview.Member`
 
-Represent a field-list subrecord (not always an instance field).
+workbench.codeview.MemberRepresent a field-list subrecord (not always an instance field).
 
 **Signature:** `workbench.codeview.Member (record class)`
 
@@ -228,7 +228,7 @@ assert isinstance(members[0], cv.Member)
 
 ## `workbench.module_symbols.ModuleInfo`
 
-Represent one DBI module record.
+workbench.module_symbols.ModuleInfoRepresent one DBI module record.
 
 **Signature:** `workbench.module_symbols.ModuleInfo (record class)`
 
@@ -255,7 +255,7 @@ assert isinstance(module_rows[0], ms.ModuleInfo)
 
 ## `workbench.module_symbols.modules`
 
-Read DBI module records and validate stream bounds.
+workbench.module_symbols.modulesRead DBI module records and validate stream bounds.
 
 **Signature:** `workbench.module_symbols.modules(pdb)`
 
@@ -278,7 +278,7 @@ assert len(ms.modules(pdb)) == 2
 
 ## `workbench.codeview.numeric_leaf`
 
-Decode an immediate or supported integer CodeView numeric leaf.
+workbench.codeview.numeric_leafDecode an immediate or supported integer CodeView numeric leaf.
 
 **Signature:** `workbench.codeview.numeric_leaf(data, offset)`
 
@@ -301,7 +301,7 @@ assert cv.numeric_leaf(b"\x34\x12", 0) == (0x1234, 2)
 
 ## `workbench.codeview.parse_fieldlist`
 
-Decode common member, base, static, enumerator, method and nested-type subrecords.
+workbench.codeview.parse_fieldlistDecode common member, base, static, enumerator, method and nested-type subrecords.
 
 **Signature:** `workbench.codeview.parse_fieldlist(payload, *, allow_nested=True)`
 
@@ -324,7 +324,7 @@ assert cv.parse_fieldlist(field_payload)[1] is True
 
 ## `workbench.codeview.parse_methodlist`
 
-Strictly decode an LF_METHODLIST body into overload signatures and encoded virtual slots.
+workbench.codeview.parse_methodlistStrictly decode an LF_METHODLIST body into overload signatures and encoded virtual slots.
 
 **Signature:** `workbench.codeview.parse_methodlist(payload)`
 
@@ -347,7 +347,7 @@ assert cv.parse_methodlist(method_payload)[0]["signature_index"] == 0x1004
 
 ## `workbench.codeview.parse_symbols`
 
-Decode physical public symbols while counting all framed symbol records.
+workbench.codeview.parse_symbolsDecode physical public symbols while counting all framed symbol records.
 
 **Signature:** `workbench.codeview.parse_symbols(data)`
 
@@ -370,7 +370,7 @@ assert cv.parse_symbols(symbol_bytes)[0] == publics
 
 ## `workbench.codeview.parse_tpi`
 
-Frame a TPI or IPI stream and preserve record order and indices.
+workbench.codeview.parse_tpiFrame a TPI or IPI stream and preserve record order and indices.
 
 **Signature:** `workbench.codeview.parse_tpi(data)`
 
@@ -393,7 +393,7 @@ assert len(cv.parse_tpi(tpi_bytes)["records"]) == 12
 
 ## `workbench.module_symbols.ProcedureReference`
 
-Represent an existing global procedure reference and its resolved module procedure.
+workbench.module_symbols.ProcedureReferenceRepresent an existing global procedure reference and its resolved module procedure.
 
 **Signature:** `workbench.module_symbols.ProcedureReference (record class)`
 
@@ -420,7 +420,7 @@ assert isinstance(refs[0], ms.ProcedureReference)
 
 ## `workbench.procedures.Prototype`
 
-Represent the strict decoded signature of an existing procedure or member function.
+workbench.procedures.PrototypeRepresent the strict decoded signature of an existing procedure or member function.
 
 **Signature:** `workbench.procedures.Prototype (record class)`
 
@@ -447,7 +447,7 @@ assert isinstance(proto, pr.Prototype)
 
 ## `workbench.codeview.Public`
 
-Represent one S_PUB32 symbol at its original physical location.
+workbench.codeview.PublicRepresent one S_PUB32 symbol at its original physical location.
 
 **Signature:** `workbench.codeview.Public (record class)`
 
@@ -474,7 +474,7 @@ assert isinstance(publics[0], cv.Public)
 
 ## `workbench.codeview.Record`
 
-Represent a physical TPI/IPI record with selectively decoded common fields.
+workbench.codeview.RecordRepresent a physical TPI/IPI record with selectively decoded common fields.
 
 **Signature:** `workbench.codeview.Record (record class)`
 
@@ -501,7 +501,7 @@ assert isinstance(type_map[0x1009], cv.Record)
 
 ## `workbench.module_symbols.references`
 
-Resolve existing S_PROCREF records to existing S_GPROC32/S_LPROC32 module records.
+workbench.module_symbols.referencesResolve existing S_PROCREF records to existing S_GPROC32/S_LPROC32 module records.
 
 **Signature:** `workbench.module_symbols.references(pdb, *, require_public=False)`
 
@@ -524,7 +524,7 @@ assert len(ms.references(pdb, require_public=False)) == 2
 
 ## `workbench.procedures.ReferenceType`
 
-Represent a conservatively decoded explicit C++ reference type.
+workbench.procedures.ReferenceTypeRepresent a conservatively decoded explicit C++ reference type.
 
 **Signature:** `workbench.procedures.ReferenceType (record class)`
 

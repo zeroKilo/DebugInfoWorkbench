@@ -36,16 +36,16 @@ The second version is much easier to understand: the raw address-based access ha
 
 ### Try a real reconstruction example
 
-The repository includes a small stripped ARM32 ELF shared library, its [original C source](tests/fixtures/elf_arm32_recovered/witness.c), and [prepared evidence-backed metadata](tests/fixtures/elf_arm32_recovered/reconstructed_typed.json). The supplied metadata was derived from a reference build. You can generate a separate DWARF debug companion without executing or modifying the library.
+The repository includes a small stripped ARM32 ELF shared library, its [original C source](tests/fixtures/elf_arm32_recovered/witness.c), and [prepared evidence-backed metadata](tests/fixtures/elf_arm32_recovered/canonical_dwarf.json). The supplied metadata was derived from a reference build. You can generate a separate DWARF debug companion without executing or modifying the library.
 
 From the repository root, run these two commands (using fresh input and output filenames):
 
 ```bash
-python -c "from zipfile import ZipFile; z=ZipFile('demo-input.zip','w'); z.write('tests/fixtures/elf_arm32_recovered/witness.stripped.so','witness.stripped.so'); z.write('tests/fixtures/elf_arm32_recovered/reconstructed_typed.json','reconstructed.json'); z.close()"
-python workbench.py demo-input.zip examples/elf_reconstructed_dwarf_task.py demo-output.zip
+python -c "from zipfile import ZipFile; z=ZipFile('demo-input.zip','w'); z.write('tests/fixtures/elf_arm32_recovered/witness.stripped.so','witness.stripped.so'); z.write('tests/fixtures/elf_arm32_recovered/canonical_dwarf.json','canonical_dwarf.json'); z.close()"
+python workbench.py demo-input.zip examples/unified_dwarf_task.py demo-output.zip
 ```
 
-Open `demo-output.zip` and extract `candidates/witness.so.debug` and `findings/reconstructed_dwarf.json`. Here is what the included example demonstrates:
+Open `demo-output.zip` and extract `candidate/witness.so.debug` and `findings/saved.json`. Here is what the included example demonstrates:
 
 | Information | Stripped input | Generated debug companion |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Open `demo-output.zip` and extract `candidates/witness.so.debug` and `findings/r
 | Internal data names | Missing | `private_data`, `private_bss` |
 | DWARF function signatures | 0 | 3 |
 
-All three generated function signatures have an `int` return type and one named `int x` parameter. If GNU binutils is installed, inspect the extracted companion using `readelf -Ws candidates/witness.so.debug` and `readelf --debug-dump=info candidates/witness.so.debug`. These commands independently show the symbol names and DWARF type information. The original library remains stripped and unchanged; the companion must be associated with the binary separately in a compatible analysis tool.
+All three generated function signatures have an `int` return type and one named `int x` parameter. If GNU binutils is installed, inspect the extracted companion using `readelf -Ws candidate/witness.so.debug` and `readelf --debug-dump=info candidate/witness.so.debug`. These commands independently show the symbol names and DWARF type information. The original library remains stripped and unchanged; the companion must be associated with the binary separately in a compatible analysis tool.
 
 ## What can it do?
 
@@ -121,6 +121,21 @@ pdb.save('candidate/image.pdb')
 
 The JSON members must contain sealed `workbench.pdb.metadata.v1` fragments for the exact source. The model stays in memory until `save()`; the task does not need an existing PDB. Use the [runnable x64 and x86 tutorial](doc/tutorials/PDB_GENERATION.md) with the bundled metadata and source files, then consult the [metadata field reference](doc/schemas/PDB_METADATA.md). Earlier metadata formats use the separate [offline migration tool](doc/schemas/PDB_MIGRATION.md). Existing-PDB editing and ELF/DWARF companion generation are separate workflows.
 
+## Generate a detached DWARF companion (ARM32)
+
+This release candidate provides the same metadata-first lifecycle for ELF/DWARF. Select the actual declaration language and stage sealed canonical fragments for the exact source:
+
+```python
+dwarf = ctx.elf.create('libexample.so')
+dwarf.add_metadata('types.json')
+dwarf.add_metadata('functions.json')
+dwarf.add_metadata('globals.json')
+ctx.emit.json('findings/admission.json', dwarf.validate())
+dwarf.save('candidate/libexample.so.debug')
+```
+
+See the [unified DWARF creation guide](doc/guides/elf/UNIFIED_CREATION.md) for the runnable example, resource settings, refinement and verification. Historical builders are still present temporarily for development qualification.
+
 ## What it is not
 
 Workbench is not a decompiler, debugger or one-click original source code recovery tool. It cannot determine every missing name or type automatically. Its offline validation does not prove that a live debugger will import or display every record correctly. It complements tools such as IDA, LLVM and GNU binutils rather than replacing them.
@@ -143,7 +158,7 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Project status
 
-Formerly known as PDB Workbench, the project has grown into a multi-format debug information toolkit. **13.247.443 STABLE** was accepted on 2026-12-10; that frozen release remains unchanged. This source package is the **14.248.444 release candidate** of the subsequent unified PDB generation rewrite. Local Python 3.13 qualification passed, and the maintainer reported both GitHub Actions Python 3.10 and 3.13 jobs passing on the original release candidate. This documentation-only revision retains the exact runtime and requires its own CI replay. It is not a new stable release. The older 13.247.443 stable release does not provide the new creation workflow. An optional engine-specific reader is not available in this edition.
+Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **14.248.444 STABLE** was accepted on 2026-12-14 and remains immutable. This package is **15.249.445, a release candidate**, pending hosted Python 3.10/3.13 tests and explicit stable promotion. The optional engine-specific reader is not available in this edition.
 
 The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](PUBLIC_TEST_RESULTS.md) and [source provenance](SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
 

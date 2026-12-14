@@ -6,14 +6,14 @@ This repository provides a programmable Python toolkit for inspecting native bin
 
 Use these instructions both when working on the library itself and when using it to research a separate program. Respect the user's authorization, the surrounding environment's rules, and the provenance and permitted use of inputs. Do not execute target binaries merely to inspect them.
 
-The accepted baseline is **13.247.443 STABLE**; this package is the later 14.248.444 release candidate, pending hosted compatibility checks and explicit promotion. Check `VERSION_HISTORY.json` and the actual implementation before assuming any capability. The original stable package does not expose the new unified generation API. The public-facing rename does not change the existing Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
+The accepted baseline is **14.248.444 STABLE**; this package is the later 15.249.445 release candidate, pending hosted compatibility checks and explicit promotion. Check `VERSION_HISTORY.json` and the actual implementation before assuming any capability. Both formats now use unified creation workflows. The public-facing rename does not change Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
 
 ## Start here
 
 1. Read [README.md](README.md) for the human-facing overview.
 2. Read [the detailed AI starting guide](doc/ai/INTEGRATION.md), [API reference](doc/API_REFERENCE.md), and [unified task interface](doc/guides/TASK_INTERFACE.md).
 3. Check [the documentation index](doc/INDEX.md), [changelog](doc/CHANGELOG.md), [version history](VERSION_HISTORY.json), and relevant source and tests for the installed release. Older guide headings may describe historical releases or experimental states; they do not establish current support.
-4. Identify the input format, machine architecture, producer identity where available, and requested operation. Select an explicitly qualified metadata profile or reader, not merely a similarly named API.
+4. Identify the input format, machine architecture, producer identity where available, and requested operation. Select an explicitly qualified operation or reader, not merely a similarly named API.
 5. Inspect a minimal relevant example in `examples/` before writing a task. If a capability is absent or unqualified, record a hold or prepare a change request rather than inventing an API or bypassing validation.
 
 Human reviewers can follow [your first task](doc/getting-started/FIRST_TASK.md), [troubleshooting](doc/getting-started/TROUBLESHOOTING.md) and the [tutorials](doc/tutorials/INDEX.md). Use the same [metadata contract index](doc/schemas/INDEX.md), [concept reference](doc/concepts/INDEX.md) and [external specifications](doc/references/INDEX.md) as human users.
@@ -61,10 +61,10 @@ The output ZIP includes `results/manifest.json` and a report. Verify the archive
 | ABI properties, scoped data and typed-address companions | `examples/unified_pdb_companion_task.py` |
 | Existing PDB update | `doc/API_REFERENCE.md` and the relevant guarded integration example |
 | ELF32 ARM inspection | `examples/elf_inventory_task.py` |
-| Detached ELF/DWARF generation | `examples/elf_reconstructed_dwarf_task.py` |
+| Unified detached ELF/DWARF generation | `examples/unified_dwarf_task.py` |
 | Offline ASLR address checks | `examples/aslr_address_validation_task.py` and [ASLR guide](doc/guides/pe/ASLR_ADDRESS_VALIDATION.md) |
 
-Qualified architectures in the reference release: x86/x86-64 PE/PDB and ARM32 ELF/DWARF (including Thumb). Support is operation- and profile-specific. Do not assume ELF64, ARM64, arbitrary producers, remapped PDB sections, or every debug record family are supported. A reader accepting a record does not imply the writer supports it. A typed-address companion is not a native typed-data record.
+Qualified architectures in the reference release: x86/x86-64 PE/PDB and ARM32 ELF/DWARF (including Thumb). Support is operation- and architecture-specific. Do not assume ELF64, ARM64, arbitrary producers, remapped PDB sections, or every debug record family are supported. A reader accepting a record does not imply the writer supports it. A typed-address companion is not a native typed-data record.
 
 ## Research and evidence rules
 
@@ -79,6 +79,10 @@ Qualified architectures in the reference release: x86/x86-64 PE/PDB and ARM32 EL
 ## New PDB generation
 
 Use `ctx.pdb.create(source)` once, `fragment()` to seal locally authored evidence-backed rows, `add_metadata()` to accumulate them, `snapshot()` for a persistent metadata checkpoint, `validate()` for semantic admission and `save()` for a single consolidated native PDB. See the [creation guide](doc/guides/pdb/UNIFIED_CREATION.md), [field reference](doc/schemas/PDB_METADATA.md) and [runnable tutorial](doc/tutorials/PDB_GENERATION.md). Historical schemas and builders are not accepted by the current runtime; the [offline migration guide](doc/schemas/PDB_MIGRATION.md) documents the pinned conversion environment. Held allocation is not permission to write a partial PDB. Preserve stable IDs and exact source pins across sessions; do not reseal mismatched evidence or silently drop unsupported records. Do not use existing-PDB edit/namespace-replacement operations as substitutes for fresh generation.
+
+## New DWARF generation
+
+Use `ctx.elf.create(source)` with the actual declaration language, `fragment()` and `add_metadata()` for source-pinned canonical rows, `snapshot()` for a persistent metadata checkpoint, `refine()` under revision/row pins, `validate()` for non-emitting admission and `save()` for one new detached `.debug` candidate. See the [unified DWARF creation guide](doc/guides/elf/UNIFIED_CREATION.md) and [field reference](doc/schemas/DWARF_METADATA.md). Historical builders are removed from the runtime; use the pinned offline migration environment for old documents. The model accepts unreferenced held rows, records them in admission and omits them from native output; never count these as completed declarations. Perform independent LLVM/GNU verification after saving.
 
 ## Validation and reporting
 

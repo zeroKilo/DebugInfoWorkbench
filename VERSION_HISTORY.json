@@ -1,25 +1,20 @@
 {
   "accepted_baseline": {
-    "accepted": "2026-12-10",
-    "archive": "DebugInfo_Workbench_v13.247.443_STABLE.zip",
-    "sha256": "2468c82adcde990f7dc4f8855d97fc7c0a94fde54fd73d6b09816aeed52a9647",
-    "version": "13.247.443"
+    "accepted": "2026-12-14",
+    "archive": "DebugInfo_Workbench_v14.248.444_STABLE.zip",
+    "sha256": "5f8f8d4e5515ecf78e55b74ac813bc41074547bb0e38e5830c86e3a4fd63e24b",
+    "version": "14.248.444"
   },
   "api_version": 1,
-  "change_summary": "Single unified fresh PDB generation API and flat metadata schema; intentional retirement of historical generation APIs; existing-PDB and ELF/DWARF routes retained. Runner protocol API_VERSION stays 1.",
+  "change_summary": "Unified DWARF generation, canonical metadata, removal of historical generation APIs and capability gates; unified PDB and runner protocol retained.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "RUNTIME_HASHES.json",
-    "id": "D03_DOCS_RC",
-    "offline_migration_dependency": {
-      "archive": "DebugInfo_Workbench_U08B_UNIFICATION_CHECKPOINT.zip",
-      "sha256": "16c26bf8a98102e1cb562853f280b69c383dac6198cfb211689cd32a2d1ec8ce"
-    },
-    "parent_archive_sha256": "149f8e47283fa460a0d56afb8434bf9fd108d4469386b6399a484f16eac110dc",
-    "parent_checkpoint": "U11_RC",
-    "qualification_status": "Original U11 candidate: local and native checks passed, maintainer reports Python 3.10/3.13 hosted CI passed. D03 documentation-only revision: local regression passed; hosted replay pending."
+    "id": "E09_RC",
+    "parent_archive_sha256": "1cc279f132602c6d99315572f2012cffdec68db31fb70e85a0b0c8fb1a18dd7b",
+    "parent_checkpoint": "E08B",
+    "qualification_status": "See PUBLIC_TEST_RESULTS.md"
   },
-  "distribution_status": "documentation-only release candidate revision; hosted replay and explicit stable promotion pending",
-  "documentation_revision": "D03",
+  "distribution_status": "release candidate; hosted CI and explicit stable promotion pending",
   "license": "MIT",
-  "version": "14.248.444"
+  "version": "15.249.445"
 }

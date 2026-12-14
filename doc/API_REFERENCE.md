@@ -1,6 +1,6 @@
 # Python API reference
 
-Start with the [categorized API reference](api/INDEX.md) for exact signatures, documented behavior and runnable examples, or search the [global A–Z index](api/A-Z.md). A [machine-readable inventory](api/inventory.json) is also available for editors and AI assistants. All 505 inventoried names have one authoritative entry; consult the linked implementation and qualified guides for exact profile admission, output fields and errors.
+Start with the [categorized API reference](api/INDEX.md) for exact signatures, documented behavior and runnable examples, or search the [global A–Z index](api/A-Z.md). A [machine-readable inventory](api/inventory.json) is also available for editors and AI assistants. All 514 inventoried names have one authoritative entry; consult the linked implementation and qualified guides for exact profile admission, output fields and errors.
 
 | Operation | Python source / example |
 | --- | --- |
@@ -10,7 +10,7 @@ Start with the [categorized API reference](api/INDEX.md) for exact signatures, d
 | Unified in-memory PDB generation | [`ctx.pdb.create`](guides/pdb/UNIFIED_CREATION.md), [generation tutorial](tutorials/PDB_GENERATION.md), [schema](schemas/PDB_METADATA.md) |
 | Combined ABI and typed-address companion | [unified creation and companion readback](guides/pdb/UNIFIED_CREATION.md), [task](../examples/unified_pdb_companion_task.py) |
 | ARM32 ELF inventory | [ELF](../workbench/elf.py), [inventory task](../examples/elf_inventory_task.py) |
-| Detached ELF/DWARF | [reconstructed DWARF](../workbench/elf_reconstructed_dwarf.py), [task](../examples/elf_reconstructed_dwarf_task.py) |
+| Unified detached ELF/DWARF | [`ctx.elf.create`](guides/elf/UNIFIED_CREATION.md), [task](../examples/unified_dwarf_task.py) |
 | Read-only simulated ASLR validation | [ASLR](../workbench/aslr.py), [guide](guides/pe/ASLR_ADDRESS_VALIDATION.md) |
 
 Use `python workbench.py input.zip task.py output.zip`. Define `main(ctx)`, use `ctx.input(name)` for file paths, and `ctx.emit.json`, `ctx.emit.bytes` or other documented emission APIs for outputs. Input names refer to archive members; the task is trusted Python, not sandboxed. The [unified task interface](guides/TASK_INTERFACE.md) contains more detailed usage examples.

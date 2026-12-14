@@ -144,7 +144,7 @@ class Cache:
         return p
 
 class ELFService:
-    """V8 ELF inspection, R02 metadata preflight, and R03 fresh DWARF companion."""
+    """ELF inspection, independent DWARF reading and canonical generation."""
     def __init__(self, ctx):
         self.ctx = ctx
 
@@ -167,34 +167,10 @@ class ELFService:
         from .elf_dwarf_program_catalog import read_catalog
         return read_catalog(self.ctx.input(name), expected_sha256=expected_sha256, max_dies=max_dies)
 
-    def preflight_dwarf_metadata(self, metadata_name, elf_name):
-        """V8-R02: validate a source-pinned DWARF catalog without writing data."""
-        from .elf_dwarf_metadata import load_document, preflight
-        return preflight(load_document(self.ctx.input(metadata_name)),
-                         self.ctx.input(elf_name))
-
-    def preflight_recovered_symbols(self, metadata_name, elf_name):
-        """V10-R01: opt-in source-pinned symbol admission, no emission."""
-        from .elf_recovered_symbols import load_document, preflight
-        return preflight(load_document(self.ctx.input(metadata_name)), self.ctx.input(elf_name))
-
-    def preflight_reconstructed_dwarf(self, metadata_name, elf_name):
-        """V10-R02: validate selected originals and recovered companion definitions."""
-        from .elf_reconstructed_dwarf import load_document, preflight
-        return preflight(load_document(self.ctx.input(metadata_name)), self.ctx.input(elf_name))
-
-    def build_reconstructed_dwarf(self, metadata_name, elf_name, *, producer=None):
-        """V10-R02: fresh detached symbol and typed-function companion."""
-        from .elf_reconstructed_dwarf import load_document, build
-        return build(load_document(self.ctx.input(metadata_name)), self.ctx.input(elf_name),
-                     producer=producer)
-
-    def build_fresh_dwarf(self, metadata_name, elf_name, *, producer=None):
-        """V8-R03: fresh ELF32/ARM detached DWARF v4 bytes and audit report."""
-        from .elf_dwarf_metadata import load_document
-        from .elf_dwarf_writer import build
-        return build(load_document(self.ctx.input(metadata_name)),
-                     self.ctx.input(elf_name), producer=producer)
+    def create(self, source, *, language='c++', capacity='standard'):
+        """Create an empty source-pinned in-memory DWARF generation model."""
+        from .dwarf_builder import DWARFBuilder
+        return DWARFBuilder(self.ctx, source, language=language, capacity=capacity)
 
 
 class PDBService:

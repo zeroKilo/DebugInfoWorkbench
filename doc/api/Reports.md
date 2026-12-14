@@ -6,7 +6,7 @@ Entries are alphabetical by callable name, then qualified name. These examples u
 
 ## `ctx.report.markdown`
 
-Render task metrics, notes and input identifiers as Markdown. Normally called by runner.
+ctx.report.markdownRender task metrics, notes and input identifiers as Markdown. Normally called by runner.
 
 **Signature:** `ctx.report.markdown(status, inputs)`
 
@@ -29,7 +29,7 @@ ctx.report.markdown("success", {"input": "fixture"})
 
 ## `ctx.report.metric`
 
-Record one compact scalar measurement for the runner report.
+ctx.report.metricRecord one compact scalar measurement for the runner report.
 
 **Signature:** `ctx.report.metric(name, value)`
 
@@ -52,7 +52,7 @@ ctx.report.metric("records", 2)
 
 ## `ctx.report.note`
 
-Add a human-readable report note.
+ctx.report.noteAdd a human-readable report note.
 
 **Signature:** `ctx.report.note(msg)`
 

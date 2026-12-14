@@ -5,7 +5,7 @@ original binary's compiler. Target architecture always comes from the PE.
 """
 import struct
 from .errors import PdbError
-from .elf_dwarf_metadata import DwarfMetadataError
+from .errors import DwarfMetadataError
 
 MAX_PRODUCER_BYTES = 1024
 MAX_COMPILER_BYTES = 1024

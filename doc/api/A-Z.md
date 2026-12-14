@@ -12,6 +12,7 @@
 | [`workbench.editing.Editor.add_enum_forward`](Types.md#workbencheditingeditoradd_enum_forward) | Types | reference-scope |
 | [`ctx.emit.add_file`](Output.md#ctxemitadd_file) | Output | reference-scope |
 | [`workbench.editing.Editor.add_forward`](Types.md#workbencheditingeditoradd_forward) | Types | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder.add_metadata`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilderadd_metadata) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.add_metadata`](PDB.md#workbenchpdb_builderpdbbuilderadd_metadata) | PDB | reference-scope |
 | [`workbench.editing.Editor.add_modifier`](Types.md#workbencheditingeditoradd_modifier) | Types | reference-scope |
 | [`workbench.editing.Editor.add_pointer`](Types.md#workbencheditingeditoradd_pointer) | Types | reference-scope |
@@ -55,10 +56,6 @@
 | [`workbench.editing.Base`](Types.md#workbencheditingbase) | Types | reference-scope |
 | [`workbench.editing.BitField`](Types.md#workbencheditingbitfield) | Types | reference-scope |
 | [`workbench.research.DependencyIndex.blockers`](Database.md#workbenchresearchdependencyindexblockers) | Database | reference-scope |
-| [`workbench.elf_dwarf_writer.build`](ELF-DWARF.md#workbenchelf_dwarf_writerbuild) | ELF-DWARF | reference-scope |
-| [`workbench.elf_reconstructed_dwarf.build`](ELF-DWARF.md#workbenchelf_reconstructed_dwarfbuild) | ELF-DWARF | reference-scope |
-| [`ctx.elf.build_fresh_dwarf`](ELF-DWARF.md#ctxelfbuild_fresh_dwarf) | ELF-DWARF | reference-scope |
-| [`ctx.elf.build_reconstructed_dwarf`](ELF-DWARF.md#ctxelfbuild_reconstructed_dwarf) | ELF-DWARF | reference-scope |
 | [`workbench.editing.Editor.build_tpi`](Types.md#workbencheditingeditorbuild_tpi) | Types | reference-scope |
 | [`workbench.archive.bundle`](Files.md#workbencharchivebundle) | Files | reference-scope |
 | [`ctx.emit.bytes`](Output.md#ctxemitbytes) | Output | reference-scope |
@@ -133,6 +130,7 @@
 | [`workbench.codeview.count_symbols`](CodeView.md#workbenchcodeviewcount_symbols) | CodeView | reference-scope |
 | [`workbench.journal.Journal.counts`](Journal.md#workbenchjournaljournalcounts) | Journal | reference-scope |
 | [`workbench.research.Catalog.counts`](Database.md#workbenchresearchcatalogcounts) | Database | reference-scope |
+| [`ctx.elf.create`](ELF-DWARF.md#ctxelfcreate) | ELF-DWARF | reference-scope |
 | [`ctx.pdb.create`](PDB.md#ctxpdbcreate) | PDB | reference-scope |
 | [`workbench.database.Database`](Database.md#workbenchdatabasedatabase) | Database | reference-scope |
 | [`workbench.pdb.PDB.dbi`](PDB.md#workbenchpdbpdbdbi) | PDB | reference-scope |
@@ -153,8 +151,8 @@
 | [`workbench.procedures.direct_records`](CodeView.md#workbenchproceduresdirect_records) | CodeView | reference-scope |
 | [`workbench.pe.PE.directory_inventory`](PE.md#workbenchpepedirectory_inventory) | PE | reference-scope |
 | [`workbench.procedures.DirectProcedure`](CodeView.md#workbenchproceduresdirectprocedure) | CodeView | reference-scope |
-| [`workbench.elf_dwarf_metadata.DwarfMetadataError`](ELF-DWARF.md#workbenchelf_dwarf_metadatadwarfmetadataerror) | ELF-DWARF | reference-scope |
-| [`workbench.elf_recovered_symbols.DwarfMetadataError`](ELF-DWARF.md#workbenchelf_recovered_symbolsdwarfmetadataerror) | ELF-DWARF | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilder) | ELF-DWARF | reference-scope |
+| [`workbench.errors.DwarfMetadataError`](Utilities.md#workbencherrorsdwarfmetadataerror) | Utilities | reference-scope |
 | [`workbench.elf_dwarf_reader.DwarfReadError`](ELF-DWARF.md#workbenchelf_dwarf_readerdwarfreaderror) | ELF-DWARF | reference-scope |
 | [`workbench.graph_contract.Edge`](Types.md#workbenchgraph_contractedge) | Types | reference-scope |
 | [`ctx.pdb.edit`](PDB.md#ctxpdbedit) | PDB | reference-scope |
@@ -182,6 +180,7 @@
 | [`workbench.types.TypeIndex.find`](Types.md#workbenchtypestypeindexfind) | Types | reference-scope |
 | [`workbench.journal.Journal.flush`](Journal.md#workbenchjournaljournalflush) | Journal | reference-scope |
 | [`workbench.pe_target_profile.for_pe`](PE.md#workbenchpe_target_profilefor_pe) | PE | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder.fragment`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilderfragment) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.fragment`](PDB.md#workbenchpdb_builderpdbbuilderfragment) | PDB | reference-scope |
 | [`workbench.research.DependencyIndex.from_database`](Database.md#workbenchresearchdependencyindexfrom_database) | Database | reference-scope |
 | [`workbench.generic_edit_plan.EditPlan.from_dict`](PDB.md#workbenchgeneric_edit_planeditplanfrom_dict) | PDB | reference-scope |
@@ -341,9 +340,6 @@
 | [`workbench.textscan.LineHit`](Utilities.md#workbenchtextscanlinehit) | Utilities | reference-scope |
 | [`workbench.editing.Editor.link_direct_procedure`](Types.md#workbencheditingeditorlink_direct_procedure) | Types | reference-scope |
 | [`ctx.files.list`](Files.md#ctxfileslist) | Files | reference-scope |
-| [`workbench.elf_dwarf_metadata.load_document`](ELF-DWARF.md#workbenchelf_dwarf_metadataload_document) | ELF-DWARF | reference-scope |
-| [`workbench.elf_reconstructed_dwarf.load_document`](ELF-DWARF.md#workbenchelf_reconstructed_dwarfload_document) | ELF-DWARF | reference-scope |
-| [`workbench.elf_recovered_symbols.load_document`](ELF-DWARF.md#workbenchelf_recovered_symbolsload_document) | ELF-DWARF | reference-scope |
 | [`workbench.util.load_json`](Utilities.md#workbenchutilload_json) | Utilities | reference-scope |
 | [`workbench.graph_contract.Location`](Types.md#workbenchgraph_contractlocation) | Types | reference-scope |
 | [`workbench.database.Database.manifest_query`](Database.md#workbenchdatabasedatabasemanifest_query) | Database | reference-scope |
@@ -392,14 +388,8 @@
 | [`workbench.pdb.PDB.plan_edit_dependencies`](PDB.md#workbenchpdbpdbplan_edit_dependencies) | PDB | reference-scope |
 | [`ctx.pdb.plan_reference_change`](PDB.md#ctxpdbplan_reference_change) | PDB | reference-scope |
 | [`workbench.pdb.PDB.plan_reference_change`](PDB.md#workbenchpdbpdbplan_reference_change) | PDB | reference-scope |
-| [`workbench.elf_dwarf_metadata.preflight`](ELF-DWARF.md#workbenchelf_dwarf_metadatapreflight) | ELF-DWARF | reference-scope |
-| [`workbench.elf_reconstructed_dwarf.preflight`](ELF-DWARF.md#workbenchelf_reconstructed_dwarfpreflight) | ELF-DWARF | reference-scope |
-| [`workbench.elf_recovered_symbols.preflight`](ELF-DWARF.md#workbenchelf_recovered_symbolspreflight) | ELF-DWARF | reference-scope |
 | [`workbench.graph_contract.Preflight`](Types.md#workbenchgraph_contractpreflight) | Types | reference-scope |
 | [`workbench.graph_contract.preflight`](Types.md#workbenchgraph_contractpreflight) | Types | reference-scope |
-| [`ctx.elf.preflight_dwarf_metadata`](ELF-DWARF.md#ctxelfpreflight_dwarf_metadata) | ELF-DWARF | reference-scope |
-| [`ctx.elf.preflight_reconstructed_dwarf`](ELF-DWARF.md#ctxelfpreflight_reconstructed_dwarf) | ELF-DWARF | reference-scope |
-| [`ctx.elf.preflight_recovered_symbols`](ELF-DWARF.md#ctxelfpreflight_recovered_symbols) | ELF-DWARF | reference-scope |
 | [`ctx.pdb.procedure_reference_inventory`](PDB.md#ctxpdbprocedure_reference_inventory) | PDB | reference-scope |
 | [`workbench.pdb.PDB.procedure_reference_inventory`](PDB.md#workbenchpdbpdbprocedure_reference_inventory) | PDB | reference-scope |
 | [`workbench.pdb.PDB.procedure_references`](PDB.md#workbenchpdbpdbprocedure_references) | PDB | reference-scope |
@@ -438,6 +428,7 @@
 | [`workbench.pdb.PDB.reference_graph_types`](PDB.md#workbenchpdbpdbreference_graph_types) | PDB | reference-scope |
 | [`workbench.module_symbols.references`](CodeView.md#workbenchmodule_symbolsreferences) | CodeView | reference-scope |
 | [`workbench.procedures.ReferenceType`](CodeView.md#workbenchproceduresreferencetype) | CodeView | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder.refine`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilderrefine) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.refine`](PDB.md#workbenchpdb_builderpdbbuilderrefine) | PDB | reference-scope |
 | [`workbench.research.Catalog.related`](Database.md#workbenchresearchcatalogrelated) | Database | reference-scope |
 | [`ctx.pdb.replace_type_namespace`](PDB.md#ctxpdbreplace_type_namespace) | PDB | reference-scope |
@@ -447,12 +438,14 @@
 | [`ctx.require_source`](Context.md#ctxrequire_source) | Context | reference-scope |
 | [`workbench.signatures.review_decompiler`](Types.md#workbenchsignaturesreview_decompiler) | Types | reference-scope |
 | [`workbench.graph_contract.Node.revision`](Types.md#workbenchgraph_contractnoderevision) | Types | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder.row_digest`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilderrow_digest) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.row_digest`](PDB.md#workbenchpdb_builderpdbbuilderrow_digest) | PDB | reference-scope |
 | [`workbench.runner.run`](Context.md#workbenchrunnerrun) | Context | reference-scope |
 | [`workbench.pe.PE.runtime_function_at`](PE.md#workbenchpeperuntime_function_at) | PE | reference-scope |
 | [`workbench.pe.PE.runtime_functions`](PE.md#workbenchpeperuntime_functions) | PE | reference-scope |
 | [`workbench.pe.PE.rva_to_offset`](PE.md#workbenchpeperva_to_offset) | PE | reference-scope |
 | [`workbench.archive.safe_name`](Files.md#workbencharchivesafe_name) | Files | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder.save`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuildersave) | ELF-DWARF | reference-scope |
 | [`workbench.editing.Editor.save`](Types.md#workbencheditingeditorsave) | Types | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.save`](PDB.md#workbenchpdb_builderpdbbuildersave) | PDB | reference-scope |
 | [`workbench.database.Database.scalar`](Database.md#workbenchdatabasedatabasescalar) | Database | reference-scope |
@@ -461,12 +454,13 @@
 | [`ctx.set_mode`](Context.md#ctxset_mode) | Context | reference-scope |
 | [`workbench.util.sha256`](Utilities.md#workbenchutilsha256) | Utilities | reference-scope |
 | [`workbench.signatures.Signature`](Types.md#workbenchsignaturessignature) | Types | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder.snapshot`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuildersnapshot) | ELF-DWARF | reference-scope |
 | [`workbench.graph_contract.Snapshot`](Types.md#workbenchgraph_contractsnapshot) | Types | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.snapshot`](PDB.md#workbenchpdb_builderpdbbuildersnapshot) | PDB | reference-scope |
 | [`workbench.graph_contract.snapshot_of`](Types.md#workbenchgraph_contractsnapshot_of) | Types | reference-scope |
 | [`ctx.progress.snapshots`](Progress.md#ctxprogresssnapshots) | Progress | reference-scope |
 | [`workbench.graph_contract.Source`](Types.md#workbenchgraph_contractsource) | Types | reference-scope |
-| [`workbench.elf_recovered_symbols.source_identity`](ELF-DWARF.md#workbenchelf_recovered_symbolssource_identity) | ELF-DWARF | reference-scope |
+| [`workbench.elf_symbol_facts.source_identity`](ELF-DWARF.md#workbenchelf_symbol_factssource_identity) | ELF-DWARF | reference-scope |
 | [`workbench.layout.Span`](Types.md#workbenchlayoutspan) | Types | reference-scope |
 | [`workbench.symbols.SymbolIndex.stats`](PDB.md#workbenchsymbolssymbolindexstats) | PDB | reference-scope |
 | [`workbench.msf.MSF.stream_size`](PDB.md#workbenchmsfmsfstream_size) | PDB | reference-scope |
@@ -494,6 +488,7 @@
 | [`workbench.database.Database.user_version`](Database.md#workbenchdatabasedatabaseuser_version) | Database | reference-scope |
 | [`workbench.pe.PE.va_to_rva`](PE.md#workbenchpepeva_to_rva) | PE | reference-scope |
 | [`workbench.aslr.validate`](PE.md#workbenchaslrvalidate) | PE | reference-scope |
+| [`workbench.dwarf_builder.DWARFBuilder.validate`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuildervalidate) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.validate`](PDB.md#workbenchpdb_builderpdbbuildervalidate) | PDB | reference-scope |
 | [`ctx.pe.validate_aslr_addresses`](PE.md#ctxpevalidate_aslr_addresses) | PE | reference-scope |
 | [`workbench.validation.validate_procedure_candidate`](Validation.md#workbenchvalidationvalidate_procedure_candidate) | Validation | reference-scope |

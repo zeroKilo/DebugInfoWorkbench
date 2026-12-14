@@ -8,7 +8,7 @@ These utilities support ordinary Python tasks, but do not validate native binary
 
 ## `workbench.errors.ArchiveError`
 
-Represent a archive handling failure.
+workbench.errors.ArchiveErrorRepresent a archive handling failure.
 
 **Signature:** `workbench.errors.ArchiveError (record class)`
 
@@ -33,7 +33,7 @@ assert isinstance(errors.ArchiveError("example"), WorkbenchError)
 
 ## `workbench.textscan.collect_index`
 
-Build a JSON-compatible index from a capture group to physical source-line locations.
+workbench.textscan.collect_indexBuild a JSON-compatible index from a capture group to physical source-line locations.
 
 **Signature:** `workbench.textscan.collect_index(path, pattern, key_group=1, cache=None)`
 
@@ -54,9 +54,35 @@ assert len(textscan.collect_index(notes, r"item:(\w+)", cache=ctx.cache)["one"])
 ```
 
 
+## `workbench.errors.DwarfMetadataError`
+
+workbench.errors.DwarfMetadataErrorIdentify an expected DWARF metadata loading, admission or generation failure.
+
+**Signature:** `workbench.errors.DwarfMetadataError (record class)`
+
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/errors.py:7](../../workbench/errors.py#L7)
+
+**Constructor:** inherited or implicit; inspect source.
+
+**Inputs:** Normal Exception arguments, typically a diagnostic message.
+
+**Returns:** WorkbenchError subclass instance; the exception text may contain a legacy diagnostic code.
+
+**Errors and limitations:** Catching this exception does not catch all I/O, Python or programming errors. Inspect the error text and traceback; never assume a failed admission produced a usable companion.
+
+**Side effects:** In-memory computation only; no file changes.
+
+**Example:**
+
+```python
+from workbench.errors import DwarfMetadataError
+assert isinstance(DwarfMetadataError("example diagnostic"), WorkbenchError)
+```
+
+
 ## `workbench.util.file_sha256`
 
-Stream a local file into SHA-256 without loading it all at once.
+workbench.util.file_sha256Stream a local file into SHA-256 without loading it all at once.
 
 **Signature:** `workbench.util.file_sha256(path, chunk=1 << 20)`
 
@@ -79,7 +105,7 @@ assert util.file_sha256(source) == source_pin
 
 ## `workbench.textscan.iter_matches`
 
-Scan a local text file line by line with a regular expression.
+workbench.textscan.iter_matchesScan a local text file line by line with a regular expression.
 
 **Signature:** `workbench.textscan.iter_matches(path, pattern, flags=0, encoding='utf-8', errors='replace', limit=None)`
 
@@ -102,7 +128,7 @@ assert len(list(textscan.iter_matches(notes, r"item:(\w+)"))) == 3
 
 ## `workbench.util.json_bytes`
 
-Serialize a JSON-compatible object for deterministic textual output.
+workbench.util.json_bytesSerialize a JSON-compatible object for deterministic textual output.
 
 **Signature:** `workbench.util.json_bytes(obj)`
 
@@ -125,7 +151,7 @@ assert util.json_bytes({"a": 1}) == b'{\n  "a": 1\n}\n'
 
 ## `workbench.textscan.LineHit`
 
-Hold one physical regex match location in a decoded source line.
+workbench.textscan.LineHitHold one physical regex match location in a decoded source line.
 
 **Signature:** `workbench.textscan.LineHit (record class)`
 
@@ -152,7 +178,7 @@ assert isinstance(hits[0], textscan.LineHit)
 
 ## `workbench.util.load_json`
 
-Read a local UTF-8 JSON document with Python’s ordinary JSON parser.
+workbench.util.load_jsonRead a local UTF-8 JSON document with Python’s ordinary JSON parser.
 
 **Signature:** `workbench.util.load_json(path)`
 
@@ -175,7 +201,7 @@ assert util.load_json(fresh_metadata) == fresh_doc
 
 ## `workbench.errors.PdbError`
 
-Represent a PDB/CodeView reading or validation failure.
+workbench.errors.PdbErrorRepresent a PDB/CodeView reading or validation failure.
 
 **Signature:** `workbench.errors.PdbError (record class)`
 
@@ -200,7 +226,7 @@ assert isinstance(errors.PdbError("example"), WorkbenchError)
 
 ## `workbench.util.sha256`
 
-Compute a SHA-256 hexadecimal digest in memory.
+workbench.util.sha256Compute a SHA-256 hexadecimal digest in memory.
 
 **Signature:** `workbench.util.sha256(data)`
 
@@ -223,7 +249,7 @@ assert util.sha256("hello") == util.sha256(b"hello")
 
 ## `workbench.errors.ValidationError`
 
-Represent a explicit validation failure.
+workbench.errors.ValidationErrorRepresent a explicit validation failure.
 
 **Signature:** `workbench.errors.ValidationError (record class)`
 
@@ -248,7 +274,7 @@ assert isinstance(errors.ValidationError("example"), WorkbenchError)
 
 ## `workbench.errors.WorkbenchError`
 
-Represent a expected Workbench input, archive or validation failure.
+workbench.errors.WorkbenchErrorRepresent a expected Workbench input, archive or validation failure.
 
 **Signature:** `workbench.errors.WorkbenchError (record class)`
 

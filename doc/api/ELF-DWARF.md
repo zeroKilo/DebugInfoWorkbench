@@ -4,103 +4,55 @@
 
 Entries are alphabetical by qualified API name. Code fragments use the imports and variables in the linked example; run the whole script for a working setup. The script uses bundled neutral fixtures or explicitly labeled synthetic byte records.
 
-Read [ELF concepts](../concepts/ELF.md), [DWARF concepts](../concepts/DWARF.md), [metadata preflight](../guides/elf/DWARF_METADATA_PREFLIGHT.md) and [generation](../guides/elf/DWARF_GENERATION.md). The reader and projection outputs are not writer inputs. A detached companion is not a replacement executable.
+Read [ELF concepts](../concepts/ELF.md), [DWARF concepts](../concepts/DWARF.md), [unified creation](../guides/elf/UNIFIED_CREATION.md). The reader and projection outputs are not writer inputs. A detached companion is not a replacement executable.
 
-## `workbench.elf_dwarf_writer.build`
+## `workbench.dwarf_builder.DWARFBuilder.add_metadata`
+workbench.dwarf_builder.DWARFBuilder.add_metadataAtomically accumulate sealed canonical metadata.
 
-Generate a fresh detached debug companion from explicitly admitted metadata.
+**Signature:** `workbench.dwarf_builder.DWARFBuilder.add_metadata(metadata)`
 
-**Signature:** `workbench.elf_dwarf_writer.build(document, source_path, *, producer=None)`
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:34](../../workbench/dwarf_builder.py#L34)
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_dwarf_writer.py:521](../../workbench/elf_dwarf_writer.py#L521)
+**Inputs:** metadata: sealed dictionary, exact archive JSON member or absolute local JSON path.
 
-**Inputs:** document: fresh metadata dict with exact schema/profile, source identity, units, types, functions, publics. See the metadata preflight guide. Source must be the same supported ELF used for evidence. source_path: local ELF. producer: optional validated producer string.
+**Returns:** Number of newly inserted rows; identical replay adds zero.
 
-**Returns:** Tuple (bytes, report). Report includes schema/profile/status, source_sha256, metadata_sha256, companion_sha256, companion_bytes, counts, physical_symbols_written, original_alloc_sections_mapped, held_types_not_emitted, forward_types_emitted, auto_attachment_available=False, notes; optional dwarf_producer and actual_generator.
+**Errors and limitations:** Rejects conflicting identities, source/policy mismatch, bad digests, malformed JSON and budgets. Historical documents require offline migration.
 
-**Errors and limitations:** DwarfMetadataError if admission fails or unsupported metadata is encountered; source/IO errors can propagate. Detached ELF32 ARM/DWARF v4 only in supported profiles. Requires explicit association; no automatic build-id/debuglink or live-loader guarantee. Generation is not independent acceptance.
-
-**Side effects:** Creates companion bytes in memory; does not write or alter files. Caller chooses an output path.
+**Side effects:** Updates staged metadata only; no native generation.
 
 **Example:**
 
 ```python
-blob, report = dw.build(fresh_doc, source)
+builder = ctx.elf.create('witness.stripped.so', language='c11')
+assert builder.add_metadata(canonical_dwarf_doc) > 0
 ```
 
 
-## `workbench.elf_reconstructed_dwarf.build`
+## `ctx.elf.create`
+ctx.elf.createCreate one empty canonical DWARF model bound to an exact source ELF.
 
-Generate a fresh detached debug companion from explicitly admitted metadata.
+**Signature:** `ctx.elf.create(source, *, language='c++', capacity='standard')`
 
-**Signature:** `workbench.elf_reconstructed_dwarf.build(document, source_path, *, producer=None)`
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:170](../../workbench/context.py#L170)
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_reconstructed_dwarf.py:543](../../workbench/elf_reconstructed_dwarf.py#L543)
+**Inputs:** source: exact archive member or absolute local path; language: c++ (default) or c11; capacity: standard or large. No historical feature selection.
 
-**Inputs:** document: reconstructed-companion envelope combining selected original/recovered symbol identities, type/function evidence and an exact supported profile. source_path: local ELF. producer: optional validated producer string.
+**Returns:** A DWARFBuilder; no native bytes are allocated.
 
-**Returns:** Tuple (bytes, report), with the successful reconstructed preflight fields plus status EXPERIMENTAL_RECONSTRUCTED_DWARF_WRITTEN, companion_sha256/companion_bytes, physical_symbols_written, original_alloc_sections_mapped, dwarf_counts and optional producer fields.
+**Errors and limitations:** Source must be a supported little-endian ARM32 EABI5 ET_DYN ELF. Archive hash, source identity and policy settings are pinned.
 
-**Errors and limitations:** DwarfMetadataError if admission fails or unsupported metadata is encountered; source/IO errors can propagate. Detached ELF32 ARM/DWARF v4 only in supported profiles. Requires explicit association; no automatic build-id/debuglink or live-loader guarantee. Generation is not independent acceptance.
-
-**Side effects:** Creates companion bytes in memory; does not write or alter files. Caller chooses an output path.
-
-**Example:**
-
-```python
-blob, report = rd.build(reconstructed_doc, witness)
-```
-
-
-## `ctx.elf.build_fresh_dwarf`
-
-Generate detached debug companion bytes from archive members.
-
-**Signature:** `ctx.elf.build_fresh_dwarf(metadata_name, elf_name, *, producer=None)`
-
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:192](../../workbench/context.py#L192)
-
-**Inputs:** metadata_name, elf_name: exact archive members; producer: optional validated producer string. document: fresh metadata dict with exact schema/profile, source identity, units, types, functions, publics. See the metadata preflight guide. Source must be the same supported ELF used for evidence.
-
-**Returns:** Tuple (bytes, report). Report includes schema/profile/status, source_sha256, metadata_sha256, companion_sha256, companion_bytes, counts, physical_symbols_written, original_alloc_sections_mapped, held_types_not_emitted, forward_types_emitted, auto_attachment_available=False, notes; optional dwarf_producer and actual_generator.
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate. DwarfMetadataError if admission fails or unsupported metadata is encountered; source/IO errors can propagate. Detached ELF32 ARM/DWARF v4 only in supported profiles. Requires explicit association; no automatic build-id/debuglink or live-loader guarantee. Generation is not independent acceptance.
-
-**Side effects:** Stages inputs; returns bytes and report without publishing. Use ctx.emit.bytes and ctx.emit.json if desired.
+**Side effects:** Extracts the archive input if necessary; does not write an output.
 
 **Example:**
 
 ```python
-blob, report = ctx.elf.build_fresh_dwarf("elf_dwarf_metadata.json", "fixture.stripped.so")
-```
-
-
-## `ctx.elf.build_reconstructed_dwarf`
-
-Generate detached debug companion bytes from archive members.
-
-**Signature:** `ctx.elf.build_reconstructed_dwarf(metadata_name, elf_name, *, producer=None)`
-
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:186](../../workbench/context.py#L186)
-
-**Inputs:** metadata_name, elf_name: exact archive members; producer: optional validated producer string. document: reconstructed-companion envelope combining selected original/recovered symbol identities, type/function evidence and an exact supported profile.
-
-**Returns:** Tuple (bytes, report), with the successful reconstructed preflight fields plus status EXPERIMENTAL_RECONSTRUCTED_DWARF_WRITTEN, companion_sha256/companion_bytes, physical_symbols_written, original_alloc_sections_mapped, dwarf_counts and optional producer fields.
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate. DwarfMetadataError if admission fails or unsupported metadata is encountered; source/IO errors can propagate. Detached ELF32 ARM/DWARF v4 only in supported profiles. Requires explicit association; no automatic build-id/debuglink or live-loader guarantee. Generation is not independent acceptance.
-
-**Side effects:** Stages inputs; returns bytes and report without publishing. Use ctx.emit.bytes and ctx.emit.json if desired.
-
-**Example:**
-
-```python
-blob, report = ctx.elf.build_reconstructed_dwarf("reconstructed_typed.json", "witness.stripped.so")
+builder = ctx.elf.create('witness.stripped.so', language='c11')
 ```
 
 
 ## `workbench.elf_dwarf_reader.decode_sections`
-
-Decode explicitly supplied DWARF section bytes rather than an ELF container.
+workbench.elf_dwarf_reader.decode_sectionsDecode explicitly supplied DWARF section bytes rather than an ELF container.
 
 **Signature:** `workbench.elf_dwarf_reader.decode_sections(info, abbrev, strings=b'', *, max_dies=MAX_DIES)`
 
@@ -121,61 +73,33 @@ assert dr.decode_sections(info, abbrev)["counts"]["dies"] == 1
 ```
 
 
-## `workbench.elf_dwarf_metadata.DwarfMetadataError`
+## `workbench.dwarf_builder.DWARFBuilder`
+workbench.dwarf_builder.DWARFBuilderTask-facing canonical DWARF creation object; prefer ctx.elf.create.
 
-Identify an expected DWARF metadata loading, admission or generation failure.
+**Signature:** `workbench.dwarf_builder.DWARFBuilder(ctx, source, *, language='c++', capacity='standard')`
 
-**Signature:** `workbench.elf_dwarf_metadata.DwarfMetadataError (record class)`
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:14](../../workbench/dwarf_builder.py#L14)
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_dwarf_metadata.py:59](../../workbench/elf_dwarf_metadata.py#L59)
+**Constructor:** explicit.
 
-**Constructor:** inherited or implicit; inspect source.
+**Inputs:** ctx: trusted task Context; source, language and capacity as for ctx.elf.create.
 
-**Inputs:** Normal Exception arguments, typically a diagnostic message.
+**Returns:** Empty source-pinned DWARFBuilder.
 
-**Returns:** WorkbenchError subclass instance; the exception text may contain a legacy diagnostic code.
+**Errors and limitations:** Same source and resource constraints as ctx.elf.create.
 
-**Errors and limitations:** Catching this exception does not catch all I/O, Python or programming errors. Inspect the error text and traceback; never assume a failed admission produced a usable companion.
-
-**Side effects:** In-memory computation only; no file changes.
-
-**Example:**
-
-```python
-assert isinstance(dm.DwarfMetadataError("example diagnostic"), WorkbenchError)
-```
-
-
-## `workbench.elf_recovered_symbols.DwarfMetadataError`
-
-Identify an expected re-export of the same DWARF metadata exception, not a separate exception class.
-
-**Signature:** `workbench.elf_recovered_symbols.DwarfMetadataError (record class)`
-
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_dwarf_metadata.py:59](../../workbench/elf_dwarf_metadata.py#L59)
-
-**Constructor:** inherited or implicit; inspect source.
-
-**Alias of:** `workbench.elf_dwarf_metadata.DwarfMetadataError`.
-
-**Inputs:** Normal Exception arguments, typically a diagnostic message.
-
-**Returns:** WorkbenchError subclass instance; the exception text may contain a legacy diagnostic code.
-
-**Errors and limitations:** Catching this exception does not catch all I/O, Python or programming errors. Inspect the error text and traceback; never assume a failed admission produced a usable companion.
-
-**Side effects:** In-memory computation only; no file changes.
+**Side effects:** Pins source; no native output.
 
 **Example:**
 
 ```python
-assert isinstance(rs.DwarfMetadataError("example diagnostic"), WorkbenchError)
+from workbench.dwarf_builder import DWARFBuilder
+builder = DWARFBuilder(ctx, 'witness.stripped.so', language='c11')
 ```
 
 
 ## `workbench.elf_dwarf_reader.DwarfReadError`
-
-Identify an expected physical DWARF decoding, target or resource-limit failure.
+workbench.elf_dwarf_reader.DwarfReadErrorIdentify an expected physical DWARF decoding, target or resource-limit failure.
 
 **Signature:** `workbench.elf_dwarf_reader.DwarfReadError (record class)`
 
@@ -199,8 +123,7 @@ assert isinstance(dr.DwarfReadError("example diagnostic"), WorkbenchError)
 
 
 ## `workbench.elf.ElfError`
-
-Identify an expected ELF inventory or identity failure.
+workbench.elf.ElfErrorIdentify an expected ELF inventory or identity failure.
 
 **Signature:** `workbench.elf.ElfError (record class)`
 
@@ -224,8 +147,7 @@ assert isinstance(elf.ElfError("example diagnostic"), WorkbenchError)
 
 
 ## `workbench.elf.ElfInventory`
-
-Hold the parsed ELF inventory and its source identity.
+workbench.elf.ElfInventoryHold the parsed ELF inventory and its source identity.
 
 **Signature:** `workbench.elf.ElfInventory (record class)`
 
@@ -250,9 +172,31 @@ assert isinstance(inv, elf.ElfInventory)
 ```
 
 
-## `ctx.elf.inspect`
+## `workbench.dwarf_builder.DWARFBuilder.fragment`
+workbench.dwarf_builder.DWARFBuilder.fragmentSeal locally authored metadata collections for the current model.
 
-Inspect an ELF archive member using the same read-only inventory.
+**Signature:** `workbench.dwarf_builder.DWARFBuilder.fragment(**collections)`
+
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:30](../../workbench/dwarf_builder.py#L30)
+
+**Inputs:** Keyword collection names and lists of canonical rows. See the [unified creation guide](../guides/elf/UNIFIED_CREATION.md).
+
+**Returns:** Detached dictionary with source, policy and content digest; does not add rows.
+
+**Errors and limitations:** Identity, JSON and resource constraints apply; semantic references may remain unresolved until validate. Never reseal mismatched evidence.
+
+**Side effects:** No model mutation or output.
+
+**Example:**
+
+```python
+builder = ctx.elf.create('witness.stripped.so', language='c11')
+fragment = builder.fragment(types=canonical_dwarf_doc['types'])
+```
+
+
+## `ctx.elf.inspect`
+ctx.elf.inspectInspect an ELF archive member using the same read-only inventory.
 
 **Signature:** `ctx.elf.inspect(name, *, expected_sha256=None)`
 
@@ -274,8 +218,7 @@ ctx.elf.inspect("fixture.stripped.so", expected_sha256=source_pin)
 
 
 ## `workbench.elf.inspect`
-
-Inspect the actual ELF file and retain physical symbol identities.
+workbench.elf.inspectInspect the actual ELF file and retain physical symbol identities.
 
 **Signature:** `workbench.elf.inspect(path, *, expected_sha256=None, max_bytes=MAX_SOURCE)`
 
@@ -296,218 +239,8 @@ elf.inspect(source, expected_sha256=source_pin)
 ```
 
 
-## `workbench.elf_dwarf_metadata.load_document`
-
-Load the fresh DWARF metadata catalog with strict duplicate-key checks.
-
-**Signature:** `workbench.elf_dwarf_metadata.load_document(path)`
-
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_dwarf_metadata.py:68](../../workbench/elf_dwarf_metadata.py#L68)
-
-**Inputs:** path: UTF-8 JSON file, at most 32 MiB.
-
-**Returns:** Parsed JSON value (normally a metadata dictionary); reading JSON alone does not establish profile or source validity.
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate.
-
-**Side effects:** Read-only; no source or companion files are changed.
-
-**Example:**
-
-```python
-dm.load_document(fresh_metadata)
-```
-
-
-## `workbench.elf_reconstructed_dwarf.load_document`
-
-Load reconstructed-companion metadata with the correct nested-symbol size policy.
-
-**Signature:** `workbench.elf_reconstructed_dwarf.load_document(path)`
-
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_reconstructed_dwarf.py:99](../../workbench/elf_reconstructed_dwarf.py#L99)
-
-**Inputs:** path: UTF-8 JSON file; uses the recovered loader with reconstructed=True.
-
-**Returns:** Parsed JSON value (normally a metadata dictionary); reading JSON alone does not establish profile or source validity.
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate. Large files require the exact large recovered-symbol profile nested in symbols.
-
-**Side effects:** Read-only; no source or companion files are changed.
-
-**Example:**
-
-```python
-rd.load_document(reconstructed_metadata)
-```
-
-
-## `workbench.elf_recovered_symbols.load_document`
-
-Load recovered-symbol metadata, with a larger explicit profile available.
-
-**Signature:** `workbench.elf_recovered_symbols.load_document(path, *, reconstructed=False)`
-
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_capacity.py:19](../../workbench/elf_capacity.py#L19)
-
-**Alias of:** `workbench.elf_capacity.load`.
-
-**Inputs:** path: UTF-8 JSON; reconstructed: if True, check the nested symbols profile for large-catalog eligibility. 32 MiB normally; 256 MiB maximum only for the explicit large recovered-symbol profile.
-
-**Returns:** Parsed JSON value (normally a metadata dictionary); reading JSON alone does not establish profile or source validity.
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate. Does not admit the data merely because the larger file was readable.
-
-**Side effects:** Read-only; no source or companion files are changed.
-
-**Example:**
-
-```python
-rs.load_document(recovered_metadata)
-```
-
-
-## `workbench.elf_dwarf_metadata.preflight`
-
-Validate supplied fresh type/function metadata before generation.
-
-**Signature:** `workbench.elf_dwarf_metadata.preflight(document, source_path)`
-
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_dwarf_metadata.py:104](../../workbench/elf_dwarf_metadata.py#L104)
-
-**Inputs:** document: fresh metadata dict with exact schema/profile, source identity, units, types, functions, publics. See the metadata preflight guide. Source must be the same supported ELF used for evidence. source_path: local source ELF.
-
-**Returns:** Report with status REJECTED, READY_WITH_HELDS, PREFLIGHT_VALID or VALID_EMPTY_OR_PARTIAL_CATALOG; schema/profile, metadata_sha256/source_sha256, counts, complete_type_ids, forward_type_ids, held_type_ids, function_crosswalk, public_crosswalk, issues, writer_available=False (preflight report only).
-
-**Errors and limitations:** Unsupported fields, identity mismatches and invalid metadata are reported as issues; non-object document raises DwarfMetadataError. Invalid ELF/I/O and nonserializable caller objects may raise. Holds are not complete types.
-
-**Side effects:** Read-only; no source or companion files are changed.
-
-**Example:**
-
-```python
-dm.preflight(fresh_doc, source)
-```
-
-
-## `workbench.elf_reconstructed_dwarf.preflight`
-
-Validate supplied reconstructed companion metadata before generation.
-
-**Signature:** `workbench.elf_reconstructed_dwarf.preflight(document, source_path)`
-
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_reconstructed_dwarf.py:534](../../workbench/elf_reconstructed_dwarf.py#L534)
-
-**Inputs:** document: reconstructed-companion envelope combining selected original/recovered symbol identities, type/function evidence and an exact supported profile. source_path: local source ELF.
-
-**Returns:** Report with READY_FOR_RECONSTRUCTED_EMISSION, source, metadata_sha256, counts, original_inventory, symbols, typed_functions, held_function_ids, held_type_ids, language, limitations and auto_attachment_available=False. A caught DwarfMetadataError returns REJECTED with issues and empty symbols/typed_functions.
-
-**Errors and limitations:** DwarfMetadataError during planning becomes REJECTED; source/IO errors can still raise. This report does not certify external evidence or a debugger import. Preflight can internally construct a companion in memory to validate packing; it writes no files.
-
-**Side effects:** Read-only; no source or companion files are changed.
-
-**Example:**
-
-```python
-rd.preflight(reconstructed_doc, witness)
-```
-
-
-## `workbench.elf_recovered_symbols.preflight`
-
-Validate supplied symbol identities before generation.
-
-**Signature:** `workbench.elf_recovered_symbols.preflight(document, source_path)`
-
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_recovered_symbols.py:137](../../workbench/elf_recovered_symbols.py#L137)
-
-**Inputs:** document: recovered-symbol schema/profile, address_space, source pins and evidenced recovered rows; original symbols are inventoried from the source rather than provided by the caller. Addresses are ELF link-time VAs, not runtime addresses. source_path: local source ELF.
-
-**Returns:** Report with schema/profile/status/source/issues/originals/recovered/counts/limitations. READY_FOR_R02_SYMBOL_EMISSION means rows passed this admission gate; REJECTED returns no admitted recovered rows. Each recovered row carries physical section/segment and range evidence, extent_known, range_end and file_offset (None for NOBITS).
-
-**Errors and limitations:** Invalid mapping, ranges, overlaps, unsupported profiles, missing evidence and source identity disagreement are held/rejected. Underlying ELF and input parsing can raise. Admission does not discover names, validate the truth of evidence or establish runtime mapping.
-
-**Side effects:** Read-only; no source or companion files are changed.
-
-**Example:**
-
-```python
-rs.preflight(recovered_doc, witness)
-```
-
-
-## `ctx.elf.preflight_dwarf_metadata`
-
-Validate archive-supplied metadata and source ELF with the corresponding preflight.
-
-**Signature:** `ctx.elf.preflight_dwarf_metadata(metadata_name, elf_name)`
-
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:170](../../workbench/context.py#L170)
-
-**Inputs:** metadata_name, elf_name: exact input archive members. document: fresh metadata dict with exact schema/profile, source identity, units, types, functions, publics. See the metadata preflight guide. Source must be the same supported ELF used for evidence.
-
-**Returns:** Report with status REJECTED, READY_WITH_HELDS, PREFLIGHT_VALID or VALID_EMPTY_OR_PARTIAL_CATALOG; schema/profile, metadata_sha256/source_sha256, counts, complete_type_ids, forward_type_ids, held_type_ids, function_crosswalk, public_crosswalk, issues, writer_available=False (preflight report only).
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate. Unsupported fields, identity mismatches and invalid metadata are reported as issues; non-object document raises DwarfMetadataError. Invalid ELF/I/O and nonserializable caller objects may raise. Holds are not complete types.
-
-**Side effects:** Stages inputs; no result file written.
-
-**Example:**
-
-```python
-ctx.elf.preflight_dwarf_metadata("elf_dwarf_metadata.json", "fixture.stripped.so")
-```
-
-
-## `ctx.elf.preflight_reconstructed_dwarf`
-
-Validate archive-supplied metadata and source ELF with the corresponding preflight.
-
-**Signature:** `ctx.elf.preflight_reconstructed_dwarf(metadata_name, elf_name)`
-
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:181](../../workbench/context.py#L181)
-
-**Inputs:** metadata_name, elf_name: exact input archive members. document: reconstructed-companion envelope combining selected original/recovered symbol identities, type/function evidence and an exact supported profile.
-
-**Returns:** Report with READY_FOR_RECONSTRUCTED_EMISSION, source, metadata_sha256, counts, original_inventory, symbols, typed_functions, held_function_ids, held_type_ids, language, limitations and auto_attachment_available=False. A caught DwarfMetadataError returns REJECTED with issues and empty symbols/typed_functions.
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate. DwarfMetadataError during planning becomes REJECTED; source/IO errors can still raise. This report does not certify external evidence or a debugger import. Preflight can internally construct a companion in memory to validate packing; it writes no files.
-
-**Side effects:** Stages inputs; no result file written.
-
-**Example:**
-
-```python
-ctx.elf.preflight_reconstructed_dwarf("reconstructed_typed.json", "witness.stripped.so")
-```
-
-
-## `ctx.elf.preflight_recovered_symbols`
-
-Validate archive-supplied metadata and source ELF with the corresponding preflight.
-
-**Signature:** `ctx.elf.preflight_recovered_symbols(metadata_name, elf_name)`
-
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:176](../../workbench/context.py#L176)
-
-**Inputs:** metadata_name, elf_name: exact input archive members. document: recovered-symbol schema/profile, address_space, source pins and evidenced recovered rows; original symbols are inventoried from the source rather than provided by the caller. Addresses are ELF link-time VAs, not runtime addresses.
-
-**Returns:** Report with schema/profile/status/source/issues/originals/recovered/counts/limitations. READY_FOR_R02_SYMBOL_EMISSION means rows passed this admission gate; REJECTED returns no admitted recovered rows. Each recovered row carries physical section/segment and range evidence, extent_known, range_end and file_offset (None for NOBITS).
-
-**Errors and limitations:** DwarfMetadataError for duplicate keys, nonfinite constants, invalid UTF-8/JSON or size limit; filesystem errors may propagate. Invalid mapping, ranges, overlaps, unsupported profiles, missing evidence and source identity disagreement are held/rejected. Underlying ELF and input parsing can raise. Admission does not discover names, validate the truth of evidence or establish runtime mapping.
-
-**Side effects:** Stages inputs; no result file written.
-
-**Example:**
-
-```python
-ctx.elf.preflight_recovered_symbols("recovered.json", "witness.stripped.so")
-```
-
-
 ## `workbench.elf_dwarf_catalog.project`
-
-Project type and namespace facts from a decoded physical graph.
+workbench.elf_dwarf_catalog.projectProject type and namespace facts from a decoded physical graph.
 
 **Signature:** `workbench.elf_dwarf_catalog.project(graph)`
 
@@ -529,8 +262,7 @@ dc.project(graph)
 
 
 ## `workbench.elf_dwarf_program_catalog.project`
-
-Project type, function and variable facts from a decoded physical graph.
+workbench.elf_dwarf_program_catalog.projectProject type, function and variable facts from a decoded physical graph.
 
 **Signature:** `workbench.elf_dwarf_program_catalog.project(graph)`
 
@@ -552,8 +284,7 @@ pc.project(graph)
 
 
 ## `workbench.elf_dwarf_reader.read`
-
-Decode the physical DIE graph from an ELF containing supported DWARF sections.
+workbench.elf_dwarf_reader.readDecode the physical DIE graph from an ELF containing supported DWARF sections.
 
 **Signature:** `workbench.elf_dwarf_reader.read(path, *, expected_sha256=None, max_dies=MAX_DIES)`
 
@@ -575,8 +306,7 @@ dr.read(companion, expected_sha256=file_sha256(companion))
 
 
 ## `workbench.elf_dwarf_catalog.read_catalog`
-
-Read DWARF and project type and namespace facts in one call.
+workbench.elf_dwarf_catalog.read_catalogRead DWARF and project type and namespace facts in one call.
 
 **Signature:** `workbench.elf_dwarf_catalog.read_catalog(path, *, expected_sha256=None, max_dies=1000000)`
 
@@ -598,8 +328,7 @@ dc.read_catalog(companion)
 
 
 ## `workbench.elf_dwarf_program_catalog.read_catalog`
-
-Read DWARF and project type, function and variable facts in one call.
+workbench.elf_dwarf_program_catalog.read_catalogRead DWARF and project type, function and variable facts in one call.
 
 **Signature:** `workbench.elf_dwarf_program_catalog.read_catalog(path, *, expected_sha256=None, max_dies=1000000)`
 
@@ -621,8 +350,7 @@ pc.read_catalog(companion)
 
 
 ## `ctx.elf.read_dwarf_graph`
-
-Decode physical DWARF records from an input archive member.
+ctx.elf.read_dwarf_graphDecode physical DWARF records from an input archive member.
 
 **Signature:** `ctx.elf.read_dwarf_graph(name, *, expected_sha256=None, max_dies=1000000)`
 
@@ -644,8 +372,7 @@ ctx.elf.read_dwarf_graph("companion.debug")
 
 
 ## `ctx.elf.read_dwarf_program_catalog`
-
-Read and project type, function and variable facts from an archive member.
+ctx.elf.read_dwarf_program_catalogRead and project type, function and variable facts from an archive member.
 
 **Signature:** `ctx.elf.read_dwarf_program_catalog(name, *, expected_sha256=None, max_dies=1000000)`
 
@@ -667,8 +394,7 @@ ctx.elf.read_dwarf_program_catalog("companion.debug")
 
 
 ## `ctx.elf.read_dwarf_type_catalog`
-
-Read and project type and namespace facts from an archive member.
+ctx.elf.read_dwarf_type_catalogRead and project type and namespace facts from an archive member.
 
 **Signature:** `ctx.elf.read_dwarf_type_catalog(name, *, expected_sha256=None, max_dies=1000000)`
 
@@ -689,13 +415,112 @@ ctx.elf.read_dwarf_type_catalog("companion.debug")
 ```
 
 
-## `workbench.elf_recovered_symbols.source_identity`
+## `workbench.dwarf_builder.DWARFBuilder.refine`
+workbench.dwarf_builder.DWARFBuilder.refineRefine held or forward declarations under exact revision and row pins.
 
-Extract the source identity required by recovered-symbol metadata.
+**Signature:** `workbench.dwarf_builder.DWARFBuilder.refine(*, expected_revision, changes)`
 
-**Signature:** `workbench.elf_recovered_symbols.source_identity(inv)`
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:51](../../workbench/dwarf_builder.py#L51)
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_recovered_symbols.py:31](../../workbench/elf_recovered_symbols.py#L31)
+**Inputs:** expected_revision: current snapshot digest; changes: list of family, id, expected_sha256 and row (full replacement) dictionaries.
+
+**Returns:** Number of replaced rows.
+
+**Errors and limitations:** Only monotonic type/function refinement and append-only evidence enrichment; existing fields preserved. No arbitrary edits or deletion.
+
+**Side effects:** Atomic metadata-only update.
+
+**Example:**
+
+```python
+builder = ctx.elf.create('witness.stripped.so', language='c11')
+builder.add_metadata(canonical_dwarf_doc)
+old = builder.snapshot()
+r = old['types'][0]
+replacement = dict(r, evidence=r['evidence'] + ['Example additional observation'])
+change = dict(family='types', id=r['id'], expected_sha256=builder.row_digest('types', r['id']), row=replacement)
+assert builder.refine(expected_revision=old['manifest']['payload_sha256'], changes=[change]) == 1
+```
+
+
+## `workbench.dwarf_builder.DWARFBuilder.row_digest`
+workbench.dwarf_builder.DWARFBuilder.row_digestGet the exact current content digest for a staged row.
+
+**Signature:** `workbench.dwarf_builder.DWARFBuilder.row_digest(family, ident)`
+
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:47](../../workbench/dwarf_builder.py#L47)
+
+**Inputs:** family: collection name; ident: row identity.
+
+**Returns:** SHA-256 hexadecimal string.
+
+**Errors and limitations:** Unknown row, invalid domain or source drift rejects.
+
+**Side effects:** Read-only.
+
+**Example:**
+
+```python
+builder = ctx.elf.create('witness.stripped.so', language='c11')
+builder.add_metadata(canonical_dwarf_doc)
+row_hash = builder.row_digest('types', 'int')
+```
+
+
+## `workbench.dwarf_builder.DWARFBuilder.save`
+workbench.dwarf_builder.DWARFBuilder.saveGenerate and atomically publish one new detached native companion.
+
+**Signature:** `workbench.dwarf_builder.DWARFBuilder.save(output, *, producer=None)`
+
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:75](../../workbench/dwarf_builder.py#L75)
+
+**Inputs:** output: new canonical relative task output name ending in .debug; producer: optional validated producer string.
+
+**Returns:** Report with SHA-256, size, source and revision, physical symbol count, mapped section count, identity-bearing DIE count, Build-ID status and explicit non-acceptance flags.
+
+**Errors and limitations:** Disabled in research mode. Re-admits current model; rejects stale source/revision, existing outputs and out-of-root paths. Atomic hard-link publication must be supported. Staged byte hash is checked; LLVM/GNU verification remains separate.
+
+**Side effects:** Writes a new output and registers it only after successful publication. No source modification.
+
+**Example:**
+
+```python
+builder = ctx.elf.create('witness.stripped.so', language='c11')
+builder.add_metadata(canonical_dwarf_doc)
+report = builder.save('api-example.debug')
+```
+
+
+## `workbench.dwarf_builder.DWARFBuilder.snapshot`
+workbench.dwarf_builder.DWARFBuilder.snapshotReturn a deterministic detached canonical metadata checkpoint.
+
+**Signature:** `workbench.dwarf_builder.DWARFBuilder.snapshot()`
+
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:43](../../workbench/dwarf_builder.py#L43)
+
+**Inputs:** No arguments.
+
+**Returns:** Sealed dictionary sorted by collection identity; manifest.payload_sha256 is its revision.
+
+**Errors and limitations:** Source must still match. Resume with the same source, language and capacity.
+
+**Side effects:** No native output; returned dictionary is detached.
+
+**Example:**
+
+```python
+builder = ctx.elf.create('witness.stripped.so', language='c11')
+builder.add_metadata(canonical_dwarf_doc)
+assert builder.snapshot() == canonical_dwarf_doc
+```
+
+
+## `workbench.elf_symbol_facts.source_identity`
+workbench.elf_symbol_facts.source_identityExtract the source identity used to pin ELF metadata.
+
+**Signature:** `workbench.elf_symbol_facts.source_identity(inv)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_symbol_facts.py:21](../../workbench/elf_symbol_facts.py#L21)
 
 **Inputs:** inv: ElfInventory from a verified inspection.
 
@@ -708,13 +533,13 @@ Extract the source identity required by recovered-symbol metadata.
 **Example:**
 
 ```python
-assert rs.source_identity(witness_inv)["sha256"] == witness_pin
+from workbench.elf_symbol_facts import source_identity
+assert source_identity(witness_inv)["sha256"] == witness_pin
 ```
 
 
 ## `workbench.elf.ElfInventory.summary`
-
-Summarize a parsed ELF inventory without serializing every row.
+workbench.elf.ElfInventory.summarySummarize a parsed ELF inventory without serializing every row.
 
 **Signature:** `workbench.elf.ElfInventory.summary()`
 
@@ -732,4 +557,28 @@ Summarize a parsed ELF inventory without serializing every row.
 
 ```python
 assert inv.summary()["elf_class"] == 32
+```
+
+
+## `workbench.dwarf_builder.DWARFBuilder.validate`
+workbench.dwarf_builder.DWARFBuilder.validatePerform complete supported semantic admission without native serialization.
+
+**Signature:** `workbench.dwarf_builder.DWARFBuilder.validate()`
+
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:55](../../workbench/dwarf_builder.py#L55)
+
+**Inputs:** No arguments.
+
+**Returns:** Report with revision, source hash, counts, held type/function/entry identities and independent_verification=False.
+
+**Errors and limitations:** Unresolved references and invalid physical or semantic claims reject. Held unreferenced declarations may remain omitted. A successful report is not native verification.
+
+**Side effects:** Read-only; no candidate allocation or output.
+
+**Example:**
+
+```python
+builder = ctx.elf.create('witness.stripped.so', language='c11')
+builder.add_metadata(canonical_dwarf_doc)
+assert builder.validate()['counts']['functions'] == 3
 ```
