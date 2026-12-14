@@ -1,6 +1,8 @@
-# Python API signature inventory
+# Python API reference
 
-Generated from source. This inventory lists exact declared signatures (without `self`/`cls`), source locations, and reference scope. It is not a complete behavioral API reference. An unannotated return is not assumed to be `None`. Class fields are declared annotations; see the [data structure reference](../schemas/DATA_STRUCTURES.md) for field meanings. See [detailed behavior reference](behavior/INDEX.md), [API overview](../API_REFERENCE.md) and [documentation standards](../contributing/DOCUMENTATION.md).
+One authoritative entry per documented API name, combining source-derived signatures, scope, implementation links, inputs, returns, errors, side effects and runnable examples. Entries are sorted by callable name, then qualified name. An unannotated return is not assumed to be `None`. Class fields are declared annotations; see the [data structure reference](../schemas/DATA_STRUCTURES.md) for field meanings.
+
+Start with the [first task tutorial](../getting-started/FIRST_TASK.md), [API overview](../API_REFERENCE.md) or [runnable example guide](EXAMPLES.md). A task gets its `ctx` object from the runner; direct Python imports work with filesystem paths instead.
 
 ## Classification
 
@@ -15,20 +17,20 @@ Other importable declarations are implementation details or not yet classified f
 
 | Category | Entries |
 | --- | ---: |
-| [Cache](inventory/Cache.md) | 2 |
-| [CodeView](inventory/CodeView.md) | 22 |
-| [Context](inventory/Context.md) | 9 |
-| [Database](inventory/Database.md) | 31 |
-| [ELF-DWARF](inventory/ELF-DWARF.md) | 31 |
-| [Files](inventory/Files.md) | 21 |
-| [Journal](inventory/Journal.md) | 8 |
-| [Output](inventory/Output.md) | 7 |
-| [PDB](inventory/PDB.md) | 237 |
-| [PE](inventory/PE.md) | 26 |
-| [Progress](inventory/Progress.md) | 3 |
-| [Reports](inventory/Reports.md) | 3 |
-| [Types](inventory/Types.md) | 82 |
-| [Utilities](inventory/Utilities.md) | 11 |
-| [Validation](inventory/Validation.md) | 12 |
+| [Cache](Cache.md) | 2 |
+| [CodeView](CodeView.md) | 22 |
+| [Context](Context.md) | 9 |
+| [Database](Database.md) | 31 |
+| [ELF-DWARF](ELF-DWARF.md) | 31 |
+| [Files](Files.md) | 21 |
+| [Journal](Journal.md) | 8 |
+| [Output](Output.md) | 7 |
+| [PDB](PDB.md) | 237 |
+| [PE](PE.md) | 26 |
+| [Progress](Progress.md) | 3 |
+| [Reports](Reports.md) | 3 |
+| [Types](Types.md) | 82 |
+| [Utilities](Utilities.md) | 11 |
+| [Validation](Validation.md) | 12 |
 
-[Machine-readable inventory](inventory.json) · [Global A–Z index](A-Z.md)
+[Machine-readable inventory](inventory.json) · [Global A–Z index](A-Z.md) · [Documentation standards](../contributing/DOCUMENTATION.md)

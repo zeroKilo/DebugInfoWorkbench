@@ -16,8 +16,8 @@ from workbench.util import file_sha256
 
 
 def specialized_fragments():
-    text = (REPO / 'doc/api/behavior/PDB.md').read_text(encoding='utf-8')
-    names = json.loads((REPO / 'doc/api/behavior/pdb_specialized_examples.json').read_text())
+    text = (REPO / 'doc/api/PDB.md').read_text(encoding='utf-8')
+    names = json.loads((REPO / 'doc/api/example_sets/pdb_specialized_examples.json').read_text())
     parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
     for name, body in zip(parts[1::2], parts[2::2]):
         if name in names:

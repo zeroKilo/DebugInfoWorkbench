@@ -1,57 +1,6 @@
 # Journal API behavior
 
-The [journal and validation example](../../../examples/api_reference_journal_validation.py) sets up disposable output journals and synthetic candidate PDBs. Internal record checks are distinct from independent native-format acceptance; no API in this chapter authorizes seed promotion.
-
-## `ctx.journal.open`
-
-Open an output journal in the task output directory.
-
-**Signature:** `ctx.journal.open(name='research/journal.sqlite', **kwargs)`
-
-[Implementation](../../../workbench/context.py#L1180) · [Declared signature](../inventory/Journal.md#ctxjournalopen)
-
-**Inputs:** name: relative output path; kwargs forwarded to Journal except source_sha256, which is supplied by the context archive identity.
-
-**Returns:** Journal bound to the input archive identity, not to one member hash.
-
-**Errors and limitations:** Same constraints as Journal; avoid duplicate source_sha256 keyword. Not a reader for an input database.
-
-**Side effects:** Creates/updates output journal; close it or use a context manager before packaging.
-
-**Example:**
-
-```python
-with ctx.journal.open("research/task.sqlite", vacuum=False) as j:
-    assert j.source_sha256 == ctx._archive_hash()
-    assert j.record("type", "A", "REVIEW_READY")
-```
-
-
-## `workbench.journal.Journal`
-
-Open a buffered output-only SQLite research journal.
-
-**Signature:** `workbench.journal.Journal(path, *, source_sha256, read_only=False, mode='full', include_statuses=('REVIEW_READY', 'VERIFIED_STATIC'), batch_size=2000, vacuum=True)`
-
-[Implementation](../../../workbench/journal.py#L21) · [Declared signature](../inventory/Journal.md#workbenchjournaljournal)
-
-**Inputs:** path: output SQLite path; source_sha256: caller-supplied identity; mode: full or sparse; include_statuses: sparse admission set; batch_size: positive int; vacuum: compact on commit.
-
-**Returns:** Journal context manager; counters examined and saved track record calls, not distinct stored entities.
-
-**Errors and limitations:** Rejects read-only mode, invalid mode, status set or batch size. Existing output may be opened and updated; source hash is not independently checked. No automatic certification.
-
-**Side effects:** Creates directories, database and schema; commits schema creation. Context exit commits on success and rolls back pending transaction on exception.
-
-**Example:**
-
-```python
-with Journal(root / "constructor.sqlite", source_sha256=pin, mode="sparse", vacuum=False) as j:
-    assert j.record("type", "A", "VERIFIED_STATIC")
-    assert not j.record("type", "B", "HELD")
-reject(lambda: Journal(root / "bad.sqlite", source_sha256=pin, read_only=True))
-```
-
+The [journal and validation example](../../examples/api_reference_journal_validation.py) sets up disposable output journals and synthetic candidate PDBs. Internal record checks are distinct from independent native-format acceptance; no API in this chapter authorizes seed promotion.
 
 ## `workbench.journal.Journal.close`
 
@@ -59,7 +8,7 @@ Finish or discard the current journal transaction and close its connection.
 
 **Signature:** `workbench.journal.Journal.close(commit=True)`
 
-[Implementation](../../../workbench/journal.py#L90) · [Declared signature](../inventory/Journal.md#workbenchjournaljournalclose)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/journal.py:90](../../workbench/journal.py#L90)
 
 **Inputs:** commit: true flushes then commits; false clears buffers and rolls back.
 
@@ -87,7 +36,7 @@ Flush buffered rows and count stored entities grouped by status.
 
 **Signature:** `workbench.journal.Journal.counts()`
 
-[Implementation](../../../workbench/journal.py#L86) · [Declared signature](../inventory/Journal.md#workbenchjournaljournalcounts)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/journal.py:86](../../workbench/journal.py#L86)
 
 **Inputs:** No arguments.
 
@@ -114,7 +63,7 @@ Record an owner-to-dependency relationship for a source identity.
 
 **Signature:** `workbench.journal.Journal.dependency(kind, identifier, dependency_kind, dependency_id, requirement='complete')`
 
-[Implementation](../../../workbench/journal.py#L80) · [Declared signature](../inventory/Journal.md#workbenchjournaljournaldependency)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/journal.py:80](../../workbench/journal.py#L80)
 
 **Inputs:** kind, identifier, dependency_kind, dependency_id: converted to strings; requirement defaults to complete.
 
@@ -141,7 +90,7 @@ Attach a caller-described evidence reference and optional JSON details.
 
 **Signature:** `workbench.journal.Journal.evidence(kind, identifier, evidence_kind, evidence_ref, details=None)`
 
-[Implementation](../../../workbench/journal.py#L74) · [Declared signature](../inventory/Journal.md#workbenchjournaljournalevidence)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/journal.py:74](../../workbench/journal.py#L74)
 
 **Inputs:** kind, identifier, evidence_kind, evidence_ref: identity fields; details: JSON-serializable object, defaults to empty mapping.
 
@@ -168,7 +117,7 @@ Execute buffered entity, evidence and dependency writes.
 
 **Signature:** `workbench.journal.Journal.flush()`
 
-[Implementation](../../../workbench/journal.py#L54) · [Declared signature](../inventory/Journal.md#workbenchjournaljournalflush)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/journal.py:54](../../workbench/journal.py#L54)
 
 **Inputs:** No arguments.
 
@@ -191,13 +140,66 @@ reject(j.flush)
 ```
 
 
+## `workbench.journal.Journal`
+
+Open a buffered output-only SQLite research journal.
+
+**Signature:** `workbench.journal.Journal(path, *, source_sha256, read_only=False, mode='full', include_statuses=('REVIEW_READY', 'VERIFIED_STATIC'), batch_size=2000, vacuum=True)`
+
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/journal.py:21](../../workbench/journal.py#L21)
+
+**Constructor:** explicit.
+
+**Inputs:** path: output SQLite path; source_sha256: caller-supplied identity; mode: full or sparse; include_statuses: sparse admission set; batch_size: positive int; vacuum: compact on commit.
+
+**Returns:** Journal context manager; counters examined and saved track record calls, not distinct stored entities.
+
+**Errors and limitations:** Rejects read-only mode, invalid mode, status set or batch size. Existing output may be opened and updated; source hash is not independently checked. No automatic certification.
+
+**Side effects:** Creates directories, database and schema; commits schema creation. Context exit commits on success and rolls back pending transaction on exception.
+
+**Example:**
+
+```python
+with Journal(root / "constructor.sqlite", source_sha256=pin, mode="sparse", vacuum=False) as j:
+    assert j.record("type", "A", "VERIFIED_STATIC")
+    assert not j.record("type", "B", "HELD")
+reject(lambda: Journal(root / "bad.sqlite", source_sha256=pin, read_only=True))
+```
+
+
+## `ctx.journal.open`
+
+Open an output journal in the task output directory.
+
+**Signature:** `ctx.journal.open(name='research/journal.sqlite', **kwargs)`
+
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1180](../../workbench/context.py#L1180)
+
+**Inputs:** name: relative output path; kwargs forwarded to Journal except source_sha256, which is supplied by the context archive identity.
+
+**Returns:** Journal bound to the input archive identity, not to one member hash.
+
+**Errors and limitations:** Same constraints as Journal; avoid duplicate source_sha256 keyword. Not a reader for an input database.
+
+**Side effects:** Creates/updates output journal; close it or use a context manager before packaging.
+
+**Example:**
+
+```python
+with ctx.journal.open("research/task.sqlite", vacuum=False) as j:
+    assert j.source_sha256 == ctx._archive_hash()
+    assert j.record("type", "A", "REVIEW_READY")
+```
+
+
 ## `workbench.journal.Journal.record`
 
 Queue an entity status and its supporting reason/signature data.
 
 **Signature:** `workbench.journal.Journal.record(kind, identifier, status, *, reasons=(), signature=None, force=False)`
 
-[Implementation](../../../workbench/journal.py#L62) · [Declared signature](../inventory/Journal.md#workbenchjournaljournalrecord)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/journal.py:62](../../workbench/journal.py#L62)
 
 **Inputs:** kind, identifier; status from declared status set except CERTIFIED; reasons iterable of sortable hashable values; signature JSON-serializable; force bypasses sparse filter only.
 
@@ -216,4 +218,3 @@ with Journal(root / "record.sqlite", source_sha256=pin, mode="sparse", batch_siz
     reject(lambda: j.record("type", "A", "CERTIFIED", force=True))
     assert j.counts() == {"HELD": 1}
 ```
-

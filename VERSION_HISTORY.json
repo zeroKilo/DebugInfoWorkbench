@@ -9,16 +9,17 @@
   "change_summary": "Single unified fresh PDB generation API and flat metadata schema; intentional retirement of historical generation APIs; existing-PDB and ELF/DWARF routes retained. Runner protocol API_VERSION stays 1.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "RUNTIME_HASHES.json",
-    "id": "U11_RC",
+    "id": "D03_DOCS_RC",
     "offline_migration_dependency": {
       "archive": "DebugInfo_Workbench_U08B_UNIFICATION_CHECKPOINT.zip",
       "sha256": "16c26bf8a98102e1cb562853f280b69c383dac6198cfb211689cd32a2d1ec8ce"
     },
-    "parent_archive_sha256": "0e7fb19e53250b528103565ca4760c955d31c98c277ccd41fe4e66f8d68ce507",
-    "parent_checkpoint": "U10",
-    "qualification_status": "Local Python 3.13 and native checks passed; Python 3.10 CI pending"
+    "parent_archive_sha256": "149f8e47283fa460a0d56afb8434bf9fd108d4469386b6399a484f16eac110dc",
+    "parent_checkpoint": "U11_RC",
+    "qualification_status": "Original U11 candidate: local and native checks passed, maintainer reports Python 3.10/3.13 hosted CI passed. D03 documentation-only revision: local regression passed; hosted replay pending."
   },
-  "distribution_status": "release candidate; Python 3.10 hosted compatibility and explicit stable promotion pending",
+  "distribution_status": "documentation-only release candidate revision; hosted replay and explicit stable promotion pending",
+  "documentation_revision": "D03",
   "license": "MIT",
   "version": "14.248.444"
 }

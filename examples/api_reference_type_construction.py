@@ -27,7 +27,7 @@ def expect_error(operation):
     raise AssertionError('Expected PdbError for held input')
 
 def construction_fragments():
-    text = (REPO / 'doc/api/behavior/Types.md').read_text(encoding='utf-8')
+    text = (REPO / 'doc/api/Types.md').read_text(encoding='utf-8')
     parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
     for name, body in zip(parts[1::2], parts[2::2]):
         if name.startswith('workbench.editing.'):

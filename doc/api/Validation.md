@@ -1,6 +1,104 @@
 # Validation API behavior
 
-The [journal and validation example](../../../examples/api_reference_journal_validation.py) sets up disposable output journals and synthetic candidate PDBs. Internal record checks are distinct from independent native-format acceptance; no API in this chapter authorizes seed promotion.
+The [journal and validation example](../../examples/api_reference_journal_validation.py) sets up disposable output journals and synthetic candidate PDBs. Internal record checks are distinct from independent native-format acceptance; no API in this chapter authorizes seed promotion.
+
+## `workbench.seed_audit.audit_seed_candidate`
+
+Collect a deterministic evidence-neutral pre-promotion report for a PDB pair.
+
+**Signature:** `workbench.seed_audit.audit_seed_candidate(source_pdb, candidate_pdb, evidence_manifest=None, ida_types_export=None)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/seed_audit.py:82](../../workbench/seed_audit.py#L82)
+
+**Inputs:** source_pdb, candidate_pdb; evidence_manifest optional mapping or JSON path; ida_types_export optional text/TSV path.
+
+**Returns:** Schema workbench.seed_audit.v1 with source/candidate digests, changed streams, inventory, type rows, claims and holds. Always promotion_authorized=False and gate BLOCKED_EXTERNAL_CERTIFICATION.
+
+**Errors and limitations:** Malformed manifest/parser errors may raise. Caller evidence claims remain separate from verified statuses. Importer text observes name/size only; counts include helpers, templates and procedure type records rather than unique typed functions.
+
+**Side effects:** Reads inputs only.
+
+**Example:**
+
+```python
+r = audit_seed_candidate(source, type_candidate, {"types": {type_name: {"independent_reader_passed": True}}})
+assert not r["promotion_authorized"]
+row = next(t for t in r["types"] if t["name"] == type_name)
+assert row["external_claims"]["independent_reader_passed"] and not row["statuses"]["independent_reader_passed"]
+```
+
+
+## `workbench.validation.certified_type_regression`
+
+Check preservation of selected unique complete declarations, field-list bytes and original publics.
+
+**Signature:** `workbench.validation.certified_type_regression(source, candidate, type_names, *, expected_publics=None)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:274](../../workbench/validation.py#L274)
+
+**Inputs:** source, candidate, type_names iterable; optional expected_publics count. Names must identify unique complete definitions in both files.
+
+**Returns:** passed, errors, checked_certified_types, public_records_preserved.
+
+**Errors and limitations:** Parser errors can propagate. This checks named record bytes and immediate field-list payload, not recursive semantic closure or independent certification.
+
+**Side effects:** Read-only.
+
+**Example:**
+
+```python
+assert certified_type_regression(source, type_candidate, [type_name], expected_publics=public_count)["passed"]
+assert not certified_type_regression(source, type_candidate, ["NoSuchDocumentationType"])["passed"]
+```
+
+
+## `workbench.validation.check_pdb`
+
+Run selected internal MSF/TPI/field-list/public record checks.
+
+**Signature:** `workbench.validation.check_pdb(path, expected_sha256=None, expected_publics=None)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:5](../../workbench/validation.py#L5)
+
+**Inputs:** path; optional exact file SHA-256 and public-record count.
+
+**Returns:** Mapping passed, checks, errors, info (identity and decoded inventory).
+
+**Errors and limitations:** Internal exceptions typically reported in errors; digest calculation is outside catch and may raise. Count/decode checks are not complete native-format or ABI validation.
+
+**Side effects:** Read-only.
+
+**Example:**
+
+```python
+assert check_pdb(source, expected_sha256=pin, expected_publics=public_count)["passed"]
+assert not check_pdb(source, expected_publics=public_count+1)["passed"]
+```
+
+
+## `workbench.validation.compare_pdb`
+
+Compare logical stream bytes, not MSF physical allocation.
+
+**Signature:** `workbench.validation.compare_pdb(left, right)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:37](../../workbench/validation.py#L37)
+
+**Inputs:** left, right PDB paths.
+
+**Returns:** identical_streams, changed_streams (index, sizes, digests), left_count, right_count.
+
+**Errors and limitations:** Parsing exceptions propagate. Missing and absent streams can both appear as None; check stream counts separately. Logical identity is not whole-file hash identity.
+
+**Side effects:** Read-only.
+
+**Example:**
+
+```python
+assert compare_pdb(source, source)["identical_streams"]
+assert not compare_pdb(source, type_candidate)["identical_streams"]
+```
+
 
 ## `workbench.capability_matrix.integrated_capabilities`
 
@@ -8,7 +106,7 @@ Read the descriptive registry of bounded integrated candidate operation families
 
 **Signature:** `workbench.capability_matrix.integrated_capabilities(operation=None)`
 
-[Implementation](../../../workbench/capability_matrix.py#L102) · [Declared signature](../inventory/Validation.md#workbenchcapability_matrixintegrated_capabilities)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/capability_matrix.py:102](../../workbench/capability_matrix.py#L102)
 
 **Inputs:** operation: optional exact registered operation ID (not method name).
 
@@ -35,7 +133,7 @@ Inspect actual producer geometry and report the scope of readback without granti
 
 **Signature:** `workbench.capability_matrix.producer_readonly_capabilities(pdb, **limits)`
 
-[Implementation](../../../workbench/capability_matrix.py#L120) · [Declared signature](../inventory/Validation.md#workbenchcapability_matrixproducer_readonly_capabilities)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/capability_matrix.py:120](../../workbench/capability_matrix.py#L120)
 
 **Inputs:** pdb: open PDB instance with file path; limits forwarded to producer profile inspection.
 
@@ -54,136 +152,13 @@ assert r["source_sha256"] == pin and not r["canonical_rebuild_authorized"]
 ```
 
 
-## `workbench.seed_audit.audit_seed_candidate`
-
-Collect a deterministic evidence-neutral pre-promotion report for a PDB pair.
-
-**Signature:** `workbench.seed_audit.audit_seed_candidate(source_pdb, candidate_pdb, evidence_manifest=None, ida_types_export=None)`
-
-[Implementation](../../../workbench/seed_audit.py#L82) · [Declared signature](../inventory/Validation.md#workbenchseed_auditaudit_seed_candidate)
-
-**Inputs:** source_pdb, candidate_pdb; evidence_manifest optional mapping or JSON path; ida_types_export optional text/TSV path.
-
-**Returns:** Schema workbench.seed_audit.v1 with source/candidate digests, changed streams, inventory, type rows, claims and holds. Always promotion_authorized=False and gate BLOCKED_EXTERNAL_CERTIFICATION.
-
-**Errors and limitations:** Malformed manifest/parser errors may raise. Caller evidence claims remain separate from verified statuses. Importer text observes name/size only; counts include helpers, templates and procedure type records rather than unique typed functions.
-
-**Side effects:** Reads inputs only.
-
-**Example:**
-
-```python
-r = audit_seed_candidate(source, type_candidate, {"types": {type_name: {"independent_reader_passed": True}}})
-assert not r["promotion_authorized"]
-row = next(t for t in r["types"] if t["name"] == type_name)
-assert row["external_claims"]["independent_reader_passed"] and not row["statuses"]["independent_reader_passed"]
-```
-
-
-## `workbench.seed_audit.write_audit`
-
-Serialize a seed audit to deterministic JSON and optional Markdown summary.
-
-**Signature:** `workbench.seed_audit.write_audit(report, json_path, markdown_path=None)`
-
-[Implementation](../../../workbench/seed_audit.py#L166) · [Declared signature](../inventory/Validation.md#workbenchseed_auditwrite_audit)
-
-**Inputs:** report from audit_seed_candidate; json_path, optional markdown_path; parent directories must exist.
-
-**Returns:** The supplied json_path.
-
-**Errors and limitations:** Rejects existing output whose hash equals reported source/candidate hash. This guard relies on report digests; not a general no-overwrite or atomic publication mechanism. Use distinct fresh output paths.
-
-**Side effects:** Writes/replaces report text, not PDB bytes.
-
-**Example:**
-
-```python
-assert write_audit(audit, root / "audit.json", root / "audit.md") == root / "audit.json"
-assert json.loads((root / "audit.json").read_text()) == audit
-reject(lambda: write_audit(audit, source))
-```
-
-
-## `workbench.validation.certified_type_regression`
-
-Check preservation of selected unique complete declarations, field-list bytes and original publics.
-
-**Signature:** `workbench.validation.certified_type_regression(source, candidate, type_names, *, expected_publics=None)`
-
-[Implementation](../../../workbench/validation.py#L274) · [Declared signature](../inventory/Validation.md#workbenchvalidationcertified_type_regression)
-
-**Inputs:** source, candidate, type_names iterable; optional expected_publics count. Names must identify unique complete definitions in both files.
-
-**Returns:** passed, errors, checked_certified_types, public_records_preserved.
-
-**Errors and limitations:** Parser errors can propagate. This checks named record bytes and immediate field-list payload, not recursive semantic closure or independent certification.
-
-**Side effects:** Read-only.
-
-**Example:**
-
-```python
-assert certified_type_regression(source, type_candidate, [type_name], expected_publics=public_count)["passed"]
-assert not certified_type_regression(source, type_candidate, ["NoSuchDocumentationType"])["passed"]
-```
-
-
-## `workbench.validation.check_pdb`
-
-Run selected internal MSF/TPI/field-list/public record checks.
-
-**Signature:** `workbench.validation.check_pdb(path, expected_sha256=None, expected_publics=None)`
-
-[Implementation](../../../workbench/validation.py#L5) · [Declared signature](../inventory/Validation.md#workbenchvalidationcheck_pdb)
-
-**Inputs:** path; optional exact file SHA-256 and public-record count.
-
-**Returns:** Mapping passed, checks, errors, info (identity and decoded inventory).
-
-**Errors and limitations:** Internal exceptions typically reported in errors; digest calculation is outside catch and may raise. Count/decode checks are not complete native-format or ABI validation.
-
-**Side effects:** Read-only.
-
-**Example:**
-
-```python
-assert check_pdb(source, expected_sha256=pin, expected_publics=public_count)["passed"]
-assert not check_pdb(source, expected_publics=public_count+1)["passed"]
-```
-
-
-## `workbench.validation.compare_pdb`
-
-Compare logical stream bytes, not MSF physical allocation.
-
-**Signature:** `workbench.validation.compare_pdb(left, right)`
-
-[Implementation](../../../workbench/validation.py#L37) · [Declared signature](../inventory/Validation.md#workbenchvalidationcompare_pdb)
-
-**Inputs:** left, right PDB paths.
-
-**Returns:** identical_streams, changed_streams (index, sizes, digests), left_count, right_count.
-
-**Errors and limitations:** Parsing exceptions propagate. Missing and absent streams can both appear as None; check stream counts separately. Logical identity is not whole-file hash identity.
-
-**Side effects:** Read-only.
-
-**Example:**
-
-```python
-assert compare_pdb(source, source)["identical_streams"]
-assert not compare_pdb(source, type_candidate)["identical_streams"]
-```
-
-
 ## `workbench.validation.require_metrics`
 
 Check caller-provided expected metrics against actual mapping.
 
 **Signature:** `workbench.validation.require_metrics(actual, expected)`
 
-[Implementation](../../../workbench/validation.py#L263) · [Declared signature](../inventory/Validation.md#workbenchvalidationrequire_metrics)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:263](../../workbench/validation.py#L263)
 
 **Inputs:** actual, expected dictionaries; expected keys should be sortable string names.
 
@@ -207,7 +182,7 @@ Apply the type-candidate guard with explicitly staged direct or module procedure
 
 **Signature:** `workbench.validation.validate_procedure_candidate(source, candidate, *, allow_changed_indices=(), direct_links=(), module_links=(), allowed_repairs=None)`
 
-[Implementation](../../../workbench/validation.py#L302) · [Declared signature](../inventory/Validation.md#workbenchvalidationvalidate_procedure_candidate)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:302](../../workbench/validation.py#L302)
 
 **Inputs:** source, candidate; allow_changed_indices, direct_links, module_links, allowed_repairs. Link dictionaries come from the corresponding Editor transaction; do not infer allowed offsets from the candidate alone.
 
@@ -231,7 +206,7 @@ Validate saved canonical procedure associations and original record preservation
 
 **Signature:** `workbench.validation.validate_public_procedure_batch_candidate(source, candidate, links, *, allowed_repairs=None)`
 
-[Implementation](../../../workbench/validation.py#L402) · [Declared signature](../inventory/Validation.md#workbenchvalidationvalidate_public_procedure_batch_candidate)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:402](../../workbench/validation.py#L402)
 
 **Inputs:** source, candidate, links: nonempty exact Editor.public_links sequence; allowed_repairs: optional specific historical type actions.
 
@@ -255,7 +230,7 @@ Check a saved single canonical public-to-procedure association.
 
 **Signature:** `workbench.validation.validate_public_procedure_candidate(source, candidate, link)`
 
-[Implementation](../../../workbench/validation.py#L312) · [Declared signature](../inventory/Validation.md#workbenchvalidationvalidate_public_procedure_candidate)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:312](../../workbench/validation.py#L312)
 
 **Inputs:** source, candidate, link: single-link build report from public_procedures.build (includes staged expected stream bytes); the batch Editor.public_links rows alone lack those bytes.
 
@@ -279,7 +254,7 @@ Check narrow candidate TPI edits against preserved source records and explicitly
 
 **Signature:** `workbench.validation.validate_type_candidate(source, candidate, allow_changed_indices=(), allowed_symbol_patches=(), allowed_module_patches=(), allowed_repairs=None)`
 
-[Implementation](../../../workbench/validation.py#L50) · [Declared signature](../inventory/Validation.md#workbenchvalidationvalidate_type_candidate)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:50](../../workbench/validation.py#L50)
 
 **Inputs:** source, candidate; allow_changed_indices, allowed_symbol_patches, allowed_module_patches, allowed_repairs: transaction-specific exact allowances, not broad bypass switches.
 
@@ -296,3 +271,27 @@ assert validate_type_candidate(source, type_candidate)["passed"]
 assert not validate_type_candidate(direct_source, direct_candidate)["passed"]
 ```
 
+
+## `workbench.seed_audit.write_audit`
+
+Serialize a seed audit to deterministic JSON and optional Markdown summary.
+
+**Signature:** `workbench.seed_audit.write_audit(report, json_path, markdown_path=None)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/seed_audit.py:166](../../workbench/seed_audit.py#L166)
+
+**Inputs:** report from audit_seed_candidate; json_path, optional markdown_path; parent directories must exist.
+
+**Returns:** The supplied json_path.
+
+**Errors and limitations:** Rejects existing output whose hash equals reported source/candidate hash. This guard relies on report digests; not a general no-overwrite or atomic publication mechanism. Use distinct fresh output paths.
+
+**Side effects:** Writes/replaces report text, not PDB bytes.
+
+**Example:**
+
+```python
+assert write_audit(audit, root / "audit.json", root / "audit.md") == root / "audit.json"
+assert json.loads((root / "audit.json").read_text()) == audit
+reject(lambda: write_audit(audit, source))
+```

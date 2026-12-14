@@ -34,7 +34,7 @@ def count_rows(path, table):
 
 def fragments():
     for category in ('Journal','Validation'):
-        text = (REPO / f'doc/api/behavior/{category}.md').read_text(encoding='utf-8')
+        text = (REPO / f'doc/api/{category}.md').read_text(encoding='utf-8')
         sections = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
         for name, body in zip(sections[1::2], sections[2::2]):
             yield name, re.findall(r'```python\n(.*?)\n```', body, re.S)[0]

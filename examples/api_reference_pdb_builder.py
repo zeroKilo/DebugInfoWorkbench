@@ -14,7 +14,7 @@ from workbench.pdb_builder import PDBBuilder
 FIX = REPO / 'tests/fixtures/minimal_pe_pdb/minimal.exe'
 
 def fragments():
-    page = (REPO / 'doc/api/behavior/PDB.md').read_text(encoding='utf-8')
+    page = (REPO / 'doc/api/PDB.md').read_text(encoding='utf-8')
     parts = re.split(r'^## `([^`]+)`\s*$', page, flags=re.M)
     for name, body in zip(parts[1::2], parts[2::2]):
         if name == 'ctx.pdb.create' or name.startswith('workbench.pdb_builder.'):

@@ -95,8 +95,8 @@ def direct_fixture(source, output):
 METHODS = dict(direct='direct_procedure_type_patch', slot='producer_module_type_slot', slots='producer_module_slot_batch', public='public_symbol_append', batch='procedure_batch_association', member='heterogeneous_member_batch')
 
 def fragments():
-    text=(REPO/'doc/api/behavior/PDB.md').read_text()
-    names=json.loads((REPO/'doc/api/behavior/pdb_association_examples.json').read_text())
+    text=(REPO/'doc/api/PDB.md').read_text()
+    names=json.loads((REPO/'doc/api/example_sets/pdb_association_examples.json').read_text())
     parts=re.split(r'^## `([^`]+)`\s*$',text,flags=re.M)
     for name,body in zip(parts[1::2],parts[2::2]):
         if name in names:

@@ -1,6 +1,6 @@
 # Python API reference
 
-Start with the [detailed API behavior reference](api/behavior/INDEX.md) for documented usage and runnable examples, or the [alphabetical API signature inventory](api/INDEX.md) or search the [global A–Z index](api/A-Z.md). A [machine-readable inventory](api/inventory.json) is also available for editors and AI assistants. These source-derived entries identify task methods, direct Python interfaces, returned classes and restricted paths. The separate behavior reference now covers all 505 inventoried entries; consult the linked implementation and qualified guides for exact profile admission, output fields and errors.
+Start with the [categorized API reference](api/INDEX.md) for exact signatures, documented behavior and runnable examples, or search the [global A–Z index](api/A-Z.md). A [machine-readable inventory](api/inventory.json) is also available for editors and AI assistants. All 505 inventoried names have one authoritative entry; consult the linked implementation and qualified guides for exact profile admission, output fields and errors.
 
 | Operation | Python source / example |
 | --- | --- |

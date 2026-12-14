@@ -1,6 +1,6 @@
-# Progress — API behavior reference
+# Progress — API reference
 
-[API categories](../INDEX.md) · [Signature inventory](../inventory/Progress.md) · [Runnable examples](../../../examples/api_reference_basics.py)
+[API categories](INDEX.md) · [Runnable examples](../../examples/api_reference_basics.py)
 
 Entries are alphabetical by callable name, then qualified name. These examples use the bundled fixture and shared variables in the linked runnable script. They are short fragments, not standalone programs. The unavailable compatibility interface is an intentional failure.
 
@@ -10,7 +10,7 @@ Increase a previously declared phase counter.
 
 **Signature:** `ctx.progress.advance(name, amount=1)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L121) · [Declared signature](../inventory/Progress.md#ctxprogressadvance)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:121](../../workbench/context.py#L121)
 
 **Inputs:** name: existing phase; amount: numeric increment, default 1. Use nonnegative increments.
 
@@ -26,13 +26,14 @@ Increase a previously declared phase counter.
 ctx.progress.advance("scan")
 ```
 
+
 ## `ctx.progress.phase`
 
 Create or replace a named progress counter.
 
 **Signature:** `ctx.progress.phase(name, total, completed=0)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L116) · [Declared signature](../inventory/Progress.md#ctxprogressphase)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:116](../../workbench/context.py#L116)
 
 **Inputs:** name: key; total and completed: comparable nonnegative quantities; completed <= total. Prefer integers.
 
@@ -48,13 +49,14 @@ Create or replace a named progress counter.
 ctx.progress.phase("scan", 2)
 ```
 
+
 ## `ctx.progress.snapshots`
 
 Copy current phase counts for reports.
 
 **Signature:** `ctx.progress.snapshots()`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L125) · [Declared signature](../inventory/Progress.md#ctxprogresssnapshots)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:125](../../workbench/context.py#L125)
 
 **Inputs:** No arguments.
 

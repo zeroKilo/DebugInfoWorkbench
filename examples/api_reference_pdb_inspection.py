@@ -26,16 +26,16 @@ def expect_error(operation):
     raise AssertionError('Expected PdbError')
 
 def inspection_fragments():
-    text = (REPO / 'doc/api/behavior/PDB.md').read_text(encoding='utf-8')
+    text = (REPO / 'doc/api/PDB.md').read_text(encoding='utf-8')
     parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
-    generation = json.loads((REPO / "doc/api/behavior/pdb_diagnostics_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_planning_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_completion_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_specialized_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_resize_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_association_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_fixture_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_final_examples.json").read_text())
+    generation = json.loads((REPO / "doc/api/example_sets/pdb_diagnostics_examples.json").read_text())
+    generation += json.loads((REPO / "doc/api/example_sets/pdb_planning_examples.json").read_text())
+    generation += json.loads((REPO / "doc/api/example_sets/pdb_completion_examples.json").read_text())
+    generation += json.loads((REPO / "doc/api/example_sets/pdb_specialized_examples.json").read_text())
+    generation += json.loads((REPO / "doc/api/example_sets/pdb_resize_examples.json").read_text())
+    generation += json.loads((REPO / "doc/api/example_sets/pdb_association_examples.json").read_text())
+    generation += json.loads((REPO / "doc/api/example_sets/pdb_fixture_examples.json").read_text())
+    generation += json.loads((REPO / "doc/api/example_sets/pdb_final_examples.json").read_text())
     for name, body in zip(parts[1::2], parts[2::2]):
         if name in generation or name == 'ctx.pdb.create' or name.startswith('workbench.pdb_builder.'):
             continue

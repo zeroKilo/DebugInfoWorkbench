@@ -12,7 +12,7 @@ DebugInfo Workbench for AI is a Python toolkit for inspecting compiled programs 
 
 ## Find a technical contract
 
-- [Python API reference](API_REFERENCE.md) — shared entry point for Python interfaces, including the [detailed behavior reference](api/behavior/INDEX.md).
+- [Python API reference](API_REFERENCE.md) — shared entry point for Python interfaces, including the [detailed behavior reference](api/INDEX.md).
 - [Alphabetical signature inventory](api/INDEX.md) and [global A–Z index](api/A-Z.md) — locate an exact method, class or direct import.
 - [Data and metadata reference](schemas/INDEX.md) — source identities, schemas, profiles and validator behavior.
 - [Documentation qualification and limitations](schemas/QUALIFICATION.md) — tested scope and known legacy/native format holds.

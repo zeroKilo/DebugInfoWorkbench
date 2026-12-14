@@ -7,34 +7,28 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-BEHAVIOR = ROOT / 'doc/api/behavior'
+REFERENCE = ROOT / 'doc/api'
 
 
 def test_behavior_reference_matches_inventory_and_signatures():
-    coverage = json.loads((BEHAVIOR / 'coverage.json').read_text(encoding='utf-8'))
-    inventory = json.loads((ROOT / 'doc/api/inventory.json').read_text(encoding='utf-8'))
-    categories = coverage['categories']
-    partial = coverage.get('partial_categories', {})
-    assert set(categories) == {row['category'] for row in inventory['entries']}
-    assert not partial, 'Complete behavior reference must not omit inventoried entries'
-    assert len(coverage['entries']) == len(inventory['entries'])
-    assert set(partial) <= set(categories)
-    all_rows = [r for r in inventory['entries'] if r['category'] in categories]
-    for category, omitted in partial.items():
-        names = {r['api'] for r in all_rows if r['category'] == category}
-        assert omitted and omitted == sorted(set(omitted))
-        assert set(omitted) < names
-    rows = [r for r in all_rows if r['api'] not in partial.get(r['category'], ())]
-    expected = {r['api']: {k: r[k] for k in ('category', 'signature', 'source', 'implementation')} for r in rows}
-    assert coverage['entries'] == expected
-    assert set(categories) == {p.stem for p in BEHAVIOR.glob('*.md') if p.stem != 'INDEX'}
+    from tools.build_api_inventory import entry_metadata, entry_order
+    inventory = json.loads((REFERENCE / 'inventory.json').read_text(encoding='utf-8'))
+    rows = inventory['entries']
+    categories = {r['category'] for r in rows}
+    expected = {r['api']: r for r in rows}
+    assert len(expected) == len(rows)
+    assert not (REFERENCE / 'inventory').exists()
+    assert not (REFERENCE / 'behavior').exists()
+    assert categories == {p.stem for p in REFERENCE.glob('*.md') if p.stem not in ('INDEX', 'A-Z', 'EXAMPLES')}
     for category in categories:
-        text = (BEHAVIOR / (category + '.md')).read_text(encoding='utf-8')
+        text = (REFERENCE / (category + '.md')).read_text(encoding='utf-8')
         sections = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
         names = sections[1::2]
-        expected_names = [r['api'] for r in rows if r['category'] == category]
+        expected_names = [r['api'] for r in sorted(rows, key=entry_order) if r['category'] == category]
         assert names == expected_names
         for name, body in zip(names, sections[2::2]):
+            assert entry_metadata(expected[name]) in body, name
+            assert 'Declared signature' not in body, name
             sig = expected[name]['signature'] or ' (record class)'
             assert f'**Signature:** `{name}{sig}`' in body
             for label in ('Inputs', 'Returns', 'Errors and limitations', 'Side effects', 'Example'):
@@ -56,7 +50,7 @@ def test_documented_formats_example_and_all_fragments():
 
     def check_snippets(values):
         for category in ('ELF-DWARF', 'CodeView', 'Utilities'):
-            text = (BEHAVIOR / (category + '.md')).read_text(encoding='utf-8')
+            text = (REFERENCE / (category + '.md')).read_text(encoding='utf-8')
             snippets = re.findall(r'```python\n(.*?)\n```', text, re.S)
             counts[category] = len(snippets)
             for i, snippet in enumerate(snippets):
@@ -70,7 +64,7 @@ def test_documented_type_inspection_and_all_fragments():
     import runpy
     namespace = runpy.run_path(str(ROOT / 'examples/api_reference_type_inspection.py'))
     def check_snippets(values):
-        text = (BEHAVIOR / 'Types.md').read_text(encoding='utf-8')
+        text = (REFERENCE / 'Types.md').read_text(encoding='utf-8')
         parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
         snippets = [snippet for name, body in zip(parts[1::2], parts[2::2])
                     if not name.startswith('workbench.editing.')
@@ -209,7 +203,7 @@ def test_all_task_service_and_pe_markdown_fragments():
 
     def check_snippets(values):
         for category in ('Cache', 'Context', 'Files', 'Output', 'PE', 'Progress', 'Reports'):
-            text = (BEHAVIOR / (category + '.md')).read_text(encoding='utf-8')
+            text = (REFERENCE / (category + '.md')).read_text(encoding='utf-8')
             parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
             counts[category] = len(parts[1::2])
             for name, body in zip(parts[1::2], parts[2::2]):
@@ -228,7 +222,7 @@ def test_fragment_selectors_partition_the_inventory():
     import runpy
     from collections import Counter
     def names(category):
-        return re.findall(r'^## `([^`]+)`\s*$', (BEHAVIOR / (category + '.md')).read_text(), re.M)
+        return re.findall(r'^## `([^`]+)`\s*$', (REFERENCE / (category + '.md')).read_text(), re.M)
     selected = []
     for category in ('Cache', 'Context', 'Files', 'Output', 'PE', 'Progress', 'Reports', 'ELF-DWARF', 'CodeView', 'Utilities'):
         selected.extend(names(category))

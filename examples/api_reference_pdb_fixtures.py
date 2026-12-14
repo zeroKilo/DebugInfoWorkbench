@@ -17,8 +17,8 @@ def reject(fn):
     raise AssertionError('Expected PdbError')
 
 def fragments():
-    names=json.loads((REPO/'doc/api/behavior/pdb_fixture_examples.json').read_text())
-    parts=re.split(r'^## `([^`]+)`\s*$',(REPO/'doc/api/behavior/PDB.md').read_text(),flags=re.M)
+    names=json.loads((REPO/'doc/api/example_sets/pdb_fixture_examples.json').read_text())
+    parts=re.split(r'^## `([^`]+)`\s*$',(REPO/'doc/api/PDB.md').read_text(),flags=re.M)
     for name,body in zip(parts[1::2],parts[2::2]):
         if name in names:
             snippets=re.findall(r'```python\n(.*?)\n```',body,re.S)

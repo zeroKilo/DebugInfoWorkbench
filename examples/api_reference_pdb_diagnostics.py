@@ -26,9 +26,9 @@ def expect_error(operation):
     raise AssertionError('Expected PdbError')
 
 def diagnostic_fragments():
-    text = (REPO / 'doc/api/behavior/PDB.md').read_text(encoding='utf-8')
+    text = (REPO / 'doc/api/PDB.md').read_text(encoding='utf-8')
     parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
-    names = json.loads((REPO / "doc/api/behavior/pdb_diagnostics_examples.json").read_text())
+    names = json.loads((REPO / "doc/api/example_sets/pdb_diagnostics_examples.json").read_text())
     for name, body in zip(parts[1::2], parts[2::2]):
         if name not in names:
             continue

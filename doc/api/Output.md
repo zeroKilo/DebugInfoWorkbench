@@ -1,10 +1,10 @@
-# Output — API behavior reference
+# Output — API reference
 
-[API categories](../INDEX.md) · [Signature inventory](../inventory/Output.md) · [Runnable examples](../../../examples/api_reference_basics.py)
+[API categories](INDEX.md) · [Runnable examples](../../examples/api_reference_basics.py)
 
 Entries are alphabetical by callable name, then qualified name. These examples use the bundled fixture and shared variables in the linked runnable script. They are short fragments, not standalone programs. The unavailable compatibility interface is an intentional failure.
 
-For the ordinary runner workflow, see [first task](../../getting-started/FIRST_TASK.md) and [task interface](../../guides/TASK_INTERFACE.md). A member name is not a host path; use an input ZIP and separate output paths.
+For the ordinary runner workflow, see [first task](../getting-started/FIRST_TASK.md) and [task interface](../guides/TASK_INTERFACE.md). A member name is not a host path; use an input ZIP and separate output paths.
 
 ## `ctx.emit.add_file`
 
@@ -12,7 +12,7 @@ Include a previously generated file in the task results.
 
 **Signature:** `ctx.emit.add_file(name, source)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L89) · [Declared signature](../inventory/Output.md#ctxemitadd_file)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:89](../../workbench/context.py#L89)
 
 **Inputs:** name: output member; source: existing filesystem path.
 
@@ -28,13 +28,14 @@ Include a previously generated file in the task results.
 ctx.emit.add_file("findings/copy.txt", source_text)
 ```
 
+
 ## `ctx.emit.bytes`
 
 Emit binary bytes as a result file.
 
 **Signature:** `ctx.emit.bytes(name, data)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L52) · [Declared signature](../inventory/Output.md#ctxemitbytes)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:52](../../workbench/context.py#L52)
 
 **Inputs:** name: portable member; data: bytes-like value accepted by Path.write_bytes.
 
@@ -50,13 +51,14 @@ Emit binary bytes as a result file.
 ctx.emit.bytes("findings/raw.bin", b"abc")
 ```
 
+
 ## `ctx.emit.json`
 
 Emit deterministic JSON suitable for machine-readable findings.
 
 **Signature:** `ctx.emit.json(name, value)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L57) · [Declared signature](../inventory/Output.md#ctxemitjson)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:57](../../workbench/context.py#L57)
 
 **Inputs:** name: output member; value: JSON-serializable object; nonfinite numbers rejected.
 
@@ -72,13 +74,14 @@ Emit deterministic JSON suitable for machine-readable findings.
 ctx.emit.json("findings/result.json", {"count": 2})
 ```
 
+
 ## `ctx.emit.json_stream`
 
 Serialize JSON incrementally to a temporary file before publishing to stage.
 
 **Signature:** `ctx.emit.json_stream(name, value)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L59) · [Declared signature](../inventory/Output.md#ctxemitjson_stream)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:59](../../workbench/context.py#L59)
 
 **Inputs:** name: output member; value: JSON-serializable object. Same encoding as json; not an arbitrary generator stream.
 
@@ -94,13 +97,14 @@ Serialize JSON incrementally to a temporary file before publishing to stage.
 ctx.emit.json_stream("findings/stream.json", {"count": 2})
 ```
 
+
 ## `ctx.emit.path`
 
 Reserve output path for a writer that expects a filename.
 
 **Signature:** `ctx.emit.path(name)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L43) · [Declared signature](../inventory/Output.md#ctxemitpath)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:43](../../workbench/context.py#L43)
 
 **Inputs:** name: portable member name.
 
@@ -116,13 +120,14 @@ Reserve output path for a writer that expects a filename.
 ctx.emit.path("findings/custom.txt").write_text("ok", encoding="utf-8")
 ```
 
+
 ## `ctx.emit.text`
 
 Emit a UTF-8 text document.
 
 **Signature:** `ctx.emit.text(name, value)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L55) · [Declared signature](../inventory/Output.md#ctxemittext)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:55](../../workbench/context.py#L55)
 
 **Inputs:** name: output member; value: str.
 
@@ -138,13 +143,14 @@ Emit a UTF-8 text document.
 ctx.emit.text("findings/notes.txt", "hello")
 ```
 
+
 ## `ctx.emit.tsv`
 
 Write tabular rows with a header.
 
 **Signature:** `ctx.emit.tsv(name, rows, fieldnames=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L79) · [Declared signature](../inventory/Output.md#ctxemittsv)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:79](../../workbench/context.py#L79)
 
 **Inputs:** name: output member; rows: iterable of mappings (materialized to list); fieldnames: ordered columns or inferred from first row.
 

@@ -23,7 +23,7 @@ def reject(operation):
     raise AssertionError('Expected WorkbenchError')
 
 def fragments():
-    text = (REPO / 'doc/api/behavior/Database.md').read_text(encoding='utf-8')
+    text = (REPO / 'doc/api/Database.md').read_text(encoding='utf-8')
     parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
     for name, body in zip(parts[1::2], parts[2::2]):
         yield name, re.findall(r'```python\n(.*?)\n```', body, re.S)[0]

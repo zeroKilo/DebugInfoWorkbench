@@ -6,7 +6,9 @@
 - Incremental staging, explicit refinement, saved-file validation, optional typed-address/ABI companion and isolated historical migration.
 - Retire historical fresh-generation builders, graph authoring interfaces and their schema ladders. This is an intentional API change; use the [migration guide](schemas/PDB_MIGRATION.md), not a runtime fallback.
 - New public [generation tutorial](tutorials/PDB_GENERATION.md) and [metadata reference](schemas/PDB_METADATA.md). Existing-PDB editing and ELF/DWARF generation remain separate.
-- Local qualification includes 40,000 addressed functions, 12,000 connected structures, 40,000 IPI items, and 2,000 named parameters; actual Python 3.10 CI and explicit stable promotion remain pending.
+- Local qualification includes 40,000 addressed functions, 12,000 connected structures, 40,000 IPI items, and 2,000 named parameters; the maintainer reported Python 3.10 and 3.13 CI passing on the original candidate. Explicit stable promotion remains pending.
+
+- Consolidate the duplicate API signature and behavior trees into one alphabetical category reference per API family; keep machine-readable discovery and executable examples. Runtime bytes unchanged.
 
 ## 13.247.443 — stable (accepted 2026-12-10)
 

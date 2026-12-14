@@ -201,30 +201,35 @@ def inventory(root=ROOT):
               'service_aliases': {'ctx.data': 'ctx.files'}}
     return result, sorted(set(declarations) - selected)
 
+def entry_order(row):
+    return row['api'].rsplit('.', 1)[-1].casefold(), row['api'].casefold()
+
+def entry_metadata(row):
+    """Source-derived details embedded in the single authored API entry."""
+    source, line = row['source'], row['line']
+    lines = [f"**Kind:** {row['kind']} · **Scope:** `{row['status']}` · **Implementation:** [{source}:{line}](../../{source}#L{line})"]
+    if row['kind'] == 'class':
+        lines.append(f"**Constructor:** {row['constructor_note']}.")
+        if row['declared_fields']:
+            lines.append('**Declared fields:** ' + ', '.join('`' + f['name'] + ': ' + f['annotation'] + '`' for f in row['declared_fields']) + '.')
+    if row.get('alias_of'):
+        lines.append(f"**Alias of:** `{row['alias_of']}`.")
+    return '\n\n'.join(lines)
+
 def rendered(data):
-    """Generated navigation is separate from the authored semantic reference."""
+    """Generate discovery and navigation, not a second API reference."""
     files = {'doc/api/inventory.json': json.dumps(data, indent=2, ensure_ascii=False) + '\n'}
     categories = sorted({e['category'] for e in data['entries']}, key=str.casefold)
-    index = ['# Python API signature inventory', '', 'Generated from source. This inventory lists exact declared signatures (without `self`/`cls`), source locations, and reference scope. It is not a complete behavioral API reference. An unannotated return is not assumed to be `None`. Class fields are declared annotations; see the [data structure reference](../schemas/DATA_STRUCTURES.md) for field meanings. See [detailed behavior reference](behavior/INDEX.md), [API overview](../API_REFERENCE.md) and [documentation standards](../contributing/DOCUMENTATION.md).', '', '## Classification', '', '- `reference-scope`: included in the documentation scope, subject to the actual profile, evidence and producer limits. Not a new compatibility guarantee.', '- `fixture-limited`: restricted synthetic/compiler-fixture paths; not a generic writer.', '- `experimental`: opt-in experimental path; check the current source and guide.', '- `unavailable`: retained compatibility name that cannot be used in the public edition.', '', 'Other importable declarations are implementation details or not yet classified for documentation; importability alone is not a support claim. `ctx.data` is an existing alias for `ctx.files`, not a separate service. Old CLI verbs are described in the [task interface](../guides/TASK_INTERFACE.md).', '', '## Categories', '', '| Category | Entries |', '| --- | ---: |']
+    index = ['# Python API reference', '', 'One authoritative entry per documented API name, combining source-derived signatures, scope, implementation links, inputs, returns, errors, side effects and runnable examples. Entries are sorted by callable name, then qualified name. An unannotated return is not assumed to be `None`. Class fields are declared annotations; see the [data structure reference](../schemas/DATA_STRUCTURES.md) for field meanings.', '', 'Start with the [first task tutorial](../getting-started/FIRST_TASK.md), [API overview](../API_REFERENCE.md) or [runnable example guide](EXAMPLES.md). A task gets its `ctx` object from the runner; direct Python imports work with filesystem paths instead.', '', '## Classification', '', '- `reference-scope`: included in the documentation scope, subject to the actual profile, evidence and producer limits. Not a new compatibility guarantee.', '- `fixture-limited`: restricted synthetic/compiler-fixture paths; not a generic writer.', '- `experimental`: opt-in experimental path; check the current source and guide.', '- `unavailable`: retained compatibility name that cannot be used in the public edition.', '', 'Other importable declarations are implementation details or not yet classified for documentation; importability alone is not a support claim. `ctx.data` is an existing alias for `ctx.files`, not a separate service. Old CLI verbs are described in the [task interface](../guides/TASK_INTERFACE.md).', '', '## Categories', '', '| Category | Entries |', '| --- | ---: |']
     for cat in categories:
         entries = [e for e in data['entries'] if e['category'] == cat]
-        index.append(f'| [{cat}](inventory/{cat}.md) | {len(entries)} |')
-        rows = [f'# {cat} — signature inventory', '', '[All categories](../INDEX.md) · [API overview](../../API_REFERENCE.md)', '', 'Entries sorted by callable name, then qualified name. These are source-derived signatures, not complete usage contracts.', '']
-        for e in sorted(entries, key=lambda x: (x['api'].rsplit('.', 1)[-1].casefold(), x['api'].casefold())):
-            rows += [f"## `{e['api']}`", '', '```python', e['api'] + (e['signature'] or ''), '```', '', f"**Kind:** {e['kind']} · **Scope:** {e['status']} · **Source:** [{e['source']}:{e['line']}](../../../{e['source']}#L{e['line']})", '']
-            if e['kind'] == 'class':
-                rows += [f"Constructor: {e['constructor_note']}.", '']
-                if e['declared_fields']:
-                    rows += ['Declared fields: ' + ', '.join('`' + f['name'] + ': ' + f['annotation'] + '`' for f in e['declared_fields']) + '.', '']
-            if e.get('alias_of'):
-                rows += [f"Implementation: `{e['alias_of']}`.", '']
-        files[f'doc/api/inventory/{cat}.md'] = '\n'.join(rows).rstrip() + '\n'
-    index += ['', '[Machine-readable inventory](inventory.json) · [Global A–Z index](A-Z.md)', '']
+        index.append(f'| [{cat}]({cat}.md) | {len(entries)} |')
+    index += ['', '[Machine-readable inventory](inventory.json) · [Global A–Z index](A-Z.md) · [Documentation standards](../contributing/DOCUMENTATION.md)', '']
     files['doc/api/INDEX.md'] = '\n'.join(index)
     az = ['# All Python API names (A–Z)', '', '[Categories](INDEX.md)', '', '| API | Category | Scope |', '| --- | --- | --- |']
-    for e in sorted(data['entries'], key=lambda x: (x['api'].rsplit('.', 1)[-1].casefold(), x['api'].casefold())):
+    for e in sorted(data['entries'], key=entry_order):
         anchor = ''.join(c for c in e['api'].lower() if c.isalnum() or c in '_-')
-        az.append(f"| [`{e['api']}`](inventory/{e['category']}.md#{anchor}) | {e['category']} | {e['status']} |")
+        az.append(f"| [`{e['api']}`]({e['category']}.md#{anchor}) | {e['category']} | {e['status']} |")
     files['doc/api/A-Z.md'] = '\n'.join(az) + '\n'
     return files
 

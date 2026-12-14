@@ -1,6 +1,6 @@
-# Cache — API behavior reference
+# Cache — API reference
 
-[API categories](../INDEX.md) · [Signature inventory](../inventory/Cache.md) · [Runnable examples](../../../examples/api_reference_basics.py)
+[API categories](INDEX.md) · [Runnable examples](../../examples/api_reference_basics.py)
 
 Entries are alphabetical by callable name, then qualified name. These examples use the bundled fixture and shared variables in the linked runnable script. They are short fragments, not standalone programs. The unavailable compatibility interface is an intentional failure.
 
@@ -10,7 +10,7 @@ Reuse previously computed JSON for the same input archive, tool version and task
 
 **Signature:** `ctx.cache.get_json(namespace, parameters=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L135) · [Declared signature](../inventory/Cache.md#ctxcacheget_json)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:135](../../workbench/context.py#L135)
 
 **Inputs:** namespace: portable relative name; parameters: JSON-serializable cache-key data (default None).
 
@@ -26,13 +26,14 @@ Reuse previously computed JSON for the same input archive, tool version and task
 ctx.cache.get_json("sample", {"revision": 1})
 ```
 
+
 ## `ctx.cache.put_json`
 
 Store a reusable intermediate result, not a result-archive member.
 
 **Signature:** `ctx.cache.put_json(namespace, value, parameters=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L139) · [Declared signature](../inventory/Cache.md#ctxcacheput_json)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:139](../../workbench/context.py#L139)
 
 **Inputs:** namespace and parameters use the same key as get_json; value must be JSON serializable.
 

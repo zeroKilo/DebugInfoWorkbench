@@ -1,6 +1,6 @@
-# Reports — API behavior reference
+# Reports — API reference
 
-[API categories](../INDEX.md) · [Signature inventory](../inventory/Reports.md) · [Runnable examples](../../../examples/api_reference_basics.py)
+[API categories](INDEX.md) · [Runnable examples](../../examples/api_reference_basics.py)
 
 Entries are alphabetical by callable name, then qualified name. These examples use the bundled fixture and shared variables in the linked runnable script. They are short fragments, not standalone programs. The unavailable compatibility interface is an intentional failure.
 
@@ -10,7 +10,7 @@ Render task metrics, notes and input identifiers as Markdown. Normally called by
 
 **Signature:** `ctx.report.markdown(status, inputs)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L104) · [Declared signature](../inventory/Reports.md#ctxreportmarkdown)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:104](../../workbench/context.py#L104)
 
 **Inputs:** status: string; inputs: mapping of string names to string values.
 
@@ -26,13 +26,14 @@ Render task metrics, notes and input identifiers as Markdown. Normally called by
 ctx.report.markdown("success", {"input": "fixture"})
 ```
 
+
 ## `ctx.report.metric`
 
 Record one compact scalar measurement for the runner report.
 
 **Signature:** `ctx.report.metric(name, value)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L98) · [Declared signature](../inventory/Reports.md#ctxreportmetric)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:98](../../workbench/context.py#L98)
 
 **Inputs:** name: metric key (prefer str); value: str/int/float/bool/None. Use finite numbers for JSON serialization.
 
@@ -48,13 +49,14 @@ Record one compact scalar measurement for the runner report.
 ctx.report.metric("records", 2)
 ```
 
+
 ## `ctx.report.note`
 
 Add a human-readable report note.
 
 **Signature:** `ctx.report.note(msg)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L102) · [Declared signature](../inventory/Reports.md#ctxreportnote)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:102](../../workbench/context.py#L102)
 
 **Inputs:** msg: converted with str().
 

@@ -143,7 +143,7 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Project status
 
-Formerly known as PDB Workbench, the project has grown into a multi-format debug information toolkit. **13.247.443 STABLE** was accepted on 2026-12-10; that frozen release remains unchanged. This source package is the **14.248.444 release candidate** of the subsequent unified PDB generation rewrite. Local Python 3.13 qualification passed; actual Python 3.10 CI remains outstanding. It is not a new stable release. The older 13.247.443 stable release does not provide the new creation workflow. An optional engine-specific reader is not available in this edition.
+Formerly known as PDB Workbench, the project has grown into a multi-format debug information toolkit. **13.247.443 STABLE** was accepted on 2026-12-10; that frozen release remains unchanged. This source package is the **14.248.444 release candidate** of the subsequent unified PDB generation rewrite. Local Python 3.13 qualification passed, and the maintainer reported both GitHub Actions Python 3.10 and 3.13 jobs passing on the original release candidate. This documentation-only revision retains the exact runtime and requires its own CI replay. It is not a new stable release. The older 13.247.443 stable release does not provide the new creation workflow. An optional engine-specific reader is not available in this edition.
 
 The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](PUBLIC_TEST_RESULTS.md) and [source provenance](SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
 

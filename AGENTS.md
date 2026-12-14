@@ -110,4 +110,4 @@ The goal is not to produce the largest possible debug file. The goal is to produ
 
 ## API discovery
 
-Use the [categorized signature inventory](doc/api/INDEX.md), [global A–Z index](doc/api/A-Z.md) and [machine-readable API inventory](doc/api/inventory.json) to locate exact callable names and source declarations. Check the linked implementation and profile guides for semantic constraints; a listed signature is not proof of broad producer or architecture support.
+Use the [categorized API reference](doc/api/INDEX.md), [global A–Z index](doc/api/A-Z.md) and [machine-readable API inventory](doc/api/inventory.json) to locate exact callable names and source declarations. Check the linked implementation and profile guides for semantic constraints; a listed signature is not proof of broad producer or architecture support.

@@ -21,7 +21,7 @@ The [inventory](INVENTORY.md) defines a reproducible baseline for the versioned 
 | PDB generation | Flat x86/x64 metadata, types, IPI, parameters, scoped data and ABI assertions | [Unified model](../../workbench/_pdb_model/model.py), [admission](../../workbench/_pdb_model/admission.py) |
 | ELF/DWARF (documented) | Seven fresh and eighteen reconstructed schema generations, two recovered-symbol schemas, nested metadata | [Fresh validator](../../workbench/elf_dwarf_metadata.py), [reconstructed validator](../../workbench/elf_reconstructed_dwarf.py), [recovered symbols](../../workbench/elf_recovered_symbols.py), [capacity](../../workbench/elf_capacity.py) |
 | Shared contracts | [Evidence, type expressions, graph identities and planning](SHARED.md) | [Graph contract](../../workbench/graph_contract.py), [edit plan](../../workbench/generic_edit_plan.py), [catalog](../../workbench/generic_catalog_import.py) |
-| Returned data (documented) | [Reports, plans, admission states, record views, raw mapping and record fields](RETURNED_RECORDS.md) | [API behavioral reference](../api/behavior/INDEX.md), [capabilities](../../workbench/capability_matrix.py), [seed audit](../../workbench/seed_audit.py) |
+| Returned data (documented) | [Reports, plans, admission states, record views, raw mapping and record fields](RETURNED_RECORDS.md) | [API behavioral reference](../api/INDEX.md), [capabilities](../../workbench/capability_matrix.py), [seed audit](../../workbench/seed_audit.py) |
 | Consolidation | Positive and rejected examples, semantic constraints, navigation, independent native readback where applicable | [Existing tutorials](../tutorials/INDEX.md), [public tests](../../tests/README.md) |
 
 ## Contracts without a versioned schema literal
@@ -33,7 +33,7 @@ The scanner deliberately does not infer a schema from every dictionary or Python
 | Input archive format/version and file manifest; output manifest and progress metrics | [Archive](../../workbench/archive.py), [runner](../../workbench/runner.py), [context](../../workbench/context.py) |
 | Graph snapshot schema_version, change sets and identity namespaces | [Graph contract](../../workbench/graph_contract.py) |
 | Native signature, layout and CodeView record declarations | [Signatures](../../workbench/signatures.py), [layout](../../workbench/layout.py), [editing](../../workbench/editing.py), [CodeView](../../workbench/codeview.py) |
-| Existing-PDB transaction arguments, expected evidence and candidate results | [PDB behavior](../api/behavior/PDB.md) |
+| Existing-PDB transaction arguments, expected evidence and candidate results | [PDB behavior](../api/PDB.md) |
 | Research database, dependency policies and journal evidence | [Research](../../workbench/research.py), [dependencies](../../workbench/dependencies.py), [journal](../../workbench/journal.py) |
 | Address and architecture declarations | [ASLR](../../workbench/aslr.py), [PE target profile](../../workbench/pe_target_profile.py) |
 
