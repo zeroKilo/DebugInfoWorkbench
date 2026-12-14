@@ -32,3 +32,8 @@ private/
 !tests/fixtures/elf_arm32/fixture.stripped.so
 !tests/fixtures/elf_arm32_recovered/witness.full.so
 !tests/fixtures/elf_arm32_recovered/witness.stripped.so
+
+# Unified-generation synthetic source fixtures
+!tests/fixtures/unified_pdb_detached.exe
+!tests/fixtures/unified_pdb_x86/x86_free.dll
+!tests/fixtures/unified_pdb_x86/x86_rich.dll

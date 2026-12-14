@@ -60,7 +60,7 @@ Constructor: explicit.
 ctx.journal.open(name='research/journal.sqlite', **kwargs)
 ```
 
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1226](../../../workbench/context.py#L1226)
+**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1180](../../../workbench/context.py#L1180)
 
 ## `workbench.journal.Journal.record`
 

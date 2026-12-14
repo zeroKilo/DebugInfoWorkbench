@@ -12,11 +12,11 @@ Use this reference after the [first task tutorial](../../getting-started/FIRST_T
 | [Files](Files.md) | 21 |
 | [Journal](Journal.md) | 8 |
 | [Output](Output.md) | 7 |
-| [PDB](PDB.md) | 273 (complete PDB API inventory) |
+| [PDB](PDB.md) | 237 (complete PDB API inventory) |
 | [PE](PE.md) | 26 |
 | [Progress](Progress.md) | 3 |
 | [Reports](Reports.md) | 3 |
-| [Types](Types.md) | 116 |
+| [Types](Types.md) | 82 |
 | [Utilities](Utilities.md) | 11 |
 | [Validation](Validation.md) | 12 |
 
@@ -30,7 +30,7 @@ python examples/api_reference_formats.py
 python examples/api_reference_type_inspection.py
 python examples/api_reference_type_construction.py
 python examples/api_reference_pdb_inspection.py
-python examples/api_reference_pdb_generation.py
+python examples/api_reference_pdb_builder.py
 python examples/api_reference_pdb_diagnostics.py
 python examples/api_reference_pdb_planning.py
 python examples/api_reference_pdb_completion.py
@@ -51,15 +51,13 @@ The [format and utility example](../../../examples/api_reference_formats.py) bui
 
 The [type inspection example](../../../examples/api_reference_type_inspection.py) uses a native PDB to examine type indices, layouts and enum records. It also demonstrates dependency analysis and explicitly synthetic graph-planning objects. All 51 inspection/planning fragments execute in the shared setup. A valid graph preflight never authorizes native emission.
 
-The [type construction example](../../../examples/api_reference_type_construction.py) constructs synthetic recursive types for x64 and x86, checks native pointer widths and stages an append to a disposable candidate PDB. All 65 construction/editor fragments execute in its shared setup, including intentional negative controls for held repairs and associations. These examples do not assert source facts about the compiler fixture. The input PDB is hash-checked before and after; raw TPI candidates are not complete PDBs.
+The [type construction example](../../../examples/api_reference_type_construction.py) stages an append to a disposable candidate PDB. All 31 editor fragments execute in its shared setup, including intentional negative controls for held repairs and associations. These examples do not assert source facts about the compiler fixture. The input PDB is hash-checked before and after; raw TPI candidates are not complete PDBs.
 
 The [PDB inspection example](../../../examples/api_reference_pdb_inspection.py) executes 48 fragments covering MSF stream access, PDB identity and counts, symbol indexes, procedure references, source-pinned bounded reads and graph validation. It uses a read-only native fixture and a temporary task archive. A decorated-name mismatch is deliberately rejected by the strict association reader; sparse-offset inspection may return an explicit hold.
 
-For automated tooling, [coverage.json](coverage.json) identifies the entries with behavioral descriptions. The public tests compare it with the source-derived inventory and verify the corresponding headings, signatures and example syntax. The regression executes the 575 literal fragments in their respective shared setups; some are deliberate rejection controls. These checks do not prove every supported argument combination or that the descriptions are exhaustive. See the [consolidated qualification record](../../schemas/QUALIFICATION.md) for independent readback limits.
+For automated tooling, [coverage.json](coverage.json) identifies the entries with behavioral descriptions. The public tests compare it with the source-derived inventory and verify the corresponding headings, signatures and example syntax. The regression executes the 505 literal fragments in their respective shared setups; some are deliberate rejection controls. These checks do not prove every supported argument combination or that the descriptions are exhaustive. See the [consolidated qualification record](../../schemas/QUALIFICATION.md) for independent readback limits.
 
-The [fresh PDB generation example](../../../examples/api_reference_pdb_generation.py) executes 46 fragments covering base JSON loading, stamping, source identity, preflight, raw TPI and indexed IPI plans, native candidate writing, source-backed parameter names, ABI envelopes, scoped data and typed-address catalogs. It uses the original fixture PE and source and verifies the unchanged input hashes. The v1 data example is an empty-catalog control. The v2 example labels known initialization bytes with unknown linkage, and its companion supplies a byte-array type without inventing a native typed symbol. The separate x86 assembly example is covered in the final PDB batch.
-
-The legacy v1 PDB control has a known full-module readback limitation with LLVM 19.1.7 (stream too short). Its raw structural oracle and selected type/public/global/section dump pass. Prefer the qualified modern base profile or the appropriate extended envelope for new generation; six modern example variants passed LLVM full readback. This is format verification, not proof of debugger display or original evidence.
+The [unified generation examples](../../../examples/api_reference_pdb_builder.py) execute 11 public creation/model fragments. They demonstrate incremental staging, refinement, validation, saved PDB generation and companion readback. The permanent extension tests cover neutral typed addresses, bounded ABI assertions and x86 output with pinned PE32 fixtures. The historical generators have been removed from the runtime; use the unified model for new PDBs and the [offline migration guide](../../schemas/PDB_MIGRATION.md) for old metadata. The [generation tutorial](../../tutorials/PDB_GENERATION.md) runs the same standalone task for the two pinned architectures.
 
 The [PDB diagnostics example](../../../examples/api_reference_pdb_diagnostics.py) executes 35 fragments covering strict and partial producer inspection, source budgets, physical cross-stream references and planning holds. The bundled fixture demonstrates successful GSI/PSI verification and a unique observed module convention. The scalar-only resize audit and bounded transitive closure intentionally reject its non-scalar members; a stale record digest is also rejected. No candidate is written.
 
@@ -75,8 +73,9 @@ The [procedure and symbol association example](../../../examples/api_reference_p
 
 The [fixture and plan examples](../../../examples/api_reference_pdb_fixtures.py) distinguish positive exact-source mixed/catalog operations from intentional admission rejections for historical fixture-only APIs.
 
-The [final PDB examples](../../../examples/api_reference_pdb_final.py) cover raw MSF streaming, typed x64 VMT tables and optional compiler-derived x86 assembly. All seven remaining PDB entries are documented; the invalid x86 plan control runs even without the optional compiler tools.
+The [final PDB examples](../../../examples/api_reference_pdb_final.py) cover raw MSF streaming and typed x64 VMT tables. All six remaining PDB entries are documented.
 
 The [database and research example](../../../examples/api_reference_database.py) executes all 31 fragments over a disposable SQLite catalog, including source-pinned cache reuse and evidence-aware dependency reevaluation. It never writes to the database through the Workbench reader.
 
-The [journal and validation example](../../../examples/api_reference_journal_validation.py) executes the final 20 fragments, including buffered output, rollback, sparse tracking, candidate checks and evidence-neutral audit reports. The legacy canonical procedure controls remain internally tested but not LLVM-qualified. All 575 inventoried API entries now have behavioral descriptions and runnable fragments, within the documented scopes.
+The [journal and validation example](../../../examples/api_reference_journal_validation.py) executes the final 20 fragments, including buffered output, rollback, sparse tracking, candidate checks and evidence-neutral audit reports. The legacy canonical procedure controls remain internally tested but not LLVM-qualified. The historical documentation coverage is preserved in the accepted baseline; the active inventory above is authoritative for this package.
+

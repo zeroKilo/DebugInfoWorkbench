@@ -8,7 +8,7 @@ Open an output journal in the task output directory.
 
 **Signature:** `ctx.journal.open(name='research/journal.sqlite', **kwargs)`
 
-[Implementation](../../../workbench/context.py#L1226) · [Declared signature](../inventory/Journal.md#ctxjournalopen)
+[Implementation](../../../workbench/context.py#L1180) · [Declared signature](../inventory/Journal.md#ctxjournalopen)
 
 **Inputs:** name: relative output path; kwargs forwarded to Journal except source_sha256, which is supplied by the context archive identity.
 

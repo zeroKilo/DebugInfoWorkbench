@@ -7,7 +7,9 @@ import subprocess
 import sys
 
 import pytest
-from workbench import fresh_metadata as fm, elf_dwarf_metadata as dm
+from workbench import elf_dwarf_metadata as dm
+from workbench._pdb_model.model import MetadataModel, load_fragment, stamp_fragment
+from workbench._pdb_model.admission import prepare_admission
 from workbench import elf_recovered_symbols as rs, elf_reconstructed_dwarf as rd
 from workbench.errors import PdbError
 
@@ -34,15 +36,18 @@ def test_registered_profiles_match_runtime():
         if item['schema'] == 'workbench.minimal-pe-pdb-fixture.v1':
             assert item['schema'] not in rows
             continue
-        assert rows[item['schema']]['role'] == 'input'
-        assert item['profile'] in rows[item['schema']]['profiles']
-    assert sum(r['role']=='input' for r in rows.values()) == 55
-    assert sum(r['role']=='output' for r in rows.values()) == 29
-    assert sum(len(r['profiles']) for r in rows.values()) == 68
+        row = rows[item['schema']]
+        assert row['role'] == 'input'
+        if row['profile_declared']:
+            assert item['profile'] in row['profiles']
+        else:
+            assert item['profile'] is None and not row['profiles']
+    assert sum(r['role']=='input' for r in rows.values()) == 29
+    assert sum(r['role']=='output' for r in rows.values()) == 25
+    assert sum(len(r['profiles']) for r in rows.values()) == 27
 
 
 CASES = [
-    (fm,'minimal_pe_pdb/fresh_metadata_v1.json','minimal_pe_pdb/minimal.exe','G1_PREFLIGHT_ONLY'),
     (dm,'elf_arm32/elf_dwarf_metadata.json','elf_arm32/fixture.stripped.so','READY_WITH_HELDS'),
     (rs,'elf_arm32_recovered/recovered.json','elf_arm32_recovered/witness.stripped.so','READY_FOR_R02_SYMBOL_EMISSION'),
     (rd,'elf_arm32_recovered/reconstructed_symbols.json','elf_arm32_recovered/witness.stripped.so','READY_FOR_RECONSTRUCTED_EMISSION'),
@@ -57,9 +62,27 @@ def test_fixture_profiles_and_wrong_profile_rejection(module,metadata,source,sta
     assert module.preflight(doc,s)['status'] == status
     invalid = copy.deepcopy(doc)
     invalid['profile'] = 'not_a_registered_profile'
-    if module is fm:
-        with pytest.raises(PdbError, match='UNSUPPORTED_PROFILE'):
-            module.preflight(invalid,s)
-    else:
-        assert module.preflight(invalid,s)['status'] == 'REJECTED'
+    assert module.preflight(invalid,s)['status'] == 'REJECTED'
     assert before == [hashlib.sha256(p.read_bytes()).digest() for p in (m,s)]
+
+def test_unified_fixture_schema_and_wrong_schema_rejection():
+    m,s = FIX/'unified_pdb_preflight.json',FIX/'minimal_pe_pdb/minimal.exe'
+    before = [hashlib.sha256(p.read_bytes()).digest() for p in (m,s)]
+    doc = load_fragment(m)
+    model = MetadataModel(s)
+    model.add_metadata(doc)
+    assert prepare_admission(model).report['status'] == 'SEMANTIC_ADMISSION_CHECKED'
+    wrong = stamp_fragment({**{k:v for k,v in doc.items() if k != 'manifest'},'schema':'workbench.pdb.metadata.v999'})
+    with pytest.raises(PdbError,match='SCHEMA'):
+        model.add_metadata(wrong)
+    assert before == [hashlib.sha256(p.read_bytes()).digest() for p in (m,s)]
+
+@pytest.mark.parametrize('schema', ['pe_pdb_workbench.fresh_metadata.v1', 'pe_pdb_workbench.fresh_metadata.v17',
+                                    'pe_pdb_workbench.fresh_combined_abi.v1', 'pe_pdb_workbench.x86_parameter_names.v1'])
+def test_legacy_schema_rejected_without_implicit_migration(schema):
+    model = MetadataModel(FIX/'minimal_pe_pdb/minimal.exe')
+    before = model.snapshot()
+    document = stamp_fragment({'schema':schema,'source_sha256':model.source['sha256']})
+    with pytest.raises(PdbError,match='SCHEMA'):
+        model.add_metadata(document)
+    assert model.snapshot()==before

@@ -10,7 +10,7 @@ Entries sorted by callable name, then qualified name. These are source-derived s
 ctx.pe.audit_allowed_changes(original_name, candidate_name, **options)
 ```
 
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1203](../../../workbench/context.py#L1203)
+**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1157](../../../workbench/context.py#L1157)
 
 ## `workbench.pe.audit_allowed_changes`
 
@@ -34,7 +34,7 @@ workbench.pe.PE.audit_exception_directory(*, limit=1000)
 ctx.pe.audit_reserved_ranges(source_name, **options)
 ```
 
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1209](../../../workbench/context.py#L1209)
+**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1163](../../../workbench/context.py#L1163)
 
 ## `workbench.pe.audit_reserved_ranges`
 
@@ -50,7 +50,7 @@ workbench.pe.audit_reserved_ranges(source, **options)
 ctx.pe.compare_images(left_name, right_name, **options)
 ```
 
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1198](../../../workbench/context.py#L1198)
+**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1152](../../../workbench/context.py#L1152)
 
 ## `workbench.pe.compare_images`
 
@@ -132,7 +132,7 @@ Implementation: `workbench.pe_image.PEImageMixin.iter_rva_runs`.
 ctx.pe.open(name)
 ```
 
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1189](../../../workbench/context.py#L1189)
+**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1143](../../../workbench/context.py#L1143)
 
 ## `workbench.pe.PE`
 
@@ -220,7 +220,7 @@ workbench.pe.PE.va_to_rva(va)
 workbench.aslr.validate(pe_path, pdb_path, *, load_bases, expected_rvas=None, max_records=1000000, max_symbol_bytes=128 * 1024 * 1024, expected_pe_sha256=None, expected_pdb_sha256=None)
 ```
 
-**Kind:** function · **Scope:** reference-scope · **Source:** [workbench/aslr.py:178](../../../workbench/aslr.py#L178)
+**Kind:** function · **Scope:** reference-scope · **Source:** [workbench/aslr.py:179](../../../workbench/aslr.py#L179)
 
 ## `ctx.pe.validate_aslr_addresses`
 
@@ -228,4 +228,4 @@ workbench.aslr.validate(pe_path, pdb_path, *, load_bases, expected_rvas=None, ma
 ctx.pe.validate_aslr_addresses(pe_name, pdb_name, **options)
 ```
 
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1193](../../../workbench/context.py#L1193)
+**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1147](../../../workbench/context.py#L1147)

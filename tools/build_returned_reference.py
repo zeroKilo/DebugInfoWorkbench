@@ -1,12 +1,9 @@
 import ast,json,pathlib,re
 r=pathlib.Path(__file__).resolve().parents[1]; inv=json.loads((r/'doc/schemas/inventory.json').read_text())
 notes={
-'combined_abi_catalog':'Side catalog from the combined ABI builder. Nested typed-address catalog retains its own source and native stream pins; ABI option/property rows are assertions, not certified source facts.',
+'companion':'Unified saved companion: exact PE, metadata revision, PDB bytes and logical stream pins. Typed addresses preserve declarations and native holds; ABI assertions are not source ABI certification. The returned manifest seals the complete body.',
 'complete_to_forward_impact':'Read-only impact census for selected TPI complete types. Observed direct/indirect references and capped physical hits do not prove global closure. No writer profile is selected and no candidate is emitted.',
 'disposable_same_size_forward':'Saved disposable format-only projection. Physical offsets are changed byte positions; logical streams are MSF stream numbers. It is not approval for original producer edits or external import.',
-'fresh_metadata_preflight':'G1 validates metadata against PE identity and normalizes addresses into section/offset pairs. Function lengths and public bindings use metadata IDs; held/forward IDs differ from allocated TPI indices. No writer admission.',
-'fresh_pdb_g3':'G3 assembly describes streams, counts, identity crosswalks and version-dependent native records. Counts of physical type records are not counts of complete source structures. Hash list follows logical stream order. Extension builders can add further fields; no external importer claim.',
-'fresh_tpi_plan':'G2 allocates standalone TPI records. End index is exclusive. Crosswalk, signatures and callable types use logical metadata identities; edges reference assigned indices. Missing streams explicitly prevent treating this as a full PDB.',
 'generic_candidate_host':'Recheck and rehearsal return distinct shapes under one label. The first is a source/record-pin check; the second is a disposable candidate/oracle check. Neither publishes a candidate.',
 'generic_catalog_plan':'Normalizes the catalog into bounded intents and computes dependency order. Nested base plan and dependency plan are independently scoped, and catalog admission remains false.',
 'generic_dependency_impact':'Observed reference graph and bounded producer census with provisional allocations and declared dependency order. Name-only forward aliases are ambiguous, not proven identity. Limits can truncate observed hits; no complete closure.',
@@ -21,7 +18,6 @@ notes={
 'public_symbol_counts':'Allocation-light physical symbol census. Counts S_PUB32 records, not unique names or source functions. Packed versus aligned framing is observed; no GSI/PSI verification.',
 'readonly_producer_module_reference_compat':'Compares candidate read-only reference offset conventions; a unique observed convention can still be held for writing. Public link is address-only, not decorated-name identity.',
  'type_record_views':'Read-only bounded TPI/IPI record views. First/end are half-open indices; record index memory differs from serialized record area. Raw record views are not a full producer hash or dependency check.',
- 'typed_address_catalog':'Companion storage catalog pins PE, base metadata and native streams. A typed companion record with unresolved original ownership does not imply a native typed data record was emitted.',
  'aslr_address_validation':'Checks section-relative address geometry and projected VAs at specified bases, not runtime loader state. Invalid records and missing expected rows make status invalid; empty resolved sets are held. No promotion.',
  'native_catalog':'Projects native type/namespace facts from the physical DWARF graph. Does not merge canonical identities, evaluate expressions, establish source association or project complete function/global semantics.',
  'physical_graph':'Physical DWARF units, DIEs and attribute references. Unknown codes and unread sections are explicit holds. Reference validity does not establish semantic layout.',
@@ -45,7 +41,7 @@ def mappings(n):
  return []
 
 def generate():
- out=['# Returned records and reports','','This is a source-backed field reference for all 29 inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below are excerpts from the original Python source, with line breaks flattened for display; they describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.','','## Versioned results','']
+ out=['# Returned records and reports','','This is a source-backed field reference for all inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below are excerpts from the original Python source, with line breaks flattened for display; they describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.','','## Versioned results','']
  index={}
  for s in inv['schemas']:
   if s['role']!='output':continue
@@ -67,7 +63,7 @@ def generate():
    out.append(''); variants.append({'producer':f.name,'line':n.lineno,'keys':[k for k,v in fields]})
   index[schema]=variants
   # Follow explicit additions to the same mapping in known producers.
-  extras={'fresh_metadata_preflight':('report',),'fresh_pdb_g3':('output_report',),'physical_graph':('out',),'program_catalog':('catalog',),'fresh_tpi_plan':('report',),'generic_dependency_impact':('result',),'generic_producer_profiles':('result',)}.get(short,())
+  extras={'physical_graph':('out',),'program_catalog':('catalog',),'generic_dependency_impact':('result',),'generic_producer_profiles':('result',)}.get(short,())
   additions=[]
   for n in ast.walk(t):
    if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id in extras and n.func.attr=='update':
@@ -81,7 +77,6 @@ def generate():
    out.append('')
   if short=='program_catalog':out+=['Inherited root fields: `file`, `units`, `types`, `namespaces`, `held`, plus `schema`, `status`, and `counts` from the native catalog. The program projection updates held flags rather than silently dropping them.','']
   if short=='public_symbol_counts':out+=['The expanded `counts` mapping contains `public_symbols`, `total_symbol_records`, `by_section`, `unique_sections`, `zero_section_publics`, and `symbol_framing` (`packed`, `aligned4`, or `no_stream` in the lower-level counter). See [`count_symbols`](../../workbench/codeview.py#L144).','']
-  if short in ('typed_address_catalog','combined_abi_catalog'):out+=['Returned catalog adds `manifest.payload_sha256`, the canonical digest of the body before inserting the manifest.','']
   if short=='disposable_same_size_forward':out+=['The same label is accepted for a distinct exact-plan input. Its required fields are schema, source_sha256, source_size, target_type_index, target_name, target_record_sha256, candidate_sha256, ipi_sha256, stream_count, ipi_stream, ipi_declared_hash_stream, tpi_hash_stream and expected_physical_diff_offsets. The plan requires separately supplied expected plan SHA-256 and explicit format-only opt-in; the returned report is not that plan. See [exact plan validator](../../workbench/disposable_forward_format.py#L50).','']
   if short=='type_record_views':out+=['Record rows contain index, record offset and length, kind, raw record digest, decoded name/size/forward/field-list facts; `raw_hex` appears only when requested.','']
   if short=='generic_edit_plan':out+=['`EditPlan.to_dict()` appends `plan_sha256`; editing any body field invalidates the digest.','']

@@ -8,7 +8,8 @@ import struct
 import re
 from pathlib import Path
 
-from . import codeview, fresh_metadata, module_symbols
+from . import codeview, module_symbols
+from ._pdb_model.source_geometry import pe_identity
 from .errors import PdbError
 from .pdb import PDB
 from .pe import PE
@@ -208,7 +209,7 @@ def validate(pe_path, pdb_path, *, load_bases, expected_rvas=None,
         profile = for_pe(pe, allow_x86=True)
         _geometry(pe)
         _pe_debug(pe)
-        identity = fresh_metadata.pe_identity(pe_path, allow_x86=True, allow_no_rsds=True)
+        identity = pe_identity(pe_path, allow_x86=True, allow_no_rsds=True)
         _require(identity['sha256'] == before['pe'], 'SOURCE_CHANGED')
         width = 8*profile.pointer_size
         bases = [pe.image_base]

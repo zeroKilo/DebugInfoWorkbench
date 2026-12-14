@@ -37,22 +37,7 @@ DIRECT = {
     'types': ('Types', 'TypeIndex'),
     'symbols': ('PDB', 'SymbolIndex'),
     'editing': ('Types', 'Field BitField Reference Base Editor edit'),
-    'fresh': ('Types', 'GraphResult FreshTypeGraph'),
-    'fresh_x86_types': ('Types', 'X86FreshTypeGraph'),
-    'fresh_metadata': ('PDB', 'load_document preflight stamp pe_identity canonical_bytes schemas_since'),
-    'fresh_type_plan': ('PDB', 'TypePlan build resolve_lookup'),
-    'fresh_ipi_metadata': ('PDB', 'load_document preflight stamp'),
-    'fresh_ipi_plan': ('PDB', 'IpiPlan build'),
-    'fresh_parameter_names': ('PDB', 'load_document preflight stamp'),
-    'fresh_pdb_g3': ('PDB', 'Candidate build'),
-    'fresh_pdb_ipi': ('PDB', 'build'),
-    'fresh_pdb_parameters': ('PDB', 'build'),
-    'fresh_pdb_data': ('PDB', 'build build_scope_v2 verify verify_saved'),
-    'fresh_data_metadata': ('PDB', 'stamp preflight preflight_scope_v2'),
-    'fresh_abi_metadata': ('PDB', 'load_document stamp build'),
-    'fresh_combined_abi': ('PDB', 'load_document stamp build verify_saved'),
-    'fresh_typed_address': ('PDB', 'load_document stamp build verify_saved'),
-    'fresh_x86_pdb': ('PDB', 'build'),
+    'pdb_builder': ('PDB', 'PDBBuilder'),
     'procedures': ('CodeView', 'Prototype DirectProcedure ReferenceType decode_modifier decode_reference decode_type direct_records'),
     'module_symbols': ('CodeView', 'ModuleInfo ProcedureReference modules references association_candidates'),
     'signatures': ('Types', 'Signature decode_member decode_extended classify review_decompiler'),
@@ -132,8 +117,6 @@ def status(name, node):
             'synthetic_ipi_forward' in name or 'exact-fixture' in doc.lower() or
             'exact test fixture' in doc.lower()):
         return 'fixture-limited'
-    if any(k in name for k in ('build_fresh_pdb_g3', 'fresh_pdb_g3.build')):
-        return 'experimental'
     return 'reference-scope'
 
 def inventory(root=ROOT):
@@ -202,8 +185,7 @@ def inventory(root=ROOT):
     assert any(isinstance(x, ast.Assign) and [ast.unparse(y) for y in x.targets] == ['self.data']
                and ast.unparse(x.value) == 'self.files' for x in ast.walk(context_node)), 'ctx.data alias changed'
     # Explicitly document inherited methods on the actual returned classes.
-    for target, base, category in [('workbench.pe.PE', 'workbench.pe_image.PEImageMixin', 'PE'),
-                                  ('workbench.fresh_x86_types.X86FreshTypeGraph', 'workbench.fresh.FreshTypeGraph', 'Types')]:
+    for target, base, category in [('workbench.pe.PE', 'workbench.pe_image.PEImageMixin', 'PE')]:
         for ident in sorted(declarations):
             if ident.startswith(base + '.'):
                 api = target + '.' + ident.rsplit('.', 1)[1]

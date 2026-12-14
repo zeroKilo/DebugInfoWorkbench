@@ -108,24 +108,6 @@ workbench.editing.Editor.apply_type_repair_batch(plan)
 
 **Kind:** method · **Scope:** reference-scope · **Source:** [workbench/editing.py:828](../../../workbench/editing.py#L828)
 
-## `workbench.fresh.FreshTypeGraph.array`
-
-```python
-workbench.fresh.FreshTypeGraph.array(element, count, *, index_type='uint32')
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:90](../../../workbench/fresh.py#L90)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.array`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.array(element, count, *, index_type='uint32')
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:90](../../../workbench/fresh.py#L90)
-
-Implementation: `workbench.fresh.FreshTypeGraph.array`.
-
 ## `workbench.editing.Editor.assess_procedure_association`
 
 ```python
@@ -222,22 +204,6 @@ Constructor: dataclass fields.
 
 Declared fields: `name: str`, `underlying_type: int | str`, `storage_offset: int`, `bit_length: int`, `bit_position: int`, `access: str`.
 
-## `workbench.fresh.FreshTypeGraph.build`
-
-```python
-workbench.fresh.FreshTypeGraph.build()
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:274](../../../workbench/fresh.py#L274)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.build`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.build()
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:300](../../../workbench/fresh_x86_types.py#L300)
-
 ## `workbench.editing.Editor.build_tpi`
 
 ```python
@@ -245,22 +211,6 @@ workbench.editing.Editor.build_tpi()
 ```
 
 **Kind:** method · **Scope:** reference-scope · **Source:** [workbench/editing.py:1229](../../../workbench/editing.py#L1229)
-
-## `workbench.fresh.FreshTypeGraph.callable_pointer`
-
-```python
-workbench.fresh.FreshTypeGraph.callable_pointer(signature_index)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:80](../../../workbench/fresh.py#L80)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer(signature_index)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:112](../../../workbench/fresh_x86_types.py#L112)
 
 ## `workbench.graph_contract.ChangeSet`
 
@@ -332,38 +282,6 @@ workbench.graph_contract.ContractError
 
 Constructor: inherited or implicit; inspect source.
 
-## `workbench.fresh.FreshTypeGraph.declare_methods`
-
-```python
-workbench.fresh.FreshTypeGraph.declare_methods(owner_index, methods)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:103](../../../workbench/fresh.py#L103)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods(*args, **kwargs)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:323](../../../workbench/fresh_x86_types.py#L323)
-
-## `workbench.fresh.FreshTypeGraph.declare_rich_methods`
-
-```python
-workbench.fresh.FreshTypeGraph.declare_rich_methods(owner_index, methods, *, _static_member=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:174](../../../workbench/fresh.py#L174)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods(*args, **kwargs)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:326](../../../workbench/fresh_x86_types.py#L326)
-
 ## `workbench.enum_diagnostics.decode_enum_header`
 
 ```python
@@ -387,32 +305,6 @@ workbench.signatures.decode_member(name)
 ```
 
 **Kind:** function · **Scope:** reference-scope · **Source:** [workbench/signatures.py:32](../../../workbench/signatures.py#L32)
-
-## `workbench.fresh.FreshTypeGraph.define`
-
-```python
-workbench.fresh.FreshTypeGraph.define(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:57](../../../workbench/fresh.py#L57)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.define`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.define(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:57](../../../workbench/fresh.py#L57)
-
-Implementation: `workbench.fresh.FreshTypeGraph.define`.
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86(name, size, fields, *, kind='struct', alignment, evidence, bases=(), allow_gaps=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:258](../../../workbench/fresh_x86_types.py#L258)
 
 ## `workbench.dependencies.Graph.dependencies`
 
@@ -472,42 +364,6 @@ workbench.editing.Editor(source)
 
 Constructor: explicit.
 
-## `workbench.fresh.FreshTypeGraph.enum`
-
-```python
-workbench.fresh.FreshTypeGraph.enum(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:69](../../../workbench/fresh.py#L69)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.enum`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.enum(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:69](../../../workbench/fresh.py#L69)
-
-Implementation: `workbench.fresh.FreshTypeGraph.enum`.
-
-## `workbench.fresh.FreshTypeGraph.enum_forward`
-
-```python
-workbench.fresh.FreshTypeGraph.enum_forward(name, *, underlying='int32', unique_name=None, exact_cv=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:73](../../../workbench/fresh.py#L73)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.enum_forward`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.enum_forward(name, *, underlying='int32', unique_name=None, exact_cv=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:73](../../../workbench/fresh.py#L73)
-
-Implementation: `workbench.fresh.FreshTypeGraph.enum_forward`.
-
 ## `workbench.graph_contract.Evidence`
 
 ```python
@@ -540,16 +396,6 @@ workbench.types.TypeIndex.find(name, include_forward=True)
 
 **Kind:** method · **Scope:** reference-scope · **Source:** [workbench/types.py:15](../../../workbench/types.py#L15)
 
-## `workbench.fresh.FreshTypeGraph`
-
-```python
-workbench.fresh.FreshTypeGraph()
-```
-
-**Kind:** class · **Scope:** reference-scope · **Source:** [workbench/fresh.py:26](../../../workbench/fresh.py#L26)
-
-Constructor: explicit.
-
 ## `workbench.types.TypeIndex.from_pdb`
 
 ```python
@@ -575,18 +421,6 @@ workbench.dependencies.Graph(edges=())
 **Kind:** class · **Scope:** reference-scope · **Source:** [workbench/dependencies.py:2](../../../workbench/dependencies.py#L2)
 
 Constructor: explicit.
-
-## `workbench.fresh.GraphResult`
-
-```python
-workbench.fresh.GraphResult
-```
-
-**Kind:** class · **Scope:** reference-scope · **Source:** [workbench/fresh.py:15](../../../workbench/fresh.py#L15)
-
-Constructor: dataclass fields.
-
-Declared fields: `tpi_bytes: bytes`, `indices: dict`, `forward_only: tuple`, `record_count: int`, `candidate_only: bool`.
 
 ## `workbench.graph_contract.Hold`
 
@@ -716,24 +550,6 @@ workbench.types.TypeIndex.members(record, *, allow_nested=True)
 
 **Kind:** method · **Scope:** reference-scope · **Source:** [workbench/types.py:20](../../../workbench/types.py#L20)
 
-## `workbench.fresh.FreshTypeGraph.modifier`
-
-```python
-workbench.fresh.FreshTypeGraph.modifier(target, *, const=False, volatile=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:84](../../../workbench/fresh.py#L84)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.modifier`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.modifier(target, *, const=False, volatile=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:84](../../../workbench/fresh.py#L84)
-
-Implementation: `workbench.fresh.FreshTypeGraph.modifier`.
-
 ## `workbench.editing.Editor.next_index`
 
 ```python
@@ -753,40 +569,6 @@ workbench.graph_contract.Node
 Constructor: dataclass fields.
 
 Declared fields: `location: Location`, `record_kind: str`, `state: str`, `raw_sha256: str`, `raw_size: int`, `evidence_ids: tuple[str, ...]`, `hold_id: str | None`.
-
-## `workbench.fresh.FreshTypeGraph.operations`
-
-```python
-workbench.fresh.FreshTypeGraph.operations
-```
-
-**Kind:** property · **Scope:** reference-scope · **Source:** [workbench/fresh.py:302](../../../workbench/fresh.py#L302)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.operations`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.operations
-```
-
-**Kind:** property · **Scope:** reference-scope · **Source:** [workbench/fresh.py:302](../../../workbench/fresh.py#L302)
-
-Implementation: `workbench.fresh.FreshTypeGraph.operations`.
-
-## `workbench.fresh.FreshTypeGraph.pointer`
-
-```python
-workbench.fresh.FreshTypeGraph.pointer(pointee, *, const=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:77](../../../workbench/fresh.py#L77)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.pointer`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.pointer(pointee, *, const=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:86](../../../workbench/fresh_x86_types.py#L86)
 
 ## `workbench.graph_contract.Preflight`
 
@@ -808,30 +590,6 @@ workbench.graph_contract.preflight(snapshot: Snapshot, changes: ChangeSet) -> Pr
 
 **Kind:** function · **Scope:** reference-scope · **Source:** [workbench/graph_contract.py:350](../../../workbench/graph_contract.py#L350)
 
-## `workbench.fresh.FreshTypeGraph.procedure`
-
-```python
-workbench.fresh.FreshTypeGraph.procedure(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, allow_fresh_forward_owner=False, evidence=(), _static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:93](../../../workbench/fresh.py#L93)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.procedure`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.procedure(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, calling_convention=None, this_adjust=0, evidence=(), **unsupported)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:136](../../../workbench/fresh_x86_types.py#L136)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.read_signature`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.read_signature(index)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:201](../../../workbench/fresh_x86_types.py#L201)
-
 ## `workbench.editing.Reference`
 
 ```python
@@ -843,40 +601,6 @@ workbench.editing.Reference
 Constructor: dataclass fields.
 
 Declared fields: `target: int | str`, `const: bool`, `rvalue: bool`.
-
-## `workbench.fresh.FreshTypeGraph.reference`
-
-```python
-workbench.fresh.FreshTypeGraph.reference(referent, *, const=False, rvalue=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:87](../../../workbench/fresh.py#L87)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.reference`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.reference(referent, *, const=False, rvalue=False)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:97](../../../workbench/fresh_x86_types.py#L97)
-
-## `workbench.fresh.FreshTypeGraph.reserve`
-
-```python
-workbench.fresh.FreshTypeGraph.reserve(name, *, kind='struct')
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:50](../../../workbench/fresh.py#L50)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.reserve`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph.reserve(name, *, kind='struct')
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:50](../../../workbench/fresh.py#L50)
-
-Implementation: `workbench.fresh.FreshTypeGraph.reserve`.
 
 ## `workbench.signatures.review_decompiler`
 
@@ -1009,21 +733,3 @@ workbench.graph_contract.Edge.writable_candidate
 ```
 
 **Kind:** property · **Scope:** reference-scope · **Source:** [workbench/graph_contract.py:230](../../../workbench/graph_contract.py#L230)
-
-## `workbench.fresh.GraphResult.write_tpi`
-
-```python
-workbench.fresh.GraphResult.write_tpi(path)
-```
-
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/fresh.py:22](../../../workbench/fresh.py#L22)
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph`
-
-```python
-workbench.fresh_x86_types.X86FreshTypeGraph
-```
-
-**Kind:** class · **Scope:** reference-scope · **Source:** [workbench/fresh_x86_types.py:82](../../../workbench/fresh_x86_types.py#L82)
-
-Constructor: inherited or implicit; inspect source.

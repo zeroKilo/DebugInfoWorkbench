@@ -73,7 +73,7 @@ def test_documented_type_inspection_and_all_fragments():
         text = (BEHAVIOR / 'Types.md').read_text(encoding='utf-8')
         parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
         snippets = [snippet for name, body in zip(parts[1::2], parts[2::2])
-                    if not name.startswith(('workbench.editing.', 'workbench.fresh.', 'workbench.fresh_x86_types.'))
+                    if not name.startswith('workbench.editing.')
                     for snippet in re.findall(r'```python\n(.*?)\n```', body, re.S)]
         assert len(snippets) == 51
         for i, snippet in enumerate(snippets):
@@ -85,7 +85,7 @@ def test_documented_type_construction_and_all_fragments():
     namespace = runpy.run_path(str(ROOT / 'examples/api_reference_type_construction.py'))
     def check_snippets(values):
         fragments = list(namespace['construction_fragments']())
-        assert len(fragments) == 65
+        assert len(fragments) == 31
         for name, snippet in fragments:
             exec(compile(snippet, name, 'exec'), dict(values))
     namespace['main'](check_snippets=check_snippets)
@@ -96,16 +96,6 @@ def test_documented_pdb_inspection_and_all_fragments():
     def check_snippets(values):
         fragments = list(namespace['inspection_fragments']())
         assert len(fragments) == 48
-        for name, snippet in fragments:
-            exec(compile(snippet, name, 'exec'), dict(values))
-    namespace['main'](check_snippets=check_snippets)
-
-def test_documented_pdb_generation_and_all_fragments():
-    import runpy
-    namespace = runpy.run_path(str(ROOT / 'examples/api_reference_pdb_generation.py'))
-    def check_snippets(values):
-        fragments = list(namespace['generation_fragments']())
-        assert len(fragments) == 46
         for name, snippet in fragments:
             exec(compile(snippet, name, 'exec'), dict(values))
     namespace['main'](check_snippets=check_snippets)
@@ -185,7 +175,7 @@ def test_documented_pdb_msf_vmt_and_x86_fragments():
     namespace = runpy.run_path(str(ROOT / 'examples/api_reference_pdb_final.py'))
     def check_snippets(values):
         fragments = list(namespace['fragments']())
-        assert len(fragments) == 7
+        assert len(fragments) == 6
         for name, snippet in fragments:
             exec(compile(snippet, name, 'exec'), dict(values))
     namespace['main'](check_snippets=check_snippets)
@@ -242,18 +232,24 @@ def test_fragment_selectors_partition_the_inventory():
     selected = []
     for category in ('Cache', 'Context', 'Files', 'Output', 'PE', 'Progress', 'Reports', 'ELF-DWARF', 'CodeView', 'Utilities'):
         selected.extend(names(category))
-    selected.extend(n for n in names('Types') if not n.startswith(('workbench.editing.', 'workbench.fresh.', 'workbench.fresh_x86_types.')))
+    selected.extend(n for n in names('Types') if not n.startswith('workbench.editing.'))
     selectors = {
         'type_construction': 'construction_fragments',
-        'pdb_inspection': 'inspection_fragments', 'pdb_generation': 'generation_fragments',
+        'pdb_inspection': 'inspection_fragments',
         'pdb_diagnostics': 'diagnostic_fragments', 'pdb_planning': 'planning_fragments',
         'pdb_completion': 'completion_fragments', 'pdb_specialized': 'specialized_fragments',
         'pdb_resize': 'resize_fragments', 'pdb_associations': 'fragments', 'pdb_fixtures': 'fragments',
-        'pdb_final': 'fragments', 'database': 'fragments', 'journal_validation': 'fragments',
+        'pdb_final': 'fragments', 'pdb_builder': 'fragments', 'database': 'fragments', 'journal_validation': 'fragments',
     }
     for script, selector in selectors.items():
         namespace = runpy.run_path(str(ROOT / f'examples/api_reference_{script}.py'))
         selected.extend(name for name, _ in namespace[selector]())
     inventory = json.loads((ROOT / 'doc/api/inventory.json').read_text())
     assert Counter(selected) == Counter(row['api'] for row in inventory['entries'])
-    assert len(selected) == 575
+    assert len(selected) == 505
+
+def test_documented_unified_builder_fragments():
+    import runpy
+    namespace = runpy.run_path(str(ROOT / 'examples/api_reference_pdb_builder.py'))
+    assert len(list(namespace['fragments']())) == 11
+    namespace['main']()

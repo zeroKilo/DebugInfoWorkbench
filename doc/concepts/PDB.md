@@ -54,7 +54,7 @@ Expected output: `15 12`. These are physical stream and record counts, not count
 
 ## Why writers need more than a type encoder
 
-A standalone TPI stream can contain valid records while still being unsuitable for insertion into another PDB. Its TypeIndices may collide with the destination or leave incorrect references elsewhere. A writer must satisfy the admitted stream layout, reference and index contracts. This is why the [fresh graph guide](../guides/pdb/FRESH_TYPE_GRAPH_GUIDE.md) distinguishes standalone generation from bounded namespace replacement and why the [IPI generation guide](../guides/pdb/IPI_GENERATION.md) is a separate workflow.
+A standalone TPI stream can contain valid records while still being unsuitable for insertion into another PDB. Its TypeIndices may collide with the destination or leave incorrect references elsewhere. A writer must satisfy the admitted stream layout, reference and index contracts. This is why the [fresh graph guide](../guides/pdb/FRESH_TYPE_GRAPH_GUIDE.md) distinguishes new model generation from existing-PDB editing; [IPI generation](../guides/pdb/IPI_GENERATION.md) uses the same unified model.
 
 The Workbench source uses [MSF](../../workbench/msf.py), [PDB](../../workbench/pdb.py) and [CodeView](../../workbench/codeview.py) readers. The [type hashing guide](../guides/pdb/TYPE_HASHING.md) explains a particular indexing requirement. Do not treat arbitrary stream replacement as an admitted edit.
 

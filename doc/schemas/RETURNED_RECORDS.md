@@ -1,27 +1,8 @@
 # Returned records and reports
 
-This is a source-backed field reference for all 29 inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below are excerpts from the original Python source, with line breaks flattened for display; they describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.
+This is a source-backed field reference for all inventoried versioned output labels. Output dictionaries are not interchangeable with writer inputs. The disposable same-size format projection exceptionally reuses its label for a separately validated plan with different fields; DWARF writer reports also reuse their input labels. A successful call can return a hold, a rejected report, or a limited observation. Exceptions are separate from returned states. Fields shown as fixed `False` are explicit non-certification boundaries; absence of a field does not imply approval. The source expressions below are excerpts from the original Python source, with line breaks flattened for display; they describe construction (not JSON examples or a fixed cross-version wire grammar). Integers are numbers in JSON; hashes are SHA-256 hex strings unless stated otherwise. See the [API behavior reference](../api/behavior/INDEX.md) for executable transaction examples.
 
 ## Versioned results
-
-### `pe_pdb_workbench.combined_abi_catalog.v1`
-
-Side catalog from the combined ABI builder. Nested typed-address catalog retains its own source and native stream pins; ABI option/property rows are assertions, not certified source facts.
-
-Producer: [`build`](../../workbench/fresh_combined_abi.py#L37). Construction at line 62.
-
-| Field | Source construction / value |
-| --- | --- |
-| `schema` | `CATALOG_SCHEMA` |
-| `profile` | `PROFILE` |
-| `combined_input_sha256` | `report['combined_input_sha256']` |
-| `abi_metadata_sha256` | `report['abi_metadata_sha256']` |
-| `abi_function_options` | `report['abi_function_options']` |
-| `abi_udt_properties` | `report['abi_udt_properties']` |
-| `typed_address_catalog` | `inner` |
-| `evidence_certified` | `False` |
-
-Returned catalog adds `manifest.payload_sha256`, the canonical digest of the body before inserting the manifest.
 
 ### `pe_pdb_workbench.complete_to_forward_impact.v1`
 
@@ -78,171 +59,6 @@ Producer: [`publish_format_only`](../../workbench/disposable_forward_format.py#L
 | `hold` | `'EXTERNAL_CONSUMER_AND_PRODUCER_COMPATIBILITY_NOT_CERTIFIED'` |
 
 The same label is accepted for a distinct exact-plan input. Its required fields are schema, source_sha256, source_size, target_type_index, target_name, target_record_sha256, candidate_sha256, ipi_sha256, stream_count, ipi_stream, ipi_declared_hash_stream, tpi_hash_stream and expected_physical_diff_offsets. The plan requires separately supplied expected plan SHA-256 and explicit format-only opt-in; the returned report is not that plan. See [exact plan validator](../../workbench/disposable_forward_format.py#L50).
-
-### `pe_pdb_workbench.fresh_metadata_preflight.v1`
-
-G1 validates metadata against PE identity and normalizes addresses into section/offset pairs. Function lengths and public bindings use metadata IDs; held/forward IDs differ from allocated TPI indices. No writer admission.
-
-Producer: [`preflight`](../../workbench/fresh_metadata.py#L522). Construction at line 1202.
-
-| Field | Source construction / value |
-| --- | --- |
-| `schema` | `'pe_pdb_workbench.fresh_metadata_preflight.v1'` |
-| `metadata_sha256` | `digest` |
-| `pe_sha256` | `actual['sha256']` |
-| `rsds` | `actual['rsds']` |
-| `counts` | `{'modules':len(modules),'types':len(document['types']), 'enums':len(document['enums']),'functions':len(functions), 'publics':len(publics)}` |
-| `type_dependency_order` | `order` |
-| `held_identities` | `sorted(key for key,v in identities.items() if v['decision']=='HOLD')` |
-| `forward_identities` | `sorted(key for key,v in identities.items() if v['decision']=='EMIT_TRUE_EMPTY_FORWARD')` |
-| `function_addresses` | `{key:{**functions[key]['address'], 'length': functions[key]['length']} for key in sorted(functions)}` |
-| `public_addresses` | `{key:publics[key] for key in sorted(publics)}` |
-| `crosswalk_state` | `'NOT_ALLOCATED_G2_REQUIRED'` |
-| `authorizes_pdb_writing` | `False` |
-| `status` | `'G1_PREFLIGHT_ONLY'` |
-
-Additional or conditional fields (including replacements):
-
-| Field | Source construction / value |
-| --- | --- |
-| `callable_types` | `{k:callable_rows[k] for k in sorted(callable_rows)}` |
-| `public_inventory_mode` | `'v10_rich_member_declarations' if rich_method_mode else 'v9_native_layouts' if native_layout_mode else 'v8_arrays_enum_forwards' if array_mode else 'v7_recursive_type_expressions' if type_expression_mode else 'v4_large_explicit_flags' if large else 'v3_explicit_flags'` |
-| `public_only_count` | `sum(v is None for v in public_links.values())` |
-| `typed_public_count` | `sum(v is not None for v in public_links.values())` |
-| `public_associations` | `{key:public_links[key] for key in sorted(public_links)}` |
-| `public_flags` | `{key:public_flags[key] for key in sorted(public_flags)}` |
-| `large_metadata_mode` | `True` |
-| `metadata_budget_bytes` | `input_budget` |
-| `metadata_payload_bytes` | `len(raw_payload)` |
-| `total_catalog_rows` | `top_rows` |
-| `nested_catalog_rows` | `nested_rows` |
-| `member_function_mode` | `'v10_rich_member_declarations' if rich_method_mode else 'v9_native_layouts' if native_layout_mode else 'v8_arrays_enum_forwards' if array_mode else 'v7_recursive_type_expressions' if type_expression_mode else 'v6_forward_receiver_opt_in' if forward_receiver_mode else 'v5_x64_near_c'` |
-| `member_functions` | `dict(sorted(member_functions.items()))` |
-| `instance_method_count` | `sum(not m['is_static'] for m in member_functions.values())` |
-| `static_method_count` | `sum(m['is_static'] for m in member_functions.values())` |
-| `forward_receiver_method_count` | `sum(m['forward_owner'] for m in member_functions.values())` |
-| `identity_mode` | `'detached_no_rsds'` |
-| `pdb_identity` | `dict(identity)` |
-| `rsds` | `None` |
-| `detached_manual_load_required` | `True` |
-| `source_has_embedded_rsds` | `False` |
-
-### `pe_pdb_workbench.fresh_pdb_g3.v1`
-
-G3 assembly describes streams, counts, identity crosswalks and version-dependent native records. Counts of physical type records are not counts of complete source structures. Hash list follows logical stream order. Extension builders can add further fields; no external importer claim.
-
-Producer: [`_assemble`](../../workbench/fresh_pdb_g3.py#L277). Construction at line 373.
-
-| Field | Source construction / value |
-| --- | --- |
-| `schema` | `SCHEMA` |
-| `status` | `'EXPERIMENTAL_G3_SAVED_PDB_PROFILE'` |
-| `module_stream_format` | `'cv_modistream_globalrefs_and_ec_names_v11' if strict_modules else 'legacy_v1_v10'` |
-| `metadata_sha256` | `admission['metadata_sha256']` |
-| `pe_sha256` | `admission['pe_sha256']` |
-| `pe_rsds` | `admission['rsds']` |
-| `stream_roles` | `{'info':1,'tpi':2,'dbi':3,'ipi':4,'gsi':6,'psi':7, 'globals':8,'tpi_hash':9,'section_headers':10, 'modules':{row['id']:11+i for i,row in enumerate(modules)}, 'names':names_index}` |
-| `stream_sha256` | `[hashlib.sha256(s).hexdigest() for s in streams]` |
-| `type_count` | `graph.report['tpi_records']` |
-| `symbol_count` | `len(publics)` |
-| `function_count` | `len(functions)` |
-| `crosswalk` | `graph.report['identity_crosswalk']` |
-| `compiler_identities` | `identities` |
-| `actual_generator` | `'PDB Workbench '+__import__('workbench').__version__` |
-| `independent_external_import_verified` | `False` |
-| `release_candidate_approved` | `False` |
-| `unsupported_or_unverified` | `['EXTERNAL_DIA_IDA_IMPORT_NOT_TESTED', 'MODULE_C13_SOURCE_LINES_OMITTED','PRODUCER_COMPATIBILITY_PENDING', 'FULL_IPI_STREAM_PROFILE_PENDING']` |
-
-Additional or conditional fields (including replacements):
-
-| Field | Source construction / value |
-| --- | --- |
-| `large_function_capacity` | `fresh_metadata.MAX_CAPACITY_FUNCTIONS` |
-| `callable_types` | `graph.report['callable_types']` |
-| `public_inventory_mode` | `'v11_module_streams_rich_members' if strict_modules else 'v10_rich_member_declarations' if document['schema'] == fresh_metadata.SCHEMA_RICH_METHODS else 'v9_native_layouts' if document['schema'] == fresh_metadata.SCHEMA_NATIVE_LAYOUTS else 'v8_arrays_enum_forwards' if document['schema'] == fresh_metadata.SCHEMA_ARRAYS else 'v7_recursive_type_expressions' if document['schema'] == fresh_metadata.SCHEMA_EXPRESSIONS else 'v6_forward_receiver_explicit_flags' if document['schema'] == fresh_metadata.SCHEMA_FORWARD_METHODS else 'v5_member_explicit_flags' if document['schema'] == fresh_metadata.SCHEMA_METHODS else 'v4_large_explicit_flags' if document['schema'] == fresh_metadata.SCHEMA_LARGE else 'v3_explicit_flags'` |
-| `public_record_crosswalk` | `public_crosswalk` |
-| `typed_public_count` | `admission['typed_public_count']` |
-| `public_only_count` | `admission['public_only_count']` |
-| `function_public_associations` | `{key:value['function_id'] for key,value in public_crosswalk.items() if value['function_id'] is not None}` |
-| `large_metadata_mode` | `True` |
-| `metadata_payload_bytes` | `admission['metadata_payload_bytes']` |
-| `metadata_budget_bytes` | `admission['metadata_budget_bytes']` |
-| `catalog_rows` | `admission['total_catalog_rows']` |
-| `catalog_nested_rows` | `admission['nested_catalog_rows']` |
-| `member_function_mode` | `admission['member_function_mode']` |
-| `instance_method_count` | `admission['instance_method_count']` |
-| `static_method_count` | `admission['static_method_count']` |
-| `function_abi_crosswalk` | `{key:value for key,value in sorted(graph.report['signatures'].items()) if 'owner_identity' in value}` |
-| `static_ownership_encoded_in_tpi` | `bool(admission['static_method_count']) and all( 'declaration' in v for v in admission['member_functions'].values() if v['is_static'])` |
-| `class_method_declarations` | `graph.report['class_method_declarations']` |
-| `forward_receiver_method_count` | `admission['forward_receiver_method_count']` |
-| `parameter_schema` | `'pe_pdb_workbench.fresh_parameter_names.v1'` |
-| `parameter_metadata_sha256` | `parameter_plan['metadata_sha256']` |
-| `parameter_name_count` | `parameter_plan['parameter_name_count']` |
-| `parameter_function_count` | `parameter_plan['function_count']` |
-| `parameter_name_crosswalk` | `{fid:[{**item, 'type_index':graph.report['signatures'][fid]['argument_type_indices'][item['index']]} for item in rows] for fid,rows in parameter_plan['qualified_names'].items()}` |
-| `parameter_storage_evidence` | `'NONE'` |
-| `parameter_location_records_emitted` | `0` |
-| `external_parameter_name_import_verified` | `False` |
-| `name_only_parameters_require_external_acceptance` | `True` |
-| `identity_mode` | `'detached_no_rsds'` |
-| `pdb_identity` | `admission['pdb_identity']` |
-| `source_has_embedded_rsds` | `False` |
-| `manual_symbol_loading_required` | `True` |
-| `status` | `'EXPERIMENTAL_V9_LINKED_DIRECT_TPI_IPI'` |
-| `ipi_profile` | `ipi_plan.report['status']` |
-| `ipi_metadata_sha256` | `ipi_plan.report['metadata_sha256']` |
-| `ipi_item_count` | `ipi_plan.report['item_count']` |
-| `ipi_record_count` | `ipi_plan.report['record_count']` |
-| `ipi_coverage_policy` | `ipi_plan.report['coverage_policy']` |
-| `ipi_total_function_count` | `ipi_plan.report['total_function_count']` |
-| `ipi_qualified_count` | `ipi_plan.report['qualified_count']` |
-| `ipi_held_count` | `ipi_plan.report['held_count']` |
-| `ipi_held_crosswalk` | `held_crosswalk` |
-| `ipi_held_reason_counts` | `ipi_plan.report['held_reason_counts']` |
-| `ipi_crosswalk` | `item_crosswalk` |
-| `ipi_scope_indices` | `ipi_plan.report['scope_indices']` |
-| `linked_procedure_representation` | `'direct_tpi_compiler_observed'` |
-| `stream_sha256` | `[hashlib.sha256(s).hexdigest() for s in streams]` |
-| `static_ownership_encoded_in_tpi` | `True` |
-
-### `pe_pdb_workbench.fresh_tpi_plan.v1`
-
-G2 allocates standalone TPI records. End index is exclusive. Crosswalk, signatures and callable types use logical metadata identities; edges reference assigned indices. Missing streams explicitly prevent treating this as a full PDB.
-
-Producer: [`_allocate`](../../workbench/fresh_type_plan.py#L59). Construction at line 509.
-
-| Field | Source construction / value |
-| --- | --- |
-| `schema` | `SCHEMA` |
-| `status` | `'G2_STANDALONE_TPI_ONLY'` |
-| `metadata_sha256` | `admission['metadata_sha256']` |
-| `pe_sha256` | `admission['pe_sha256']` |
-| `pe_rsds` | `admission['rsds']` |
-| `tpi_sha256` | `hashlib.sha256(result.tpi_bytes).hexdigest()` |
-| `tpi_size` | `len(result.tpi_bytes)` |
-| `tpi_records` | `result.record_count` |
-| `tpi_first_index` | `parsed['first_index']` |
-| `tpi_end_index` | `parsed['end_index']` |
-| `identity_crosswalk` | `dict(sorted(crosswalk.items()))` |
-| `signatures` | `dict(sorted(signatures.items()))` |
-| `callable_types` | `dict(sorted(callable_cache.items()))` |
-| `class_method_declarations` | `{k:declarations[k] for k in sorted(declarations)}` |
-| `field_reference_edges` | `sorted(reference_edges, key=lambda x:(x['owner'],x['field']))` |
-| `base_reference_edges` | `sorted(base_edges, key=lambda x:(x['owner'],x['base']))` |
-| `public_bindings` | `{r['id']: { 'name': r['name'], 'kind': r.get('kind', 'explicit_flags'), 'flags': r.get('flags', 2 if r.get('kind')=='function' else 0), 'function_id': r.get('function_id'), 'function_type_index': signatures[r['function_id']]['type_index'] if r.get('function_id') else None, 'address': admission['public_addresses'][r['id']]} for r in sorted(document['publics'], key=lambda x:x['id'])}` |
-| `held_identities` | `admission['held_identities']` |
-| `native_layout_identities` | `sorted(r['id'] for r in document['types'] if r['decision']=='RETAIN_COMPLETE' and (r['kind']=='union' or len(r.get('bases',[]))>1))` |
-| `forward_enum_identities` | `sorted(r['id'] for r in document['enums'] if r['decision']=='EMIT_TRUE_EMPTY_FORWARD')` |
-| `authorizes_pdb_writing` | `False` |
-| `missing_streams` | `['PDB Info', 'DBI', 'IPI', 'module symbols', 'GSI', 'PSI']` |
-
-Additional or conditional fields (including replacements):
-
-| Field | Source construction / value |
-| --- | --- |
-| `data_type_indices` | `data_types` |
-| `static_data_declarations` | `static_declarations` |
 
 ### `pe_pdb_workbench.generic_candidate_host.v1`
 
@@ -639,34 +455,11 @@ Producer: [`inspect`](../../workbench/type_record_views.py#L104). Construction a
 
 Record rows contain index, record offset and length, kind, raw record digest, decoded name/size/forward/field-list facts; `raw_hex` appears only when requested.
 
-### `pe_pdb_workbench.typed_address_catalog.v1`
-
-Companion storage catalog pins PE, base metadata and native streams. A typed companion record with unresolved original ownership does not imply a native typed data record was emitted.
-
-Producer: [`_catalog`](../../workbench/fresh_typed_address.py#L80). Construction at line 107.
-
-| Field | Source construction / value |
-| --- | --- |
-| `schema` | `CATALOG_SCHEMA` |
-| `profile` | `PROFILE` |
-| `pe_sha256` | `plan['pins']['pe_sha256']` |
-| `base_metadata_sha256` | `digest(base)` |
-| `scope_metadata_sha256` | `plan['digest']` |
-| `input_sha256` | `document['manifest']['payload_sha256']` |
-| `pdb_stream_sha256` | `report['stream_sha256']` |
-| `type_declarations` | `sorted((r for r in base['types'] if r['decision']!='HOLD'),key=lambda x:x['id'])` |
-| `enum_declarations` | `sorted((r for r in base['enums'] if r['decision']!='HOLD'),key=lambda x:x['id'])` |
-| `records` | `records` |
-| `counts` | `{'companion_typed_storage':len(records),'native_typed_storage_for_companion':0, 'native_typed_storage_total':report['data_counts']['typed_storage'],'native_typed_holds':len(records)}` |
-| `evidence_certified` | `False` |
-
-Returned catalog adds `manifest.payload_sha256`, the canonical digest of the body before inserting the manifest.
-
 ### `workbench.aslr_address_validation.v1`
 
 Checks section-relative address geometry and projected VAs at specified bases, not runtime loader state. Invalid records and missing expected rows make status invalid; empty resolved sets are held. No promotion.
 
-Producer: [`validate`](../../workbench/aslr.py#L178). Construction at line 265.
+Producer: [`validate`](../../workbench/aslr.py#L179). Construction at line 266.
 
 | Field | Source construction / value |
 | --- | --- |
@@ -770,6 +563,31 @@ Producer: [`audit`](../../workbench/layout_audit.py#L7). Construction at line 60
 | `types` | `sorted(rows,key=lambda x:x['index'])` |
 | `holds` | `holds` |
 | `cannot_certify_from_codeview_alone` | `True` |
+
+### `workbench.pdb.companion.v1`
+
+Unified saved companion: exact PE, metadata revision, PDB bytes and logical stream pins. Typed addresses preserve declarations and native holds; ABI assertions are not source ABI certification. The returned manifest seals the complete body.
+
+Producer: [`saved_companion`](../../workbench/_pdb_model/companion.py#L9). Construction at line 34.
+
+| Field | Source construction / value |
+| --- | --- |
+| `schema` | `SCHEMA` |
+| `source_sha256` | `doc['source_sha256']` |
+| `pdb_identity` | `doc['pdb_identity']` |
+| `metadata_revision` | `report['revision']` |
+| `pdb_sha256` | `digest` |
+| `stream_sha256` | `report['stream_sha256']` |
+| `type_declarations` | `doc.get('types',[])` |
+| `enum_declarations` | `doc.get('enums',[])` |
+| `function_declarations` | `[r for r in doc.get('functions',[]) if r['id'] in abi_ids]` |
+| `typed_addresses` | `records` |
+| `abi_functions` | `abi_functions` |
+| `abi_types` | `abi_types` |
+| `counts` | `{'companion_typed_storage':len(records),'native_typed_storage_for_companion':0, 'native_typed_storage_total':data['typed_record_count'],'native_typed_holds':len(records)}` |
+| `evidence_certified` | `False` |
+| `native_abi_certified` | `False` |
+| `independent_verification` | `False` |
 
 ### `workbench.reference_transaction_preconditions.v1`
 

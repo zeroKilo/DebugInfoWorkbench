@@ -23,11 +23,11 @@ Other importable declarations are implementation details or not yet classified f
 | [Files](inventory/Files.md) | 21 |
 | [Journal](inventory/Journal.md) | 8 |
 | [Output](inventory/Output.md) | 7 |
-| [PDB](inventory/PDB.md) | 273 |
+| [PDB](inventory/PDB.md) | 237 |
 | [PE](inventory/PE.md) | 26 |
 | [Progress](inventory/Progress.md) | 3 |
 | [Reports](inventory/Reports.md) | 3 |
-| [Types](inventory/Types.md) | 116 |
+| [Types](inventory/Types.md) | 82 |
 | [Utilities](inventory/Utilities.md) | 11 |
 | [Validation](inventory/Validation.md) | 12 |
 

@@ -49,6 +49,6 @@ Resolve by-value dependencies before qualifying complete containing objects. Poi
 
 ## Workbench scope
 
-The [fresh type graph guide](../guides/pdb/FRESH_TYPE_GRAPH_GUIDE.md) shows how a reserved identity can be completed in a standalone TPI candidate. For ELF use [metadata preflight](../guides/elf/DWARF_METADATA_PREFLIGHT.md) and [DWARF generation](../guides/elf/DWARF_GENERATION.md). These profiles admit particular layouts and reject other cases. A complete field-list decode does not guarantee that all original members were recovered. An unsupported or unproven field stays unresolved.
+The [fresh type graph guide](../guides/pdb/FRESH_TYPE_GRAPH_GUIDE.md) shows how a forward identity can be completed in the unified model. For ELF use [metadata preflight](../guides/elf/DWARF_METADATA_PREFLIGHT.md) and [DWARF generation](../guides/elf/DWARF_GENERATION.md). These profiles admit particular layouts and reject other cases. A complete field-list decode does not guarantee that all original members were recovered. An unsupported or unproven field stays unresolved.
 
 The [metadata reference](../schemas/INDEX.md) is the entry point for exact input contracts. Refer to the platform ABI for alignment and layout rules; see [ABI and calling conventions](ABI.md) and [external references](../references/INDEX.md).

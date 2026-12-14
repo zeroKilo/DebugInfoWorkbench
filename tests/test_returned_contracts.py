@@ -9,12 +9,13 @@ import sys
 
 import pytest
 from workbench.pdb import PDB
-from workbench import fresh_metadata, fresh_type_plan, fresh_pdb_g3
+from workbench.archive import Archive, write_zip
+from workbench.context import Context
+from pdb_base_fixture import extension_model, base_rows
 from workbench import elf_dwarf_reader, elf_dwarf_catalog, elf_dwarf_program_catalog
 from workbench import elf_dwarf_writer, graph_contract, module_reference_compat, seed_audit
 from test_shared_contracts import catalog
 from test_dwarf_fresh_contracts import fresh, FRESH
-from test_pdb_extension_contracts import extension_documents
 from test_aslr_address_validation import make_pair
 from workbench.aslr import validate
 
@@ -39,7 +40,7 @@ def check(report):
 def test_exact_inventory_and_regeneration():
     inv=json.loads((ROOT/'doc/schemas/inventory.json').read_text())
     assert set(INDEX)=={r['schema'] for r in inv['schemas'] if r['role']=='output'}
-    assert len(INDEX)==29 and sum(map(len,INDEX.values()))==31
+    assert len(INDEX)==25 and sum(map(len,INDEX.values()))==27
     subprocess.run([sys.executable,str(ROOT/'tools/build_returned_reference.py'),'--check'],check=True,cwd=ROOT)
 
 def test_reference_rendering_uses_source_not_ast_unparse(monkeypatch):
@@ -106,26 +107,29 @@ def test_reference_transaction_held():
         report=check(db.check_reference_transaction(snapshot,changes))
         assert not report['serializer_eligible'] and not report['declarations_cover_observed_impact']
 
-def test_fresh_stage_reports():
-    doc=fresh_metadata.load_document(FIX/'fresh_metadata_v1.json')
-    pe=FIX/'minimal.exe'
-    pre=check(fresh_metadata.preflight(doc,pe))
-    plan=check(fresh_type_plan.build(doc,pe).report)
-    candidate=check(fresh_pdb_g3.build(doc,pe).report)
-    assert pre['status']=='G1_PREFLIGHT_ONLY' and not pre['authorizes_pdb_writing']
-    assert plan['status']=='G2_STANDALONE_TPI_ONLY' and plan['tpi_records']==candidate['type_count']
-    assert not candidate['independent_external_import_verified']
-    assert candidate['module_stream_format']=='legacy_v1_v10'
+def test_unified_stage_reports(tmp_path):
+    with Archive(write_zip(tmp_path/'input.zip', {'image.exe':FIX/'minimal.exe'})) as archive:
+        ctx = Context(archive,tmp_path/'stage',tmp_path/'outputs',tmp_path/'cache')
+        pdb = ctx.pdb.create('image.exe')
+        pdb.add_metadata(pdb.fragment(**base_rows()))
+        pre = pdb.validate()
+        assert pre['status']=='SEMANTIC_ADMISSION_CHECKED' and not pre['authorizes_native_output']
+        assert not ctx.emit.entries
+        saved = pdb.save('stage.pdb')
+        assert saved['status']=='NATIVE_CANDIDATE_SAVED_INTERNAL_READBACK'
+        assert not saved['independent_verification'] and 'companion' not in saved
 
 @pytest.mark.parametrize('name',['typed','combined'])
-def test_side_catalogs(name):
-    doc,mod,build=extension_documents()[name]
-    _,side=build(doc,FIX/'minimal.exe')
-    check(side)
-    assert 'payload_sha256' in side['manifest']
-    if name=='combined':side=check(side['typed_address_catalog'])
-    assert side['counts']['native_typed_storage_for_companion']==0
-    assert side['counts']['companion_typed_storage']==1
+def test_side_catalogs(tmp_path, name):
+    with Archive(write_zip(tmp_path/'input.zip', {'image.exe':FIX/'minimal.exe'})) as archive:
+        ctx = Context(archive,tmp_path/'stage',tmp_path/'outputs',tmp_path/'cache')
+        pdb = ctx.pdb.create('image.exe')
+        pdb.add_metadata(extension_model(name).snapshot())
+        side = check(pdb.save('side.pdb')['companion'])
+        assert 'payload_sha256' in side['manifest']
+        assert side['counts']['native_typed_storage_for_companion']==0
+        assert side['counts']['companion_typed_storage']==1
+        assert pdb.verify_companion('side.pdb',side)['counts']==side['counts']
 
 def test_dwarf_projection_stages(tmp_path):
     data,report=elf_dwarf_writer.build(fresh(7),FRESH)

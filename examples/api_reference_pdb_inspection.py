@@ -28,8 +28,7 @@ def expect_error(operation):
 def inspection_fragments():
     text = (REPO / 'doc/api/behavior/PDB.md').read_text(encoding='utf-8')
     parts = re.split(r'^## `([^`]+)`\s*$', text, flags=re.M)
-    generation = json.loads((REPO / "doc/api/behavior/pdb_generation_examples.json").read_text())
-    generation += json.loads((REPO / "doc/api/behavior/pdb_diagnostics_examples.json").read_text())
+    generation = json.loads((REPO / "doc/api/behavior/pdb_diagnostics_examples.json").read_text())
     generation += json.loads((REPO / "doc/api/behavior/pdb_planning_examples.json").read_text())
     generation += json.loads((REPO / "doc/api/behavior/pdb_completion_examples.json").read_text())
     generation += json.loads((REPO / "doc/api/behavior/pdb_specialized_examples.json").read_text())
@@ -38,7 +37,7 @@ def inspection_fragments():
     generation += json.loads((REPO / "doc/api/behavior/pdb_fixture_examples.json").read_text())
     generation += json.loads((REPO / "doc/api/behavior/pdb_final_examples.json").read_text())
     for name, body in zip(parts[1::2], parts[2::2]):
-        if name in generation:
+        if name in generation or name == 'ctx.pdb.create' or name.startswith('workbench.pdb_builder.'):
             continue
         fragments = re.findall(r'```python\n(.*?)\n```', body, re.S)
         assert len(fragments) == 1, name

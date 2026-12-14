@@ -8,7 +8,7 @@ Open an archived research SQLite database read-only, with task cache integration
 
 **Signature:** `ctx.db.open(name, read_only=True)`
 
-[Implementation](../../../workbench/context.py#L1218) · [Declared signature](../inventory/Database.md#ctxdbopen)
+[Implementation](../../../workbench/context.py#L1172) · [Declared signature](../inventory/Database.md#ctxdbopen)
 
 **Inputs:** name: archive member; read_only must be true.
 

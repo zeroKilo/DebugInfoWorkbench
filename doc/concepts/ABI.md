@@ -26,7 +26,7 @@ The supported target matrix does not imply the same implementation of every conv
 
 ## How Workbench records signatures
 
-The [CodeView chapter](CODEVIEW.md) separates procedure and member-function type records from symbols that reference them. The [PDB signature guide](../guides/pdb/FUNCTION_SIGNATURES.md) documents the opt-in v17 representation: narrowly admitted aggregate-return and constructor options, qualified void pointers, fixed-arity callable pointer parameters, explicit variadic signatures and opaque enum support. The ellipsis is represented by a trailing `T_NOTYPE` marker in admitted CodeView signatures; it is not another named fixed parameter. Unsupported ABI combinations remain held.
+The [CodeView chapter](CODEVIEW.md) separates procedure and member-function type records from symbols that reference them. The [PDB signature guide](../guides/pdb/FUNCTION_SIGNATURES.md) describes the unified signature and bounded ABI assertion model. The ellipsis is represented by a trailing `T_NOTYPE` marker in admitted CodeView signatures; it is not another named fixed parameter. Unsupported ABI combinations remain held.
 
 For ARM32 ELF, see the [DWARF generation guide](../guides/elf/DWARF_GENERATION.md) for qualified method and type relationships. The DWARF tree describes source-level parameter types; machine locations are not automatically recovered.
 

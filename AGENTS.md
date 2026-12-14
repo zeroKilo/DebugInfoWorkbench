@@ -6,7 +6,7 @@ This repository provides a programmable Python toolkit for inspecting native bin
 
 Use these instructions both when working on the library itself and when using it to research a separate program. Respect the user's authorization, the surrounding environment's rules, and the provenance and permitted use of inputs. Do not execute target binaries merely to inspect them.
 
-The reference runtime is **13.247.443** (formerly PDB Workbench). Check the actual release and implementation available to you before assuming any capability. The public-facing rename does not change the existing Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
+The accepted baseline is **13.247.443 STABLE**; this package is the later 14.248.444 release candidate, pending hosted compatibility checks and explicit promotion. Check `VERSION_HISTORY.json` and the actual implementation before assuming any capability. The original stable package does not expose the new unified generation API. The public-facing rename does not change the existing Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped in this edition; its compatibility method explicitly raises an unavailable-component error. See [source provenance](SOURCE_PROVENANCE.md).
 
 ## Start here
 
@@ -57,8 +57,8 @@ The output ZIP includes `results/manifest.json` and a report. Verify the archive
 | Goal | Starting point |
 | --- | --- |
 | PE/PDB inspection | `examples/minimal_pe_pdb_task.py` |
-| Fresh PDB with indexed types and IDs | `examples/fresh_pdb_ipi_task.py` |
-| ABI properties, scoped data and typed-address companions | `examples/fresh_combined_abi_task.py` |
+| Fresh PDB from sealed metadata | `examples/unified_pdb_save_task.py` |
+| ABI properties, scoped data and typed-address companions | `examples/unified_pdb_companion_task.py` |
 | Existing PDB update | `doc/API_REFERENCE.md` and the relevant guarded integration example |
 | ELF32 ARM inspection | `examples/elf_inventory_task.py` |
 | Detached ELF/DWARF generation | `examples/elf_reconstructed_dwarf_task.py` |
@@ -75,6 +75,10 @@ Qualified architectures in the reference release: x86/x86-64 PE/PDB and ARM32 EL
 - **Count honestly.** Distinguish function identities from typed functions, complete definitions from forward declarations, physical records from unique addresses, and native records from companion-only metadata. Do not count unexplained layout gaps as complete types; evidenced alignment padding is acceptable.
 - **Keep address spaces explicit.** Distinguish file offsets, RVAs, VAs, section-relative offsets and architecture-specific conventions. For direct PE/PDB mappings derive runtime VA from current image base plus canonical RVA. The ASLR validator checks identity, geometry and arithmetic, not live loader behavior or OMAP layouts.
 - **Respect admission rules.** Check width, layout, reference integrity, scope, source identity and supported ABI combinations. Do not weaken validators, silently replace unsupported types with integers, or promote a held record to make a target count pass.
+
+## New PDB generation
+
+Use `ctx.pdb.create(source)` once, `fragment()` to seal locally authored evidence-backed rows, `add_metadata()` to accumulate them, `snapshot()` for a persistent metadata checkpoint, `validate()` for semantic admission and `save()` for a single consolidated native PDB. See the [creation guide](doc/guides/pdb/UNIFIED_CREATION.md), [field reference](doc/schemas/PDB_METADATA.md) and [runnable tutorial](doc/tutorials/PDB_GENERATION.md). Historical schemas and builders are not accepted by the current runtime; the [offline migration guide](doc/schemas/PDB_MIGRATION.md) documents the pinned conversion environment. Held allocation is not permission to write a partial PDB. Preserve stable IDs and exact source pins across sessions; do not reseal mismatched evidence or silently drop unsupported records. Do not use existing-PDB edit/namespace-replacement operations as substitutes for fresh generation.
 
 ## Validation and reporting
 

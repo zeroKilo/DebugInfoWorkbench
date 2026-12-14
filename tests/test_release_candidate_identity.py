@@ -12,7 +12,7 @@ def test_release_candidate_identity():
     inventory = json.loads((ROOT / 'doc/schemas/inventory.json').read_text())
     assert history['version'] == ledger['version'] == inventory['runtime_version'] == __version__
     assert API_VERSION == 1
-    paths = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'workbench').glob('*.py')} | {'workbench.py'}
+    paths = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'workbench').rglob('*.py')} | {'workbench.py'}
     assert paths == set(ledger['source_hashes'])
     assert ledger['runtime_source_count'] == len(paths)
     for name in paths:

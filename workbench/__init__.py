@@ -1,5 +1,5 @@
 """Generic, stdlib-only PE/PDB reconstruction toolkit."""
-__version__='13.247.443'
+__version__='14.248.444'
 API_VERSION=1
 from .context import Context
 from . import archive,msf,pdb,codeview,symbols,dependencies,pe,validation
@@ -8,7 +8,6 @@ from . import textscan,layout,editing,database
 
 from . import research,signatures,journal,procedures
 
-from . import fresh
 
 from . import module_symbols
 
@@ -57,9 +56,3 @@ from . import producer_partial
 from . import udt_dependency_adapter
 
 from . import generic_edit_plan
-
-# Fresh PDB G1 metadata/PE preflight (writer remains unimplemented).
-from . import fresh_metadata
-
-# G2 opt-in raw CodeView type allocation (not a full PDB writer).
-from . import fresh_type_plan

@@ -12,7 +12,7 @@ Get a filesystem path for a member of the input archive.
 
 **Signature:** `ctx.input(name)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1270) · [Declared signature](../inventory/Context.md#ctxinput)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1224) · [Declared signature](../inventory/Context.md#ctxinput)
 
 **Inputs:** name: exact portable ZIP member name, not an external path.
 
@@ -34,7 +34,7 @@ Reserved compatibility interface; not implemented in the public edition.
 
 **Signature:** `ctx.inspect_cooked_blueprint_calls(uasset_name, uexp_name, *, engine_profile='UE4.18.1', target_function_names=(), max_exports=4096, max_script_bytes=8000000, expected_uasset_sha256=None, expected_uexp_sha256=None)`
 
-**Scope:** `unavailable` · [Implementation](../../../workbench/context.py#L1249) · [Declared signature](../inventory/Context.md#ctxinspect_cooked_blueprint_calls)
+**Scope:** `unavailable` · [Implementation](../../../workbench/context.py#L1203) · [Declared signature](../inventory/Context.md#ctxinspect_cooked_blueprint_calls)
 
 **Inputs:** All listed arguments are retained solely for call compatibility.
 
@@ -56,7 +56,7 @@ Reserve a named path for a new task output.
 
 **Signature:** `ctx.output(name)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1272) · [Declared signature](../inventory/Context.md#ctxoutput)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1226) · [Declared signature](../inventory/Context.md#ctxoutput)
 
 **Inputs:** name: relative portable result-archive member name.
 
@@ -78,7 +78,7 @@ Assert input member identity before using evidence.
 
 **Signature:** `ctx.require_file(name, sha256=None, size=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1284) · [Declared signature](../inventory/Context.md#ctxrequire_file)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1238) · [Declared signature](../inventory/Context.md#ctxrequire_file)
 
 **Inputs:** name: exact member name; sha256: optional expected digest (case-insensitive comparison); size: optional byte length.
 
@@ -100,7 +100,7 @@ Check caller-supplied top-level manifest fields against a validated input manife
 
 **Signature:** `ctx.require_source(**fields)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1274) · [Declared signature](../inventory/Context.md#ctxrequire_source)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1228) · [Declared signature](../inventory/Context.md#ctxrequire_source)
 
 **Inputs:** Keyword names and exact expected values; comparison uses Python equality, not recursive subset matching.
 
@@ -122,7 +122,7 @@ Choose the task integrity guard before emitting files.
 
 **Signature:** `ctx.set_mode(mode)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1256) · [Declared signature](../inventory/Context.md#ctxset_mode)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1210) · [Declared signature](../inventory/Context.md#ctxset_mode)
 
 **Inputs:** mode: standard, research or integrate.
 
@@ -144,7 +144,7 @@ Construct the task services manually. Most users should let the runner create ct
 
 **Signature:** `workbench.Context(archive, stage, outputs, cache, mode='standard')`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1230) · [Declared signature](../inventory/Context.md#workbenchcontext)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1184) · [Declared signature](../inventory/Context.md#workbenchcontext)
 
 **Inputs:** archive: verified Archive; stage, outputs, cache: separate filesystem directories; mode: standard, research or integrate. Keep the Archive open while using the context.
 
@@ -166,7 +166,7 @@ Construct the task services manually. Most users should let the runner create ct
 
 **Signature:** `workbench.context.Context(archive, stage, outputs, cache, mode='standard')`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1230) · [Declared signature](../inventory/Context.md#workbenchcontextcontext)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1184) · [Declared signature](../inventory/Context.md#workbenchcontextcontext)
 
 **Inputs:** archive: verified Archive; stage, outputs, cache: separate filesystem directories; mode: standard, research or integrate. Keep the Archive open while using the context.
 

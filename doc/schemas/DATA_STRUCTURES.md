@@ -1,6 +1,6 @@
 # Python data structure reference
 
-All 38 inventoried annotated dataclasses, including private implementation records. Required means no dataclass constructor default; it does not mean a writer accepts a raw instance. Use the documented builders and validators. `None` in the default column is a literal default, whereas Required denotes absence of a default. Tuple/dict fields may contain nested records; their complete returned mapping shapes are handled in the separate report reference.
+All current inventoried annotated dataclasses, including private implementation records. Required means no dataclass constructor default; it does not mean a writer accepts a raw instance. Use the documented builders and validators. `None` in the default column is a literal default, whereas Required denotes absence of a default. Tuple/dict fields may contain nested records; their complete returned mapping shapes are handled in the separate report reference.
 
 Source links refer to the current repository snapshot; the accepted stable archive is retained separately. See [shared contracts](SHARED.md) for admission, graph identity and evidence rules.
 
@@ -135,81 +135,6 @@ Internal immutable schema registry descriptor, not a document.
 | `profile` | `str` | Required | Profile literal |
 | `capabilities` | `frozenset` | Required | Enabled capability set |
 | `fields` | `frozenset` | Required | Permitted field set |
-
-## fresh.GraphResult
-
-Standalone type graph result, not a published PDB.
-
-[Definition](../../workbench/fresh.py#L15).
-
-| Field | Annotation | Default | Meaning |
-| --- | --- | --- | --- |
-| `tpi_bytes` | `bytes` | Required | Serialized TPI bytes |
-| `indices` | `dict` | Required | Name-to-index map |
-| `forward_only` | `tuple` | Required | Names still forward-only |
-| `record_count` | `int` | Required | Record count |
-| `candidate_only` | `bool` | `True` | Candidate-only marker |
-
-## fresh_ipi_plan.IpiPlan
-
-Intermediate indexed-ID planning result.
-
-[Definition](../../workbench/fresh_ipi_plan.py#L17).
-
-| Field | Annotation | Default | Meaning |
-| --- | --- | --- | --- |
-| `ipi_bytes` | `bytes` | Required | IPI stream bytes |
-| `hash_bytes` | `bytes` | Required | IPI hash stream bytes |
-| `tpi_bytes` | `bytes` | Required | Related TPI bytes |
-| `report` | `dict` | Required | Admission/record report |
-| `graph` | `object` | `None` | Associated type graph |
-
-## fresh_pdb_g3.Candidate
-
-Intermediate native PDB candidate assembly.
-
-[Definition](../../workbench/fresh_pdb_g3.py#L246).
-
-| Field | Annotation | Default | Meaning |
-| --- | --- | --- | --- |
-| `report` | `dict` | Required | Generation report |
-| `streams` | `tuple` | Required | Ordered stream payloads |
-
-## fresh_type_plan.TypePlan
-
-Intermediate type plan.
-
-[Definition](../../workbench/fresh_type_plan.py#L22).
-
-| Field | Annotation | Default | Meaning |
-| --- | --- | --- | --- |
-| `report` | `dict` | Required | Planning report |
-| `tpi_bytes` | `bytes` | Required | Serialized TPI bytes |
-
-## fresh_x86_ipi.X86IpiPlan
-
-Intermediate x86 indexed-ID plan.
-
-[Definition](../../workbench/fresh_x86_ipi.py#L31).
-
-| Field | Annotation | Default | Meaning |
-| --- | --- | --- | --- |
-| `ipi_stream` | `bytes` | Required | IPI bytes |
-| `hash_stream` | `bytes` | Required | IPI hash bytes |
-| `report` | `dict` | Required | Plan report |
-
-## fresh_x86_symbols.X86Symbols
-
-Intermediate x86 symbol streams, not a complete PDB.
-
-[Definition](../../workbench/fresh_x86_symbols.py#L24).
-
-| Field | Annotation | Default | Meaning |
-| --- | --- | --- | --- |
-| `report` | `dict` | Required | Symbol plan report |
-| `module_stream` | `bytes` | Required | Module symbol bytes |
-| `global_stream` | `bytes` | Required | Global symbol bytes |
-| `public_positions` | `tuple` | Required | Public record positions |
 
 ## generic_edit_plan.EditIntent
 

@@ -3,7 +3,7 @@
 DebugInfo Workbench for AI was developed through iterative human–AI collaboration. Project source is distributed under the [MIT license](LICENSE); see the README for authorship credits. This inventory describes the known provenance of the distributed materials, not a legal certification or a complete line-by-line authorship audit.
 
 - The runtime uses Python's standard library. Development tests use pytest, installed separately. LLVM, Clang, LLD and GNU tools used for compilation or independent validation are external dependencies, not bundled distributions.
-- The six compiled sample files originate from three included synthetic C/C++ source files. See [test fixtures](tests/README.md) for details. Original compiler paths, producer strings and hash-pinned bytes are retained for reproducibility.
+- The nine compiled sample files originate from five included synthetic C/C++ source files; the detached x64 executable reuses the minimal object fixture. See [test fixtures](tests/README.md) for details. Original compiler paths, producer strings and hash-pinned bytes are retained for reproducibility.
 - Historical producer-profile labels and compatibility strings do not imply vendor endorsement or distribution of vendor code.
 - An optional engine-package reader developed using engine implementation references is excluded because its redistribution provenance was not established. Its compatibility entry point reports `PUBLIC_EDITION_OPTIONAL_COMPONENT_NOT_AVAILABLE` without opening inputs. No finding of infringement is asserted.
 

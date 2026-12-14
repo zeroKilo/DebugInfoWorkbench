@@ -1,12 +1,12 @@
 # PDB — API behavior reference
 
-[API categories](../INDEX.md) · [Signature inventory](../inventory/PDB.md) · [Runnable inspection examples](../../../examples/api_reference_pdb_inspection.py) · [Runnable generation examples](../../../examples/api_reference_pdb_generation.py)
+[API categories](../INDEX.md) · [Signature inventory](../inventory/PDB.md) · [Runnable inspection examples](../../../examples/api_reference_pdb_inspection.py) · [Runnable generation examples](../../../examples/api_reference_pdb_builder.py)
 
-Start with [PDB concepts](../../concepts/PDB.md) and [CodeView](../../concepts/CODEVIEW.md). This page covers read-only inspection, fresh x64 generation, existing-PDB transactions, specialized planning operations and the separate x86 assembly path within the documented profile limits.
+Start with [PDB concepts](../../concepts/PDB.md) and [CodeView](../../concepts/CODEVIEW.md). This page covers read-only inspection, unified x86/x64 generation, existing-PDB transactions and specialized planning operations within the documented profile limits.
 
 Use `with PDB(path) as db:` for filesystem paths and `with ctx.pdb.open(name) as db:` in tasks. The bundled fixture contains two publics, five global symbol records and twelve TPI records: these are different counts. A section-relative address is not a virtual address. A decoded graph or report is not a write permit.
 
-For new PDBs, the sequence is **source evidence → stamped metadata → preflight → in-memory candidate → save to a new path → independent verification**. A stamp hashes an assertion; it does not prove its truth. Type and item allocation are separate, and intermediate streams are not PDBs. Use the existing builders rather than manually assembling intermediate streams unless implementing a qualified producer. The generation examples create exact pinned metadata from the bundled source and readback facts. The neutral reconstructed label for eight initialization bytes is not a source-level global or proof of original linkage. The examples share the setup in their linked scripts; they do not execute the fixture executable.
+For new PDBs, prefer the [unified in-memory builder](../../guides/pdb/UNIFIED_CREATION.md). Historical generation APIs are no longer part of the active reference. The sequence is **source evidence → stamped metadata → preflight → in-memory candidate → save to a new path → independent verification**. A stamp hashes an assertion; it does not prove its truth. Type and item allocation are separate, and intermediate streams are not PDBs. Use the unified builder rather than manually assembling intermediate streams. The generation examples create exact pinned metadata from the bundled source and readback facts. The neutral reconstructed label for eight initialization bytes is not a source-level global or proof of original linkage. The examples share the setup in their linked scripts; they do not execute the fixture executable.
 
 The [producer diagnostics examples](../../../examples/api_reference_pdb_diagnostics.py) examine original physical producer components, cross-stream witnesses and bounded edit-impact planning. They distinguish strict and partial producer checks, and include intentional rejection controls for unsupported layouts and stale record pins.
 
@@ -22,14 +22,14 @@ The [procedure and symbol association examples](../../../examples/api_reference_
 
 The [fixture and plan examples](../../../examples/api_reference_pdb_fixtures.py) distinguish immutable declarations, exact-fixture writers and negative public controls for historical fixtures not distributed with this public edition. The mixed and catalog examples use the bundled exact source; rejection controls do not establish positive writer acceptance.
 
-The [MSF, typed VMT and x86 assembly examples](../../../examples/api_reference_pdb_final.py) finish this reference. Raw MSF controls are not native PDBs. The x86 positive example regenerates a one-function compiler fixture when clang-cl and lld-link are available; the invalid-plan control always runs.
+The [MSF and typed VMT examples](../../../examples/api_reference_pdb_final.py) finish this reference. Raw MSF controls are not native PDBs. Unified x86 generation is covered by the frozen PE32 regression fixtures.
 
 ## `ctx.pdb.assess_fixture_catalog`
 Check exact GW12 fixed 20-intent fixture catalog and regenerated held plan.
 
 **Signature:** `ctx.pdb.assess_fixture_catalog(source_name, catalog_name, *, plan, expected_source_sha256)`
 
-[Implementation](../../../workbench/context.py#L288) · [Declared signature](../inventory/PDB.md#ctxpdbassess_fixture_catalog)
+[Implementation](../../../workbench/context.py#L242) · [Declared signature](../inventory/PDB.md#ctxpdbassess_fixture_catalog)
 
 **Inputs:** source_name and catalog_name: archive members; plan: exact recomputed catalog plan, expected_source_sha256: pinned fixture digest.
 
@@ -53,7 +53,7 @@ Assess GW11 exact enum and near64 member fixture adapter.
 
 **Signature:** `ctx.pdb.assess_fixture_enum_method(source_name, *, plan, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L497) · [Declared signature](../inventory/PDB.md#ctxpdbassess_fixture_enum_method)
+[Implementation](../../../workbench/context.py#L451) · [Declared signature](../inventory/PDB.md#ctxpdbassess_fixture_enum_method)
 
 **Inputs:** source_name: archived PDB; plan: digest-verified read-only plan; expected_source_sha256: exact source digest. The exact producer profile GW11_EXACT_ENUM_METHOD_FIXTURE_V1 and fixed two intents, enum_add and method_associate.
 
@@ -76,7 +76,7 @@ Assess GW10 exact indexed nonempty-IPI scratch UDT adapter.
 
 **Signature:** `ctx.pdb.assess_fixture_indexed_ipi_forward(name, *, plan, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L473) · [Declared signature](../inventory/PDB.md#ctxpdbassess_fixture_indexed_ipi_forward)
+[Implementation](../../../workbench/context.py#L427) · [Declared signature](../inventory/PDB.md#ctxpdbassess_fixture_indexed_ipi_forward)
 
 **Inputs:** source_name: archived PDB; plan: digest-verified read-only plan; expected_source_sha256: exact source digest. The exact producer profile GW10_EXACT_INDEXED_NONEMPTY_IPI_FIXTURE_V1 and one or two original unreferenced targets 0x100d, 0x100f; no PE dependency.
 
@@ -99,7 +99,7 @@ Assess fixed-slot indexed TPI namespace replacement.
 
 **Signature:** `ctx.pdb.assess_namespace_replacement(source_name, graph_name, mapping, *, evidence)`
 
-[Implementation](../../../workbench/context.py#L849) · [Declared signature](../inventory/PDB.md#ctxpdbassess_namespace_replacement)
+[Implementation](../../../workbench/context.py#L803) · [Declared signature](../inventory/PDB.md#ctxpdbassess_namespace_replacement)
 
 **Inputs:** source_name and graph_name: archived PDB and TPI stream; mapping: bijection fresh integer TypeIndex to original integer TypeIndex; evidence: source, abi, mapping strings and indices mapping for changed records.
 
@@ -118,108 +118,12 @@ assert r["status"] == "held"
 
 
 
-## `ctx.pdb.build_fresh_pdb_g3`
-Build a fresh native x64 PDB from base metadata without a donor PDB. Task wrapper for [`fresh_pdb_g3.build`](#workbenchfresh_pdb_g3build).
-
-**Signature:** `ctx.pdb.build_fresh_pdb_g3(metadata_name, pe_name, *, compiler=None)`
-
-**Scope:** `experimental` · [Implementation](../../../workbench/context.py#L248) · [Declared signature](../inventory/PDB.md#ctxpdbbuild_fresh_pdb_g3)
-
-**Inputs:** metadata_name, pe_name: input ZIP member names. compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** Produces an empty IPI stream; use the IPI builder for explicit item identities. The legacy v1 control passes structural readback and LLVM type/public/global/section readback but LLVM 19.1.7 rejects its full module dump (stream too short). The same behavior is reproduced on the frozen runtime. Prefer a qualified modern base profile for new tasks; the v16 base-only control passes the full dump. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate. Input extraction/JSON loading errors can also propagate.
-
-**Side effects:** May extract inputs into task staging; no saved PDB until caller explicitly writes a candidate.
-
-**Example:**
-
-```python
-assert isinstance(ctx.pdb.build_fresh_pdb_g3("legacy.json", "minimal.exe"), g3.Candidate)
-```
-
-
-
-
-## `ctx.pdb.build_fresh_pdb_ipi`
-Build a fresh x64 PDB with linked direct-TPI procedures and indexed IPI identities. Task wrapper for [`fresh_pdb_ipi.build`](#workbenchfresh_pdb_ipibuild).
-
-**Signature:** `ctx.pdb.build_fresh_pdb_ipi(metadata_name, pe_name, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L224) · [Declared signature](../inventory/PDB.md#ctxpdbbuild_fresh_pdb_ipi)
-
-**Inputs:** metadata_name, pe_name: input ZIP member names. compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** Uses an explicit IPI v1/v2/v3 envelope; does not infer item identities from public names. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate. Input extraction/JSON loading errors can also propagate.
-
-**Side effects:** May extract inputs into task staging; no saved PDB until caller explicitly writes a candidate.
-
-**Example:**
-
-```python
-assert isinstance(ctx.pdb.build_fresh_pdb_ipi("ipi.json", "minimal.exe"), g3.Candidate)
-```
-
-
-
-
-## `ctx.pdb.build_fresh_pdb_parameters`
-Build a fresh PDB with source-backed name-only S_LOCAL parameter records. Task wrapper for [`fresh_pdb_parameters.build`](#workbenchfresh_pdb_parametersbuild).
-
-**Signature:** `ctx.pdb.build_fresh_pdb_parameters(metadata_name, pe_name, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L231) · [Declared signature](../inventory/PDB.md#ctxpdbbuild_fresh_pdb_parameters)
-
-**Inputs:** metadata_name, pe_name: input ZIP member names. compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** No parameter storage or live-range records are synthesized. Preserves optional IPI linkage. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate. Input extraction/JSON loading errors can also propagate.
-
-**Side effects:** May extract inputs into task staging; no saved PDB until caller explicitly writes a candidate.
-
-**Example:**
-
-```python
-assert isinstance(ctx.pdb.build_fresh_pdb_parameters("params.json", "minimal.exe"), g3.Candidate)
-```
-
-
-
-
-## `ctx.pdb.build_fresh_type_plan`
-Allocate a deterministic standalone TPI stream and metadata identity crosswalk. Task wrapper for [`fresh_type_plan.build`](#workbenchfresh_type_planbuild).
-
-**Signature:** `ctx.pdb.build_fresh_type_plan(metadata_name, pe_name)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L238) · [Declared signature](../inventory/PDB.md#ctxpdbbuild_fresh_type_plan)
-
-**Inputs:** metadata_name, pe_name: input ZIP member names. Use the exact envelope required by the direct API.
-
-**Returns:** TypePlan(report, tpi_bytes). Report includes identity_crosswalk, signatures, field/base edges, public_bindings, held identities, hashes/counts, status=G2_STANDALONE_TPI_ONLY and authorizes_pdb_writing=False.
-
-**Errors and limitations:** Re-admits metadata; rejects unsupported or unavailable types and inconsistent facts. Raw TPI has no indexed PDB container or module/identity streams. Input extraction/JSON loading errors can also propagate.
-
-**Side effects:** May extract inputs into task staging; no saved PDB until caller explicitly writes a candidate.
-
-**Example:**
-
-```python
-assert isinstance(ctx.pdb.build_fresh_type_plan("legacy.json", "minimal.exe"), tp.TypePlan)
-```
-
-
-
-
 ## `ctx.pdb.check_reference_transaction`
 Audit proposed index mappings, stream rebuild declarations and draft assignments against observed graph impact. Task wrapper for an archived input PDB.
 
 **Signature:** `ctx.pdb.check_reference_transaction(name, snapshot, changes, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L568) · [Declared signature](../inventory/PDB.md#ctxpdbcheck_reference_transaction)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L522) · [Declared signature](../inventory/PDB.md#ctxpdbcheck_reference_transaction)
 
 **Inputs:** Input member name first; snapshot and changes as for plan_reference_change; index_maps=None or mapping of tpi/ipi to canonical decimal-string original indices and integer destination indices; stream_rebuilds=None or decimal-string stream IDs mapped to rebuild/preserve; draft_assignments=None or draft IDs mapped to planned slots; max_nodes=50000, max_edges=200000.
 
@@ -244,7 +148,7 @@ Read back an append-only dependency batch using independent exact native record 
 
 **Signature:** `ctx.pdb.compare_candidate_dependency_batch(source_name, candidate_name, *, structures, expected_indices, expected_pointers, enums=(), expected_enums=None, expected_source_udts=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1170) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_dependency_batch)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1124) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_dependency_batch)
 
 **Inputs:** source_name and candidate_name: immutable input archive members; structures: 2–16 declarations with name, kind (struct/class/union), size 1–65536, 1–32 fields and evidence (1–8 nonempty strings); optional nonvirtual bases. Fields declare name, type, offset, optional access. Supported type grammar includes primitives, pointer_to, by_value, source_by_value, enum, bounded array_of and integral bitfield. enums: 0–16 integral declarations with name/underlying/values/evidence (up to 64 values). Optional transitive-source admission, forward mappings, layout witnesses and tail-padding opt-in must match actual existing source types. expected_indices and expected_pointers: exact name-to-index maps for all structures and referenced pointer targets; expected_enums: exact enum map when present; expected_source_udts: optional exact index-to-provenance mapping.
 
@@ -269,7 +173,7 @@ Independently verify the declared saved-record differential for: Fill an existin
 
 **Signature:** `ctx.pdb.compare_candidate_direct_procedure_type_patch(source_name, candidate_name, *, name, section, offset, type_index, **options)`
 
-[Implementation](../../../workbench/context.py#L688) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_direct_procedure_type_patch)
+[Implementation](../../../workbench/context.py#L642) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_direct_procedure_type_patch)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. type_index: appended procedure index. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -294,7 +198,7 @@ Independently verify one same-index enum completion and its exact ordered enumer
 
 **Signature:** `ctx.pdb.compare_candidate_enum_forward_completion(source_name, candidate_name, *, type_index, enumerators, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L660) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_enum_forward_completion)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L614) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_enum_forward_completion)
 
 **Inputs:** source_name and candidate_name: immutable input archive members; type_index: original enum index; enumerators: caller supplied nonempty list/tuple of up to 65535 distinct (name, integer) pairs; Optional limits: max_streams=4096, max_type_bytes=64 MiB, max_records=200000, max_total_bytes=512 MiB.
 
@@ -319,7 +223,7 @@ Compare a same-index UDT forward completion with the original independently of t
 
 **Signature:** `ctx.pdb.compare_candidate_forward_completion(source_name, candidate_name, *, type_index, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L645) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_forward_completion)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L599) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_forward_completion)
 
 **Inputs:** source_name and candidate_name: immutable input archive members; type_index: original forward index; Optional limits: max_streams=4096, max_type_bytes=64 MiB, max_records=200000, max_total_bytes=512 MiB.
 
@@ -344,7 +248,7 @@ Independently verify the declared saved-record differential for: Associate one t
 
 **Signature:** `ctx.pdb.compare_candidate_heterogeneous_member_batch(source_name, candidate_name, *, associations)`
 
-[Implementation](../../../workbench/context.py#L731) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_heterogeneous_member_batch)
+[Implementation](../../../workbench/context.py#L685) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_heterogeneous_member_batch)
 
 **Inputs:** source_name: original archive member; candidate_name: input archive member if present, otherwise task output. associations: original rows augmented by each exact appended type_index, preserving owner, receiver and signature expectations.
 
@@ -369,7 +273,7 @@ Independently compare the original PDB with a candidate for one existing LF_MEMB
 
 **Signature:** `ctx.pdb.compare_candidate_member_type_retarget(source_name, candidate_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L880) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_member_type_retarget)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L834) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_member_type_retarget)
 
 **Inputs:** source_name and candidate_name: immutable archive members; fieldlist_index: existing TPI field-list index; member_type_byte_offset: byte offset of the four-byte type slot in the full serialized CodeView record (including length and leaf, minimum 8; not the member object offset); old_type_index and new_type_index must be 0x74 and 0x75 in either order (T_INT4/T_UINT4). Optional max_streams=4096, max_total_bytes=512 MiB.
 
@@ -394,7 +298,7 @@ Independently compare the original PDB with a candidate for one existing LF_POIN
 
 **Signature:** `ctx.pdb.compare_candidate_pointer_referent_retarget(source_name, candidate_name, *, pointer_index, old_target_index, new_target_index, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L819) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_pointer_referent_retarget)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L773) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_pointer_referent_retarget)
 
 **Inputs:** source_name and candidate_name: immutable archive members; pointer_index, old_target_index, new_target_index: existing TPI indices >=0x1000, distinct old/new indices. Old and new targets must be existing LF_MODIFIER records with matching raw modifier attributes; the pointer must have the admitted 12-byte record shape. Optional max_streams=4096, max_total_bytes=512 MiB.
 
@@ -419,7 +323,7 @@ Independently compare one canonical public-to-module procedure/S_PROCREF associa
 
 **Signature:** `ctx.pdb.compare_candidate_procedure_association(source_name, candidate_name, *, name, section, offset, module_index, type_index, length, **options)`
 
-[Implementation](../../../workbench/context.py#L651) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_procedure_association)
+[Implementation](../../../workbench/context.py#L605) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_procedure_association)
 
 **Inputs:** source_name and candidate_name: archived PDB members; name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. module_index: zero-based owning module; type_index: appended procedure index; length: positive exact extent. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -444,7 +348,7 @@ Independently verify the declared saved-record differential for: Associate two t
 
 **Signature:** `ctx.pdb.compare_candidate_procedure_batch_association(source_name, candidate_name, *, associations, **options)`
 
-[Implementation](../../../workbench/context.py#L740) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_procedure_batch_association)
+[Implementation](../../../workbench/context.py#L694) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_procedure_batch_association)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. associations: rows with name, section, offset, module_index, length, appended type_index; comparison allows 1–256 rows. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -469,7 +373,7 @@ Independently verify the declared saved-record differential for: Fill two to fou
 
 **Signature:** `ctx.pdb.compare_candidate_producer_module_slot_batch(source_name, candidate_name, *, associations, type_index, **limits)`
 
-[Implementation](../../../workbench/context.py#L765) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_producer_module_slot_batch)
+[Implementation](../../../workbench/context.py#L719) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_producer_module_slot_batch)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. associations: two to four exact dictionaries with name, section, offset, module_index, reference_offset (no evidence field); type_index: shared appended procedure index. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -494,7 +398,7 @@ Independently verify the declared saved-record differential for: Fill one existi
 
 **Signature:** `ctx.pdb.compare_candidate_producer_module_type_slot(source_name, candidate_name, *, name, section, offset, type_index, **options)`
 
-[Implementation](../../../workbench/context.py#L791) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_producer_module_type_slot)
+[Implementation](../../../workbench/context.py#L745) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_producer_module_type_slot)
 
 **Inputs:** source_name and candidate_name: input archive PDB members. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. type_index: appended procedure index. Optional comparison budgets max_streams=4096, max_type_bytes=64 MiB, max_records=200000 and max_total_bytes=512 MiB. 
 
@@ -519,7 +423,7 @@ Independently verify the declared saved-record differential for: Append public n
 
 **Signature:** `ctx.pdb.compare_candidate_public_symbol_append(source_name, candidate_name, *, symbols, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L429) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_public_symbol_append)
+[Implementation](../../../workbench/context.py#L383) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_public_symbol_append)
 
 **Inputs:** source_name: original archive member; candidate_name: input archive member if present, otherwise task output. symbols: same exact expected rows; expected_source_sha256: optional original digest.
 
@@ -544,7 +448,7 @@ Independently compare a saved synthetic indexed IPI forward candidate.
 
 **Signature:** `ctx.pdb.compare_candidate_synthetic_ipi_forward_batch(source_name, candidate_name, *, targets, producer_profile, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L461) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_synthetic_ipi_forward_batch)
+[Implementation](../../../workbench/context.py#L415) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_synthetic_ipi_forward_batch)
 
 **Inputs:** source_name and candidate_name: archive input or candidate output; targets and producer_profile: same exact declarations as writer; expected_source_sha256: original pin.
 
@@ -567,7 +471,7 @@ Compare two immutable input members with the append-only differential.
 
 **Signature:** `ctx.pdb.compare_candidate_tpi_append(source_name, candidate_name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L639) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_tpi_append)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L593) · [Declared signature](../inventory/PDB.md#ctxpdbcompare_candidate_tpi_append)
 
 **Inputs:** source_name and candidate_name: input archive member names, not generated output paths; require_changes=True requires at least one appended record; max_streams=4096, max_type_bytes=64 MiB, max_records=200000. Source and candidate must be distinct paths.
 
@@ -592,7 +496,7 @@ Coordinate a disposable candidate by delegating exactly one admitted historical 
 
 **Signature:** `ctx.pdb.coordinate_udt_dependency_dag_candidate(source_name, output_name, *, profile, child_index, child_name, parents, new_field, evidence, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1028) · [Declared signature](../inventory/PDB.md#ctxpdbcoordinate_udt_dependency_dag_candidate)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L982) · [Declared signature](../inventory/PDB.md#ctxpdbcoordinate_udt_dependency_dag_candidate)
 
 **Inputs:** source_name: archive PDB member; expected_source_sha256: exact lowercase digest (defaults to archive digest in task wrapper). output_name: new safe .pdb member; child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64. profile: growth (one parent), fanout (two–four), chain (one plus grandparent), branch_chain (two plus grandparent). chain_parent_index, grandparent_index and grandparent_name are required only for chain and branch_chain; otherwise leave None. evidence: exact profile-specific evidence mapping required by the corresponding original writer.
 
@@ -612,12 +516,32 @@ assert r["independent_raw_stream_oracle"] and not r["native_abi_certified"]
 
 
 
+## `ctx.pdb.create`
+**Signature:** `ctx.pdb.create(source, *, detached_identity=None)`
+
+[Implementation](../../../workbench/context.py#L208) · [Declared signature](../inventory/PDB.md#ctxpdbcreate)
+
+**Inputs:** Source archive member or absolute PE path; explicit detached identity only for qualified no-RSDS x64.
+
+**Returns:** Empty `PDBBuilder` bound to this task.
+
+**Errors and limitations:** Invalid source identity or unsupported architecture rejects. No native records yet.
+
+**Side effects:** Reads/extracts source; no PDB output.
+
+**Example:**
+
+```python
+pdb = ctx.pdb.create('minimal.exe')
+assert pdb.snapshot()['schema'] == 'workbench.pdb.metadata.v1'
+```
+
 ## `ctx.pdb.edit`
 Open a conservative candidate Editor for a task input PDB. Prefer the narrower integration methods when their contracts fit.
 
 **Signature:** `ctx.pdb.edit(name)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L843) · [Declared signature](../inventory/PDB.md#ctxpdbedit)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L797) · [Declared signature](../inventory/PDB.md#ctxpdbedit)
 
 **Inputs:** name: relative input archive member or absolute filesystem path (trusted task only).
 
@@ -642,7 +566,7 @@ Report producer read capabilities from the actual original PDB bytes, not a prop
 
 **Signature:** `ctx.pdb.inspect_candidate_producer(name, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L584) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_candidate_producer)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L538) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_candidate_producer)
 
 **Inputs:** source PDB member name (first argument); Same budgets as inspect_producer_compatibility: max_type_bytes=64 MiB, max_modules=100000, plus GSI reader budgets max_global_bytes=64 MiB, max_gsi_bytes=64 MiB, max_entries=50000, max_symbols=100000.
 
@@ -667,7 +591,7 @@ Audit original producer components independently; return holds for unsupported c
 
 **Signature:** `ctx.pdb.inspect_candidate_producer_partial(name, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L828) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_candidate_producer_partial)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L782) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_candidate_producer_partial)
 
 **Inputs:** source PDB member name (first argument); max_source_bytes=256 MiB; max_type_bytes, max_global_bytes, max_gsi_bytes, max_psi_bytes each 64 MiB; max_modules=100000, max_entries/max_symbols/max_publics=200000. Positive integers, no unknown limit keys.
 
@@ -692,7 +616,7 @@ Inspect exact complete-class/structure targets and their observed dependency imp
 
 **Signature:** `ctx.pdb.inspect_complete_to_forward_plan(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L538) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_complete_to_forward_plan)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L492) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_complete_to_forward_plan)
 
 **Inputs:** source PDB member name (first argument); targets: 1–16 by default; each dict contains type_index, kind (integer CodeView leaf), name, raw_record_sha256, evidence (nonempty caller string). expected_source_sha256 required; max_source_bytes=256 MiB, max_hits=1024, max_targets=16, max_symbol_records=200000.
 
@@ -716,7 +640,7 @@ Re-read physical raw fields and hashes for bounded original TPI-reference witnes
 
 **Signature:** `ctx.pdb.inspect_cross_stream_dependency_witness(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L553) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_cross_stream_dependency_witness)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L507) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_cross_stream_dependency_witness)
 
 **Inputs:** source PDB member name (first argument); target_type_indices: 1–32 distinct original TPI indices; expected_source_sha256 required; max_hits=512, max_source_bytes=256 MiB, max_symbol_bytes/max_type_bytes=64 MiB, max_symbol_records=200000, max_modules=10000.
 
@@ -741,7 +665,7 @@ Inventory physical TPI references in TPI, IPI and supported symbol records acros
 
 **Signature:** `ctx.pdb.inspect_cross_stream_type_dependencies(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L543) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_cross_stream_type_dependencies)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L497) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_cross_stream_type_dependencies)
 
 **Inputs:** source PDB member name (first argument); target_type_indices=() selects original TPI indices only (not IPI); max_source_bytes=256 MiB, max_symbol_bytes/max_type_bytes=64 MiB, max_symbol_records=200000, max_modules=10000, max_hits=128, max_targets=32.
 
@@ -766,7 +690,7 @@ Recheck a previously produced base generic edit plan against its original source
 
 **Signature:** `ctx.pdb.inspect_generic_candidate_preflight(source_name, *, plan, pe_name=None, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L315) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_generic_candidate_preflight)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L269) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_generic_candidate_preflight)
 
 **Inputs:** Input member name first; plan: original plan_edit dictionary including plan_sha256; pe_name (input member name)=None must match plan PE presence; max_source_bytes=256 MiB.
 
@@ -791,7 +715,7 @@ Observe physical producer profiles for bounded generic edit duties without admit
 
 **Signature:** `ctx.pdb.inspect_generic_producer_profiles(source_name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L310) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_generic_producer_profiles)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L264) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_generic_producer_profiles)
 
 **Inputs:** source PDB member name (first argument); expected_source_sha256: exact original lowercase SHA-256; plan=None or compatible generic edit plan; max_source_bytes=256 MiB, max_type_bytes/max_symbol_bytes=64 MiB, max_symbol_records=200000.
 
@@ -816,7 +740,7 @@ Compare original public and module-procedure identities by exact name and addres
 
 **Signature:** `ctx.pdb.inspect_procedure_identity_reconciliation(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L374) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_procedure_identity_reconciliation)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L328) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_procedure_identity_reconciliation)
 
 **Inputs:** name: PDB input member or absolute path. options: expected_source_sha256 (optional); max_source_bytes, max_global_symbol_bytes, max_publics, max_references, max_report_entries, max_public_candidates_per_address.
 
@@ -840,7 +764,7 @@ Combine strict GSI verification, indexed TPI/IPI readback and DBI module line-su
 
 **Signature:** `ctx.pdb.inspect_producer_compatibility(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L838) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_compatibility)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L792) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_compatibility)
 
 **Inputs:** source PDB member name (first argument); max_type_bytes=64 MiB, max_modules=100000, plus GSI reader budgets max_global_bytes=64 MiB, max_gsi_bytes=64 MiB, max_entries=50000, max_symbols=100000.
 
@@ -865,7 +789,7 @@ Inspect original MSF stream and TPI/IPI header geometry, with GSI and sparse-ind
 
 **Signature:** `ctx.pdb.inspect_producer_geometry(name, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L353) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_geometry)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L307) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_geometry)
 
 **Inputs:** source PDB member name (first argument); max_source_bytes=256 MiB; max_type_bytes=64 MiB (at least 56 bytes). Both positive integers.
 
@@ -890,7 +814,7 @@ Validate the compiler global-symbol index against the original physical global s
 
 **Signature:** `ctx.pdb.inspect_producer_global_index(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L833) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_global_index)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L787) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_global_index)
 
 **Inputs:** source PDB member name (first argument); max_global_bytes=64 MiB, max_gsi_bytes=64 MiB, max_entries=50000, max_symbols=100000. These bound bytes and record counts.
 
@@ -915,7 +839,7 @@ Compare direct imod and one-based imod-minus-one module link interpretations usi
 
 **Signature:** `ctx.pdb.inspect_producer_module_reference_compat(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L363) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_module_reference_compat)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L317) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_module_reference_compat)
 
 **Inputs:** source PDB member name (first argument); expected_source_sha256=None or exact source hash; target_type_indices=() selects TPI identities for additional counts; max_global_bytes=32 MiB, max_references=100000.
 
@@ -941,7 +865,7 @@ Validate physical PSI name-hash entries and address-map permutation against orig
 
 **Signature:** `ctx.pdb.inspect_producer_public_index(name, **budgets)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L438) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_public_index)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L392) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_producer_public_index)
 
 **Inputs:** source PDB member name (first argument); max_psi_bytes=64 MiB, max_symbol_bytes=64 MiB, max_publics=200000, max_symbols=200000, max_source_bytes=256 MiB; positive integer budgets.
 
@@ -967,7 +891,7 @@ Check a proposed public-name append against existing records and source index fa
 
 **Signature:** `ctx.pdb.inspect_public_symbol_append_plan(name, *, pe_name=None, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L404) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_public_symbol_append_plan)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L358) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_public_symbol_append_plan)
 
 **Inputs:** source PDB member name (first argument); expected_source_sha256; symbols: list of dicts with name, segment, offset, flags. Optional PE path and expected_pe_sha256 require explicit pe_section_index and caller evidence per row; task wrapper uses pe_name for the archived PE. Budgets: max_source_bytes=256 MiB, max_symbols=64, max_existing_publics/max_existing_symbols=200000, max_pe_bytes=1 GiB.
 
@@ -992,7 +916,7 @@ Count global symbol records without creating Public objects. Task-service form o
 
 **Signature:** `ctx.pdb.inspect_public_symbol_counts(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L399) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_public_symbol_counts)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L353) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_public_symbol_counts)
 
 **Inputs:** name: PDB input member or absolute path. expected_source_sha256: optional lowercase SHA-256 pin; max_source_bytes, max_symbol_bytes, max_symbols, max_publics: positive budgets (record limits at most ten million).
 
@@ -1016,7 +940,7 @@ Check bounded file, MSF superblock and declared stream sizes before type decodin
 
 **Signature:** `ctx.pdb.inspect_resource_envelope(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L573) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_resource_envelope)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L527) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_resource_envelope)
 
 **Inputs:** source PDB member name (first argument); include_producer=False; optional positive integer budgets max_file_bytes=512 MiB, max_directory_bytes=16 MiB, max_streams=50000, max_stream_bytes=256 MiB, max_declared_bytes=1 GiB. Unknown keys rejected.
 
@@ -1041,7 +965,7 @@ Inspect explicitly selected original stream families without scanning omitted mo
 
 **Signature:** `ctx.pdb.inspect_scoped_cross_stream_dependencies(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L548) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_scoped_cross_stream_dependencies)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L502) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_scoped_cross_stream_dependencies)
 
 **Inputs:** source PDB member name (first argument); target_type_indices and expected_source_sha256 required. include_tpi=True, include_ipi=True, include_global_symbols=False, module_indices=() (zero-based DBI module indices); max_source_bytes=256 MiB, max_type_bytes/max_symbol_bytes=64 MiB, max_records=200000, max_hits=256, max_selected_modules=16.
 
@@ -1066,7 +990,7 @@ Inspect a bounded x64 by-value source layout closure, with explicit forward mapp
 
 **Signature:** `ctx.pdb.inspect_source_udt_closure(source_name, index, *, forward_mappings=None, layout_witnesses=None, allow_tail_padding=False, max_depth=8, max_nodes=64)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1162) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_source_udt_closure)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1116) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_source_udt_closure)
 
 **Inputs:** source PDB member name (first argument); index: exact complete original class/structure TPI index; forward_mappings maps original forward indices to complete indices; layout_witnesses maps complete index to size, alignment, members ([name, encoded type index, offset, width, alignment] rows), evidence list; allow_tail_padding=False, max_depth=8, max_nodes=64.
 
@@ -1090,7 +1014,7 @@ Inspect existing producer TPI sparse record-offset schemes. Task-service form of
 
 **Signature:** `ctx.pdb.inspect_tpi_sparse_offsets(name, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L358) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_tpi_sparse_offsets)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L312) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_tpi_sparse_offsets)
 
 **Inputs:** name: PDB input member or absolute path. limits: max_type_bytes (64 MiB), max_records (one million).
 
@@ -1114,7 +1038,7 @@ Index a bounded TPI or IPI stream and decode only selected records. Task-service
 
 **Signature:** `ctx.pdb.inspect_type_record_views(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L394) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_type_record_views)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L348) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_type_record_views)
 
 **Inputs:** name: PDB input member or absolute path. stream: TPI or IPI; indices: selected TypeIndices; expected_source_sha256: required lowercase digest; include_raw: include raw_hex; max_source_bytes, max_stream_bytes, max_records, window_bytes, max_selected, max_output_bytes: resource bounds.
 
@@ -1138,7 +1062,7 @@ Inspect original physical TPI inbound observations for the bounded branch_chain 
 
 **Signature:** `ctx.pdb.inspect_udt_byvalue_branch_chain(source_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1049) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_byvalue_branch_chain)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1003) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_byvalue_branch_chain)
 
 **Inputs:** source_name: archive PDB member; child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; chain_parent_index selects the parent embedded in the grandparent; grandparent_index and grandparent_name identify the complete grandparent; 
 
@@ -1163,7 +1087,7 @@ Inspect original physical TPI inbound observations for the bounded chain shape.
 
 **Signature:** `ctx.pdb.inspect_udt_byvalue_chain(source_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L986) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_byvalue_chain)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L940) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_byvalue_chain)
 
 **Inputs:** source_name: archive PDB member; child_index and child_name identify the original complete child by TPI index and exact name; parent_index and parent_name identify one complete parent; grandparent_index and grandparent_name identify the complete grandparent; 
 
@@ -1188,7 +1112,7 @@ Inspect original physical TPI inbound observations for the bounded fanout shape.
 
 **Signature:** `ctx.pdb.inspect_udt_byvalue_fanout(source_name, *, child_index, child_name, parents)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L963) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_byvalue_fanout)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L917) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_byvalue_fanout)
 
 **Inputs:** source_name: archive PDB member; child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; 
 
@@ -1213,7 +1137,7 @@ Plan original owner-size deltas and exact physical TPI dependency edges without 
 
 **Signature:** `ctx.pdb.inspect_udt_dependency_dag(source_name, *, profile, child_index, child_name, parents, new_field, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1013) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_dependency_dag)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L967) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_dependency_dag)
 
 **Inputs:** source_name: archive PDB member; expected_source_sha256: exact lowercase digest (defaults to archive digest in task wrapper). child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64. profile: growth (one parent), fanout (two–four), chain (one plus grandparent), branch_chain (two plus grandparent). chain_parent_index, grandparent_index and grandparent_name are required only for chain and branch_chain; otherwise leave None. 
 
@@ -1238,7 +1162,7 @@ Inspect an explicit original forward/complete class or structure identity pair. 
 
 **Signature:** `ctx.pdb.inspect_udt_forward_mapping(source_name, *, forward_index, complete_index)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L935) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_forward_mapping)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L889) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_forward_mapping)
 
 **Inputs:** source PDB member name (first argument); forward_index, complete_index: exact original TPI indices, one forward and one complete of the matching kind/name/properties.
 
@@ -1263,7 +1187,7 @@ Classify bounded reverse TPI routes as value storage, pointer indirection, metad
 
 **Signature:** `ctx.pdb.inspect_udt_resize_dependency_paths(source_name, *, type_index, name, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L928) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_resize_dependency_paths)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L882) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_resize_dependency_paths)
 
 **Inputs:** source PDB member name (first argument); type_index and name; max_nodes=50000, max_edges=200000, max_states=20000, max_depth=20, max_report_paths=128.
 
@@ -1287,7 +1211,7 @@ Observe direct inbound TPI links to an exact complete scalar-layout UDT before c
 
 **Signature:** `ctx.pdb.inspect_udt_resize_impact(source_name, *, type_index, name, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L921) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_resize_impact)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L875) · [Declared signature](../inventory/PDB.md#ctxpdbinspect_udt_resize_impact)
 
 **Inputs:** source PDB member name (first argument); type_index and name identify the exact complete original UDT; max_nodes=50000, max_edges=200000, max_report_edges=256.
 
@@ -1311,7 +1235,7 @@ Publish a separately validated candidate for same-index scalar corrections to on
 
 **Signature:** `ctx.pdb.integrate_complete_udt_correction(source_name, output_name, *, type_index, name, corrections, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L887) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_complete_udt_correction)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L841) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_complete_udt_correction)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; type_index: existing complete class/structure TPI index; name: exact owner name; corrections: 1–8 distinct dictionaries with name, offset (object byte offset), old_type and new_type (supported primitive names of identical width, different native type index; bool8 excluded). evidence: exactly declaration and layout strings, nonempty, at most 2048 UTF-8 bytes each.
 
@@ -1336,7 +1260,7 @@ Append a bounded set of complete dependent native types in one transaction. Task
 
 **Signature:** `ctx.pdb.integrate_dependency_batch(source_name, output_name, *, structures, enums=(), expected_source_sha256=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1142) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_dependency_batch)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1096) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_dependency_batch)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; source pin defaults to archive hash; expected_source_sha256: exact source digest; structures: 2–16 declarations with name, kind (struct/class/union), size 1–65536, 1–32 fields and evidence (1–8 nonempty strings); optional nonvirtual bases. Fields declare name, type, offset, optional access. Supported type grammar includes primitives, pointer_to, by_value, source_by_value, enum, bounded array_of and integral bitfield. enums: 0–16 integral declarations with name/underlying/values/evidence (up to 64 values). Optional transitive-source admission, forward mappings, layout witnesses and tail-padding opt-in must match actual existing source types.
 
@@ -1361,7 +1285,7 @@ Fill an existing zero type slot in one direct global-stream S_GPROC32/S_LPROC32 
 
 **Signature:** `ctx.pdb.integrate_direct_procedure_type_patch(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L668) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_direct_procedure_type_patch)
+[Implementation](../../../workbench/context.py#L622) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_direct_procedure_type_patch)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -1386,7 +1310,7 @@ Explicitly opt in to a one-record size-preserving format-only candidate.
 
 **Signature:** `ctx.pdb.integrate_disposable_forward_format(source_name, output_name, *, plan, expected_plan_sha256, explicit_format_only_opt_in=False)`
 
-[Implementation](../../../workbench/context.py#L520) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_disposable_forward_format)
+[Implementation](../../../workbench/context.py#L474) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_disposable_forward_format)
 
 **Inputs:** source_name, output_name; plan: exact disposable_same_size_forward.v1 plan with source, target record, expected candidate and IPI SHA-256, source size, stream roles and expected physical diff offsets; expected_plan_sha256: canonical plan digest; explicit_format_only_opt_in must be True.
 
@@ -1409,7 +1333,7 @@ Complete one existing LF_ENUM forward without changing its type index or underly
 
 **Signature:** `ctx.pdb.integrate_enum_forward_completion(source_name, output_name, *, name, type_index, enumerators, underlying, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L621) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_enum_forward_completion)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L575) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_enum_forward_completion)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; source pin defaults to archive hash; expected_source_sha256: exact lowercase hash; name and type_index: unique enum forward identity; enumerators: 1–32 distinct (name, integer) pairs; underlying: matching supported integral primitive (including supported CodeView aliases); evidence: nonempty source and enumerators strings, each at most 2048 UTF-8 bytes.
 
@@ -1434,7 +1358,7 @@ Publish the exact GW12 mixed catalog transaction.
 
 **Signature:** `ctx.pdb.integrate_fixture_catalog(source_name, catalog_name, output_name, *, plan, expected_source_sha256)`
 
-[Implementation](../../../workbench/context.py#L296) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_catalog)
+[Implementation](../../../workbench/context.py#L250) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_catalog)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. catalog_name: archive JSON; plan: exact freshly rebuilt catalog plan; expected_source_sha256: pinned source.
 
@@ -1458,7 +1382,7 @@ Publish GW11 exact enum and near64 member fixture adapter.
 
 **Signature:** `ctx.pdb.integrate_fixture_enum_method(source_name, output_name, *, plan, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L505) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_enum_method)
+[Implementation](../../../workbench/context.py#L459) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_enum_method)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. plan: exact held plan; expected_source_sha256: source digest. The exact producer profile GW11_EXACT_ENUM_METHOD_FIXTURE_V1 and fixed two intents, enum_add and method_associate.
 
@@ -1481,7 +1405,7 @@ Complete the exact GW09 fixture forward in its existing slot and append the fixe
 
 **Signature:** `ctx.pdb.integrate_fixture_forward_completion(source_name, output_name, *, profile, expected_target_record_sha256, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L337) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_forward_completion)
+[Implementation](../../../workbench/context.py#L291) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_forward_completion)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. profile: GW09_FIXTURE_CANONICAL_INDEXED_FWD_POINTER_V1; expected_target_record_sha256: exact raw target pin; expected_source_sha256: exact fixture pin.
 
@@ -1504,7 +1428,7 @@ Publish GW10 exact indexed nonempty-IPI scratch UDT adapter.
 
 **Signature:** `ctx.pdb.integrate_fixture_indexed_ipi_forward(source_name, output_name, *, plan, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L482) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_indexed_ipi_forward)
+[Implementation](../../../workbench/context.py#L436) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_indexed_ipi_forward)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. plan: exact held plan; expected_source_sha256: source digest. The exact producer profile GW10_EXACT_INDEXED_NONEMPTY_IPI_FIXTURE_V1 and one or two original unreferenced targets 0x100d, 0x100f; no PE dependency.
 
@@ -1527,7 +1451,7 @@ Publish the fixed GW08 mixed type/public candidate in one clone.
 
 **Signature:** `ctx.pdb.integrate_fixture_mixed_candidate(source_name, output_name, *, profile, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L323) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_mixed_candidate)
+[Implementation](../../../workbench/context.py#L277) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_fixture_mixed_candidate)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. expected_source_sha256: exact fixture pin; profile: SYNTHETIC_CANONICAL_2_PUBLICS_INDEXED_V80 or COMPILER_NATIVE_7_PUBLICS_INDEXED_V80, matching the source.
 
@@ -1551,7 +1475,7 @@ Complete one pre-existing UDT forward at its original TPI index. Task archive wr
 
 **Signature:** `ctx.pdb.integrate_forward_completion(source_name, output_name, *, name, type_index, size, fields, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L605) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_forward_completion)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L559) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_forward_completion)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; source pin defaults to archive hash; expected_source_sha256: exact lowercase hash; name: unique existing LF_CLASS/LF_STRUCTURE forward name; type_index >=0x1000; size 1–65536; fields: 1–32 named editing.Field primitive scalar entries, contiguous layout without gaps, matching widths.
 
@@ -1576,7 +1500,7 @@ Associate one to four existing publics with independently declared nonstatic nea
 
 **Signature:** `ctx.pdb.integrate_heterogeneous_member_batch(source_name, output_name, *, associations, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L715) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_heterogeneous_member_batch)
+[Implementation](../../../workbench/context.py#L669) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_heterogeneous_member_batch)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. associations: sequence of exact dictionaries containing name, section, offset, zero-based module_index, positive length, and evidence (exact prototype/range/abi string mapping). Each row additionally requires exact original owner_index and owner_name, this_const boolean, return_type (primitive or void), parameters (up to 8 primitives) and signature_evidence (1–8 nonblank strings).
 
@@ -1601,7 +1525,7 @@ Publish a separately validated candidate for one existing LF_MEMBER signedness s
 
 **Signature:** `ctx.pdb.integrate_member_type_retarget(source_name, output_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, evidence=(), expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L862) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_member_type_retarget)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L816) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_member_type_retarget)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; fieldlist_index: existing TPI field-list index; member_type_byte_offset: byte offset of the four-byte type slot in the full serialized CodeView record (including length and leaf, minimum 8; not the member object offset); old_type_index and new_type_index must be 0x74 and 0x75 in either order (T_INT4/T_UINT4). evidence: 1–8 nonempty strings, each <=2048 UTF-8 bytes (the default empty tuple is rejected).
 
@@ -1626,7 +1550,7 @@ Publish a separately validated candidate for one existing LF_POINTER referent sl
 
 **Signature:** `ctx.pdb.integrate_pointer_referent_retarget(source_name, output_name, *, pointer_index, old_target_index, new_target_index, evidence=(), expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L800) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_pointer_referent_retarget)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L754) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_pointer_referent_retarget)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; pointer_index, old_target_index, new_target_index: existing TPI indices >=0x1000, distinct old/new indices. Old and new targets must be existing LF_MODIFIER records with matching raw modifier attributes; the pointer must have the admitted 12-byte record shape. evidence: 1–8 nonempty strings, each <=2048 UTF-8 bytes (the default empty tuple is rejected).
 
@@ -1651,7 +1575,7 @@ Associate two to 100 distinct existing publics with canonical module procedures 
 
 **Signature:** `ctx.pdb.integrate_procedure_batch_association(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L696) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_procedure_batch_association)
+[Implementation](../../../workbench/context.py#L650) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_procedure_batch_association)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. associations: sequence of exact dictionaries containing name, section, offset, zero-based module_index, positive length, and evidence (exact prototype/range/abi string mapping). return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. signature_evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -1676,7 +1600,7 @@ Fill two to four existing zero module procedure slots with one shared primitive 
 
 **Signature:** `ctx.pdb.integrate_producer_module_slot_batch(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L747) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_producer_module_slot_batch)
+[Implementation](../../../workbench/context.py#L701) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_producer_module_slot_batch)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. associations: two to four dictionaries with exact name, section, offset, zero-based module_index, reference_offset (original global-record byte offset), evidence (nonblank string). return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. signature_evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -1701,7 +1625,7 @@ Fill one existing zero procedure type slot in an original S_PROCREF-backed modul
 
 **Signature:** `ctx.pdb.integrate_producer_module_type_slot(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L772) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_producer_module_type_slot)
+[Implementation](../../../workbench/context.py#L726) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_producer_module_type_slot)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. name: exact nonempty symbol name; section: positive one-based segment; offset: unsigned 32-bit section-relative location. return_type: supported primitive name or void; parameters: list/tuple of up to 16 supported primitive names. evidence: list/tuple of 1–8 nonblank source claims, up to 2048 UTF-8 bytes each. 
 
@@ -1726,7 +1650,7 @@ Append public names and update the PSI in the admitted small synthetic canonical
 
 **Signature:** `ctx.pdb.integrate_public_symbol_append(source_name, output_name, *, symbols, producer_profile, evidence, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L411) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_public_symbol_append)
+[Implementation](../../../workbench/context.py#L365) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_public_symbol_append)
 
 **Inputs:** source_name: original archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. symbols: one to sixteen exact dictionaries with printable ASCII name (1–128 characters), segment (positive one-based), offset (uint32), flags (0–3); producer_profile must equal SYNTHETIC_CANONICAL_PSI_V1; evidence: 12–2048 character nonblank synthetic-profile claim.
 
@@ -1751,7 +1675,7 @@ Convert explicitly selected scratch complete UDTs to forward records in a synthe
 
 **Signature:** `ctx.pdb.integrate_synthetic_ipi_forward_batch(source_name, output_name, *, producer_profile, targets, evidence, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L443) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_synthetic_ipi_forward_batch)
+[Implementation](../../../workbench/context.py#L397) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_synthetic_ipi_forward_batch)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb output member. producer_profile: exact name SYNTHETIC_COMPILER_INDEXED_NONEMPTY_IPI_V1, source_sha256, ipi_udt_source_type_indices and compiler_fixture_provenance; targets: type_index, kind, name, raw_record_sha256 rows; evidence: synthetic provenance; expected_source_sha256: exact digest.
 
@@ -1774,7 +1698,7 @@ Task wrapper for the bounded primitive TPI append transaction.
 
 **Signature:** `ctx.pdb.integrate_tpi_append(source_name, output_name, *, name, size, fields, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L589) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_tpi_append)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L543) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_tpi_append)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb output member; name: new structure name; size: 1–65536 bytes; fields: 1–32 editing.Field objects with supported scalar primitive names, nonnegative offsets and optional exact widths. expected_source_sha256 is an exact lowercase hash of the source. Layout must be contiguous, without unproven gaps or overlaps. If omitted, the pin comes from the verified input archive.
 
@@ -1799,7 +1723,7 @@ Task wrapper for the experimental exact-index existing-UDT append.
 
 **Signature:** `ctx.pdb.integrate_tpi_typed_append(source_name, output_name, *, name, size, fields, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1126) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_tpi_typed_append)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1080) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_tpi_typed_append)
 
 **Inputs:** source_name: input member; output_name: new safe .pdb member; name and size as for primitive append; fields: 1–32 editing.Field objects, at least one with integer original complete TPI index >=0x1000 instead of a primitive string; evidence: exactly declaration and layout keys, each nonempty string up to 2048 UTF-8 bytes; expected_source_sha256 exact source digest. Referenced UDTs must be uniquely named complete plain scalar-member structures/classes, gap-free with supported properties and canonical raw member framing. Source pin may default to archive hash.
 
@@ -1820,12 +1744,11 @@ assert r["candidate_sha256"] == file_sha256(typed_pdb)
 
 
 ## `ctx.pdb.integrate_typed_vmt_batch`
-
 Task-scoped entrypoint for the same append-only typed x64 VMT candidate.
 
 **Signature:** `ctx.pdb.integrate_typed_vmt_batch(source_name, output_name, *, tables, expected_source_sha256=None)`
 
-[Implementation](../../../workbench/context.py#L1111) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_typed_vmt_batch)
+[Implementation](../../../workbench/context.py#L1065) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_typed_vmt_batch)
 
 **Inputs:** source_name: archived PDB; output_name: new .pdb archive member; expected_source_sha256: optional explicit pin (defaults to archived input hash); tables: 1–4 mappings with exact name, owner_index, owner_name, slots, evidence keys; 1–16 slots per table, at most 32 total. Each slot contains name, offset (= 8 × zero-based position), signature_index of an original LF_MFUNCTION for the unique original complete owner. Evidence requires declaration, layout, slot_order, owner_identity (nonempty text).
 
@@ -1848,7 +1771,7 @@ Grow one child, exactly two parents and one grandparent and publish a disposable
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_branch_chain(source_name, output_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1057) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_branch_chain)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1011) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_branch_chain)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; chain_parent_index selects the parent embedded in the grandparent; grandparent_index and grandparent_name identify the complete grandparent; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review, fanout_review, chain_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -1873,7 +1796,7 @@ Grow a terminal three-owner by-value chain and publish a disposable candidate.
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_chain(source_name, output_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L994) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_chain)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L948) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_chain)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parent_index and parent_name identify one complete parent; grandparent_index and grandparent_name identify the complete grandparent; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review, chain_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -1898,7 +1821,7 @@ Grow one child and two to four terminal by-value parents and publish a disposabl
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_fanout(source_name, output_name, *, child_index, child_name, parents, new_field, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L969) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_fanout)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L923) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_fanout)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parents: list/tuple of exact index/name dictionaries for distinct complete parents; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review, fanout_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -1923,7 +1846,7 @@ Grow a child and one terminal by-value parent and publish a disposable candidate
 
 **Signature:** `ctx.pdb.integrate_udt_byvalue_growth(source_name, output_name, *, child_index, child_name, parent_index, parent_name, new_field, evidence, expected_source_sha256=None, child_forward_index=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L942) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_growth)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L896) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_byvalue_growth)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. child_index and child_name identify the original complete child by TPI index and exact name; parent_index and parent_name identify one complete parent; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64. Optional child_forward_index is the exact original forward alias referenced by the parent; default None uses the complete index. Evidence: exact mapping with declaration, layout, dependent_layout, dependency_review (plus forward_mapping when child_forward_index is supplied); nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -1948,7 +1871,7 @@ Publish a separately validated candidate for same-index variable-length member r
 
 **Signature:** `ctx.pdb.integrate_udt_member_rename(source_name, output_name, *, type_index, name, renames, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L904) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_member_rename)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L858) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_member_rename)
 
 **Inputs:** source_name: input archive member; output_name: new safe .pdb output member; expected_source_sha256 defaults to the archive digest; type_index: existing complete UDT index; name: exact owner; renames: 1–8 dictionaries with old_name, new_name (nonempty, distinct, NUL-free, <=128 UTF-8 bytes) and offset (object byte offset). Final names must be distinct. evidence: exactly declaration and layout strings, nonempty, at most 2048 UTF-8 bytes each.
 
@@ -1973,7 +1896,7 @@ Split one scalar member into exactly two contiguous scalar members without resiz
 
 **Signature:** `ctx.pdb.integrate_udt_member_split(source_name, output_name, *, type_index, name, split, evidence, expected_source_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1094) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_member_split)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1048) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_member_split)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. type_index and name identify the owner; split is a mapping with old_name, offset (object byte offset), old_type and exactly two parts (name/type mappings). Old width must be 2, 4 or 8 bytes; total part widths must match it; distinct new names cannot reuse the old name. Primitive integers and float32/float64 are supported. Evidence: exact mapping with declaration, layout; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -1998,7 +1921,7 @@ Append one scalar at the end of one complete UDT and publish a disposable candid
 
 **Signature:** `ctx.pdb.integrate_udt_tail_growth(source_name, output_name, *, type_index, name, new_field, evidence, expected_source_sha256=None, allow_observed_pointer_only=False)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1076) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_tail_growth)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1030) · [Declared signature](../inventory/PDB.md#ctxpdbintegrate_udt_tail_growth)
 
 **Inputs:** source_name: immutable archive member; output_name: new safe .pdb archive member; expected_source_sha256 defaults to archive digest. type_index and name identify the complete original owner; new_field: exact name/type mapping, with a unique NUL-free name of at most 128 UTF-8 bytes and one of int8, uint8, int16, uint16, int32, uint32, float32, int64 or uint64.  Evidence: exact mapping with declaration, layout, dependency_review; nonempty strings, at most 2048 UTF-8 bytes each.
 
@@ -2023,7 +1946,7 @@ List descriptive evidence for integrated candidate-operation families.
 
 **Signature:** `ctx.pdb.integrated_candidate_capabilities(operation=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L579) · [Declared signature](../inventory/PDB.md#ctxpdbintegrated_candidate_capabilities)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L533) · [Declared signature](../inventory/PDB.md#ctxpdbintegrated_candidate_capabilities)
 
 **Inputs:** operation: optional exact registered operation ID; None lists all.
 
@@ -2072,7 +1995,7 @@ Normalize a JSON catalog of requested edits and produce a base plan plus a depen
 
 **Signature:** `ctx.pdb.plan_catalog_edits(source_name, catalog_name, *, expected_source_sha256, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L279) · [Declared signature](../inventory/PDB.md#ctxpdbplan_catalog_edits)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L233) · [Declared signature](../inventory/PDB.md#ctxpdbplan_catalog_edits)
 
 **Inputs:** Input member name first; catalog: dict with schema pe_pdb_workbench.generic_catalog.v1, source_sha256, source_evidence and lists types/enums/publics/methods; type entries contain id/name/udt_kind/size/fields (optional bases). expected_source_sha256 required. max_intents=50, max_catalog_bytes=512 KiB, max_source_bytes=256 MiB, producer_profile=None. For the task wrapper, supply catalog_name (archive JSON member) instead of the dictionary.
 
@@ -2097,7 +2020,7 @@ Construct a digest-pinned read-only plan for requested existing-PDB edits. This 
 
 **Signature:** `ctx.pdb.plan_edit(source_name, *, expected_source_sha256, intents, source_evidence, producer_profile=None, pe_name=None, expected_pe_sha256=None, max_intents=64, max_source_bytes=256 * 1024 * 1024)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L259) · [Declared signature](../inventory/PDB.md#ctxpdbplan_edit)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L213) · [Declared signature](../inventory/PDB.md#ctxpdbplan_edit)
 
 **Inputs:** Input member name first; expected_source_sha256: exact lowercase source digest; intents: 1–64 by default, list/tuple of intent mappings (intent_id, kind, data) or immutable generic EditIntent objects; source_evidence: nonempty explanatory string, 24–2048 trimmed characters; producer_profile=None (optional source-pinned declaration, not writer certification); pe_name (input member name)=None and expected_pe_sha256=None (both required together for PE-location assertions); max_intents=64, max_source_bytes=256 MiB.
 
@@ -2122,7 +2045,7 @@ Extend a generic edit plan with bounded TPI/IPI dependency and physical producer
 
 **Signature:** `ctx.pdb.plan_edit_dependencies(source_name, *, pe_name=None, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L272) · [Declared signature](../inventory/PDB.md#ctxpdbplan_edit_dependencies)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L226) · [Declared signature](../inventory/PDB.md#ctxpdbplan_edit_dependencies)
 
 **Inputs:** Input member name first; expected_source_sha256: exact lowercase source digest; intents: 1–64 by default, list/tuple of intent mappings (intent_id, kind, data) or immutable generic EditIntent objects; source_evidence: nonempty explanatory string, 24–2048 trimmed characters; producer_profile=None (optional source-pinned declaration, not writer certification); pe_name (input member name)=None and expected_pe_sha256=None (both required together for PE-location assertions); max_intents=64, max_source_bytes=256 MiB. Additional limits: max_graph_nodes=200000, max_graph_edges=1000000, max_inbound_hits=256, max_walk_depth=32, max_symbol_bytes/max_type_bytes=64 MiB, max_symbol_records=200000.
 
@@ -2147,7 +2070,7 @@ Validate a source-backed graph and report the observed dependency impact of grap
 
 **Signature:** `ctx.pdb.plan_reference_change(name, snapshot, changes, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L563) · [Declared signature](../inventory/PDB.md#ctxpdbplan_reference_change)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L517) · [Declared signature](../inventory/PDB.md#ctxpdbplan_reference_change)
 
 **Inputs:** Input member name first; snapshot: graph_contract.Snapshot returned from a reference graph reader; changes: graph_contract.ChangeSet pinned to the snapshot ID, using evidence IDs and expected revisions; max_nodes=50000, max_edges=200000.
 
@@ -2167,60 +2090,12 @@ assert r["source_sha256"] == pin and not r["write_authorized"]
 
 
 
-## `ctx.pdb.preflight_fresh_ipi`
-Validate function-item identity mapping independently of native item-index allocation. Task wrapper for [`fresh_ipi_metadata.preflight`](#workbenchfresh_ipi_metadatapreflight).
-
-**Signature:** `ctx.pdb.preflight_fresh_ipi(metadata_name, pe_name)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L218) · [Declared signature](../inventory/PDB.md#ctxpdbpreflight_fresh_ipi)
-
-**Inputs:** metadata_name, pe_name: input ZIP member names. Use the exact envelope required by the direct API.
-
-**Returns:** Report: items keyed by function ID, required TPI leaf, qualified names, addresses, public IDs, coverage_policy, qualified_count, held_count, holds and source hashes; authorizes_pdb_writing=False.
-
-**Errors and limitations:** V1 requires full function coverage; v2 permits explicit holds, v3 adds evidenced forward static owners. Duplicate identities, contradictory owner/name/association facts or incomplete coverage raise PdbError. Input extraction/JSON loading errors can also propagate.
-
-**Side effects:** May extract inputs into task staging; no saved PDB until caller explicitly writes a candidate.
-
-**Example:**
-
-```python
-assert not ctx.pdb.preflight_fresh_ipi("ipi.json", "minimal.exe")["authorizes_pdb_writing"]
-```
-
-
-
-
-## `ctx.pdb.preflight_fresh_metadata`
-Admit source-pinned x64 base metadata without allocating CodeView indices. Task wrapper for [`fresh_metadata.preflight`](#workbenchfresh_metadatapreflight).
-
-**Signature:** `ctx.pdb.preflight_fresh_metadata(metadata_name, pe_name)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L208) · [Declared signature](../inventory/PDB.md#ctxpdbpreflight_fresh_metadata)
-
-**Inputs:** metadata_name, pe_name: input ZIP member names. Use the exact envelope required by the direct API.
-
-**Returns:** Report with schema/profile, metadata_sha256, pe_sha256, rsds, counts, type_dependency_order, held_identities, forward_identities, function_addresses, public_addresses and profile-specific fields. status=G1_PREFLIGHT_ONLY; authorizes_pdb_writing=False.
-
-**Errors and limitations:** Exact schema/profile, manifest, PE identity, dependencies, layout and address checks must pass. Detached profiles require explicit identity facts; x86 uses separate APIs. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Input extraction/JSON loading errors can also propagate.
-
-**Side effects:** May extract inputs into task staging; no saved PDB until caller explicitly writes a candidate.
-
-**Example:**
-
-```python
-assert not ctx.pdb.preflight_fresh_metadata("legacy.json", "minimal.exe")["authorizes_pdb_writing"]
-```
-
-
-
-
 ## `ctx.pdb.procedure_reference_inventory`
 List historical global procedure references, including held unbacked references. Task-service form of [`PDB.procedure_reference_inventory`](#workbenchpdbpdbprocedure_reference_inventory).
 
 **Signature:** `ctx.pdb.procedure_reference_inventory(name, **limits)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L369) · [Declared signature](../inventory/PDB.md#ctxpdbprocedure_reference_inventory)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L323) · [Declared signature](../inventory/PDB.md#ctxpdbprocedure_reference_inventory)
 
 **Inputs:** name: PDB input member or absolute path. limits forwarded to legacy_procedure_inventory.inspect: max_references (100000), max_symbol_bytes (64 MiB).
 
@@ -2244,7 +2119,7 @@ Build a source-byte-backed graph for TPI, IPI, DBI modules and existing global p
 
 **Signature:** `ctx.pdb.reference_graph_symbols(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L389) · [Declared signature](../inventory/PDB.md#ctxpdbreference_graph_symbols)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L343) · [Declared signature](../inventory/PDB.md#ctxpdbreference_graph_symbols)
 
 **Inputs:** name: PDB input member or absolute path. producer: descriptive label; provenance: description of input origin; require_public: request exact public association.
 
@@ -2268,7 +2143,7 @@ Build a source-byte-backed graph for TPI records and bounded type edges. Task-se
 
 **Signature:** `ctx.pdb.reference_graph_tpi(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L379) · [Declared signature](../inventory/PDB.md#ctxpdbreference_graph_tpi)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L333) · [Declared signature](../inventory/PDB.md#ctxpdbreference_graph_tpi)
 
 **Inputs:** name: PDB input member or absolute path. producer: descriptive label; provenance: description of input origin.
 
@@ -2292,7 +2167,7 @@ Build a source-byte-backed graph for TPI and IPI records in distinct namespaces.
 
 **Signature:** `ctx.pdb.reference_graph_types(name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L384) · [Declared signature](../inventory/PDB.md#ctxpdbreference_graph_types)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L338) · [Declared signature](../inventory/PDB.md#ctxpdbreference_graph_types)
 
 **Inputs:** name: PDB input member or absolute path. producer: descriptive label; provenance: description of input origin.
 
@@ -2316,7 +2191,7 @@ Write a validated same-slot indexed TPI candidate without index relocation.
 
 **Signature:** `ctx.pdb.replace_type_namespace(source_name, graph_name, mapping, output_name, *, evidence)`
 
-[Implementation](../../../workbench/context.py#L854) · [Declared signature](../inventory/PDB.md#ctxpdbreplace_type_namespace)
+[Implementation](../../../workbench/context.py#L808) · [Declared signature](../inventory/PDB.md#ctxpdbreplace_type_namespace)
 
 **Inputs:** source_name and graph_name: archived PDB and TPI stream; mapping and evidence as assessment; output_name: new archive member.
 
@@ -2339,7 +2214,7 @@ Recheck a previously obtained Snapshot against the original source bytes. Task-s
 
 **Signature:** `ctx.pdb.validate_reference_graph(name, snapshot, *, require_complete=False)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L558) · [Declared signature](../inventory/PDB.md#ctxpdbvalidate_reference_graph)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L512) · [Declared signature](../inventory/PDB.md#ctxpdbvalidate_reference_graph)
 
 **Inputs:** name: PDB input member or absolute path. snapshot: Snapshot object, not serialized JSON; require_complete: reject any node or edge holds when true.
 
@@ -2356,1014 +2231,6 @@ assert not ctx.pdb.validate_reference_graph("minimal.pdb", snapshot)["write_auth
 ```
 
 
-
-
-## `workbench.fresh_abi_metadata.build`
-Build a fresh indexed-IPI PDB using explicitly pinned function-option and UDT-property assertions.
-
-**Signature:** `workbench.fresh_abi_metadata.build(document, pe_path, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_abi_metadata.py#L132) · [Declared signature](../inventory/PDB.md#workbenchfresh_abi_metadatabuild)
-
-**Inputs:** document: matching stamped metadata envelope; pe_path: original PE path; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** Option values 0, 1, 2 and property values 0, 2 are bounded by signature/owner/evidence rules. Constructor and aggregate-return cases are not interchangeable. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-new_candidate = abi.build(abi_doc, pe_path)
-assert isinstance(new_candidate, g3.Candidate)
-```
-
-
-
-
-## `workbench.fresh_abi_metadata.load_document`
-Load the ABI envelope JSON using its own bounded transport reader.
-
-**Signature:** `workbench.fresh_abi_metadata.load_document(path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_abi_metadata.py#L25) · [Declared signature](../inventory/PDB.md#workbenchfresh_abi_metadataload_document)
-
-**Inputs:** path: filesystem path to JSON.
-
-**Returns:** Decoded JSON value; structural/profile admission is a later operation.
-
-**Errors and limitations:** Rejects duplicate keys, invalid UTF-8/JSON, nonfinite JSON constants and input beyond 64 MiB. Does not validate the nested documents or source identity.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert abi.load_document(paths["abi"]) == abi_doc
-```
-
-
-
-
-## `workbench.fresh_abi_metadata.stamp`
-Create a content-pinned ABI envelope.
-
-**Signature:** `workbench.fresh_abi_metadata.stamp(payload)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_abi_metadata.py#L35) · [Declared signature](../inventory/PDB.md#workbenchfresh_abi_metadatastamp)
-
-**Inputs:** payload: ABI envelope with ipi, functions and types; include schema and profile, omit manifest.
-
-**Returns:** New document with manifest.payload_sha256. Deep copies the payload.
-
-**Errors and limitations:** Wrong top-level keys or unsupported serialization fail. Does not repair or re-stamp nested documents. Correct evidence and stamp from innermost to outermost.
-
-**Side effects:** No I/O; does not mutate the input mapping.
-
-**Example:**
-
-```python
-assert abi.stamp(payload(abi_doc)) == abi_doc
-```
-
-
-
-
-## `workbench.fresh_combined_abi.build`
-Compose the bounded ABI and typed-address envelopes into one candidate.
-
-**Signature:** `workbench.fresh_combined_abi.build(document, pe_path, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_combined_abi.py#L37) · [Declared signature](../inventory/PDB.md#workbenchfresh_combined_abibuild)
-
-**Inputs:** document: stamped combined envelope; pe_path: matching PE; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** (Candidate, catalog dict). Outer catalog includes ABI assertions and typed_address_catalog. Catalog manifest pins canonical content; neutral native records have no TypeIndex.
-
-**Errors and limitations:** Requires exact same nested IPI metadata in both envelopes. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-new_candidate, new_catalog = cb.build(combined, pe_path)
-assert new_catalog == combined_catalog
-```
-
-
-
-
-## `workbench.fresh_combined_abi.load_document`
-Load the combined envelope JSON using its own bounded transport reader.
-
-**Signature:** `workbench.fresh_combined_abi.load_document(path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_combined_abi.py#L23) · [Declared signature](../inventory/PDB.md#workbenchfresh_combined_abiload_document)
-
-**Inputs:** path: filesystem path to JSON.
-
-**Returns:** Decoded JSON value; structural/profile admission is a later operation.
-
-**Errors and limitations:** Rejects duplicate keys, invalid UTF-8/JSON, nonfinite JSON constants and input beyond 64 MiB. Does not validate the nested documents or source identity.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert cb.load_document(paths["combined"]) == combined
-```
-
-
-
-
-## `workbench.fresh_combined_abi.stamp`
-Create a content-pinned combined envelope.
-
-**Signature:** `workbench.fresh_combined_abi.stamp(payload)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_combined_abi.py#L33) · [Declared signature](../inventory/PDB.md#workbenchfresh_combined_abistamp)
-
-**Inputs:** payload: combined envelope with abi and typed_address; include schema and profile, omit manifest.
-
-**Returns:** New document with manifest.payload_sha256. Deep copies the payload.
-
-**Errors and limitations:** Wrong top-level keys or unsupported serialization fail. Does not repair or re-stamp nested documents. Correct evidence and stamp from innermost to outermost.
-
-**Side effects:** No I/O; does not mutate the input mapping.
-
-**Example:**
-
-```python
-assert cb.stamp(payload(combined)) == combined
-```
-
-
-
-
-## `workbench.fresh_combined_abi.verify_saved`
-Re-admit the input envelopes and check the companion catalog and saved native records.
-
-**Signature:** `workbench.fresh_combined_abi.verify_saved(document, pe_path, pdb_path, catalog, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_combined_abi.py#L67) · [Declared signature](../inventory/PDB.md#workbenchfresh_combined_abiverify_saved)
-
-**Inputs:** document: original stamped envelope; pe_path: original PE; pdb_path: saved candidate; catalog: exact companion output; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Dict with saved_pdb data audit, counts and catalog_sha256 (digest of the entire expected catalog).
-
-**Errors and limitations:** Rejects catalog drift, wrong stream count, source hash mismatch or saved stream mismatch. Does not certify the underlying research evidence or independently validate an importer.
-
-**Side effects:** Read-only; rebuilds an in-memory candidate for comparison.
-
-**Example:**
-
-```python
-assert cb.verify_saved(combined, pe_path, combined_path, combined_catalog)["counts"]["companion_typed_storage"] == 1
-```
-
-
-
-
-## `workbench.fresh_data_metadata.preflight`
-Admit v1 data definitions and their storage against the pinned PE.
-
-**Signature:** `workbench.fresh_data_metadata.preflight(document, pe_path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_data_metadata.py#L92) · [Declared signature](../inventory/PDB.md#workbenchfresh_data_metadatapreflight)
-
-**Inputs:** document: stamped data v1 envelope; pe_path: matching PE.
-
-**Returns:** Dict: rows (admitted addresses/identity/type facts keyed by ID), statics, callables, base, ipi, param, pins and digest. Not a complete PDB or reusable authorization token.
-
-**Errors and limitations:** Holds TLS, addressless constants, function-local statics, overlapping ranges and invalid sections. V1 requires known external/internal linkage and module identity. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert len(dm.preflight(empty_data, pe_path)["rows"]) == 0
-```
-
-
-
-
-## `workbench.fresh_data_metadata.preflight_scope_v2`
-Admit v2 data definitions and their storage against the pinned PE.
-
-**Signature:** `workbench.fresh_data_metadata.preflight_scope_v2(document, pe_path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_data_metadata.py#L95) · [Declared signature](../inventory/PDB.md#workbenchfresh_data_metadatapreflight_scope_v2)
-
-**Inputs:** document: stamped data v2 envelope; pe_path: matching PE.
-
-**Returns:** Dict: rows (admitted addresses/identity/type facts keyed by ID), statics, callables, base, ipi, param, pins and digest. Not a complete PDB or reusable authorization token.
-
-**Errors and limitations:** Holds TLS, addressless constants, function-local statics, overlapping ranges and invalid sections. V2 also permits neutral named-only roots with unknown linkage and no type or module; namespace-internal scope is bounded. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert len(dm.preflight_scope_v2(scope_data, pe_path)["rows"]) == 1
-invalid = payload(scope_data)
-invalid["data_symbols"][0]["type"] = {"builtin": "uint64"}
-expect_error(lambda: dm.preflight_scope_v2(dm.stamp(invalid), pe_path))
-```
-
-
-
-
-## `workbench.fresh_data_metadata.stamp`
-Stamp a typed-data or scoped-data metadata envelope.
-
-**Signature:** `workbench.fresh_data_metadata.stamp(payload)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_data_metadata.py#L21) · [Declared signature](../inventory/PDB.md#workbenchfresh_data_metadatastamp)
-
-**Inputs:** payload: schema, profile, metadata, sections, data_symbols, static_members, callable_types; omit manifest.
-
-**Returns:** Deep-copied document with manifest.payload_sha256.
-
-**Errors and limitations:** Invalid keys or serialization fail; not a storage-admission decision. Nested metadata pins must already be correct.
-
-**Side effects:** No I/O; does not mutate caller mapping.
-
-**Example:**
-
-```python
-assert dm.stamp(payload(scope_data)) == scope_data
-```
-
-
-
-
-## `workbench.fresh_ipi_metadata.load_document`
-Load the IPI envelope JSON using its own bounded transport reader.
-
-**Signature:** `workbench.fresh_ipi_metadata.load_document(path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_ipi_metadata.py#L45) · [Declared signature](../inventory/PDB.md#workbenchfresh_ipi_metadataload_document)
-
-**Inputs:** path: filesystem path to JSON.
-
-**Returns:** Decoded JSON value; structural/profile admission is a later operation.
-
-**Errors and limitations:** Rejects duplicate keys, invalid UTF-8/JSON, nonfinite JSON constants and input beyond 512 MiB. Does not validate the nested documents or source identity.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert im.load_document(paths["ipi"]) == ipi
-```
-
-
-
-
-## `workbench.fresh_ipi_metadata.preflight`
-Validate function-item identity mapping independently of native item-index allocation.
-
-**Signature:** `workbench.fresh_ipi_metadata.preflight(document, pe_path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_ipi_metadata.py#L62) · [Declared signature](../inventory/PDB.md#workbenchfresh_ipi_metadatapreflight)
-
-**Inputs:** document: stamped IPI v1/v2/v3 envelope around admitted v16/v17 base metadata; pe_path: matching PE.
-
-**Returns:** Report: items keyed by function ID, required TPI leaf, qualified names, addresses, public IDs, coverage_policy, qualified_count, held_count, holds and source hashes; authorizes_pdb_writing=False.
-
-**Errors and limitations:** V1 requires full function coverage; v2 permits explicit holds, v3 adds evidenced forward static owners. Duplicate identities, contradictory owner/name/association facts or incomplete coverage raise PdbError.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert im.preflight(ipi, pe_path)["item_count"] == 2
-```
-
-
-
-
-## `workbench.fresh_ipi_metadata.stamp`
-Create a content-pinned IPI envelope.
-
-**Signature:** `workbench.fresh_ipi_metadata.stamp(payload)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_ipi_metadata.py#L33) · [Declared signature](../inventory/PDB.md#workbenchfresh_ipi_metadatastamp)
-
-**Inputs:** payload: IPI envelope with metadata, items and schema-specific holds/coverage policy fields; v3 additionally requires forward_static_policy; include schema and profile, omit manifest.
-
-**Returns:** New document with manifest.payload_sha256. Shallow top-level copy; nested data are shared.
-
-**Errors and limitations:** Wrong top-level keys or unsupported serialization fail. Does not repair or re-stamp nested documents. Correct evidence and stamp from innermost to outermost.
-
-**Side effects:** No I/O; does not mutate the input mapping.
-
-**Example:**
-
-```python
-assert im.stamp(payload(ipi)) == ipi
-```
-
-
-
-
-## `workbench.fresh_ipi_plan.build`
-Allocate independent item indices and a corresponding IPI hash stream.
-
-**Signature:** `workbench.fresh_ipi_plan.build(document, pe_path, *, hash_stream_index, static_members=False, _data_plan=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_ipi_plan.py#L33) · [Declared signature](../inventory/PDB.md#workbenchfresh_ipi_planbuild)
-
-**Inputs:** document: admitted-shape IPI envelope; pe_path: matching PE; hash_stream_index: reserved stream number 5..65534; static_members: opt into static member signature mode; _data_plan: internal, leave None.
-
-**Returns:** IpiPlan with ipi_bytes, hash_bytes, tpi_bytes, report and graph. Report includes item mapping, hash stream index, item/record counts, holds, hashes and authorizes_pdb_writing=False.
-
-**Errors and limitations:** Re-admits the IPI/base input. Caller must avoid stream-role collisions when assembling a PDB; prefer the complete builder for ordinary use.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert ip.build(ipi, pe_path, hash_stream_index=13).report["item_count"] == 2
-```
-
-
-
-
-## `workbench.fresh_ipi_plan.IpiPlan`
-Container for intermediate indexed item records and their corresponding TPI allocation.
-
-**Signature:** `workbench.fresh_ipi_plan.IpiPlan (record class)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_ipi_plan.py#L17) · [Declared signature](../inventory/PDB.md#workbenchfresh_ipi_planipiplan)
-
-**Inputs:** ipi_bytes, hash_bytes, tpi_bytes: serialized stream bytes; report: dict; graph: optional TypePlan-like internal allocation object.
-
-**Returns:** Frozen dataclass exposing the five fields. Normally obtained from build().
-
-**Errors and limitations:** Direct construction is not validation. IPI and TPI indices are separate namespaces; an item hash stream is not a standalone PDB.
-
-**Side effects:** No I/O.
-
-**Example:**
-
-```python
-assert isinstance(item_plan, ip.IpiPlan) and item_plan.report["hash_stream_index"] == 13
-```
-
-
-
-
-## `workbench.fresh_metadata.canonical_bytes`
-Serialize a metadata value for deterministic content hashing.
-
-**Signature:** `workbench.fresh_metadata.canonical_bytes(value)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_metadata.py#L143) · [Declared signature](../inventory/PDB.md#workbenchfresh_metadatacanonical_bytes)
-
-**Inputs:** value: JSON-compatible Python value, using string object keys.
-
-**Returns:** UTF-8 bytes, sorted object keys, compact separators, non-ASCII characters preserved.
-
-**Errors and limitations:** Invalid UTF-8 becomes PdbError; nonfinite numbers and unsupported JSON values raise serialization errors. Sorting incompatible keys can fail. The hash is not an evidence verdict.
-
-**Side effects:** Pure serialization; no files.
-
-**Example:**
-
-```python
-assert fm.canonical_bytes({"b": 2, "a": 1}) == b'{"a":1,"b":2}'
-```
-
-
-
-
-## `workbench.fresh_metadata.load_document`
-Load JSON metadata from disk before admission.
-
-**Signature:** `workbench.fresh_metadata.load_document(path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_metadata.py#L1248) · [Declared signature](../inventory/PDB.md#workbenchfresh_metadataload_document)
-
-**Inputs:** path: filesystem path to base metadata JSON.
-
-**Returns:** Parsed dict; no admission status is assigned.
-
-**Errors and limitations:** Rejects duplicate keys at all levels, nonfinite constants, invalid JSON/UTF-8, non-object roots and byte-budget violations. Limits: 4 MiB legacy, 64 MiB larger schemas, 512 MiB capacity/signature schemas. Does not verify the manifest or PE.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert fm.load_document(paths["legacy"]) == legacy
-```
-
-
-
-
-## `workbench.fresh_metadata.pe_identity`
-Read the original PE hash, machine, section geometry and embedded RSDS identity.
-
-**Signature:** `workbench.fresh_metadata.pe_identity(path, *, allow_no_rsds=False, allow_x86=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_metadata.py#L209) · [Declared signature](../inventory/PDB.md#workbenchfresh_metadatape_identity)
-
-**Inputs:** path: PE filesystem path; allow_no_rsds: explicitly permit a missing identity; allow_x86: opt in to PE32 identity reading.
-
-**Returns:** Dict: sha256, machine, sections (tuple of section dictionaries), rsds (guid_bytes, age, embedded_path, or None).
-
-**Errors and limitations:** Rejects conflicting/malformed RSDS, invalid directory bounds and unsupported architecture. allow_x86 does not enable the x64 metadata writer. Missing RSDS may be admitted only when explicitly selected.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert fm.pe_identity(pe_path)["sha256"] == pin
-```
-
-
-
-
-## `workbench.fresh_metadata.preflight`
-Admit source-pinned x64 base metadata without allocating CodeView indices.
-
-**Signature:** `workbench.fresh_metadata.preflight(document, pe_path, *, _forward_static_member=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_metadata.py#L522) · [Declared signature](../inventory/PDB.md#workbenchfresh_metadatapreflight)
-
-**Inputs:** document: stamped base metadata; pe_path: matching PE; _forward_static_member: internal continuation switch, leave False in normal base usage.
-
-**Returns:** Report with schema/profile, metadata_sha256, pe_sha256, rsds, counts, type_dependency_order, held_identities, forward_identities, function_addresses, public_addresses and profile-specific fields. status=G1_PREFLIGHT_ONLY; authorizes_pdb_writing=False.
-
-**Errors and limitations:** Exact schema/profile, manifest, PE identity, dependencies, layout and address checks must pass. Detached profiles require explicit identity facts; x86 uses separate APIs. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert fm.preflight(legacy, pe_path)["counts"]["types"] == 1
-stale = copy.deepcopy(legacy)
-stale["types"][0]["size"] += 1
-expect_error(lambda: fm.preflight(stale, pe_path))
-```
-
-
-
-
-## `workbench.fresh_metadata.schemas_since`
-List the explicitly registered cumulative base schema family starting at a selected schema.
-
-**Signature:** `workbench.fresh_metadata.schemas_since(schema)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_metadata.py#L96) · [Declared signature](../inventory/PDB.md#workbenchfresh_metadataschemas_since)
-
-**Inputs:** schema: exact registered schema string, e.g. SCHEMA_CAPACITY.
-
-**Returns:** Immutable tuple including the requested schema and subsequent registered schemas.
-
-**Errors and limitations:** Unknown key raises KeyError. Membership is not sufficient for a particular operation: the profile and all input facts still need admission.
-
-**Side effects:** No I/O.
-
-**Example:**
-
-```python
-assert fm.schemas_since(fm.SCHEMA_CAPACITY) == (fm.SCHEMA_CAPACITY, fm.SCHEMA_SIGNATURES)
-```
-
-
-
-
-## `workbench.fresh_metadata.stamp`
-Calculate the base metadata manifest after editing a payload.
-
-**Signature:** `workbench.fresh_metadata.stamp(payload)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_metadata.py#L149) · [Declared signature](../inventory/PDB.md#workbenchfresh_metadatastamp)
-
-**Inputs:** payload: base document without manifest; required schema, profile, pe, modules, types, enums, functions, publics; callable_types only in eligible schemas.
-
-**Returns:** New shallow top-level dict with manifest.payload_sha256 (hex SHA-256 of canonical payload). Nested objects are shared.
-
-**Errors and limitations:** Top-level key mismatch raises PdbError; serialization may fail. Re-stamping does not establish evidence or validate layout, PE or signatures.
-
-**Side effects:** No I/O; does not mutate the input mapping.
-
-**Example:**
-
-```python
-assert fm.stamp(payload(legacy)) == legacy
-```
-
-
-
-
-## `workbench.fresh_parameter_names.load_document`
-Load the parameter envelope JSON using its own bounded transport reader.
-
-**Signature:** `workbench.fresh_parameter_names.load_document(path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_parameter_names.py#L35) · [Declared signature](../inventory/PDB.md#workbenchfresh_parameter_namesload_document)
-
-**Inputs:** path: filesystem path to JSON.
-
-**Returns:** Decoded JSON value; structural/profile admission is a later operation.
-
-**Errors and limitations:** Rejects duplicate keys, invalid UTF-8/JSON, nonfinite JSON constants and input beyond 512 MiB. Does not validate the nested documents or source identity.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert pn.load_document(paths["params"]) == params
-```
-
-
-
-
-## `workbench.fresh_parameter_names.preflight`
-Validate source-backed parameter names without claiming register, stack or lifetime locations.
-
-**Signature:** `workbench.fresh_parameter_names.preflight(document, pe_path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_parameter_names.py#L108) · [Declared signature](../inventory/PDB.md#workbenchfresh_parameter_namespreflight)
-
-**Inputs:** document: stamped parameter-name envelope around base v16/v17 or IPI; pe_path: matching PE.
-
-**Returns:** Dict: base_metadata, ipi_metadata (or None), qualified_names keyed by function ID, base_metadata_sha256, pe_sha256, metadata_sha256, parameter_name_count, function_count and name_only_external_import_verified=False.
-
-**Errors and limitations:** Source text must hash correctly and contain the exact declaration; name index and parameter expression must agree. location must be None. The parser is bounded, not a general C++ parser.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert pn.preflight(params, pe_path)["qualified_names"]["Evaluate"][0]["name"] == "record"
-```
-
-
-
-
-## `workbench.fresh_parameter_names.stamp`
-Create a content-pinned parameter envelope.
-
-**Signature:** `workbench.fresh_parameter_names.stamp(payload)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_parameter_names.py#L30) · [Declared signature](../inventory/PDB.md#workbenchfresh_parameter_namesstamp)
-
-**Inputs:** payload: parameter envelope with metadata, sources and functions; include schema and profile, omit manifest.
-
-**Returns:** New document with manifest.payload_sha256. Shallow top-level copy; nested data are shared.
-
-**Errors and limitations:** Wrong top-level keys or unsupported serialization fail. Does not repair or re-stamp nested documents. Correct evidence and stamp from innermost to outermost.
-
-**Side effects:** No I/O; does not mutate the input mapping.
-
-**Example:**
-
-```python
-assert pn.stamp(payload(params)) == params
-```
-
-
-
-
-## `workbench.fresh_pdb_data.build`
-Build a fresh PDB with admitted v1 data-symbol and static-declaration records.
-
-**Signature:** `workbench.fresh_pdb_data.build(document, pe_path, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_data.py#L12) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_databuild)
-
-**Inputs:** document: matching stamped metadata envelope; pe_path: original PE path; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** Requires v1 known module/linkage facts. This example uses an empty data catalog as a control, not a positive typed-storage witness. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-new_candidate = dw.build(empty_data, pe_path)
-assert isinstance(new_candidate, g3.Candidate)
-```
-
-
-
-
-## `workbench.fresh_pdb_data.build_scope_v2`
-Build a fresh PDB with scope-v2 data records while preserving unresolved original linkage.
-
-**Signature:** `workbench.fresh_pdb_data.build_scope_v2(document, pe_path, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_data.py#L15) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_databuild_scope_v2)
-
-**Inputs:** document: stamped scope-v2 data metadata; pe_path: matching PE; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer. report.data_crosswalk describes native record kind, type index, address and storage identity; data_counts distinguishes typed, named-only and alias records.
-
-**Errors and limitations:** Unknown-linkage roots must have type=None and module_id=None. They emit S_PUB32, not S_GDATA32 or S_LDATA32. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert dw.build_scope_v2(scope_data, pe_path).report["data_counts"]["named_only_storage"] == 1
-```
-
-
-
-
-## `workbench.fresh_pdb_data.verify`
-Read back the candidate streams and check declared data records, addresses, type widths and indexes.
-
-**Signature:** `workbench.fresh_pdb_data.verify(streams, report)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_data.py#L107) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_dataverify)
-
-**Inputs:** streams: ordered candidate stream sequence; report: matching generation report.
-
-**Returns:** Dict with data_records and static_declarations counts.
-
-**Errors and limitations:** Rejects mismatching native records, extents, aliases, section/index/contribution relationships and static declarations. Malformed input may raise lower-level parser errors. Not independent LLVM verification.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert dw.verify(data_candidate.streams, data_candidate.report)["data_records"] == 1
-```
-
-
-
-
-## `workbench.fresh_pdb_data.verify_saved`
-Re-open a saved data PDB and re-pin its original PE before checking record and index facts.
-
-**Signature:** `workbench.fresh_pdb_data.verify_saved(path, report, pe_path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_data.py#L208) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_dataverify_saved)
-
-**Inputs:** path: saved PDB path; report: matching generation report; pe_path: original PE path.
-
-**Returns:** Data verification dict (data_records, static_declarations) plus psi audit, or absent-PSI status for eligible scope-v2 empty-public cases.
-
-**Errors and limitations:** Rejects PE hash drift or differences in the expected stream hashes and data records. Audits the report-declared stream set; not a general proof of all unrelated streams or external consumer behavior.
-
-**Side effects:** Reads saved PDB and PE only; no modification.
-
-**Example:**
-
-```python
-assert dw.verify_saved(data_path, data_candidate.report, pe_path)["data_records"] == 1
-```
-
-
-
-
-## `workbench.fresh_pdb_g3.build`
-Build a fresh native x64 PDB from base metadata without a donor PDB.
-
-**Signature:** `workbench.fresh_pdb_g3.build(document, pe_path, *, compiler=None)`
-
-**Scope:** `experimental` · [Implementation](../../../workbench/fresh_pdb_g3.py#L271) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_g3build)
-
-**Inputs:** document: matching stamped metadata envelope; pe_path: original PE path; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** Produces an empty IPI stream; use the IPI builder for explicit item identities. The legacy v1 control passes structural readback and LLVM type/public/global/section readback but LLVM 19.1.7 rejects its full module dump (stream too short). The same behavior is reproduced on the frozen runtime. Prefer a qualified modern base profile for new tasks; the v16 base-only control passes the full dump. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-new_candidate = g3.build(base, pe_path)
-assert isinstance(new_candidate, g3.Candidate)
-```
-
-
-
-
-## `workbench.fresh_pdb_g3.Candidate`
-In-memory complete fresh-PDB candidate stream set and generation report.
-
-**Signature:** `workbench.fresh_pdb_g3.Candidate (record class)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_g3.py#L246) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_g3candidate)
-
-**Inputs:** report: dict; streams: tuple of serialized MSF streams. Prefer obtaining from a validated builder.
-
-**Returns:** Frozen dataclass with report, streams and write(output). Report dictionary remains mutable.
-
-**Errors and limitations:** Direct construction is not an admission or certification API; do not use arbitrary streams as a qualified PDB.
-
-**Side effects:** No I/O until write().
-
-**Example:**
-
-```python
-assert isinstance(candidate, g3.Candidate)
-assert len(candidate.streams) == len(candidate.report["stream_sha256"])
-```
-
-
-
-
-## `workbench.fresh_pdb_g3.Candidate.write`
-Publish a candidate to a new path without overwriting an existing file.
-
-**Signature:** `workbench.fresh_pdb_g3.Candidate.write(output)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_g3.py#L250) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_g3candidatewrite)
-
-**Inputs:** output: filesystem path; parent directory must already exist.
-
-**Returns:** Path to the newly published file.
-
-**Errors and limitations:** Rejects existing output, symlink or missing parent. Uses same-filesystem temporary staging and hard-link publication; unsupported atomic publication fails rather than falling back to overwrite. Does not independently validate the saved file.
-
-**Side effects:** Writes only the new candidate; no PE/source PDB edits. Temporary staging is removed.
-
-**Example:**
-
-```python
-target = candidate.write(root / "example_new.pdb")
-with PDB(target) as saved:
-    assert saved.type_count() == candidate.report["type_count"]
-expect_error(lambda: candidate.write(target))
-```
-
-
-
-
-## `workbench.fresh_pdb_ipi.build`
-Build a fresh x64 PDB with linked direct-TPI procedures and indexed IPI identities.
-
-**Signature:** `workbench.fresh_pdb_ipi.build(document, pe_path, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_ipi.py#L11) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_ipibuild)
-
-**Inputs:** document: matching stamped metadata envelope; pe_path: original PE path; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** Uses an explicit IPI v1/v2/v3 envelope; does not infer item identities from public names. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-new_candidate = iw.build(ipi, pe_path)
-assert isinstance(new_candidate, g3.Candidate)
-```
-
-
-
-
-## `workbench.fresh_pdb_parameters.build`
-Build a fresh PDB with source-backed name-only S_LOCAL parameter records.
-
-**Signature:** `workbench.fresh_pdb_parameters.build(document, pe_path, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_pdb_parameters.py#L12) · [Declared signature](../inventory/PDB.md#workbenchfresh_pdb_parametersbuild)
-
-**Inputs:** document: matching stamped metadata envelope; pe_path: original PE path; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Candidate with report (JSON-compatible audit data) and streams (ordered MSF stream bytes). Call write() separately to save it. No original PDB is used by the writer.
-
-**Errors and limitations:** No parameter storage or live-range records are synthesized. Preserves optional IPI linkage. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts. Independent consumer verification is separate.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-new_candidate = pw.build(params, pe_path)
-assert isinstance(new_candidate, g3.Candidate)
-```
-
-
-
-
-## `workbench.fresh_type_plan.build`
-Allocate a deterministic standalone TPI stream and metadata identity crosswalk.
-
-**Signature:** `workbench.fresh_type_plan.build(document, pe_path, *, _static_member=False, _forward_static_member=False, _data_plan=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_type_plan.py#L27) · [Declared signature](../inventory/PDB.md#workbenchfresh_type_planbuild)
-
-**Inputs:** document: stamped base metadata; pe_path: matching PE. Underscore-prefixed mode/plan arguments are internal continuations; leave at defaults.
-
-**Returns:** TypePlan(report, tpi_bytes). Report includes identity_crosswalk, signatures, field/base edges, public_bindings, held identities, hashes/counts, status=G2_STANDALONE_TPI_ONLY and authorizes_pdb_writing=False.
-
-**Errors and limitations:** Re-admits metadata; rejects unsupported or unavailable types and inconsistent facts. Raw TPI has no indexed PDB container or module/identity streams.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert tp.build(legacy, pe_path).report["identity_crosswalk"]["Record"]["type_index"] >= 0x1000
-```
-
-
-
-
-## `workbench.fresh_type_plan.resolve_lookup`
-Look up a previously allocated type expression without allocating another record.
-
-**Signature:** `workbench.fresh_type_plan.resolve_lookup(ref, pointer_cache, crosswalk, array_cache=None, expression_cache=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_type_plan.py#L540) · [Declared signature](../inventory/PDB.md#workbenchfresh_type_planresolve_lookup)
-
-**Inputs:** ref: existing metadata type expression; pointer_cache, crosswalk: allocation mappings; array_cache, expression_cache: optional allocated array/recursive-expression mappings.
-
-**Returns:** Integer CodeView TypeIndex for the supplied expression.
-
-**Errors and limitations:** Missing cache/identity keys can raise KeyError; unavailable array or recursive-expression mappings raise PdbError. This is a lower-level lookup helper, not a validator or a way to create a TypeIndex.
-
-**Side effects:** No I/O or allocation of new native type records.
-
-**Example:**
-
-```python
-assert tp.resolve_lookup({"identity": "Record"}, {}, plan.report["identity_crosswalk"]) == plan.report["identity_crosswalk"]["Record"]["type_index"]
-```
-
-
-
-
-## `workbench.fresh_type_plan.TypePlan`
-Return container for the standalone type allocation result.
-
-**Signature:** `workbench.fresh_type_plan.TypePlan (record class)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_type_plan.py#L22) · [Declared signature](../inventory/PDB.md#workbenchfresh_type_plantypeplan)
-
-**Inputs:** report: dict; tpi_bytes: serialized raw type stream. Normally obtain from build().
-
-**Returns:** Frozen dataclass with report and tpi_bytes. Frozen fields do not make nested report dictionaries immutable.
-
-**Errors and limitations:** Direct construction does not validate the report or stream; no PDB emission authority is conferred.
-
-**Side effects:** No I/O.
-
-**Example:**
-
-```python
-assert isinstance(plan, tp.TypePlan) and plan.report["tpi_size"] == len(plan.tpi_bytes)
-```
-
-
-
-
-## `workbench.fresh_typed_address.build`
-Generate a scope-v2 native PDB plus a separate catalog for typed storage with unknown original linkage.
-
-**Signature:** `workbench.fresh_typed_address.build(document, pe_path, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_typed_address.py#L117) · [Declared signature](../inventory/PDB.md#workbenchfresh_typed_addressbuild)
-
-**Inputs:** document: stamped typed-address envelope; pe_path: matching PE; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** (Candidate, catalog dict). Catalog includes records, type/enum declarations, counts, original-linkage holds, source pins and PDB stream hashes. Catalog manifest pins canonical content; neutral native records have no TypeIndex.
-
-**Errors and limitations:** Requires a neutral root, exact pinned input row, known matching extent, supported type expression and consistent evidence. No companion-only callable expression or guessed module identity. Invalid metadata keys, profile, source pins, type references or geometry raise PdbError. Filesystem failures may propagate. Evidence references are caller assertions, not independently authenticated facts.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-new_candidate, new_catalog = ta.build(typed, pe_path)
-assert new_catalog == catalog
-```
-
-
-
-
-## `workbench.fresh_typed_address.load_document`
-Load the typed-address envelope JSON using its own bounded transport reader.
-
-**Signature:** `workbench.fresh_typed_address.load_document(path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_typed_address.py#L27) · [Declared signature](../inventory/PDB.md#workbenchfresh_typed_addressload_document)
-
-**Inputs:** path: filesystem path to JSON.
-
-**Returns:** Decoded JSON value; structural/profile admission is a later operation.
-
-**Errors and limitations:** Rejects duplicate keys, invalid UTF-8/JSON, nonfinite JSON constants and input beyond 64 MiB. Does not validate the nested documents or source identity.
-
-**Side effects:** No file writes; reads source inputs or allocates in-memory data.
-
-**Example:**
-
-```python
-assert ta.load_document(paths["typed"]) == typed
-```
-
-
-
-
-## `workbench.fresh_typed_address.stamp`
-Create a content-pinned typed-address envelope.
-
-**Signature:** `workbench.fresh_typed_address.stamp(payload)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_typed_address.py#L37) · [Declared signature](../inventory/PDB.md#workbenchfresh_typed_addressstamp)
-
-**Inputs:** payload: typed-address envelope with data and assertions; include schema and profile, omit manifest.
-
-**Returns:** New document with manifest.payload_sha256. Deep copies the payload.
-
-**Errors and limitations:** Wrong top-level keys or unsupported serialization fail. Does not repair or re-stamp nested documents. Correct evidence and stamp from innermost to outermost.
-
-**Side effects:** No I/O; does not mutate the input mapping.
-
-**Example:**
-
-```python
-assert ta.stamp(payload(typed)) == typed
-```
-
-
-
-
-## `workbench.fresh_typed_address.verify_saved`
-Re-admit the input envelopes and check the companion catalog and saved native records.
-
-**Signature:** `workbench.fresh_typed_address.verify_saved(document, pe_path, pdb_path, catalog, *, compiler=None)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_typed_address.py#L124) · [Declared signature](../inventory/PDB.md#workbenchfresh_typed_addressverify_saved)
-
-**Inputs:** document: original stamped envelope; pe_path: original PE; pdb_path: saved candidate; catalog: exact companion output; compiler: optional declared CodeView compiler identity; None omits it. A shared spec has name, language (c or cpp), frontend_version and backend_version (four uint16 values each), optional flags; or use default/modules overrides by metadata module ID. Not proof of the original compiler.
-
-**Returns:** Dict with saved_pdb data audit, counts and catalog_sha256 (digest of the entire expected catalog).
-
-**Errors and limitations:** Rejects catalog drift, wrong stream count, source hash mismatch or saved stream mismatch. Does not certify the underlying research evidence or independently validate an importer.
-
-**Side effects:** Read-only; rebuilds an in-memory candidate for comparison.
-
-**Example:**
-
-```python
-assert ta.verify_saved(typed, pe_path, typed_path, catalog)["counts"]["companion_typed_storage"] == 1
-```
-
-
-
-
-## `workbench.fresh_x86_pdb.build`
-
-Assemble an in-memory PE32/i386 fresh PDB candidate from separately prepared native type and symbol plans.
-
-**Signature:** `workbench.fresh_x86_pdb.build(pe_path, graph, symbol_plan, *, ipi_plan=None)`
-
-[Implementation](../../../workbench/fresh_x86_pdb.py#L22) · [Declared signature](../inventory/PDB.md#workbenchfresh_x86_pdbbuild)
-
-**Inputs:** pe_path: original PE32 file with RSDS; graph: exact X86FreshTypeGraph instance; symbol_plan: exact X86Symbols instance from fresh_x86_symbols.build; optional ipi_plan: X86IpiPlan with independently qualified items and holds.
-
-**Returns:** fresh_pdb_g3.Candidate with report and immutable stream tuple; 13 streams without explicit IPI, 14 with indexed IPI. Use Candidate.write to publish separately. Report includes machine 0x014c, original PE/RSDS pins, counts, hashes, IPI policy and semantic_acceptance=pending_LLVM_IDA.
-
-**Errors and limitations:** PdbError on graph/plan type mismatch, source hash, machine, RSDS, TPI or symbol/optional IPI drift; original code-byte hashes and ranges are rechecked. This direct assembler does not infer function boundaries or names, support detached PE identity, or guarantee LLVM/IDA acceptance.
-
-**Side effects:** Reads PE and rebuilds plans in memory. No file write until Candidate.write (absent destination). No original executable or PDB changes.
-
-**Example:**
-
-```python
-reject(lambda: x86_build(pe64, None, None))
-if x86_inputs is not None:
-    pe32, graph, symbols = x86_inputs
-    candidate = x86_build(pe32, graph, symbols)
-    assert candidate.report["machine"] == 0x14c
-    assert candidate.report["function_count"] == 1
-    candidate.write(root / "fresh-x86.pdb")
-    with PDB(root / "fresh-x86.pdb") as r:
-        assert len(r.publics()) == 1
-```
 
 
 ## `workbench.generic_edit_plan.EditIntent`
@@ -3607,7 +2474,6 @@ assert registry.to_dict() == profile
 
 
 ## `workbench.msf.clone_with_replacements`
-
 Clone an MSF container, replacing selected logical streams and streaming the rest.
 
 **Signature:** `workbench.msf.clone_with_replacements(source, output, replacements=None)`
@@ -3803,7 +2669,6 @@ assert db.msf.stream_size(2) == len(db.msf.read_stream(2))
 
 
 ## `workbench.msf.rebuild`
-
 Serialize raw logical streams into an MSF7 container; does not establish a valid native PDB.
 
 **Signature:** `workbench.msf.rebuild(streams, output, block_size=4096)`
@@ -3828,7 +2693,6 @@ with MSF(path) as r:
 
 
 ## `workbench.msf.StreamSource`
-
 Declare a reusable streamed MSF logical payload without materializing it in memory.
 
 **Signature:** `workbench.msf.StreamSource(size, chunks)`
@@ -4494,7 +3358,6 @@ assert r["exact_member_type_indices_and_offsets"]
 
 
 ## `workbench.pdb.PDB.compare_candidate_typed_vmt_batch`
-
 Independently verify the exact appended VMT pointer, member field-list and UDT record bytes.
 
 **Signature:** `workbench.pdb.PDB.compare_candidate_typed_vmt_batch(candidate, *, tables, expected_indices)`
@@ -5928,7 +4791,6 @@ assert r["source_type_indices"] == [scalar_index]
 
 
 ## `workbench.pdb.PDB.integrate_typed_vmt_batch`
-
 Publish an append-only batch of complete x64 method-pointer table UDTs.
 
 **Signature:** `workbench.pdb.PDB.integrate_typed_vmt_batch(output, *, expected_source_sha256, tables)`
@@ -6616,6 +5478,208 @@ reject(lambda: pdb.replace_type_namespace(source, graph, {}, root / "namespace-d
 
 
 
+## `workbench.pdb_builder.PDBBuilder`
+**Signature:** `workbench.pdb_builder.PDBBuilder(ctx, source, *, detached_identity=None)`
+
+[Implementation](../../../workbench/pdb_builder.py#L13) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuilder)
+
+**Inputs:** Task Context, source name/path and optional detached identity; normally use `ctx.pdb.create`.
+
+**Returns:** Task-bound in-memory builder.
+
+**Errors and limitations:** Same source checks as the creation service.
+
+**Side effects:** Reads source only.
+
+**Example:**
+
+```python
+pdb = PDBBuilder(ctx, 'minimal.exe')
+assert not pdb.snapshot().get('types')
+```
+
+## `workbench.pdb_builder.PDBBuilder.add_metadata`
+**Signature:** `workbench.pdb_builder.PDBBuilder.add_metadata(metadata)`
+
+[Implementation](../../../workbench/pdb_builder.py#L37) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuilderadd_metadata)
+
+**Inputs:** Sealed dictionary, archive member name or absolute JSON file path.
+
+**Returns:** Number of new rows staged; exact replay adds zero.
+
+**Errors and limitations:** Bad manifest, source pin, conflicts or invalid staging shapes reject atomically. Semantic checks are deferred.
+
+**Side effects:** Mutates in-memory declarations only; named inputs are extracted.
+
+**Example:**
+
+```python
+assert pdb.add_metadata(pdb.fragment(types=[complete])) == 1
+assert pdb.add_metadata(pdb.fragment(types=[complete])) == 0
+```
+
+## `workbench.pdb_builder.PDBBuilder.export_refinement_audit`
+**Signature:** `workbench.pdb_builder.PDBBuilder.export_refinement_audit()`
+
+[Implementation](../../../workbench/pdb_builder.py#L55) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuilderexport_refinement_audit)
+
+**Inputs:** No arguments.
+
+**Returns:** Sealed, detached refinement history, not a complete transaction journal.
+
+**Errors and limitations:** Does not certify historical evidence or authorize output.
+
+**Side effects:** No mutation or output file.
+
+**Example:**
+
+```python
+assert pdb.export_refinement_audit()['events'] == []
+```
+
+## `workbench.pdb_builder.PDBBuilder.fragment`
+**Signature:** `workbench.pdb_builder.PDBBuilder.fragment(**collections)`
+
+[Implementation](../../../workbench/pdb_builder.py#L29) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuilderfragment)
+
+**Inputs:** Named semantic row collections. The source and identity pins are supplied by the model.
+
+**Returns:** Sealed dictionary; no admission claim.
+
+**Errors and limitations:** Unknown collection or non-JSON values reject; this is not a legacy metadata translator.
+
+**Side effects:** No staging or filesystem writes.
+
+**Example:**
+
+```python
+fragment = pdb.fragment(types=[complete])
+assert 'manifest' in fragment
+```
+
+## `workbench.pdb_builder.PDBBuilder.refine`
+**Signature:** `workbench.pdb_builder.PDBBuilder.refine(*, expected_revision, changes)`
+
+[Implementation](../../../workbench/pdb_builder.py#L51) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuilderrefine)
+
+**Inputs:** Expected snapshot manifest payload hash and explicit replacement rows with previous hashes.
+
+**Returns:** New content revision.
+
+**Errors and limitations:** Only qualified forward/held transitions; stale pins, identity drift or lost evidence reject.
+
+**Side effects:** Changes staged metadata and records refinement provenance.
+
+**Example:**
+
+```python
+pdb.add_metadata(pdb.fragment(types=[forward]))
+change['previous_sha256'] = pdb.row_digest('types', 'Demo')
+pdb.refine(expected_revision=pdb.snapshot()['manifest']['payload_sha256'], changes=[change])
+assert pdb.snapshot()['types'] == [complete]
+```
+
+## `workbench.pdb_builder.PDBBuilder.row_digest`
+**Signature:** `workbench.pdb_builder.PDBBuilder.row_digest(family, ident)`
+
+[Implementation](../../../workbench/pdb_builder.py#L47) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuilderrow_digest)
+
+**Inputs:** Collection family and staged row identity.
+
+**Returns:** SHA-256 of canonical row bytes.
+
+**Errors and limitations:** Unknown identity rejects.
+
+**Side effects:** No mutation.
+
+**Example:**
+
+```python
+pdb.add_metadata(pdb.fragment(types=[forward]))
+assert len(pdb.row_digest('types', 'Demo')) == 64
+```
+
+## `workbench.pdb_builder.PDBBuilder.save`
+**Signature:** `workbench.pdb_builder.PDBBuilder.save(output, *, compiler=None, compiler_cpu=None)`
+
+[Implementation](../../../workbench/pdb_builder.py#L63) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuildersave)
+
+**Inputs:** New relative task output name ending in .pdb; optional compiler declarations and CPU.
+
+**Returns:** Saved-file internal readback report, including SHA-256 and explicit independent-verification false. Includes a sealed `companion` only when typed-address or ABI assertions are staged.
+
+**Errors and limitations:** Rejects research mode, stale source, invalid or held declarations, existing/colliding names and unavailable hard-link publication. Caller must not mutate concurrently.
+
+**Side effects:** Assembles in memory, stages and checks candidate bytes, then atomically publishes and registers output.
+
+**Example:**
+
+```python
+pdb.add_metadata(pdb.fragment(types=[complete]))
+report = pdb.save('candidate/demo.pdb')
+assert not report['independent_verification']
+```
+
+## `workbench.pdb_builder.PDBBuilder.snapshot`
+**Signature:** `workbench.pdb_builder.PDBBuilder.snapshot()`
+
+[Implementation](../../../workbench/pdb_builder.py#L43) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuildersnapshot)
+
+**Inputs:** No arguments.
+
+**Returns:** Detached sealed current document, including source identity and content revision.
+
+**Errors and limitations:** Source drift rejects. This is not a replay of refinement history.
+
+**Side effects:** No output file.
+
+**Example:**
+
+```python
+pdb.add_metadata(pdb.fragment(types=[complete]))
+assert pdb.snapshot()['types'] == [complete]
+```
+
+## `workbench.pdb_builder.PDBBuilder.validate`
+**Signature:** `workbench.pdb_builder.PDBBuilder.validate()`
+
+[Implementation](../../../workbench/pdb_builder.py#L59) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuildervalidate)
+
+**Inputs:** No arguments; uses the current staged model.
+
+**Returns:** Semantic admission report including revision and allocation holds.
+
+**Errors and limitations:** Invalid declarations raise PdbError; a held report cannot authorize generation. No independent readback claim.
+
+**Side effects:** No native allocation or output file.
+
+**Example:**
+
+```python
+pdb.add_metadata(pdb.fragment(types=[complete]))
+assert pdb.validate()['ready_for_allocation_research']
+```
+
+## `workbench.pdb_builder.PDBBuilder.verify_companion`
+**Signature:** `workbench.pdb_builder.PDBBuilder.verify_companion(source, companion, *, compiler=None, compiler_cpu=None)`
+
+[Implementation](../../../workbench/pdb_builder.py#L83) · [Declared signature](../inventory/PDB.md#workbenchpdb_builderpdbbuilderverify_companion)
+
+**Inputs:** Saved PDB path (registered task output, archive input or absolute path), exact sealed companion dictionary and matching compiler options.
+
+**Returns:** Readback status, saved PDB and companion SHA-256, counts, independent-verification false.
+
+**Errors and limitations:** Rejects stale metadata, absent assertions, drifted catalog or changed native streams. Integrity checks are not authenticity or independent native certification.
+
+**Side effects:** Read-only; reassembles expected streams in memory but creates no output.
+
+**Example:**
+
+```python
+pdb.add_metadata(combined_metadata)
+report = pdb.save('candidate/companion-demo.pdb')
+assert pdb.verify_companion('candidate/companion-demo.pdb', report['companion'])['status'] == 'COMPANION_SAVED_READBACK_CHECKED'
+```
 ## `workbench.symbols.SymbolIndex`
 Build name and location indexes from decoded publics without discarding aliases.
 
@@ -6732,3 +5796,4 @@ Summarize public record, unique name and unique location counts.
 ```python
 assert index.stats() == {"public_records": 2, "unique_locations": 2, "unique_names": 2}
 ```
+

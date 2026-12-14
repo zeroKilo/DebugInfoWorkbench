@@ -205,56 +205,10 @@ class PDBService:
         if not path.is_absolute():path=self.ctx.input(name)
         return pdb_module.open(path)
 
-    def preflight_fresh_metadata(self, metadata_name, pe_name):
-        """V6 G1: inspect pinned fresh-creation facts; never emit a PDB.
-
-        This is an opt-in read-only operation. It has no original/source PDB
-        argument and does not claim index allocation or writer admission.
-        """
-        from .fresh_metadata import load_document, preflight
-        return preflight(load_document(self.ctx.input(metadata_name)),
-                         self.ctx.input(pe_name))
-
-    def preflight_fresh_ipi(self, metadata_name, pe_name):
-        """V9-R01: verify an opt-in IPI identity catalog; no index or PDB output."""
-        from .fresh_ipi_metadata import load_document, preflight
-        return preflight(load_document(self.ctx.input(metadata_name)),
-                         self.ctx.input(pe_name))
-
-    def build_fresh_pdb_ipi(self, metadata_name, pe_name, *, compiler=None):
-        """V9 opt-in fresh linked PDB with meaningful IPI item identities."""
-        from .fresh_ipi_metadata import load_document
-        from .fresh_pdb_ipi import build
-        return build(load_document(self.ctx.input(metadata_name)),
-                     self.ctx.input(pe_name), compiler=compiler)
-
-    def build_fresh_pdb_parameters(self, metadata_name, pe_name, *, compiler=None):
-        """WBCR-2: opt-in source-pinned, location-free S_LOCAL PDB pilot."""
-        from .fresh_parameter_names import load_document
-        from .fresh_pdb_parameters import build
-        return build(load_document(self.ctx.input(metadata_name)),
-                     self.ctx.input(pe_name),compiler=compiler)
-
-    def build_fresh_type_plan(self, metadata_name, pe_name):
-        """V6 G2: allocate a standalone raw TPI graph and verified crosswalk.
-
-        No PDB or original PDB data is loaded; this is not a PDB writer.
-        """
-        from .fresh_metadata import load_document
-        from .fresh_type_plan import build
-        return build(load_document(self.ctx.input(metadata_name)),
-                     self.ctx.input(pe_name))
-
-    def build_fresh_pdb_g3(self, metadata_name, pe_name, *, compiler=None):
-        """Experimental G3: build an independent disposable MSF7/PDB stream set.
-
-        No existing PDB is read; final third-party DIA/IDA import and complete
-        standards certification remain mandatory before v6 promotion.
-        """
-        from .fresh_metadata import load_document
-        from .fresh_pdb_g3 import build
-        return build(load_document(self.ctx.input(metadata_name)),
-                     self.ctx.input(pe_name), compiler=compiler)
+    def create(self, source, *, detached_identity=None):
+        """Create an empty source-pinned in-memory PDB generation model."""
+        from .pdb_builder import PDBBuilder
+        return PDBBuilder(self.ctx, source, detached_identity=detached_identity)
 
     def plan_edit(self, source_name, *, expected_source_sha256, intents,
                   source_evidence, producer_profile=None, pe_name=None,

@@ -89,7 +89,7 @@ Workbench is not itself an AI model and does not require an AI subscription, API
 | PE / PDB / CodeView | x86 (32-bit), x86-64 (64-bit) | Windows executable inspection and native debug information |
 | ELF / DWARF | ARM32, including Thumb | ELF inspection and separate DWARF debug information |
 
-Support varies by operation and metadata profile. Not every record type, compiler layout or architecture is supported. ELF64 and ARM64 are not currently qualified generation targets.
+Support varies by operation, architecture and metadata contract. The unified x86 generation scope is narrower than x64; see the [explicit capability boundaries](doc/schemas/PDB_MIGRATION.md). Not every record type, compiler layout or architecture is supported. ELF64 and ARM64 are not currently qualified generation targets.
 
 ## Getting started
 
@@ -105,6 +105,21 @@ python workbench.py input.zip examples/minimal_pe_pdb_task.py output.zip
 Open `output.zip` and look at `findings/minimal_pe_pdb.json` and `results/report.md`. The example identifies two public symbols, twelve type records, the `ExampleRecord` structure and the `ExampleState` enum. It does not execute the example binary or modify the original inputs.
 
 Every task uses the same three-argument command: an input ZIP, a Python task script and an output ZIP. Only run task scripts you trust; the runner is not a security sandbox.
+
+## Generate a new PDB (x86 or x64)
+
+Unlike inspection or editing of an existing PDB, fresh generation requires only the matching PE and evidence-backed metadata. The current release candidate has one generation API, one flat metadata contract, and no separate architecture-specific builders. In a trusted `main(ctx)` task:
+
+```python
+pdb = ctx.pdb.create('image.exe')
+pdb.add_metadata('types.json')
+pdb.add_metadata('functions.json')
+pdb.add_metadata('globals.json')
+ctx.emit.json('findings/admission.json', pdb.validate())
+pdb.save('candidate/image.pdb')
+```
+
+The JSON members must contain sealed `workbench.pdb.metadata.v1` fragments for the exact source. The model stays in memory until `save()`; the task does not need an existing PDB. Use the [runnable x64 and x86 tutorial](doc/tutorials/PDB_GENERATION.md) with the bundled metadata and source files, then consult the [metadata field reference](doc/schemas/PDB_METADATA.md). Earlier metadata formats use the separate [offline migration tool](doc/schemas/PDB_MIGRATION.md). Existing-PDB editing and ELF/DWARF companion generation are separate workflows.
 
 ## What it is not
 
@@ -128,9 +143,9 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Project status
 
-Formerly known as PDB Workbench, the project has grown into a multi-format debug information toolkit. The current development baseline, V13.246.442 STABLE, passed 3,887 regression tests and 1,808 additional subtests, with zero failures and 50 optional skips. Supported generation paths are independently checked using LLVM and/or GNU tools.
+Formerly known as PDB Workbench, the project has grown into a multi-format debug information toolkit. **13.247.443 STABLE** was accepted on 2026-12-10; that frozen release remains unchanged. This source package is the **14.248.444 release candidate** of the subsequent unified PDB generation rewrite. Local Python 3.13 qualification passed; actual Python 3.10 CI remains outstanding. It is not a new stable release. The older 13.247.443 stable release does not provide the new creation workflow. An optional engine-specific reader is not available in this edition.
 
-The proposed public release candidate 13.247.443 includes the bounded association-framing correction and compact source formatting. It is not a promoted stable release. An optional engine-specific reader is not available in this edition. The included test suite is a focused regression suite, not a replay of the full historical qualification. See [test results](PUBLIC_TEST_RESULTS.md) for the public suite and [source provenance](SOURCE_PROVENANCE.md) for fixture and dependency information.
+The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](PUBLIC_TEST_RESULTS.md) and [source provenance](SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
 
 To run the included development smoke tests, install `pytest` in a virtual environment and run `python -m pytest tests -q`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the public contribution workflow.
 

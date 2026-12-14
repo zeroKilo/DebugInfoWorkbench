@@ -7,7 +7,7 @@ DebugInfo Workbench for AI is a Python toolkit for inspecting compiled programs 
 1. [Installation and setup](getting-started/INSTALLATION.md) — download, check Python and open a terminal.
 2. [Your first task](getting-started/FIRST_TASK.md) — create an input ZIP, write a small Python script and inspect its output.
 3. [Troubleshooting and debugging](getting-started/TROUBLESHOOTING.md) — understand exceptions, reports and rejected metadata.
-4. [Tutorials](tutorials/INDEX.md) — inspect a Windows executable and PDB, inspect an ARM ELF library, and generate a separate DWARF companion.
+4. [Tutorials](tutorials/INDEX.md) — inspect a Windows executable and PDB, generate native x86/x64 PDBs, inspect an ARM ELF library, and generate a separate DWARF companion.
 5. [Glossary](concepts/GLOSSARY.md) — look up terms as you encounter them.
 
 ## Find a technical contract
@@ -29,7 +29,9 @@ These guides describe precise, bounded operations. A qualified reader does not i
 
 ### PDB and CodeView
 
-- [Fresh type graph](guides/pdb/FRESH_TYPE_GRAPH_GUIDE.md)
+- [Unified in-memory PDB creation](guides/pdb/UNIFIED_CREATION.md)
+- [Unified metadata field reference](schemas/PDB_METADATA.md)
+- [Historical metadata migration](schemas/PDB_MIGRATION.md)
 - [Indexed IPI generation](guides/pdb/IPI_GENERATION.md)
 - [Function signatures and ABI options](guides/pdb/FUNCTION_SIGNATURES.md)
 - [Type-name hashing](guides/pdb/TYPE_HASHING.md)

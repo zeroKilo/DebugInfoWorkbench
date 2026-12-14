@@ -1,20 +1,4 @@
 {
-  "pe_pdb_workbench.combined_abi_catalog.v1": [
-    {
-      "keys": [
-        "schema",
-        "profile",
-        "combined_input_sha256",
-        "abi_metadata_sha256",
-        "abi_function_options",
-        "abi_udt_properties",
-        "typed_address_catalog",
-        "evidence_certified"
-      ],
-      "line": 62,
-      "producer": "build"
-    }
-  ],
   "pe_pdb_workbench.complete_to_forward_impact.v1": [
     {
       "keys": [
@@ -65,82 +49,6 @@
       ],
       "line": 262,
       "producer": "publish_format_only"
-    }
-  ],
-  "pe_pdb_workbench.fresh_metadata_preflight.v1": [
-    {
-      "keys": [
-        "schema",
-        "metadata_sha256",
-        "pe_sha256",
-        "rsds",
-        "counts",
-        "type_dependency_order",
-        "held_identities",
-        "forward_identities",
-        "function_addresses",
-        "public_addresses",
-        "crosswalk_state",
-        "authorizes_pdb_writing",
-        "status"
-      ],
-      "line": 1202,
-      "producer": "preflight"
-    }
-  ],
-  "pe_pdb_workbench.fresh_pdb_g3.v1": [
-    {
-      "keys": [
-        "schema",
-        "status",
-        "module_stream_format",
-        "metadata_sha256",
-        "pe_sha256",
-        "pe_rsds",
-        "stream_roles",
-        "stream_sha256",
-        "type_count",
-        "symbol_count",
-        "function_count",
-        "crosswalk",
-        "compiler_identities",
-        "actual_generator",
-        "independent_external_import_verified",
-        "release_candidate_approved",
-        "unsupported_or_unverified"
-      ],
-      "line": 373,
-      "producer": "_assemble"
-    }
-  ],
-  "pe_pdb_workbench.fresh_tpi_plan.v1": [
-    {
-      "keys": [
-        "schema",
-        "status",
-        "metadata_sha256",
-        "pe_sha256",
-        "pe_rsds",
-        "tpi_sha256",
-        "tpi_size",
-        "tpi_records",
-        "tpi_first_index",
-        "tpi_end_index",
-        "identity_crosswalk",
-        "signatures",
-        "callable_types",
-        "class_method_declarations",
-        "field_reference_edges",
-        "base_reference_edges",
-        "public_bindings",
-        "held_identities",
-        "native_layout_identities",
-        "forward_enum_identities",
-        "authorizes_pdb_writing",
-        "missing_streams"
-      ],
-      "line": 509,
-      "producer": "_allocate"
     }
   ],
   "pe_pdb_workbench.generic_candidate_host.v1": [
@@ -508,26 +416,6 @@
       "producer": "inspect"
     }
   ],
-  "pe_pdb_workbench.typed_address_catalog.v1": [
-    {
-      "keys": [
-        "schema",
-        "profile",
-        "pe_sha256",
-        "base_metadata_sha256",
-        "scope_metadata_sha256",
-        "input_sha256",
-        "pdb_stream_sha256",
-        "type_declarations",
-        "enum_declarations",
-        "records",
-        "counts",
-        "evidence_certified"
-      ],
-      "line": 107,
-      "producer": "_catalog"
-    }
-  ],
   "workbench.aslr_address_validation.v1": [
     {
       "keys": [
@@ -549,7 +437,7 @@
         "loader_verified",
         "promotion_authorized"
       ],
-      "line": 265,
+      "line": 266,
       "producer": "validate"
     }
   ],
@@ -610,6 +498,30 @@
       ],
       "line": 60,
       "producer": "audit"
+    }
+  ],
+  "workbench.pdb.companion.v1": [
+    {
+      "keys": [
+        "schema",
+        "source_sha256",
+        "pdb_identity",
+        "metadata_revision",
+        "pdb_sha256",
+        "stream_sha256",
+        "type_declarations",
+        "enum_declarations",
+        "function_declarations",
+        "typed_addresses",
+        "abi_functions",
+        "abi_types",
+        "counts",
+        "evidence_certified",
+        "native_abi_certified",
+        "independent_verification"
+      ],
+      "line": 34,
+      "producer": "saved_companion"
     }
   ],
   "workbench.reference_transaction_preconditions.v1": [

@@ -52,6 +52,10 @@ def main(ctx):
 
 Do not treat base-relative pointer-looking differences without validated relocation metadata as proven relocation matches. For very large relocation inventories, stream records to NDJSON or SQLite instead of calling `list(...)`.
 
+## Fresh PDB generation
+
+Use [the unified creation API](pdb/UNIFIED_CREATION.md) to build a new native PDB without an existing debug file. The same task works for bounded x86 and x64 sources. See the [generation tutorial](../tutorials/PDB_GENERATION.md) for exact input archive names and the [metadata reference](../schemas/PDB_METADATA.md) for accepted rows. `validate()` is read-only and `save()` produces a new registered `.pdb` output; research mode cannot save. Existing-PDB inspection and transactions below are separate APIs.
+
 ## PDB inspection and release-gate audit
 
 ```python

@@ -6,14 +6,14 @@ A metadata document is a structured description of the information a task has es
 
 - [Schema and record inventory](INVENTORY.md) — exact input/profile pairs, returned schema labels and Python record definitions.
 - [Machine-readable inventory](inventory.json) — source occurrences, explicit registry capabilities and annotated fields.
-- [Fresh x64 PDB base contracts v1–v17](PDB_BASE.md) — root and nested fields, version/profile differences, evidence, admission and native writer boundaries.
-- [PDB extension contracts](PDB_EXTENSIONS.md) — indexed IPI, parameters, scoped data, ABI and typed-address composition.
+- [Unified PDB metadata](PDB_METADATA.md) — current envelope, flat rows, types and conditional validation.
+- [Offline PDB migration](PDB_MIGRATION.md) — pinned conversion of retired formats and explicit scope limits.
 - [Fresh ELF/DWARF and recovered symbol contracts](ELF_FRESH.md) — seven fresh profiles, two recovered catalogs, root and nested fields and evidence.
 - [Reconstructed ELF/DWARF contracts](ELF_RECONSTRUCTED.md) — eighteen outer schema generations, identity, extent, scope, layout and experimental contracts.
 - [Shared data and planning contracts](SHARED.md) — generic edit catalog, graph identities, evidence and direct declarations.
-- [Python data structure reference](DATA_STRUCTURES.md) — all 38 dataclasses and 217 annotated fields.
-- [Returned records and reports](RETURNED_RECORDS.md) — 29 versioned labels, conditional result fields and important unversioned reports.
-- [Machine-readable returned-record construction index](returned_records.json) — 31 source construction shapes.
+- [Python data structure reference](DATA_STRUCTURES.md) — current annotated dataclasses.
+- [Returned records and reports](RETURNED_RECORDS.md) — current versioned labels, conditional result fields and important unversioned reports.
+- [Machine-readable returned-record construction index](returned_records.json) — source construction shapes.
 - [Data contract coverage and qualification](CONTRACT_COVERAGE.md) — scope, completed field-level references and known qualification holds.
 
 - [Consolidated documentation qualification](QUALIFICATION.md) — executable coverage, native readback and explicitly held profiles.
@@ -29,7 +29,7 @@ A metadata document is a structured description of the information a task has es
 
 | Workflow | Example metadata | Contract description |
 | --- | --- | --- |
-| Fresh PE/PDB | [Minimal metadata](../../tests/fixtures/minimal_pe_pdb/fresh_metadata_v1.json) | [Preflight tutorial](../tutorials/PDB_METADATA_PREFLIGHT.md), [fresh metadata implementation](../../workbench/fresh_metadata.py) |
+| Unified fresh PE/PDB | [Sealed x64 metadata](../../tests/fixtures/unified_pdb_preflight.json), [sealed x86 metadata](../../tests/fixtures/unified_pdb_x86/rich_metadata.json) | [Field reference](PDB_METADATA.md), [generation tutorial](../tutorials/PDB_GENERATION.md) |
 | Function signatures | — | [Signature guide](../guides/pdb/FUNCTION_SIGNATURES.md) |
 | Scoped PDB data | — | [Scoped data guide](../guides/pdb/SCOPED_DATA.md) |
 | ARM32 fresh DWARF | [ARM metadata](../../tests/fixtures/elf_arm32/elf_dwarf_metadata.json) | [Preflight guide](../guides/elf/DWARF_METADATA_PREFLIGHT.md), [generation guide](../guides/elf/DWARF_GENERATION.md) |

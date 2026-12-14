@@ -1,20 +1,20 @@
-# Consolidated documentation qualification
+# Current documentation and qualification
 
-This record describes the documented public snapshot of runtime 13.246.442 and the subsequent P08A association correction, P08B formatting and proposed 13.247.443 public release candidate. It is not a new stable runtime release or a claim that every possible input is accepted. Read the [API behavior reference](../api/behavior/INDEX.md) and [data-contract coverage](CONTRACT_COVERAGE.md) for scope.
+This package is the 14.248.444 release candidate of the unified PDB rewrite, based on the immutable 13.247.443 STABLE release accepted on 2026-12-10. The local Python 3.13.5 qualification is complete; actual Python 3.10 CI remains pending. No new stable promotion is implied. The [changelog](../CHANGELOG.md) distinguishes the two, and [test history](../../PUBLIC_TEST_RESULTS.md) retains the historical qualification details.
 
-## Reference coverage
+## Active reference coverage
 
 | Inventory | Entries | Scope |
 | --- | ---: | --- |
-| Python API | 575 | Exact names, signatures, behavior and runnable fragments, including explicit held/rejected controls |
-| Versioned input labels | 55 | Field reference and representative admission tests |
-| Versioned output labels | 29 | Source construction shapes and report tests |
-| Returned-record construction shapes | 31 | Source-derived, not a closed grammar of dynamic nested mappings |
-| Dataclasses / annotated fields | 38 / 217 | Declared annotations, defaults and descriptions |
+| Python API | 505 | Exact signatures, behavior and runnable fragments, including explicit rejected/unavailable controls |
+| Versioned input labels | 29 | One unified PDB schema, unchanged ELF/DWARF and generic planning families |
+| Versioned output labels | 25 | Source-derived report construction shapes |
+| Returned-record construction shapes | 27 | Not a closed grammar for dynamic nested mappings |
+| Dataclasses / annotated fields | 32 / 196 | Inventoried annotations, defaults and descriptions |
 
-The API fragment selectors partition the inventory exactly: every entry appears once in the fragment selection, and the public tests execute the actual Markdown fragments in disposable shared setups. One intentionally unavailable interface is checked as an expected exception, not presented as supported. The schema inventory is a role classification; a format-only plan reuses a returned-record label. For dynamically constructed nested fields, consult the linked implementation and the operation-specific tests; do not infer missing values from similar profiles.
+Use the [API behavior reference](../api/behavior/INDEX.md), [data-contract coverage](CONTRACT_COVERAGE.md), [unified PDB metadata reference](PDB_METADATA.md) and [generation tutorial](../tutorials/PDB_GENERATION.md). Historical fresh-PDB APIs, input schemas and loaders are retired, not hidden compatibility routes. The optional engine-package reader remains unavailable.
 
-## Reproduce the public documentation checks
+## Reproduce the reference checks
 
 From the repository root:
 
@@ -25,22 +25,33 @@ python tools/build_returned_reference.py --check
 python -m pytest -q
 ```
 
-The documentation suite tests input preservation, admission, conditional output shapes and representative native record generation. Its examples are not all standalone scripts and some intentionally exercise rejected operations. The full historical private suite is separate.
+The API fragment selectors partition the active inventory; the regression executes the actual Markdown fragments in disposable shared setups. Some deliberately exercise invalid or unavailable operations. These tests are not a replay of the full private historical qualification, nor a guarantee that every producer record or arbitrary metadata graph is supported.
 
-## Independent native readback and known holds
+## Native generation qualification before U10
 
-The consolidation replay inspected the retained native witnesses from the documentation batches available in the private verification archives, deduplicated by SHA-256. These are previous saved witnesses, not fresh generation of each example. LLVM 19.1.7 `llvm-pdbutil dump --all` accepted 69 of 88 distinct PDB payloads (93 of 133 archived occurrences); LLVM `llvm-dwarfdump --verify` and GNU `readelf --debug-dump=info` accepted all 33 distinct DWARF payloads (52 occurrences). Both stdout and stderr were checked for diagnostic messages as well as process return codes. No new ABI or capacity claim follows from this readback.
+| Checkpoint | Scope | Result |
+| --- | --- | --- |
+| U05F | Old/new saved semantic projection | 61/61 paired comparisons; 61/61 unified LLVM readbacks |
+| U08E | Removal and offline conversion replay | 56/56 migration cases; 119/119 valid native readbacks |
+| U09A | Synthetic 30,000 public symbols / 5,000 simple structures | LLVM full readback passed |
+| U09B | 10,000 distinct addressed functions, 10,000 linked publics, 4,000 connected structures | Byte-identical to U09A implementation; LLVM full readback passed |
+| U03 closeout | Pinned offline migration and explicit scope controls | 600 tests plus four subtests; 56/56 conversions; 119/119 valid LLVM readbacks |
 
-| Retained limitation | Distinct rejected PDB payloads | Disposition |
-| --- | ---: | --- |
-| Fresh x64 v1–v10 module framing | 10 | Historical bytes preserved; v11+ is recommended for new output ([base contract](PDB_BASE.md)) |
-| Legacy canonical association and GW11 string-buffer fixtures | 7 | Internal transaction controls only; not native format qualified |
-| Legacy format-only projection | 2 | Source and candidate rejected; report contract only |
+These are recorded prior checkpoint results, not newly executed U10 benchmarks. Capacity fixtures establish bounded encoding and mapping behavior, not arbitrary source ABI. The U10 documentation pass retains the runtime unchanged. Actual Python 3.10 execution and final release qualification remain pending.
 
-A separate modern v11 public-only probe exposed an additional limitation of the bounded shared-signature association writer: the source has a 24-byte declared symbol region and a four-byte zero global-reference-size trailer. Internal admission and candidate differential succeed, but the candidate moves the old trailer into the symbol region and leaves an `S_END` record where the trailer belongs. LLVM 19.1.7 prints `Error loading module stream 0. The PDB file is corrupt. Invalid module stream` on stdout even with exit code zero. This new candidate is not included in the retained-witness totals and is **not independently qualified**. The public-only source passes full readback. This describes the frozen baseline, not the corrected P08A candidate. P08A classifies the two bounded line-free layouts from the DBI count and actual framed records, appends before the modern zero GlobalRefsSize trailer, and reconstructs and checks the resulting streams in the saved-record differentials. Modern single, shared-signature batch and heterogeneous-member examples pass LLVM full readback. Nonempty reference trailers, unsupported line substreams and ambiguous or invalid framing remain held; the legacy signature-exclusive profile remains an internal contract control, not a standards-qualified producer profile. The historical malformed fixtures and fresh v1–v10 native limitations are unchanged. See `tests/test_modern_association_framing.py` for the new regression.
+## U10 documentation qualification
 
-A passing native readback is not proof of correct evidence, arbitrary native ABI, debugger import, or seed promotion. A historical fixture may continue to be useful as an internal differential control without being eligible for standards-conformant native output. The public reference is complete within its explicit inventory scope, with these holds disclosed. The P08B source-formatting checkpoint preserves runtime AST and non-layout token equivalence relative to P08A. Final release qualification is separate.
+The complete local regression on Python 3.13.5 passed 602 tests and four subtests. Both documented archive preparation and generation commands (x64 and x86) were exercised by the tutorial regression. LLVM 19.1.7 accepted both resulting PDBs with full readback and no detected error diagnostics. The runtime remains byte-identical to U03 closeout. These two examples add no new architecture, ABI or capacity claim.
 
-## Public release candidate qualification
+## Known holds and historical controls
 
-P08C synchronizes the proposed release identifier 13.247.443 and retains API_VERSION=1. See [public regression results](../../PUBLIC_TEST_RESULTS.md) for the clean public test and paired historical private regression scope, including the two resealed package checks. The public edition is not the full private distribution, and candidate qualification is not stable promotion or publication.
+- The unified writer supports bounded linked x86 and linked/detached x64. See the [migration scope matrix](PDB_MIGRATION.md). Overlapping x64 extents and empty x86 module models hold allocation; detached x86 and broader x86 public/data/ABI projections are outside admitted scope. Arbitrary raw-TPI migration is not supported.
+- The historical x64 v1–v10 writer had module-framing errors. It has been removed. U05F compared 61 paired files: 35 historical outputs and all 61 unified outputs passed LLVM full readback; the 26 other historical outputs failed legacy module framing. This does not certify every historical producer file.
+- Historical canonical association/string-buffer and format-only projection fixtures may still serve as internal differential controls, not standards-qualified native outputs. The frozen P08A correction qualified bounded modern line-free association records with an empty global-reference trailer. Nonempty reference trailers, unsupported line substreams and ambiguous framing remain held. Existing-PDB transactions are not the fresh generation path.
+- Earlier DWARF documentation replay accepted 33 distinct payloads (52 occurrences) with LLVM/GNU tools. ELF/DWARF runtime code is unchanged by the PDB rewrite; that historical replay is not a new U10 DWARF qualification.
+
+A successful internal save is not independent native acceptance. Check verifier diagnostics as well as exit codes, actual decoded records and exact input/output hashes. A passing native readback does not establish source truth, arbitrary ABI, live debugger import or project promotion. Keep these distinctions in every report.
+
+## U11 release-candidate qualification
+
+The full U10 suite and clean Git-staged versioned candidate each passed on Python 3.13.5 (602 tests and four subtests). All 123 ordinary PDB/DWARF witnesses, including the corrupted control, are byte-identical across the version-label change. The large synthetic x64 probe has 40,000 addressed functions and linked publics, 12,000 connected complete structures, 40,000 IPI identities, 2,000 name-only parameter records and eight DBI modules. Reversed incremental ingestion reproduces all 21 logical streams and physical bytes. 89 valid PDB files pass LLVM full readback, the corrupt control rejects, and 35 DWARF files pass LLVM and GNU readback. See [public results](../../PUBLIC_TEST_RESULTS.md). The capacity is a tested representative workload, not maximum capacity or source ABI certification. Python 3.10 actual execution and explicit promotion remain pending.

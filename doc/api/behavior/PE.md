@@ -12,7 +12,7 @@ Audit two archive PE members for exact declared file differences.
 
 **Signature:** `ctx.pe.audit_allowed_changes(original_name, candidate_name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1203) · [Declared signature](../inventory/PE.md#ctxpeaudit_allowed_changes)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1157) · [Declared signature](../inventory/PE.md#ctxpeaudit_allowed_changes)
 
 **Inputs:** original_name,candidate_name: archive members. Required keyword allowed: list/tuple of exact coordinate,start,size,before_hex,after_hex dictionaries (coordinate=file_offset, rva or preferred va; byte lengths exact); expected_source_sha256: lowercase 64-digit hash; optional expected_candidate_sha256. Budgets: chunk_size=65536, max_regions=1024, max_allowed_bytes=16 MiB, max_file_bytes=2 GiB, max_report_runs=256.
 
@@ -34,7 +34,7 @@ Audit named caller-declared ranges against an archive PE.
 
 **Signature:** `ctx.pe.audit_reserved_ranges(source_name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1209) · [Declared signature](../inventory/PE.md#ctxpeaudit_reserved_ranges)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1163) · [Declared signature](../inventory/PE.md#ctxpeaudit_reserved_ranges)
 
 **Inputs:** source_name: archive member. Required expected_source_sha256 lowercase hash; reservations, occupied, candidates: named interval lists with name,namespace,coordinate,start,size,provenance (pe_file coordinates file_offset/rva/va; ram_stub requires VA). Limits max_intervals=1024, max_interval_bytes=16 MiB, max_report_collisions=256.
 
@@ -56,7 +56,7 @@ Compare two archive PE members at equal RVAs.
 
 **Signature:** `ctx.pe.compare_images(left_name, right_name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1198) · [Declared signature](../inventory/PE.md#ctxpecompare_images)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1152) · [Declared signature](../inventory/PE.md#ctxpecompare_images)
 
 **Inputs:** left_name,right_name: archive members. start_rva and size: byte interval (default to largest image end); view: raw or mapped; normalize_relocations: optional validated DIR64 comparison; max_regions: retained changed runs; chunk_size: 8 bytes to 1 MiB; max_relocation_blocks/max_relocation_entries: scan budgets.
 
@@ -78,7 +78,7 @@ Parse a PE member of the verified task archive.
 
 **Signature:** `ctx.pe.open(name)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1189) · [Declared signature](../inventory/PE.md#ctxpeopen)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1143) · [Declared signature](../inventory/PE.md#ctxpeopen)
 
 **Inputs:** name: exact archive member; not a host path.
 
@@ -100,7 +100,7 @@ Validate a matching PE/PDB pair in the input archive at simulated load bases.
 
 **Signature:** `ctx.pe.validate_aslr_addresses(pe_name, pdb_name, **options)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1193) · [Declared signature](../inventory/PE.md#ctxpevalidate_aslr_addresses)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/context.py#L1147) · [Declared signature](../inventory/PE.md#ctxpevalidate_aslr_addresses)
 
 **Inputs:** pe_name,pdb_name: exact archive members. Required load_bases: list/tuple of 1–32 unsigned integer bases; preferred base prepended and duplicates removed. expected_rvas: optional dict keyed by (stream,record_offset) tuple. max_records=1,000,000 (up to 2,000,000); max_symbol_bytes=128 MiB (up to 512 MiB). Optional lowercase SHA-256 pins; both required for detached PE without RSDS.
 
@@ -122,7 +122,7 @@ Validate section-relative debug-record address arithmetic at simulated load base
 
 **Signature:** `workbench.aslr.validate(pe_path, pdb_path, *, load_bases, expected_rvas=None, max_records=1000000, max_symbol_bytes=128 * 1024 * 1024, expected_pe_sha256=None, expected_pdb_sha256=None)`
 
-**Scope:** `reference-scope` · [Implementation](../../../workbench/aslr.py#L178) · [Declared signature](../inventory/PE.md#workbenchaslrvalidate)
+**Scope:** `reference-scope` · [Implementation](../../../workbench/aslr.py#L179) · [Declared signature](../inventory/PE.md#workbenchaslrvalidate)
 
 **Inputs:** pe_path,pdb_path: local file paths. Required load_bases: list/tuple of 1–32 unsigned integer bases; preferred base prepended and duplicates removed. expected_rvas: optional dict keyed by (stream,record_offset) tuple. max_records=1,000,000 (up to 2,000,000); max_symbol_bytes=128 MiB (up to 512 MiB). Optional lowercase SHA-256 pins; both required for detached PE without RSDS.
 

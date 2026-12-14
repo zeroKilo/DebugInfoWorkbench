@@ -621,7 +621,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1270,
+      "line": 1224,
       "implementation": "workbench.context.Context.input",
       "signature": "(name)"
     },
@@ -632,7 +632,7 @@
       "kind": "method",
       "status": "unavailable",
       "source": "workbench/context.py",
-      "line": 1249,
+      "line": 1203,
       "implementation": "workbench.context.Context.inspect_cooked_blueprint_calls",
       "signature": "(uasset_name, uexp_name, *, engine_profile='UE4.18.1', target_function_names=(), max_exports=4096, max_script_bytes=8000000, expected_uasset_sha256=None, expected_uexp_sha256=None)"
     },
@@ -643,7 +643,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1272,
+      "line": 1226,
       "implementation": "workbench.context.Context.output",
       "signature": "(name)"
     },
@@ -654,7 +654,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1284,
+      "line": 1238,
       "implementation": "workbench.context.Context.require_file",
       "signature": "(name, sha256=None, size=None)"
     },
@@ -665,7 +665,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1274,
+      "line": 1228,
       "implementation": "workbench.context.Context.require_source",
       "signature": "(**fields)"
     },
@@ -676,7 +676,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1256,
+      "line": 1210,
       "implementation": "workbench.context.Context.set_mode",
       "signature": "(mode)"
     },
@@ -687,7 +687,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1230,
+      "line": 1184,
       "implementation": "workbench.context.Context",
       "signature": "(archive, stage, outputs, cache, mode='standard')",
       "bases": [],
@@ -719,7 +719,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1230,
+      "line": 1184,
       "implementation": "workbench.context.Context",
       "signature": "(archive, stage, outputs, cache, mode='standard')",
       "bases": [],
@@ -761,7 +761,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1218,
+      "line": 1172,
       "implementation": "workbench.context.DatabaseService.open",
       "signature": "(name, read_only=True)"
     },
@@ -1834,7 +1834,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1226,
+      "line": 1180,
       "implementation": "workbench.context.JournalService.open",
       "signature": "(name='research/journal.sqlite', **kwargs)"
     },
@@ -2014,7 +2014,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 288,
+      "line": 242,
       "implementation": "workbench.context.PDBService.assess_fixture_catalog",
       "signature": "(source_name, catalog_name, *, plan, expected_source_sha256)"
     },
@@ -2025,7 +2025,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 497,
+      "line": 451,
       "implementation": "workbench.context.PDBService.assess_fixture_enum_method",
       "signature": "(source_name, *, plan, expected_source_sha256=None)"
     },
@@ -2036,7 +2036,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 473,
+      "line": 427,
       "implementation": "workbench.context.PDBService.assess_fixture_indexed_ipi_forward",
       "signature": "(name, *, plan, expected_source_sha256=None)"
     },
@@ -2047,53 +2047,9 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 849,
+      "line": 803,
       "implementation": "workbench.context.PDBService.assess_namespace_replacement",
       "signature": "(source_name, graph_name, mapping, *, evidence)"
-    },
-    {
-      "api": "ctx.pdb.build_fresh_pdb_g3",
-      "category": "PDB",
-      "surface": "task",
-      "kind": "method",
-      "status": "experimental",
-      "source": "workbench/context.py",
-      "line": 248,
-      "implementation": "workbench.context.PDBService.build_fresh_pdb_g3",
-      "signature": "(metadata_name, pe_name, *, compiler=None)"
-    },
-    {
-      "api": "ctx.pdb.build_fresh_pdb_ipi",
-      "category": "PDB",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 224,
-      "implementation": "workbench.context.PDBService.build_fresh_pdb_ipi",
-      "signature": "(metadata_name, pe_name, *, compiler=None)"
-    },
-    {
-      "api": "ctx.pdb.build_fresh_pdb_parameters",
-      "category": "PDB",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 231,
-      "implementation": "workbench.context.PDBService.build_fresh_pdb_parameters",
-      "signature": "(metadata_name, pe_name, *, compiler=None)"
-    },
-    {
-      "api": "ctx.pdb.build_fresh_type_plan",
-      "category": "PDB",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 238,
-      "implementation": "workbench.context.PDBService.build_fresh_type_plan",
-      "signature": "(metadata_name, pe_name)"
     },
     {
       "api": "ctx.pdb.check_reference_transaction",
@@ -2102,7 +2058,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 568,
+      "line": 522,
       "implementation": "workbench.context.PDBService.check_reference_transaction",
       "signature": "(name, snapshot, changes, **options)"
     },
@@ -2113,7 +2069,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1170,
+      "line": 1124,
       "implementation": "workbench.context.PDBService.compare_candidate_dependency_batch",
       "signature": "(source_name, candidate_name, *, structures, expected_indices, expected_pointers, enums=(), expected_enums=None, expected_source_udts=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)"
     },
@@ -2124,7 +2080,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 688,
+      "line": 642,
       "implementation": "workbench.context.PDBService.compare_candidate_direct_procedure_type_patch",
       "signature": "(source_name, candidate_name, *, name, section, offset, type_index, **options)"
     },
@@ -2135,7 +2091,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 660,
+      "line": 614,
       "implementation": "workbench.context.PDBService.compare_candidate_enum_forward_completion",
       "signature": "(source_name, candidate_name, *, type_index, enumerators, **options)"
     },
@@ -2146,7 +2102,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 645,
+      "line": 599,
       "implementation": "workbench.context.PDBService.compare_candidate_forward_completion",
       "signature": "(source_name, candidate_name, *, type_index, **options)"
     },
@@ -2157,7 +2113,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 731,
+      "line": 685,
       "implementation": "workbench.context.PDBService.compare_candidate_heterogeneous_member_batch",
       "signature": "(source_name, candidate_name, *, associations)"
     },
@@ -2168,7 +2124,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 880,
+      "line": 834,
       "implementation": "workbench.context.PDBService.compare_candidate_member_type_retarget",
       "signature": "(source_name, candidate_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, **options)"
     },
@@ -2179,7 +2135,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 819,
+      "line": 773,
       "implementation": "workbench.context.PDBService.compare_candidate_pointer_referent_retarget",
       "signature": "(source_name, candidate_name, *, pointer_index, old_target_index, new_target_index, **options)"
     },
@@ -2190,7 +2146,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 651,
+      "line": 605,
       "implementation": "workbench.context.PDBService.compare_candidate_procedure_association",
       "signature": "(source_name, candidate_name, *, name, section, offset, module_index, type_index, length, **options)"
     },
@@ -2201,7 +2157,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 740,
+      "line": 694,
       "implementation": "workbench.context.PDBService.compare_candidate_procedure_batch_association",
       "signature": "(source_name, candidate_name, *, associations, **options)"
     },
@@ -2212,7 +2168,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 765,
+      "line": 719,
       "implementation": "workbench.context.PDBService.compare_candidate_producer_module_slot_batch",
       "signature": "(source_name, candidate_name, *, associations, type_index, **limits)"
     },
@@ -2223,7 +2179,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 791,
+      "line": 745,
       "implementation": "workbench.context.PDBService.compare_candidate_producer_module_type_slot",
       "signature": "(source_name, candidate_name, *, name, section, offset, type_index, **options)"
     },
@@ -2234,7 +2190,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 429,
+      "line": 383,
       "implementation": "workbench.context.PDBService.compare_candidate_public_symbol_append",
       "signature": "(source_name, candidate_name, *, symbols, expected_source_sha256=None)"
     },
@@ -2245,7 +2201,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 461,
+      "line": 415,
       "implementation": "workbench.context.PDBService.compare_candidate_synthetic_ipi_forward_batch",
       "signature": "(source_name, candidate_name, *, targets, producer_profile, expected_source_sha256=None)"
     },
@@ -2256,7 +2212,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 639,
+      "line": 593,
       "implementation": "workbench.context.PDBService.compare_candidate_tpi_append",
       "signature": "(source_name, candidate_name, **options)"
     },
@@ -2267,9 +2223,20 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1028,
+      "line": 982,
       "implementation": "workbench.context.PDBService.coordinate_udt_dependency_dag_candidate",
       "signature": "(source_name, output_name, *, profile, child_index, child_name, parents, new_field, evidence, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)"
+    },
+    {
+      "api": "ctx.pdb.create",
+      "category": "PDB",
+      "surface": "task",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/context.py",
+      "line": 208,
+      "implementation": "workbench.context.PDBService.create",
+      "signature": "(source, *, detached_identity=None)"
     },
     {
       "api": "ctx.pdb.edit",
@@ -2278,7 +2245,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 843,
+      "line": 797,
       "implementation": "workbench.context.PDBService.edit",
       "signature": "(name)"
     },
@@ -2289,7 +2256,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 584,
+      "line": 538,
       "implementation": "workbench.context.PDBService.inspect_candidate_producer",
       "signature": "(name, **limits)"
     },
@@ -2300,7 +2267,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 828,
+      "line": 782,
       "implementation": "workbench.context.PDBService.inspect_candidate_producer_partial",
       "signature": "(name, **limits)"
     },
@@ -2311,7 +2278,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 538,
+      "line": 492,
       "implementation": "workbench.context.PDBService.inspect_complete_to_forward_plan",
       "signature": "(name, **options)"
     },
@@ -2322,7 +2289,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 553,
+      "line": 507,
       "implementation": "workbench.context.PDBService.inspect_cross_stream_dependency_witness",
       "signature": "(name, **options)"
     },
@@ -2333,7 +2300,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 543,
+      "line": 497,
       "implementation": "workbench.context.PDBService.inspect_cross_stream_type_dependencies",
       "signature": "(name, **options)"
     },
@@ -2344,7 +2311,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 315,
+      "line": 269,
       "implementation": "workbench.context.PDBService.inspect_generic_candidate_preflight",
       "signature": "(source_name, *, plan, pe_name=None, **limits)"
     },
@@ -2355,7 +2322,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 310,
+      "line": 264,
       "implementation": "workbench.context.PDBService.inspect_generic_producer_profiles",
       "signature": "(source_name, **options)"
     },
@@ -2366,7 +2333,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 374,
+      "line": 328,
       "implementation": "workbench.context.PDBService.inspect_procedure_identity_reconciliation",
       "signature": "(name, **options)"
     },
@@ -2377,7 +2344,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 838,
+      "line": 792,
       "implementation": "workbench.context.PDBService.inspect_producer_compatibility",
       "signature": "(name, **options)"
     },
@@ -2388,7 +2355,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 353,
+      "line": 307,
       "implementation": "workbench.context.PDBService.inspect_producer_geometry",
       "signature": "(name, **limits)"
     },
@@ -2399,7 +2366,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 833,
+      "line": 787,
       "implementation": "workbench.context.PDBService.inspect_producer_global_index",
       "signature": "(name, **options)"
     },
@@ -2410,7 +2377,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 363,
+      "line": 317,
       "implementation": "workbench.context.PDBService.inspect_producer_module_reference_compat",
       "signature": "(name, **options)"
     },
@@ -2421,7 +2388,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 438,
+      "line": 392,
       "implementation": "workbench.context.PDBService.inspect_producer_public_index",
       "signature": "(name, **budgets)"
     },
@@ -2432,7 +2399,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 404,
+      "line": 358,
       "implementation": "workbench.context.PDBService.inspect_public_symbol_append_plan",
       "signature": "(name, *, pe_name=None, **options)"
     },
@@ -2443,7 +2410,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 399,
+      "line": 353,
       "implementation": "workbench.context.PDBService.inspect_public_symbol_counts",
       "signature": "(name, **options)"
     },
@@ -2454,7 +2421,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 573,
+      "line": 527,
       "implementation": "workbench.context.PDBService.inspect_resource_envelope",
       "signature": "(name, **options)"
     },
@@ -2465,7 +2432,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 548,
+      "line": 502,
       "implementation": "workbench.context.PDBService.inspect_scoped_cross_stream_dependencies",
       "signature": "(name, **options)"
     },
@@ -2476,7 +2443,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1162,
+      "line": 1116,
       "implementation": "workbench.context.PDBService.inspect_source_udt_closure",
       "signature": "(source_name, index, *, forward_mappings=None, layout_witnesses=None, allow_tail_padding=False, max_depth=8, max_nodes=64)"
     },
@@ -2487,7 +2454,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 358,
+      "line": 312,
       "implementation": "workbench.context.PDBService.inspect_tpi_sparse_offsets",
       "signature": "(name, **limits)"
     },
@@ -2498,7 +2465,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 394,
+      "line": 348,
       "implementation": "workbench.context.PDBService.inspect_type_record_views",
       "signature": "(name, **options)"
     },
@@ -2509,7 +2476,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1049,
+      "line": 1003,
       "implementation": "workbench.context.PDBService.inspect_udt_byvalue_branch_chain",
       "signature": "(source_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name)"
     },
@@ -2520,7 +2487,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 986,
+      "line": 940,
       "implementation": "workbench.context.PDBService.inspect_udt_byvalue_chain",
       "signature": "(source_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name)"
     },
@@ -2531,7 +2498,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 963,
+      "line": 917,
       "implementation": "workbench.context.PDBService.inspect_udt_byvalue_fanout",
       "signature": "(source_name, *, child_index, child_name, parents)"
     },
@@ -2542,7 +2509,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1013,
+      "line": 967,
       "implementation": "workbench.context.PDBService.inspect_udt_dependency_dag",
       "signature": "(source_name, *, profile, child_index, child_name, parents, new_field, chain_parent_index=None, grandparent_index=None, grandparent_name=None, expected_source_sha256=None)"
     },
@@ -2553,7 +2520,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 935,
+      "line": 889,
       "implementation": "workbench.context.PDBService.inspect_udt_forward_mapping",
       "signature": "(source_name, *, forward_index, complete_index)"
     },
@@ -2564,7 +2531,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 928,
+      "line": 882,
       "implementation": "workbench.context.PDBService.inspect_udt_resize_dependency_paths",
       "signature": "(source_name, *, type_index, name, **limits)"
     },
@@ -2575,7 +2542,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 921,
+      "line": 875,
       "implementation": "workbench.context.PDBService.inspect_udt_resize_impact",
       "signature": "(source_name, *, type_index, name, **limits)"
     },
@@ -2586,7 +2553,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 887,
+      "line": 841,
       "implementation": "workbench.context.PDBService.integrate_complete_udt_correction",
       "signature": "(source_name, output_name, *, type_index, name, corrections, evidence, expected_source_sha256=None)"
     },
@@ -2597,7 +2564,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1142,
+      "line": 1096,
       "implementation": "workbench.context.PDBService.integrate_dependency_batch",
       "signature": "(source_name, output_name, *, structures, enums=(), expected_source_sha256=None, allow_transitive_source_udts=False, source_forward_mappings=None, source_layout_witnesses=None, allow_source_tail_padding=False)"
     },
@@ -2608,7 +2575,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 668,
+      "line": 622,
       "implementation": "workbench.context.PDBService.integrate_direct_procedure_type_patch",
       "signature": "(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)"
     },
@@ -2619,7 +2586,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 520,
+      "line": 474,
       "implementation": "workbench.context.PDBService.integrate_disposable_forward_format",
       "signature": "(source_name, output_name, *, plan, expected_plan_sha256, explicit_format_only_opt_in=False)"
     },
@@ -2630,7 +2597,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 621,
+      "line": 575,
       "implementation": "workbench.context.PDBService.integrate_enum_forward_completion",
       "signature": "(source_name, output_name, *, name, type_index, enumerators, underlying, evidence, expected_source_sha256=None)"
     },
@@ -2641,7 +2608,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 296,
+      "line": 250,
       "implementation": "workbench.context.PDBService.integrate_fixture_catalog",
       "signature": "(source_name, catalog_name, output_name, *, plan, expected_source_sha256)"
     },
@@ -2652,7 +2619,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 505,
+      "line": 459,
       "implementation": "workbench.context.PDBService.integrate_fixture_enum_method",
       "signature": "(source_name, output_name, *, plan, expected_source_sha256=None)"
     },
@@ -2663,7 +2630,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 337,
+      "line": 291,
       "implementation": "workbench.context.PDBService.integrate_fixture_forward_completion",
       "signature": "(source_name, output_name, *, profile, expected_target_record_sha256, expected_source_sha256=None)"
     },
@@ -2674,7 +2641,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 482,
+      "line": 436,
       "implementation": "workbench.context.PDBService.integrate_fixture_indexed_ipi_forward",
       "signature": "(source_name, output_name, *, plan, expected_source_sha256=None)"
     },
@@ -2685,7 +2652,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 323,
+      "line": 277,
       "implementation": "workbench.context.PDBService.integrate_fixture_mixed_candidate",
       "signature": "(source_name, output_name, *, profile, expected_source_sha256=None)"
     },
@@ -2696,7 +2663,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 605,
+      "line": 559,
       "implementation": "workbench.context.PDBService.integrate_forward_completion",
       "signature": "(source_name, output_name, *, name, type_index, size, fields, expected_source_sha256=None)"
     },
@@ -2707,7 +2674,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 715,
+      "line": 669,
       "implementation": "workbench.context.PDBService.integrate_heterogeneous_member_batch",
       "signature": "(source_name, output_name, *, associations, expected_source_sha256=None)"
     },
@@ -2718,7 +2685,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 862,
+      "line": 816,
       "implementation": "workbench.context.PDBService.integrate_member_type_retarget",
       "signature": "(source_name, output_name, *, fieldlist_index, member_type_byte_offset, old_type_index, new_type_index, evidence=(), expected_source_sha256=None)"
     },
@@ -2729,7 +2696,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 800,
+      "line": 754,
       "implementation": "workbench.context.PDBService.integrate_pointer_referent_retarget",
       "signature": "(source_name, output_name, *, pointer_index, old_target_index, new_target_index, evidence=(), expected_source_sha256=None)"
     },
@@ -2740,7 +2707,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 696,
+      "line": 650,
       "implementation": "workbench.context.PDBService.integrate_procedure_batch_association",
       "signature": "(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)"
     },
@@ -2751,7 +2718,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 747,
+      "line": 701,
       "implementation": "workbench.context.PDBService.integrate_producer_module_slot_batch",
       "signature": "(source_name, output_name, *, associations, return_type, parameters=(), signature_evidence=(), expected_source_sha256=None)"
     },
@@ -2762,7 +2729,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 772,
+      "line": 726,
       "implementation": "workbench.context.PDBService.integrate_producer_module_type_slot",
       "signature": "(source_name, output_name, *, name, section, offset, return_type, parameters=(), evidence=(), expected_source_sha256=None)"
     },
@@ -2773,7 +2740,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 411,
+      "line": 365,
       "implementation": "workbench.context.PDBService.integrate_public_symbol_append",
       "signature": "(source_name, output_name, *, symbols, producer_profile, evidence, expected_source_sha256=None)"
     },
@@ -2784,7 +2751,7 @@
       "kind": "method",
       "status": "fixture-limited",
       "source": "workbench/context.py",
-      "line": 443,
+      "line": 397,
       "implementation": "workbench.context.PDBService.integrate_synthetic_ipi_forward_batch",
       "signature": "(source_name, output_name, *, producer_profile, targets, evidence, expected_source_sha256=None)"
     },
@@ -2795,7 +2762,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 589,
+      "line": 543,
       "implementation": "workbench.context.PDBService.integrate_tpi_append",
       "signature": "(source_name, output_name, *, name, size, fields, expected_source_sha256=None)"
     },
@@ -2806,7 +2773,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1126,
+      "line": 1080,
       "implementation": "workbench.context.PDBService.integrate_tpi_typed_append",
       "signature": "(source_name, output_name, *, name, size, fields, evidence, expected_source_sha256=None)"
     },
@@ -2817,7 +2784,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1111,
+      "line": 1065,
       "implementation": "workbench.context.PDBService.integrate_typed_vmt_batch",
       "signature": "(source_name, output_name, *, tables, expected_source_sha256=None)"
     },
@@ -2828,7 +2795,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1057,
+      "line": 1011,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_branch_chain",
       "signature": "(source_name, output_name, *, child_index, child_name, parents, chain_parent_index, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)"
     },
@@ -2839,7 +2806,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 994,
+      "line": 948,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_chain",
       "signature": "(source_name, output_name, *, child_index, child_name, parent_index, parent_name, grandparent_index, grandparent_name, new_field, evidence, expected_source_sha256=None)"
     },
@@ -2850,7 +2817,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 969,
+      "line": 923,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_fanout",
       "signature": "(source_name, output_name, *, child_index, child_name, parents, new_field, evidence, expected_source_sha256=None)"
     },
@@ -2861,7 +2828,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 942,
+      "line": 896,
       "implementation": "workbench.context.PDBService.integrate_udt_byvalue_growth",
       "signature": "(source_name, output_name, *, child_index, child_name, parent_index, parent_name, new_field, evidence, expected_source_sha256=None, child_forward_index=None)"
     },
@@ -2872,7 +2839,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 904,
+      "line": 858,
       "implementation": "workbench.context.PDBService.integrate_udt_member_rename",
       "signature": "(source_name, output_name, *, type_index, name, renames, evidence, expected_source_sha256=None)"
     },
@@ -2883,7 +2850,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1094,
+      "line": 1048,
       "implementation": "workbench.context.PDBService.integrate_udt_member_split",
       "signature": "(source_name, output_name, *, type_index, name, split, evidence, expected_source_sha256=None)"
     },
@@ -2894,7 +2861,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1076,
+      "line": 1030,
       "implementation": "workbench.context.PDBService.integrate_udt_tail_growth",
       "signature": "(source_name, output_name, *, type_index, name, new_field, evidence, expected_source_sha256=None, allow_observed_pointer_only=False)"
     },
@@ -2905,7 +2872,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 579,
+      "line": 533,
       "implementation": "workbench.context.PDBService.integrated_candidate_capabilities",
       "signature": "(operation=None)"
     },
@@ -2927,7 +2894,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 279,
+      "line": 233,
       "implementation": "workbench.context.PDBService.plan_catalog_edits",
       "signature": "(source_name, catalog_name, *, expected_source_sha256, **options)"
     },
@@ -2938,7 +2905,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 259,
+      "line": 213,
       "implementation": "workbench.context.PDBService.plan_edit",
       "signature": "(source_name, *, expected_source_sha256, intents, source_evidence, producer_profile=None, pe_name=None, expected_pe_sha256=None, max_intents=64, max_source_bytes=256 * 1024 * 1024)"
     },
@@ -2949,7 +2916,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 272,
+      "line": 226,
       "implementation": "workbench.context.PDBService.plan_edit_dependencies",
       "signature": "(source_name, *, pe_name=None, **options)"
     },
@@ -2960,31 +2927,9 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 563,
+      "line": 517,
       "implementation": "workbench.context.PDBService.plan_reference_change",
       "signature": "(name, snapshot, changes, **options)"
-    },
-    {
-      "api": "ctx.pdb.preflight_fresh_ipi",
-      "category": "PDB",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 218,
-      "implementation": "workbench.context.PDBService.preflight_fresh_ipi",
-      "signature": "(metadata_name, pe_name)"
-    },
-    {
-      "api": "ctx.pdb.preflight_fresh_metadata",
-      "category": "PDB",
-      "surface": "task",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/context.py",
-      "line": 208,
-      "implementation": "workbench.context.PDBService.preflight_fresh_metadata",
-      "signature": "(metadata_name, pe_name)"
     },
     {
       "api": "ctx.pdb.procedure_reference_inventory",
@@ -2993,7 +2938,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 369,
+      "line": 323,
       "implementation": "workbench.context.PDBService.procedure_reference_inventory",
       "signature": "(name, **limits)"
     },
@@ -3004,7 +2949,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 389,
+      "line": 343,
       "implementation": "workbench.context.PDBService.reference_graph_symbols",
       "signature": "(name, **options)"
     },
@@ -3015,7 +2960,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 379,
+      "line": 333,
       "implementation": "workbench.context.PDBService.reference_graph_tpi",
       "signature": "(name, **options)"
     },
@@ -3026,7 +2971,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 384,
+      "line": 338,
       "implementation": "workbench.context.PDBService.reference_graph_types",
       "signature": "(name, **options)"
     },
@@ -3037,7 +2982,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 854,
+      "line": 808,
       "implementation": "workbench.context.PDBService.replace_type_namespace",
       "signature": "(source_name, graph_name, mapping, output_name, *, evidence)"
     },
@@ -3048,523 +2993,9 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 558,
+      "line": 512,
       "implementation": "workbench.context.PDBService.validate_reference_graph",
       "signature": "(name, snapshot, *, require_complete=False)"
-    },
-    {
-      "api": "workbench.fresh_abi_metadata.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_abi_metadata.py",
-      "line": 132,
-      "implementation": "workbench.fresh_abi_metadata.build",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_abi_metadata.load_document",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_abi_metadata.py",
-      "line": 25,
-      "implementation": "workbench.fresh_abi_metadata.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.fresh_abi_metadata.stamp",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_abi_metadata.py",
-      "line": 35,
-      "implementation": "workbench.fresh_abi_metadata.stamp",
-      "signature": "(payload)"
-    },
-    {
-      "api": "workbench.fresh_combined_abi.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_combined_abi.py",
-      "line": 37,
-      "implementation": "workbench.fresh_combined_abi.build",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_combined_abi.load_document",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_combined_abi.py",
-      "line": 23,
-      "implementation": "workbench.fresh_combined_abi.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.fresh_combined_abi.stamp",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_combined_abi.py",
-      "line": 33,
-      "implementation": "workbench.fresh_combined_abi.stamp",
-      "signature": "(payload)"
-    },
-    {
-      "api": "workbench.fresh_combined_abi.verify_saved",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_combined_abi.py",
-      "line": 67,
-      "implementation": "workbench.fresh_combined_abi.verify_saved",
-      "signature": "(document, pe_path, pdb_path, catalog, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_data_metadata.preflight",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_data_metadata.py",
-      "line": 92,
-      "implementation": "workbench.fresh_data_metadata.preflight",
-      "signature": "(document, pe_path)"
-    },
-    {
-      "api": "workbench.fresh_data_metadata.preflight_scope_v2",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_data_metadata.py",
-      "line": 95,
-      "implementation": "workbench.fresh_data_metadata.preflight_scope_v2",
-      "signature": "(document, pe_path)"
-    },
-    {
-      "api": "workbench.fresh_data_metadata.stamp",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_data_metadata.py",
-      "line": 21,
-      "implementation": "workbench.fresh_data_metadata.stamp",
-      "signature": "(payload)"
-    },
-    {
-      "api": "workbench.fresh_ipi_metadata.load_document",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_ipi_metadata.py",
-      "line": 45,
-      "implementation": "workbench.fresh_ipi_metadata.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.fresh_ipi_metadata.preflight",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_ipi_metadata.py",
-      "line": 62,
-      "implementation": "workbench.fresh_ipi_metadata.preflight",
-      "signature": "(document, pe_path)"
-    },
-    {
-      "api": "workbench.fresh_ipi_metadata.stamp",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_ipi_metadata.py",
-      "line": 33,
-      "implementation": "workbench.fresh_ipi_metadata.stamp",
-      "signature": "(payload)"
-    },
-    {
-      "api": "workbench.fresh_ipi_plan.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_ipi_plan.py",
-      "line": 33,
-      "implementation": "workbench.fresh_ipi_plan.build",
-      "signature": "(document, pe_path, *, hash_stream_index, static_members=False, _data_plan=None)"
-    },
-    {
-      "api": "workbench.fresh_ipi_plan.IpiPlan",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/fresh_ipi_plan.py",
-      "line": 17,
-      "implementation": "workbench.fresh_ipi_plan.IpiPlan",
-      "signature": null,
-      "bases": [],
-      "declared_fields": [
-        {
-          "name": "ipi_bytes",
-          "annotation": "bytes",
-          "default": null
-        },
-        {
-          "name": "hash_bytes",
-          "annotation": "bytes",
-          "default": null
-        },
-        {
-          "name": "tpi_bytes",
-          "annotation": "bytes",
-          "default": null
-        },
-        {
-          "name": "report",
-          "annotation": "dict",
-          "default": null
-        },
-        {
-          "name": "graph",
-          "annotation": "object",
-          "default": "None"
-        }
-      ],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "dataclass fields"
-    },
-    {
-      "api": "workbench.fresh_metadata.canonical_bytes",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_metadata.py",
-      "line": 143,
-      "implementation": "workbench.fresh_metadata.canonical_bytes",
-      "signature": "(value)"
-    },
-    {
-      "api": "workbench.fresh_metadata.load_document",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_metadata.py",
-      "line": 1248,
-      "implementation": "workbench.fresh_metadata.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.fresh_metadata.pe_identity",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_metadata.py",
-      "line": 209,
-      "implementation": "workbench.fresh_metadata.pe_identity",
-      "signature": "(path, *, allow_no_rsds=False, allow_x86=False)"
-    },
-    {
-      "api": "workbench.fresh_metadata.preflight",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_metadata.py",
-      "line": 522,
-      "implementation": "workbench.fresh_metadata.preflight",
-      "signature": "(document, pe_path, *, _forward_static_member=False)"
-    },
-    {
-      "api": "workbench.fresh_metadata.schemas_since",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_metadata.py",
-      "line": 96,
-      "implementation": "workbench.fresh_metadata.schemas_since",
-      "signature": "(schema)"
-    },
-    {
-      "api": "workbench.fresh_metadata.stamp",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_metadata.py",
-      "line": 149,
-      "implementation": "workbench.fresh_metadata.stamp",
-      "signature": "(payload)"
-    },
-    {
-      "api": "workbench.fresh_parameter_names.load_document",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_parameter_names.py",
-      "line": 35,
-      "implementation": "workbench.fresh_parameter_names.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.fresh_parameter_names.preflight",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_parameter_names.py",
-      "line": 108,
-      "implementation": "workbench.fresh_parameter_names.preflight",
-      "signature": "(document, pe_path)"
-    },
-    {
-      "api": "workbench.fresh_parameter_names.stamp",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_parameter_names.py",
-      "line": 30,
-      "implementation": "workbench.fresh_parameter_names.stamp",
-      "signature": "(payload)"
-    },
-    {
-      "api": "workbench.fresh_pdb_data.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_data.py",
-      "line": 12,
-      "implementation": "workbench.fresh_pdb_data.build",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_pdb_data.build_scope_v2",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_data.py",
-      "line": 15,
-      "implementation": "workbench.fresh_pdb_data.build_scope_v2",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_pdb_data.verify",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_data.py",
-      "line": 107,
-      "implementation": "workbench.fresh_pdb_data.verify",
-      "signature": "(streams, report)"
-    },
-    {
-      "api": "workbench.fresh_pdb_data.verify_saved",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_data.py",
-      "line": 208,
-      "implementation": "workbench.fresh_pdb_data.verify_saved",
-      "signature": "(path, report, pe_path)"
-    },
-    {
-      "api": "workbench.fresh_pdb_g3.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "experimental",
-      "source": "workbench/fresh_pdb_g3.py",
-      "line": 271,
-      "implementation": "workbench.fresh_pdb_g3.build",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_pdb_g3.Candidate",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_g3.py",
-      "line": 246,
-      "implementation": "workbench.fresh_pdb_g3.Candidate",
-      "signature": null,
-      "bases": [],
-      "declared_fields": [
-        {
-          "name": "report",
-          "annotation": "dict",
-          "default": null
-        },
-        {
-          "name": "streams",
-          "annotation": "tuple",
-          "default": null
-        }
-      ],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "dataclass fields"
-    },
-    {
-      "api": "workbench.fresh_pdb_g3.Candidate.write",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_g3.py",
-      "line": 250,
-      "implementation": "workbench.fresh_pdb_g3.Candidate.write",
-      "signature": "(output)"
-    },
-    {
-      "api": "workbench.fresh_pdb_ipi.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_ipi.py",
-      "line": 11,
-      "implementation": "workbench.fresh_pdb_ipi.build",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_pdb_parameters.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_pdb_parameters.py",
-      "line": 12,
-      "implementation": "workbench.fresh_pdb_parameters.build",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_type_plan.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_type_plan.py",
-      "line": 27,
-      "implementation": "workbench.fresh_type_plan.build",
-      "signature": "(document, pe_path, *, _static_member=False, _forward_static_member=False, _data_plan=None)"
-    },
-    {
-      "api": "workbench.fresh_type_plan.resolve_lookup",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_type_plan.py",
-      "line": 540,
-      "implementation": "workbench.fresh_type_plan.resolve_lookup",
-      "signature": "(ref, pointer_cache, crosswalk, array_cache=None, expression_cache=None)"
-    },
-    {
-      "api": "workbench.fresh_type_plan.TypePlan",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/fresh_type_plan.py",
-      "line": 22,
-      "implementation": "workbench.fresh_type_plan.TypePlan",
-      "signature": null,
-      "bases": [],
-      "declared_fields": [
-        {
-          "name": "report",
-          "annotation": "dict",
-          "default": null
-        },
-        {
-          "name": "tpi_bytes",
-          "annotation": "bytes",
-          "default": null
-        }
-      ],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "dataclass fields"
-    },
-    {
-      "api": "workbench.fresh_typed_address.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_typed_address.py",
-      "line": 117,
-      "implementation": "workbench.fresh_typed_address.build",
-      "signature": "(document, pe_path, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_typed_address.load_document",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_typed_address.py",
-      "line": 27,
-      "implementation": "workbench.fresh_typed_address.load_document",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.fresh_typed_address.stamp",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_typed_address.py",
-      "line": 37,
-      "implementation": "workbench.fresh_typed_address.stamp",
-      "signature": "(payload)"
-    },
-    {
-      "api": "workbench.fresh_typed_address.verify_saved",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_typed_address.py",
-      "line": 124,
-      "implementation": "workbench.fresh_typed_address.verify_saved",
-      "signature": "(document, pe_path, pdb_path, catalog, *, compiler=None)"
-    },
-    {
-      "api": "workbench.fresh_x86_pdb.build",
-      "category": "PDB",
-      "surface": "direct",
-      "kind": "function",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_pdb.py",
-      "line": 22,
-      "implementation": "workbench.fresh_x86_pdb.build",
-      "signature": "(pe_path, graph, symbol_plan, *, ipi_plan=None)"
     },
     {
       "api": "workbench.generic_edit_plan.EditIntent",
@@ -5074,6 +4505,121 @@
       "signature": "(source, graph_tpi, mapping, candidate, *, evidence)"
     },
     {
+      "api": "workbench.pdb_builder.PDBBuilder",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "class",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 13,
+      "implementation": "workbench.pdb_builder.PDBBuilder",
+      "signature": "(ctx, source, *, detached_identity=None)",
+      "bases": [],
+      "declared_fields": [],
+      "observed_init_attributes": [],
+      "context_manager": false,
+      "constructor_note": "explicit"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.add_metadata",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 37,
+      "implementation": "workbench.pdb_builder.PDBBuilder.add_metadata",
+      "signature": "(metadata)"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.export_refinement_audit",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 55,
+      "implementation": "workbench.pdb_builder.PDBBuilder.export_refinement_audit",
+      "signature": "()"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.fragment",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 29,
+      "implementation": "workbench.pdb_builder.PDBBuilder.fragment",
+      "signature": "(**collections)"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.refine",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 51,
+      "implementation": "workbench.pdb_builder.PDBBuilder.refine",
+      "signature": "(*, expected_revision, changes)"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.row_digest",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 47,
+      "implementation": "workbench.pdb_builder.PDBBuilder.row_digest",
+      "signature": "(family, ident)"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.save",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 63,
+      "implementation": "workbench.pdb_builder.PDBBuilder.save",
+      "signature": "(output, *, compiler=None, compiler_cpu=None)"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.snapshot",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 43,
+      "implementation": "workbench.pdb_builder.PDBBuilder.snapshot",
+      "signature": "()"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.validate",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 59,
+      "implementation": "workbench.pdb_builder.PDBBuilder.validate",
+      "signature": "()"
+    },
+    {
+      "api": "workbench.pdb_builder.PDBBuilder.verify_companion",
+      "category": "PDB",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/pdb_builder.py",
+      "line": 83,
+      "implementation": "workbench.pdb_builder.PDBBuilder.verify_companion",
+      "signature": "(source, companion, *, compiler=None, compiler_cpu=None)"
+    },
+    {
       "api": "workbench.symbols.SymbolIndex",
       "category": "PDB",
       "surface": "direct",
@@ -5144,7 +4690,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1203,
+      "line": 1157,
       "implementation": "workbench.context.PEService.audit_allowed_changes",
       "signature": "(original_name, candidate_name, **options)"
     },
@@ -5155,7 +4701,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1209,
+      "line": 1163,
       "implementation": "workbench.context.PEService.audit_reserved_ranges",
       "signature": "(source_name, **options)"
     },
@@ -5166,7 +4712,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1198,
+      "line": 1152,
       "implementation": "workbench.context.PEService.compare_images",
       "signature": "(left_name, right_name, **options)"
     },
@@ -5177,7 +4723,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1189,
+      "line": 1143,
       "implementation": "workbench.context.PEService.open",
       "signature": "(name)"
     },
@@ -5188,7 +4734,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/context.py",
-      "line": 1193,
+      "line": 1147,
       "implementation": "workbench.context.PEService.validate_aslr_addresses",
       "signature": "(pe_name, pdb_name, **options)"
     },
@@ -5199,7 +4745,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/aslr.py",
-      "line": 178,
+      "line": 179,
       "implementation": "workbench.aslr.validate",
       "signature": "(pe_path, pdb_path, *, load_bases, expected_rvas=None, max_records=1000000, max_symbol_bytes=128 * 1024 * 1024, expected_pe_sha256=None, expected_pdb_sha256=None)"
     },
@@ -6134,432 +5680,6 @@
       "line": 7,
       "implementation": "workbench.enum_diagnostics.decode_enum_header",
       "signature": "(record)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 26,
-      "implementation": "workbench.fresh.FreshTypeGraph",
-      "signature": "()",
-      "bases": [],
-      "declared_fields": [],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "explicit"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.array",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 90,
-      "implementation": "workbench.fresh.FreshTypeGraph.array",
-      "signature": "(element, count, *, index_type='uint32')"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.build",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 274,
-      "implementation": "workbench.fresh.FreshTypeGraph.build",
-      "signature": "()"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.callable_pointer",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 80,
-      "implementation": "workbench.fresh.FreshTypeGraph.callable_pointer",
-      "signature": "(signature_index)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.declare_methods",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 103,
-      "implementation": "workbench.fresh.FreshTypeGraph.declare_methods",
-      "signature": "(owner_index, methods)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.declare_rich_methods",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 174,
-      "implementation": "workbench.fresh.FreshTypeGraph.declare_rich_methods",
-      "signature": "(owner_index, methods, *, _static_member=False)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.define",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 57,
-      "implementation": "workbench.fresh.FreshTypeGraph.define",
-      "signature": "(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.enum",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 69,
-      "implementation": "workbench.fresh.FreshTypeGraph.enum",
-      "signature": "(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.enum_forward",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 73,
-      "implementation": "workbench.fresh.FreshTypeGraph.enum_forward",
-      "signature": "(name, *, underlying='int32', unique_name=None, exact_cv=False)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.modifier",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 84,
-      "implementation": "workbench.fresh.FreshTypeGraph.modifier",
-      "signature": "(target, *, const=False, volatile=False)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.operations",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "property",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 302,
-      "implementation": "workbench.fresh.FreshTypeGraph.operations",
-      "signature": null,
-      "annotation": null
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.pointer",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 77,
-      "implementation": "workbench.fresh.FreshTypeGraph.pointer",
-      "signature": "(pointee, *, const=False)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.procedure",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 93,
-      "implementation": "workbench.fresh.FreshTypeGraph.procedure",
-      "signature": "(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, allow_fresh_forward_owner=False, evidence=(), _static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.reference",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 87,
-      "implementation": "workbench.fresh.FreshTypeGraph.reference",
-      "signature": "(referent, *, const=False, rvalue=False)"
-    },
-    {
-      "api": "workbench.fresh.FreshTypeGraph.reserve",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 50,
-      "implementation": "workbench.fresh.FreshTypeGraph.reserve",
-      "signature": "(name, *, kind='struct')"
-    },
-    {
-      "api": "workbench.fresh.GraphResult",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 15,
-      "implementation": "workbench.fresh.GraphResult",
-      "signature": null,
-      "bases": [],
-      "declared_fields": [
-        {
-          "name": "tpi_bytes",
-          "annotation": "bytes",
-          "default": null
-        },
-        {
-          "name": "indices",
-          "annotation": "dict",
-          "default": null
-        },
-        {
-          "name": "forward_only",
-          "annotation": "tuple",
-          "default": null
-        },
-        {
-          "name": "record_count",
-          "annotation": "int",
-          "default": null
-        },
-        {
-          "name": "candidate_only",
-          "annotation": "bool",
-          "default": "True"
-        }
-      ],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "dataclass fields"
-    },
-    {
-      "api": "workbench.fresh.GraphResult.write_tpi",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 22,
-      "implementation": "workbench.fresh.GraphResult.write_tpi",
-      "signature": "(path)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "class",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 82,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph",
-      "signature": null,
-      "bases": [
-        "fresh.FreshTypeGraph"
-      ],
-      "declared_fields": [],
-      "observed_init_attributes": [],
-      "context_manager": false,
-      "constructor_note": "inherited or implicit; inspect source"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.array",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 90,
-      "implementation": "workbench.fresh.FreshTypeGraph.array",
-      "signature": "(element, count, *, index_type='uint32')",
-      "alias_of": "workbench.fresh.FreshTypeGraph.array"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.build",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 300,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.build",
-      "signature": "()"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 112,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer",
-      "signature": "(signature_index)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 323,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods",
-      "signature": "(*args, **kwargs)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 326,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods",
-      "signature": "(*args, **kwargs)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.define",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 57,
-      "implementation": "workbench.fresh.FreshTypeGraph.define",
-      "signature": "(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())",
-      "alias_of": "workbench.fresh.FreshTypeGraph.define"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 258,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86",
-      "signature": "(name, size, fields, *, kind='struct', alignment, evidence, bases=(), allow_gaps=False)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.enum",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 69,
-      "implementation": "workbench.fresh.FreshTypeGraph.enum",
-      "signature": "(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)",
-      "alias_of": "workbench.fresh.FreshTypeGraph.enum"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.enum_forward",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 73,
-      "implementation": "workbench.fresh.FreshTypeGraph.enum_forward",
-      "signature": "(name, *, underlying='int32', unique_name=None, exact_cv=False)",
-      "alias_of": "workbench.fresh.FreshTypeGraph.enum_forward"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.modifier",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 84,
-      "implementation": "workbench.fresh.FreshTypeGraph.modifier",
-      "signature": "(target, *, const=False, volatile=False)",
-      "alias_of": "workbench.fresh.FreshTypeGraph.modifier"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.operations",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "property",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 302,
-      "implementation": "workbench.fresh.FreshTypeGraph.operations",
-      "signature": null,
-      "annotation": null,
-      "alias_of": "workbench.fresh.FreshTypeGraph.operations"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.pointer",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 86,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.pointer",
-      "signature": "(pointee, *, const=False)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.procedure",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 136,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.procedure",
-      "signature": "(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, calling_convention=None, this_adjust=0, evidence=(), **unsupported)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.read_signature",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 201,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.read_signature",
-      "signature": "(index)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.reference",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh_x86_types.py",
-      "line": 97,
-      "implementation": "workbench.fresh_x86_types.X86FreshTypeGraph.reference",
-      "signature": "(referent, *, const=False, rvalue=False)"
-    },
-    {
-      "api": "workbench.fresh_x86_types.X86FreshTypeGraph.reserve",
-      "category": "Types",
-      "surface": "direct",
-      "kind": "method",
-      "status": "reference-scope",
-      "source": "workbench/fresh.py",
-      "line": 50,
-      "implementation": "workbench.fresh.FreshTypeGraph.reserve",
-      "signature": "(name, *, kind='struct')",
-      "alias_of": "workbench.fresh.FreshTypeGraph.reserve"
     },
     {
       "api": "workbench.graph_contract.ChangeSet",
@@ -7874,11 +6994,11 @@
     }
   ],
   "discovery": {
-    "modules": 165,
-    "named_declarations": 796,
-    "selected_declarations": 566,
-    "unclassified_declarations": 230,
-    "excluded_names_sha256": "b7b60a7ab4d959a68b24e5f53bdf768a4529490659190d3c5838ad0fde4d2c39"
+    "modules": 147,
+    "named_declarations": 717,
+    "selected_declarations": 503,
+    "unclassified_declarations": 214,
+    "excluded_names_sha256": "d1aa878b4d67c480993335e53591a15908f32aa61d5a5bdd3620d39e5e10d797"
   },
   "service_aliases": {
     "ctx.data": "ctx.files"

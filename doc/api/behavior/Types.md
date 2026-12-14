@@ -2,14 +2,13 @@
 
 [API categories](../INDEX.md) · [Signature inventory](../inventory/Types.md) · [Inspection examples](../../../examples/api_reference_type_inspection.py) · [Construction examples](../../../examples/api_reference_type_construction.py)
 
-This category covers all inventoried type inspection, layout and dependency diagnostics, graph planning, candidate editing, and fresh x64/x86 type construction. See [type layout](../../concepts/TYPE_LAYOUT.md), [CodeView](../../concepts/CODEVIEW.md), [ABI](../../concepts/ABI.md) and [evidence](../../concepts/EVIDENCE.md).
+This category covers all inventoried type inspection, layout and dependency diagnostics, graph planning, and candidate editing. See [type layout](../../concepts/TYPE_LAYOUT.md), [CodeView](../../concepts/CODEVIEW.md), [ABI](../../concepts/ABI.md) and [evidence](../../concepts/EVIDENCE.md).
 
-**Choose the appropriate path:** use `TypeIndex` to inspect native records; use graph contracts to plan evidence-backed edits; use `Editor` with a separate output path for supported existing-PDB changes; use `FreshTypeGraph` or `X86FreshTypeGraph` for isolated raw TPI candidates. Raw TPI is not a complete PDB. Metadata-driven generation, indexing and independent validation are separate stages. Never interpret a successful layout check as proof of the original source or ABI.
+**Choose the appropriate path:** use `TypeIndex` to inspect native records; use graph contracts to plan evidence-backed edits; use `Editor` with a separate output path for supported existing-PDB changes; use the [unified in-memory PDB model](../../guides/pdb/UNIFIED_CREATION.md) for new x86/x64 type declarations. Metadata-driven generation, indexing and independent validation are separate stages. Never interpret a successful layout check as proof of the original source or ABI.
 
-The linked inspection script supplies the variables for the original 51 fragments. The construction script supplies imports and variables for the 65 Editor, FreshTypeGraph, GraphResult and X86FreshTypeGraph fragments. Its declarations and proof strings are explicitly synthetic, not research about the bundled PDB. Existing-PDB examples stage isolated candidates and use temporary paths; the fixture remains unchanged. Negative examples for repair/association APIs demonstrate held input, not a qualified positive transaction. Run the scripts from the repository root before adapting fragments.
+The linked inspection script supplies the variables for the original 51 fragments. The construction script supplies imports and variables for the 31 Editor fragments. Its declarations and proof strings are explicitly synthetic, not research about the bundled PDB. Existing-PDB examples stage isolated candidates and use temporary paths; the fixture remains unchanged. Negative examples for repair/association APIs demonstrate held input, not a qualified positive transaction. Run the scripts from the repository root before adapting fragments.
 
 ## `workbench.dependencies.Graph`
-
 Create a directed dependency graph, where A → B means A depends on B.
 
 **Signature:** `workbench.dependencies.Graph(edges=())`
@@ -31,7 +30,6 @@ assert dep.Graph([("A", "B")]).dependencies("A") == {"B"}
 ```
 
 ## `workbench.dependencies.Graph.add`
-
 Add a directed edge and ensure both endpoints exist in both maps.
 
 **Signature:** `workbench.dependencies.Graph.add(a, b)`
@@ -55,7 +53,6 @@ assert g.dependents("B") == {"A"}
 ```
 
 ## `workbench.dependencies.Graph.components`
-
 Group strongly connected vertices, useful for detecting cycles.
 
 **Signature:** `workbench.dependencies.Graph.components()`
@@ -78,7 +75,6 @@ assert g.components() == [["A", "B"]]
 ```
 
 ## `workbench.dependencies.Graph.dependencies`
-
 Find all transitive dependencies of one vertex.
 
 **Signature:** `workbench.dependencies.Graph.dependencies(node)`
@@ -100,7 +96,6 @@ assert graph.dependencies("owner") == {"member", "leaf"}
 ```
 
 ## `workbench.dependencies.Graph.dependents`
-
 Find all vertices transitively depending on one vertex.
 
 **Signature:** `workbench.dependencies.Graph.dependents(node)`
@@ -122,7 +117,6 @@ assert graph.dependents("leaf") == {"owner", "member"}
 ```
 
 ## `workbench.dependencies.Graph.unresolved`
-
 Find missing transitive dependencies of caller-designated complete vertices.
 
 **Signature:** `workbench.dependencies.Graph.unresolved(complete)`
@@ -144,7 +138,6 @@ assert graph.unresolved({"owner", "member"})["owner"] == ["leaf"]
 ```
 
 ## `workbench.editing.Base`
-
 Describe an explicitly observed nonvirtual base-class subobject.
 
 **Signature:** `workbench.editing.Base (record class)`
@@ -167,7 +160,6 @@ assert base.size == 4
 ```
 
 ## `workbench.editing.BitField`
-
 Describe a bitfield inside a known integral storage unit.
 
 **Signature:** `workbench.editing.BitField (record class)`
@@ -190,7 +182,6 @@ assert f.bit_length == 1 and f.storage_offset == 0
 ```
 
 ## `workbench.editing.edit`
-
 Convenience constructor for an existing-PDB Editor.
 
 **Signature:** `workbench.editing.edit(source)`
@@ -212,7 +203,6 @@ assert isinstance(editing.edit(source), editing.Editor)
 ```
 
 ## `workbench.editing.Editor`
-
 Open a supported existing PDB for staged candidate construction.
 
 **Signature:** `workbench.editing.Editor(source)`
@@ -235,7 +225,6 @@ assert ed.next_index == ed.header["end_index"]
 ```
 
 ## `workbench.editing.Editor.add_array`
-
 Describe a fixed-size contiguous array.
 
 **Signature:** `workbench.editing.Editor.add_array(element, count, *, index_type='uint32')`
@@ -259,7 +248,6 @@ assert ed.by_index[a].kind == editing.LF_ARRAY
 ```
 
 ## `workbench.editing.Editor.add_callable_pointer`
-
 Create an ordinary near64 pointer to an existing callable signature.
 
 **Signature:** `workbench.editing.Editor.add_callable_pointer(signature_index: int, *, pointer_width: int=8) -> int`
@@ -283,7 +271,6 @@ assert ed.add_callable_pointer(s) > s
 ```
 
 ## `workbench.editing.Editor.add_enum`
-
 Author a complete enum with explicit enumerators.
 
 **Signature:** `workbench.editing.Editor.add_enum(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)`
@@ -307,7 +294,6 @@ assert not ed.by_index[i].forward
 ```
 
 ## `workbench.editing.Editor.add_enum_forward`
-
 Create an empty forward enum with an explicit underlying primitive.
 
 **Signature:** `workbench.editing.Editor.add_enum_forward(name, *, underlying='int32', unique_name=None, exact_cv=False)`
@@ -331,7 +317,6 @@ assert ed.by_index[i].forward
 ```
 
 ## `workbench.editing.Editor.add_forward`
-
 Reserve an incomplete type identity.
 
 **Signature:** `workbench.editing.Editor.add_forward(name, *, kind='struct')`
@@ -355,7 +340,6 @@ assert ed.by_index[i].forward
 ```
 
 ## `workbench.editing.Editor.add_modifier`
-
 Append a modifier that qualifies the target itself.
 
 **Signature:** `workbench.editing.Editor.add_modifier(target, *, const=False, volatile=False, _fresh_void=False)`
@@ -378,7 +362,6 @@ assert ed.add_modifier("int32", const=True, volatile=True) >= 0x1000
 ```
 
 ## `workbench.editing.Editor.add_pointer`
-
 Append an ordinary eight-byte near64 pointer record.
 
 **Signature:** `workbench.editing.Editor.add_pointer(pointee, *, const=False)`
@@ -401,7 +384,6 @@ assert ed.add_pointer("int32", const=True) >= 0x1000
 ```
 
 ## `workbench.editing.Editor.add_procedure_type`
-
 Author a candidate function or method type without binding a function address.
 
 **Signature:** `workbench.editing.Editor.add_procedure_type(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, evidence=(), _allow_staged_forward=False, _fresh_static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())`
@@ -425,7 +407,6 @@ assert ed.by_index[s].kind == procedures.LF_PROCEDURE
 ```
 
 ## `workbench.editing.Editor.add_reference`
-
 Build an eight-byte lvalue/rvalue reference record.
 
 **Signature:** `workbench.editing.Editor.add_reference(referent, *, const=False, rvalue=False)`
@@ -448,7 +429,6 @@ assert ed.add_reference("int32", const=True, rvalue=True) >= 0x1000
 ```
 
 ## `workbench.editing.Editor.add_structure`
-
 Author a complete UDT using explicit physical layout.
 
 **Signature:** `workbench.editing.Editor.add_structure(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())`
@@ -472,7 +452,6 @@ assert ed.by_index[i].size == 4
 ```
 
 ## `workbench.editing.Editor.apply_type_repair_batch`
-
 Stage a batch only after all rows pass repair assessment.
 
 **Signature:** `workbench.editing.Editor.apply_type_repair_batch(plan)`
@@ -497,7 +476,6 @@ assert ed.next_index == start
 ```
 
 ## `workbench.editing.Editor.assess_procedure_association`
-
 Triage an existing S_PROCREF-backed untyped procedure.
 
 **Signature:** `workbench.editing.Editor.assess_procedure_association(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)`
@@ -521,7 +499,6 @@ assert ed.assess_procedure_association("Absent", 1, 0, s)["status"] == "held_mis
 ```
 
 ## `workbench.editing.Editor.assess_public_procedure_association`
-
 Assess one public-only association without creating records.
 
 **Signature:** `workbench.editing.Editor.assess_public_procedure_association(name, segment, offset, procedure_index, *, length=None, module_index=None, evidence=None)`
@@ -544,7 +521,6 @@ assert ed.assess_public_procedure_association("Absent", 1, 0, 0)["status"] == "u
 ```
 
 ## `workbench.editing.Editor.assess_public_procedure_batch`
-
 Check every requested public association and cross-row range conflicts.
 
 **Signature:** `workbench.editing.Editor.assess_public_procedure_batch(requests)`
@@ -567,7 +543,6 @@ assert ed.assess_public_procedure_batch([])["status"] == "unsupported"
 ```
 
 ## `workbench.editing.Editor.assess_type_repair_batch`
-
 Assess a bounded batch of same-index repairs without applying it.
 
 **Signature:** `workbench.editing.Editor.assess_type_repair_batch(plan)`
@@ -590,7 +565,6 @@ assert ed.assess_type_repair_batch([])["status"] == "held"
 ```
 
 ## `workbench.editing.Editor.associate_public_procedure`
-
 Stage one qualified public-only association using the batch implementation.
 
 **Signature:** `workbench.editing.Editor.associate_public_procedure(name, segment, offset, procedure_index, *, length, module_index, evidence)`
@@ -613,7 +587,6 @@ expect_error(lambda: ed.associate_public_procedure("Absent", 1, 0, 0, length=4, 
 ```
 
 ## `workbench.editing.Editor.associate_public_procedure_batch`
-
 Stage all public-only associations atomically after assessment.
 
 **Signature:** `workbench.editing.Editor.associate_public_procedure_batch(requests)`
@@ -637,7 +610,6 @@ assert not ed.public_links
 ```
 
 ## `workbench.editing.Editor.associate_verified_procedure`
-
 Stage a type-slot patch via an exact existing procedure reference.
 
 **Signature:** `workbench.editing.Editor.associate_verified_procedure(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)`
@@ -662,7 +634,6 @@ assert not ed.module_links
 ```
 
 ## `workbench.editing.Editor.build_tpi`
-
 Serialize the staged original and new type records into a candidate TPI stream.
 
 **Signature:** `workbench.editing.Editor.build_tpi()`
@@ -686,7 +657,6 @@ assert codeview.parse_tpi(ed.build_tpi())["records"][-1].index == i
 ```
 
 ## `workbench.editing.Editor.complete_enum_forward`
-
 Complete an enum without moving its existing TypeIndex.
 
 **Signature:** `workbench.editing.Editor.complete_enum_forward(name, enumerators, underlying, evidence)`
@@ -710,7 +680,6 @@ assert ed.complete_enum_forward("TutorialState", [("Ready", 1)], "uint8", {"sour
 ```
 
 ## `workbench.editing.Editor.complete_enum_unknown_underlying_forward`
-
 Repair an empty T_VOID enum forward to an independently established integral type at its original index.
 
 **Signature:** `workbench.editing.Editor.complete_enum_unknown_underlying_forward(name, enumerators, underlying, *, evidence, owners)`
@@ -735,7 +704,6 @@ expect_error(lambda: ed.complete_enum_unknown_underlying_forward("TutorialState"
 ```
 
 ## `workbench.editing.Editor.complete_forward`
-
 Complete a unique existing or staged UDT forward at the same index.
 
 **Signature:** `workbench.editing.Editor.complete_forward(name, size, fields=(), *, bases=(), allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())`
@@ -761,7 +729,6 @@ assert not ed.by_index[i].forward
 ```
 
 ## `workbench.editing.Editor.link_direct_procedure`
-
 Stage a type-slot update in an existing untyped inline procedure record.
 
 **Signature:** `workbench.editing.Editor.link_direct_procedure(name, segment, offset, procedure_index)`
@@ -786,7 +753,6 @@ expect_error(lambda: ed.link_direct_procedure("Absent", 1, 0, s))
 ```
 
 ## `workbench.editing.Editor.next_index`
-
 Inspect the TypeIndex that would be allocated next.
 
 **Signature:** `workbench.editing.Editor.next_index (record class)`
@@ -810,7 +776,6 @@ assert ed.add_pointer("int32") == start and ed.next_index == start + 1
 ```
 
 ## `workbench.editing.Editor.save`
-
 Write and validate a separate PDB candidate from staged changes.
 
 **Signature:** `workbench.editing.Editor.save(output)`
@@ -838,7 +803,6 @@ with TemporaryDirectory() as d:
 ```
 
 ## `workbench.editing.Field`
-
 Describe one physical data member of a UDT.
 
 **Signature:** `workbench.editing.Field (record class)`
@@ -861,7 +825,6 @@ assert f.offset == 0 and f.access == "public"
 ```
 
 ## `workbench.editing.Reference`
-
 Request an lvalue or rvalue reference in a signature.
 
 **Signature:** `workbench.editing.Reference (record class)`
@@ -884,7 +847,6 @@ assert r.const and not r.rvalue
 ```
 
 ## `workbench.enum_diagnostics.audit_type_fields`
-
 Inspect enums, direct forward enum dependencies and virtual-function-table references.
 
 **Signature:** `workbench.enum_diagnostics.audit_type_fields(records)`
@@ -906,7 +868,6 @@ assert any(e["name"] == "ExampleState" for e in ed.audit_type_fields(records)["e
 ```
 
 ## `workbench.enum_diagnostics.decode_enum_header`
-
 Read the original enum identity, underlying type and field-list reference.
 
 **Signature:** `workbench.enum_diagnostics.decode_enum_header(record)`
@@ -927,829 +888,7 @@ Read the original enum identity, underlying type and field-list reference.
 assert ed.decode_enum_header(enum)["name"] == "ExampleState"
 ```
 
-## `workbench.fresh.FreshTypeGraph`
-
-Start an empty deterministic x64 CodeView TPI construction graph.
-
-**Signature:** `workbench.fresh.FreshTypeGraph()`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L26) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraph)
-
-**Inputs:** No arguments.
-
-**Returns:** FreshTypeGraph with a private empty editor; first user-defined TypeIndex 0x1000.
-
-**Errors and limitations:** Not an indexed PDB writer, no DBI/IPI/symbols. Call order matters; supply verified layout/evidence externally.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-assert g.reserve("TutorialNode") == 0x1000
-```
-
-## `workbench.fresh.FreshTypeGraph.array`
-
-Create an array from a complete element type and positive element count.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.array(element, count, *, index_type='uint32')`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L90) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegrapharray)
-
-**Inputs:** element: existing sized type; count: positive int; index_type: resolvable type, default uint32.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Same width and forward checks as Editor.add_array; total width fits uint64.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-assert g.array("uint8", 8) >= 0x1000
-```
-
-## `workbench.fresh.FreshTypeGraph.build`
-
-Serialize and read back a standalone TPI candidate.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.build()`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L274) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphbuild)
-
-**Inputs:** No additional arguments.
-
-**Returns:** GraphResult: tpi_bytes, indices, forward_only, record_count, candidate_only=True.
-
-**Errors and limitations:** Checks decoded record equality, expected count/index and supported field lists; not full PDB assembly, independent LLVM validation or semantic correctness. Name map excludes anonymous records.
-
-**Side effects:** Read-only; no candidate is published.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-g.define("TutorialValue", 4, [editing.Field("value", "int32", 0)])
-a, b = g.build(), g.build()
-assert a.tpi_bytes == b.tpi_bytes and a.record_count == 2
-```
-
-## `workbench.fresh.FreshTypeGraph.callable_pointer`
-
-Create a near64 pointer to a previously authored validated signature.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.callable_pointer(signature_index)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L80) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphcallable_pointer)
-
-**Inputs:** signature_index: existing callable TypeIndex.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Uses strict Editor.add_callable_pointer; no variadic/option-bearing signatures, no member-pointer ABI.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-s = g.procedure("int32", ["int32"], evidence=proof)
-assert g.callable_pointer(s) > s
-```
-
-## `workbench.fresh.FreshTypeGraph.declare_methods`
-
-Attach nonvirtual non-overloaded declarations to a complete fresh class.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.declare_methods(owner_index, methods)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L103) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphdeclare_methods)
-
-**Inputs:** owner_index: complete fresh struct/class; methods: nonempty sequence of exact dictionaries name, signature_index, access, is_static.
-
-**Returns:** New field-list TypeIndex; existing staged owner index retained.
-
-**Errors and limitations:** Rejects collisions/overloads, mismatched receiver, wrong static/free signature kind, malformed existing list and count overflow. Not existing-PDB editing or vtable inference.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-o = g.define("TutorialValue", 4, [editing.Field("value", "int32", 0)])
-s = g.procedure("int32", owner=o, evidence=proof)
-assert g.declare_methods(o, [{"name":"get", "signature_index":s, "access":"public", "is_static":False}]) > s
-```
-
-## `workbench.fresh.FreshTypeGraph.declare_rich_methods`
-
-Attach explicitly described overload groups and introducing virtual declarations.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.declare_rich_methods(owner_index, methods, *, _static_member=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L174) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphdeclare_rich_methods)
-
-**Inputs:** owner_index: complete fresh struct/class; methods: rows with name, signature_index, access, is_static, method_kind (vanilla/introducing_virtual/pure_introducing_virtual), vftable_offset_bytes (None for vanilla, explicit slot otherwise); _static_member: internal encoding switch.
-
-**Returns:** New field-list TypeIndex; overload groups may add LF_METHODLIST; owner remains at same index.
-
-**Errors and limitations:** 1–1024 rows, up to 128 per overload group, no duplicate signatures or existing-name collisions. Virtual slots 0..65528 in 8-byte increments; no static/variadic/nonzero-option virtuals, overrides or inferred VFTable shapes.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-o = g.define("TutorialValue", 4, [editing.Field("value", "int32", 0)])
-s = g.procedure("int32", owner=o, evidence=proof)
-assert g.declare_rich_methods(o, [{"name":"get", "signature_index":s, "access":"public", "is_static":False, "method_kind":"vanilla", "vftable_offset_bytes":None}]) > s
-```
-
-## `workbench.fresh.FreshTypeGraph.define`
-
-Define a UDT or complete a matching reserved identity.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.define(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L57) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphdefine)
-
-**Inputs:** name: unique type name; size: positive native byte size; fields: Field/BitField sequence; bases: Base sequence; kind: struct/class/union; allow_gaps: permits uncovered storage explicitly; overlap_pairs: approved two-name frozensets; udt_properties: 0 or fresh-only 0x0002; property_evidence: nonempty references when asserting properties.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset). For reserve/define pair returns reserved index.
-
-**Errors and limitations:** Requires valid referenced types, widths, access, nonoverlapping bitfields and in-bounds storage. Gaps require opt-in and external evidence; ordinary overlaps require explicitly named pairs. Unions require ordinary zero-offset arms with a maximum width equal to size and no bases. Numeric validation does not infer a layout. Nonzero UDT properties are fresh-only. A reserved name must match kind; enum reserves cannot be completed here.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-i = g.reserve("TutorialNode")
-p = g.pointer(i)
-assert g.define("TutorialNode", 8, [editing.Field("next", p, 0)]) == i
-assert not g.build().forward_only
-```
-
-## `workbench.fresh.FreshTypeGraph.enum`
-
-Construct a complete enum in the new graph.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.enum(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L69) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphenum)
-
-**Inputs:** name: unique name; values: iterable of (enumerator name, integer value) pairs; underlying: supported integral primitive name; unique_name: optional decorated identity (requires exact_cv); exact_cv: also admits exact CodeView integral primitive names; explicit_empty_fieldlist: emit an empty list when there are no enumerators.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Rejects duplicate names, values outside signed/unsigned range, unsupported primitive and malformed names. Empty complete enums are distinct from forwards; use explicit_empty_fieldlist=True for a semantic-reader-friendly empty definition. Does not verify enumerator completeness.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-i = g.enum("TutorialState", [("Ready", 1)], underlying="uint8")
-assert g.build().indices["TutorialState"] == i
-```
-
-## `workbench.fresh.FreshTypeGraph.enum_forward`
-
-Construct an explicit empty forward enum in the new graph.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.enum_forward(name, *, underlying='int32', unique_name=None, exact_cv=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L73) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphenum_forward)
-
-**Inputs:** name: unique name; underlying: supported integral primitive; unique_name: optional decorated name; exact_cv: enables exact CV integral names and decorated identity.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Forward has count and field list zero. Default int32 is a requested underlying type, not a discovery of unknown width; choose a width only with evidence. Enum identity is not a complete enumerator inventory. Not tracked in GraphResult.forward_only (which is for reserve names).
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-i = g.enum_forward("TutorialState", underlying="uint8")
-assert g.build().indices["TutorialState"] == i
-```
-
-## `workbench.fresh.FreshTypeGraph.modifier`
-
-Qualify a target with const and/or volatile.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.modifier(target, *, const=False, volatile=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L84) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphmodifier)
-
-**Inputs:** target: existing type/name/index; const, volatile: bool; at least one must be true.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Public wrapper rejects void even though an internal metadata profile supports a qualified-void path. Does not complete a forward type.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-assert g.modifier("uint32", volatile=True) >= 0x1000
-```
-
-## `workbench.fresh.FreshTypeGraph.operations`
-
-Inspect the sequence of graph construction actions.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.operations (record class)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L302) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphoperations)
-
-**Inputs:** No arguments; read property.
-
-**Returns:** Tuple of operation dictionaries.
-
-**Errors and limitations:** Tuple is not a deep immutable copy; treat nested dicts as read-only. Actions record supplied assertions, not independent evidence.
-
-**Side effects:** Read-only; no candidate is published.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-g.reserve("TutorialNode")
-assert g.operations[-1]["action"] == "add_forward"
-```
-
-## `workbench.fresh.FreshTypeGraph.pointer`
-
-Create an ordinary eight-byte pointer to an existing type.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.pointer(pointee, *, const=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L77) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphpointer)
-
-**Inputs:** pointee: builtin/name/index; const: pointer-level qualification.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Can point to incomplete UDT; callable signatures need callable_pointer. x64 only.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-i = g.reserve("TutorialNode")
-assert g.pointer(i) > i
-```
-
-## `workbench.fresh.FreshTypeGraph.procedure`
-
-Create a fresh x64 candidate function signature.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.procedure(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, allow_fresh_forward_owner=False, evidence=(), _static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L93) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphprocedure)
-
-**Inputs:** Same return_type, parameters, owner, this_const, is_static, evidence, function_options, option_evidence, variadic and variadic_evidence as Editor.add_procedure_type; allow_fresh_forward_owner: explicit receiver-only opt-in. _static_member and _forward_static_member are internal profile controls.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Bounded x64 near-C signatures. No void argument, unsupported by-value forward, const static receiver or unverified reference. Nonzero options and variadic flags are isolated-fresh-only, not ordinary existing-PDB edits. Variadic requires 1–4096 fixed parameters and zero options. No inferred source signature or ABI certification. Option 0x01 requires an admitted aggregate return and 0x02 an admitted constructor shape; options require explicit evidence. Default static encoding is LF_PROCEDURE, not owner-bound LF_MFUNCTION. Held owner/option combinations remain restricted.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-s = g.procedure("int32", ["int32"], evidence=proof)
-assert s >= 0x1000
-```
-
-## `workbench.fresh.FreshTypeGraph.reference`
-
-Create an eight-byte lvalue or rvalue reference.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.reference(referent, *, const=False, rvalue=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L87) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphreference)
-
-**Inputs:** referent: type/name/index; const: referent qualification; rvalue: selects T&&.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Reference to void unsupported; incomplete UDT can be referenced. Booleans required.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-assert g.reference("int32", const=True) >= 0x1000
-```
-
-## `workbench.fresh.FreshTypeGraph.reserve`
-
-Reserve a named incomplete record before constructing recursive pointers.
-
-**Signature:** `workbench.fresh.FreshTypeGraph.reserve(name, *, kind='struct')`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L50) · [Declared signature](../inventory/Types.md#workbenchfreshfreshtypegraphreserve)
-
-**Inputs:** name: unique name; kind: struct/class/union/enum (prefer enum_forward for explicit enum width).
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Tracked forward must be completed with matching kind. Incomplete UDT by-value storage held. Enum completion not provided by define().
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-i = g.reserve("TutorialNode")
-assert g.build().forward_only == ("TutorialNode",) and i == 0x1000
-```
-
-## `workbench.fresh.GraphResult`
-
-Container for a standalone TPI serialization and its name map.
-
-**Signature:** `workbench.fresh.GraphResult (record class)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L15) · [Declared signature](../inventory/Types.md#workbenchfreshgraphresult)
-
-**Inputs:** tpi_bytes: bytes; indices: dict name→TypeIndex; forward_only: tuple of tracked uncompleted reserve names; record_count: int; candidate_only: bool default True. Prefer result from build().
-
-**Returns:** Frozen GraphResult (nested indices dict remains mutable).
-
-**Errors and limitations:** Constructor does not validate supplied bytes. forward_only tracks reserve() names, not an exhaustive list of enum forwards; candidate_only is not a certification.
-
-**Side effects:** Constructs a frozen Python record only; validation of layout occurs when submitted to a builder.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-g.reserve("TutorialNode")
-result = g.build()
-assert isinstance(result, fresh.GraphResult) and result.candidate_only
-```
-
-## `workbench.fresh.GraphResult.write_tpi`
-
-Write raw standalone TPI bytes, not a PDB container.
-
-**Signature:** `workbench.fresh.GraphResult.write_tpi(path)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L22) · [Declared signature](../inventory/Types.md#workbenchfreshgraphresultwrite_tpi)
-
-**Inputs:** path: filesystem destination; choose a new output file.
-
-**Returns:** None.
-
-**Errors and limitations:** Uses Path.write_bytes; can overwrite existing file, does not independently validate. Parent must exist.
-
-**Side effects:** Writes only the supplied output path.
-
-**Example:**
-
-```python
-g = fresh.FreshTypeGraph()
-g.reserve("TutorialNode")
-result = g.build()
-with TemporaryDirectory() as d:
-    path = Path(d) / "types.tpi"
-    result.write_tpi(path)
-    assert path.read_bytes() == result.tpi_bytes
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph`
-
-Start a standalone PE32/i386 CodeView graph.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph (record class)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L82) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraph)
-
-**Inputs:** No arguments; inherits the empty graph constructor.
-
-**Returns:** X86FreshTypeGraph; target profile WINDOWS_X86.
-
-**Errors and limitations:** Four-byte near pointers and x86-specific signature readback; inherited layout methods do not alone prove x86 ABI. Not complete PDB assembly. Method declaration emission is held.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-assert g.reserve("TutorialNode") == 0x1000
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.array`
-
-Create an array from a complete element type and positive element count. (Inherited implementation.)
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.array(element, count, *, index_type='uint32')`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L90) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegrapharray)
-
-**Inputs:** element: existing sized type; count: positive int; index_type: resolvable type, default uint32.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Same width and forward checks as Editor.add_array; total width fits uint64. Use x86-sized element types; do not substitute near64 primitives.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-assert g.array("uint8", 8) >= 0x1000
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.build`
-
-Serialize standalone x86 TPI and perform architecture-specific record checks.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.build()`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L300) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphbuild)
-
-**Inputs:** No additional arguments.
-
-**Returns:** GraphResult as in FreshTypeGraph.build.
-
-**Errors and limitations:** Checks each LF_POINTER, signature and supported field list against x86 primitive/index rules. Inherited methods may stage unsupported records before build rejects them. Not complete PDB or independent ABI verification.
-
-**Side effects:** Read-only; no candidate is published.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-p = g.pointer("int32")
-g.define("TutorialValue", 4, [editing.Field("ptr", p, 0)])
-assert g.build().candidate_only
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer`
-
-Create a four-byte near32 pointer to a validated x86 signature.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.callable_pointer(signature_index)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L112) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphcallable_pointer)
-
-**Inputs:** signature_index: existing signature in this graph.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Requires read_signature success; no inferred signature or member-pointer representation.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-s = g.procedure("void", [], evidence=proof)
-assert pointer_width(g, g.callable_pointer(s)) == 4
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods`
-
-Reserved compatibility method; x86 method-declaration emission is held.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.declare_methods(*args, **kwargs)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L323) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphdeclare_methods)
-
-**Inputs:** Any args/kwargs; no admitted inputs.
-
-**Returns:** Never returns normally.
-
-**Errors and limitations:** Always raises PdbError FRESH_X86_METHOD_DECLARATION_IPI_PENDING. x86 procedure types can be constructed separately; this is not x86 IPI or declaration support.
-
-**Side effects:** Read-only; no candidate is published.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-expect_error(lambda: g.declare_methods(0x1000, []))
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods`
-
-Reserved compatibility method; x86 method-declaration emission is held.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.declare_rich_methods(*args, **kwargs)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L326) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphdeclare_rich_methods)
-
-**Inputs:** Any args/kwargs; no admitted inputs.
-
-**Returns:** Never returns normally.
-
-**Errors and limitations:** Always raises PdbError FRESH_X86_METHOD_DECLARATION_IPI_PENDING. x86 procedure types can be constructed separately; this is not x86 IPI or declaration support.
-
-**Side effects:** Read-only; no candidate is published.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-expect_error(lambda: g.declare_rich_methods(0x1000, []))
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.define`
-
-Define a UDT or complete a matching reserved identity. (Inherited implementation.)
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.define(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L57) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphdefine)
-
-**Inputs:** name: unique type name; size: positive native byte size; fields: Field/BitField sequence; bases: Base sequence; kind: struct/class/union; allow_gaps: permits uncovered storage explicitly; overlap_pairs: approved two-name frozensets; udt_properties: 0 or fresh-only 0x0002; property_evidence: nonempty references when asserting properties.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset). For reserve/define pair returns reserved index.
-
-**Errors and limitations:** Requires valid referenced types, widths, access, nonoverlapping bitfields and in-bounds storage. Gaps require opt-in and external evidence; ordinary overlaps require explicitly named pairs. Unions require ordinary zero-offset arms with a maximum width equal to size and no bases. Numeric validation does not infer a layout. Nonzero UDT properties are fresh-only. A reserved name must match kind; enum reserves cannot be completed here. Inherited layout encoder does not itself enforce the x86 evidence dictionary; use define_verified_x86 for that check. Use four-byte pointer fields.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-i = g.reserve("TutorialNode")
-p = g.pointer(i)
-assert g.define("TutorialNode", 4, [editing.Field("next", p, 0)]) == i
-assert not g.build().forward_only
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86`
-
-Check an explicit physical x86 layout witness before constructing the UDT.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.define_verified_x86(name, size, fields, *, kind='struct', alignment, evidence, bases=(), allow_gaps=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L258) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphdefine_verified_x86)
-
-**Inputs:** name, size, fields (nonempty Field list/tuple), kind, alignment (1/2/4/8/16), evidence dict exactly source/size/alignment/members, each member name/offset in order; bases must be empty; allow_gaps for evidenced padding.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Source label must be nonempty; declared size/alignment and field offsets must match, primitive widths known, union arms offset zero. No bitfields or bases in this evidence helper. Does not validate the actual compiler source.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-p = g.pointer("int32")
-i = g.define_verified_x86("TutorialValue", 4, [editing.Field("ptr", p, 0)], alignment=4, evidence={"source":"synthetic layout", "size":4, "alignment":4, "members":[{"name":"ptr", "offset":0}]})
-assert g.build().indices["TutorialValue"] == i
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.enum`
-
-Construct a complete enum in the new graph. (Inherited implementation.)
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.enum(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L69) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphenum)
-
-**Inputs:** name: unique name; values: iterable of (enumerator name, integer value) pairs; underlying: supported integral primitive name; unique_name: optional decorated identity (requires exact_cv); exact_cv: also admits exact CodeView integral primitive names; explicit_empty_fieldlist: emit an empty list when there are no enumerators.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Rejects duplicate names, values outside signed/unsigned range, unsupported primitive and malformed names. Empty complete enums are distinct from forwards; use explicit_empty_fieldlist=True for a semantic-reader-friendly empty definition. Does not verify enumerator completeness. Choose the actual integral width rather than assuming an architecture default.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-i = g.enum("TutorialState", [("Ready", 1)], underlying="uint8")
-assert g.build().indices["TutorialState"] == i
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.enum_forward`
-
-Construct an explicit empty forward enum in the new graph. (Inherited implementation.)
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.enum_forward(name, *, underlying='int32', unique_name=None, exact_cv=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L73) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphenum_forward)
-
-**Inputs:** name: unique name; underlying: supported integral primitive; unique_name: optional decorated name; exact_cv: enables exact CV integral names and decorated identity.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Forward has count and field list zero. Default int32 is a requested underlying type, not a discovery of unknown width; choose a width only with evidence. Enum identity is not a complete enumerator inventory. Not tracked in GraphResult.forward_only (which is for reserve names). The x86 signature helper separately rejects by-value forwards.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-i = g.enum_forward("TutorialState", underlying="uint8")
-assert g.build().indices["TutorialState"] == i
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.modifier`
-
-Qualify a target with const and/or volatile. (Inherited implementation.)
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.modifier(target, *, const=False, volatile=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L84) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphmodifier)
-
-**Inputs:** target: existing type/name/index; const, volatile: bool; at least one must be true.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Public wrapper rejects void even though an internal metadata profile supports a qualified-void path. Does not complete a forward type. Use x86 target types; build applies x86-specific reference checks.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-assert g.modifier("uint32", volatile=True) >= 0x1000
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.operations`
-
-Inspect the sequence of graph construction actions. (Inherited implementation.)
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.operations (record class)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L302) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphoperations)
-
-**Inputs:** No arguments; read property.
-
-**Returns:** Tuple of operation dictionaries.
-
-**Errors and limitations:** Tuple is not a deep immutable copy; treat nested dicts as read-only. Actions record supplied assertions, not independent evidence. Includes x86-specific actions from overridden methods.
-
-**Side effects:** Read-only; no candidate is published.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-g.reserve("TutorialNode")
-assert g.operations[-1]["action"] == "add_forward"
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.pointer`
-
-Create a four-byte near32 pointer.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.pointer(pointee, *, const=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L86) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphpointer)
-
-**Inputs:** pointee: resolvable builtin/name/index (including void); const: bool pointer qualification.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Rejects unsupported primitive modes/qualifiers; no near64/far/huge. Build checks target existence.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-p = g.pointer("int32")
-assert pointer_width(g, p) == 4
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.procedure`
-
-Create and immediately read back a bounded x86 function or member signature.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.procedure(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, calling_convention=None, this_adjust=0, evidence=(), **unsupported)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L136) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphprocedure)
-
-**Inputs:** return_type, parameters (list/tuple), owner, this_const, is_static, calling_convention (numeric), this_adjust=0, evidence (nonempty string collection); extra keyword arguments unsupported.
-
-**Returns:** Integer signature TypeIndex.
-
-**Errors and limitations:** Free cdecl 0, stdcall 7, fastcall 4; instance thiscall 11; static member cdecl with no receiver. Zero adjustment; no variadic/options/unsupported primitive or by-value forward. Not ABI discovery.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-s = g.procedure("int32", ["int32"], calling_convention=x86.CV_STDCALL, evidence=proof)
-assert g.read_signature(s)["calling_convention"] == 7
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.read_signature`
-
-Strictly decode an already-authored x86 function type and its references.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.read_signature(index)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L201) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphread_signature)
-
-**Inputs:** index: integer LF_PROCEDURE/LF_MFUNCTION TypeIndex in this graph.
-
-**Returns:** Dict: index, return_type, parameters tuple, calling_convention, owner_type, this_type, is_static, argument_list_index, is_member.
-
-**Errors and limitations:** PdbError for unsupported flags/call, missing records, mismatched arg list/receiver. No signature reconstruction from code.
-
-**Side effects:** Read-only; no candidate is published.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-s = g.procedure("void", ["uint32"], evidence=proof)
-assert g.read_signature(s)["return_type"] == 3
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.reference`
-
-Create a four-byte x86 lvalue or rvalue reference.
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.reference(referent, *, const=False, rvalue=False)`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh_x86_types.py#L97) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphreference)
-
-**Inputs:** referent: type/name/index; const: qualifies referent; rvalue: bool.
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Void reference held; qualifiers must be bool. Build checks pointer modes and reference targets.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-p = g.reference("int32", const=True)
-assert pointer_width(g, p) == 4
-```
-
-## `workbench.fresh_x86_types.X86FreshTypeGraph.reserve`
-
-Reserve a named incomplete record before constructing recursive pointers. (Inherited implementation.)
-
-**Signature:** `workbench.fresh_x86_types.X86FreshTypeGraph.reserve(name, *, kind='struct')`
-
-**Scope:** `reference-scope` · [Implementation](../../../workbench/fresh.py#L50) · [Declared signature](../inventory/Types.md#workbenchfresh_x86_typesx86freshtypegraphreserve)
-
-**Inputs:** name: unique name; kind: struct/class/union/enum (prefer enum_forward for explicit enum width).
-
-**Returns:** Integer TPI TypeIndex of the authored record (not a VA or byte offset).
-
-**Errors and limitations:** Tracked forward must be completed with matching kind. Incomplete UDT by-value storage held. Enum completion not provided by define(). Use the x86 pointer/reference methods for indirection.
-
-**Side effects:** Stages records and operation-log entries in memory only; no source file changes.
-
-**Example:**
-
-```python
-g = x86.X86FreshTypeGraph()
-i = g.reserve("TutorialNode")
-assert g.build().forward_only == ("TutorialNode",) and i == 0x1000
-```
-
 ## `workbench.graph_contract.ChangeSet`
-
 Group proposed graph intents under one base snapshot.
 
 **Signature:** `workbench.graph_contract.ChangeSet (record class)`
@@ -1771,7 +910,6 @@ assert gc.ChangeSet(snapshot.id, (intent,), changes.reason).id == changes.id
 ```
 
 ## `workbench.graph_contract.ChangeSet.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.ChangeSet.id (record class)`
@@ -1793,7 +931,6 @@ assert changes.id.startswith("changeset:")
 ```
 
 ## `workbench.graph_contract.ContractError`
-
 Identify rejected graph contract assertions.
 
 **Signature:** `workbench.graph_contract.ContractError (record class)`
@@ -1815,7 +952,6 @@ assert isinstance(gc.ContractError("example"), ValueError)
 ```
 
 ## `workbench.graph_contract.Edge`
-
 Describe a graph reference between nodes, either encoded or semantic-only.
 
 **Signature:** `workbench.graph_contract.Edge (record class)`
@@ -1837,7 +973,6 @@ assert edge.field_offset == 4 and edge.target_node == node_b.id
 ```
 
 ## `workbench.graph_contract.Edge.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.Edge.id (record class)`
@@ -1859,7 +994,6 @@ assert edge.id.startswith("edge:")
 ```
 
 ## `workbench.graph_contract.Edge.writable_candidate`
-
 Check whether an edge has the minimum declared shape for a possible encoded reference edit.
 
 **Signature:** `workbench.graph_contract.Edge.writable_candidate (record class)`
@@ -1881,7 +1015,6 @@ assert edge.writable_candidate and not planned.emission_authorized
 ```
 
 ## `workbench.graph_contract.EditIntent`
-
 Represent a proposed graph operation, not an applied change.
 
 **Signature:** `workbench.graph_contract.EditIntent (record class)`
@@ -1903,7 +1036,6 @@ assert intent.operation == "replace_node" and intent.expected_revision == node_a
 ```
 
 ## `workbench.graph_contract.EditIntent.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.EditIntent.id (record class)`
@@ -1925,7 +1057,6 @@ assert intent.id.startswith("intent:")
 ```
 
 ## `workbench.graph_contract.Evidence`
-
 Record the supplied claim and byte coordinates supporting a graph relationship or record.
 
 **Signature:** `workbench.graph_contract.Evidence (record class)`
@@ -1947,7 +1078,6 @@ assert ev_a.record_locator == loc_a.id
 ```
 
 ## `workbench.graph_contract.Evidence.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.Evidence.id (record class)`
@@ -1969,7 +1099,6 @@ assert ev_a.id.startswith("evidence:")
 ```
 
 ## `workbench.graph_contract.Hold`
-
 Record a reason a graph subject is partial, unresolved or unsupported.
 
 **Signature:** `workbench.graph_contract.Hold (record class)`
@@ -1991,7 +1120,6 @@ assert hold.kind == "insufficient_evidence"
 ```
 
 ## `workbench.graph_contract.Hold.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.Hold.id (record class)`
@@ -2013,7 +1141,6 @@ assert hold.id.startswith("hold:")
 ```
 
 ## `workbench.graph_contract.Location`
-
 Identify a record by its coordinate namespace and original source.
 
 **Signature:** `workbench.graph_contract.Location (record class)`
@@ -2035,7 +1162,6 @@ assert gc.Location(source.id, "tpi", stream=2, type_index=0x1000).id == loc_a.id
 ```
 
 ## `workbench.graph_contract.Location.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.Location.id (record class)`
@@ -2057,7 +1183,6 @@ assert loc_a.id.startswith("node:")
 ```
 
 ## `workbench.graph_contract.Location.identity`
-
 Return the namespace-specific identity components used to identify a graph node.
 
 **Signature:** `workbench.graph_contract.Location.identity() -> dict`
@@ -2079,7 +1204,6 @@ assert loc_a.identity()["type_index"] == 0x1000
 ```
 
 ## `workbench.graph_contract.Node`
-
 Represent one source-located graph record and its evidence-backed planning state.
 
 **Signature:** `workbench.graph_contract.Node (record class)`
@@ -2101,7 +1225,6 @@ assert gc.Node(loc_a, "synthetic A", "supported", raw_a, 8, (ev_a.id,)).id == no
 ```
 
 ## `workbench.graph_contract.Node.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.Node.id (record class)`
@@ -2123,7 +1246,6 @@ assert node_a.id.startswith("node:")
 ```
 
 ## `workbench.graph_contract.Node.revision`
-
 Identify the current declared node contents for optimistic edit-intent checks.
 
 **Signature:** `workbench.graph_contract.Node.revision (record class)`
@@ -2145,7 +1267,6 @@ assert len(node_a.revision) == 64 and node_a.revision != node_a.raw_sha256
 ```
 
 ## `workbench.graph_contract.Preflight`
-
 Hold the result of graph-intent validation.
 
 **Signature:** `workbench.graph_contract.Preflight (record class)`
@@ -2167,7 +1288,6 @@ assert isinstance(planned, gc.Preflight) and not planned.emission_authorized
 ```
 
 ## `workbench.graph_contract.preflight`
-
 Evaluate a proposed change set against a pinned graph without applying it.
 
 **Signature:** `workbench.graph_contract.preflight(snapshot: Snapshot, changes: ChangeSet) -> Preflight`
@@ -2190,7 +1310,6 @@ assert result.valid_for_graph_planning and not result.emission_authorized
 ```
 
 ## `workbench.graph_contract.Preflight.to_dict`
-
 Export graph-planning outcome for a report or JSON serialization.
 
 **Signature:** `workbench.graph_contract.Preflight.to_dict() -> dict`
@@ -2212,7 +1331,6 @@ assert planned.to_dict()["emission_authorized"] is False
 ```
 
 ## `workbench.graph_contract.Snapshot`
-
 Validate and group immutable graph facts in canonical identity order.
 
 **Signature:** `workbench.graph_contract.Snapshot (record class)`
@@ -2234,7 +1352,6 @@ assert isinstance(snapshot, gc.Snapshot)
 ```
 
 ## `workbench.graph_contract.Snapshot.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.Snapshot.id (record class)`
@@ -2256,7 +1373,6 @@ assert snapshot.id.startswith("snapshot:")
 ```
 
 ## `workbench.graph_contract.Snapshot.to_dict`
-
 Export the graph and its derived identifiers as a dictionary.
 
 **Signature:** `workbench.graph_contract.Snapshot.to_dict() -> dict`
@@ -2278,7 +1394,6 @@ assert snapshot.to_dict()["snapshot_id"] == snapshot.id
 ```
 
 ## `workbench.graph_contract.snapshot_of`
-
 Sort graph objects by identity and construct a validated Snapshot.
 
 **Signature:** `workbench.graph_contract.snapshot_of(sources, evidence, holds, nodes, edges) -> Snapshot`
@@ -2300,7 +1415,6 @@ assert gc.snapshot_of([source], [ev_b, ev_a], [], [node_a, node_b], [edge]).id =
 ```
 
 ## `workbench.graph_contract.Source`
-
 Describe one immutable source identity for a graph contract.
 
 **Signature:** `workbench.graph_contract.Source (record class)`
@@ -2322,7 +1436,6 @@ assert gc.Source(source.pdb_sha256, source.producer, source.provenance).id == so
 ```
 
 ## `workbench.graph_contract.Source.id`
-
 Read the deterministic graph contract identifier.
 
 **Signature:** `workbench.graph_contract.Source.id (record class)`
@@ -2344,7 +1457,6 @@ assert source.id.startswith("source:")
 ```
 
 ## `workbench.layout.align_up`
-
 Round a nonnegative byte count up to a power-of-two boundary.
 
 **Signature:** `workbench.layout.align_up(value, alignment)`
@@ -2366,7 +1478,6 @@ assert layout.align_up(5, 4) == 8
 ```
 
 ## `workbench.layout.check_spans`
-
 Report gaps, overlaps and out-of-bounds byte spans.
 
 **Signature:** `workbench.layout.check_spans(size, spans, allow_overlaps=False)`
@@ -2389,7 +1500,6 @@ assert layout.check_spans(8, [layout.Span("x", 0, 4)])["gaps"] == [{"offset": 4,
 ```
 
 ## `workbench.layout.Span`
-
 Describe the byte extent of one named field or storage region.
 
 **Signature:** `workbench.layout.Span (record class)`
@@ -2411,7 +1521,6 @@ assert layout.Span("field", 4, 2).offset == 4
 ```
 
 ## `workbench.layout_audit.audit`
-
 Inventory encoded native UDT layout facts and explicitly hold unsupported geometry.
 
 **Signature:** `workbench.layout_audit.audit(records)`
@@ -2433,7 +1542,6 @@ assert layout_audit.audit(records)["cannot_certify_from_codeview_alone"]
 ```
 
 ## `workbench.signatures.classify`
-
 Triage supplied public rows for signature review without claiming certification.
 
 **Signature:** `workbench.signatures.classify(publics, certified_owners, existing_addresses=(), *, name='name', address='va', exact_start='exact_pdata_start', owner='simple_method_owner', max_rows=None, known_indirect_types=None)`
@@ -2456,7 +1564,6 @@ assert rows[0]["status"] == "HELD" and counts["held"] == 1
 ```
 
 ## `workbench.signatures.decode_extended`
-
 Extend the bounded member decoder to simple named pointers/references and primitive pointers.
 
 **Signature:** `workbench.signatures.decode_extended(name)`
@@ -2478,7 +1585,6 @@ assert sig.decode_extended(extended).parameters == ("int*",)
 ```
 
 ## `workbench.signatures.decode_member`
-
 Decode a limited MSVC x64 member decorated name with primitive return and fixed primitive parameters.
 
 **Signature:** `workbench.signatures.decode_member(name)`
@@ -2500,7 +1606,6 @@ assert sig.decode_member(decorated).prototype == "int Example::Get() const"
 ```
 
 ## `workbench.signatures.review_decompiler`
-
 Compare a candidate signature with decompiler text using limited heuristics.
 
 **Signature:** `workbench.signatures.review_decompiler(signature, inferred_prototype)`
@@ -2522,7 +1627,6 @@ assert "POSSIBLE_RETURN_WIDTH_CONFLICT" in sig.review_decompiler(signature, "__i
 ```
 
 ## `workbench.signatures.Signature`
-
 Represent a decoded candidate signature in the bounded MSVC x64 member grammar.
 
 **Signature:** `workbench.signatures.Signature (record class)`
@@ -2544,7 +1648,6 @@ assert isinstance(signature, sig.Signature)
 ```
 
 ## `workbench.type_record_views.TypeRecordViews`
-
 Build a bounded on-demand index of original TPI or IPI record locations.
 
 **Signature:** `workbench.type_record_views.TypeRecordViews(pdb, *, stream, expected_source_sha256, max_source_bytes=256 * 1024 * 1024, max_stream_bytes=128 * 1024 * 1024, max_records=200000, window_bytes=64 * 1024)`
@@ -2567,7 +1670,6 @@ assert v.first_index <= record.index < v.end_index
 ```
 
 ## `workbench.type_record_views.TypeRecordViews.inspect`
-
 Fetch selected original type records, preserving record identity and bounded raw bytes.
 
 **Signature:** `workbench.type_record_views.TypeRecordViews.inspect(indices, *, include_raw=False, max_selected=32, max_output_bytes=1024 * 1024)`
@@ -2590,7 +1692,6 @@ assert not result["write_authorized"] and result["records"][0]["name"] == "Examp
 ```
 
 ## `workbench.types.TypeIndex`
-
 Index decoded type records by exact numeric index and original name.
 
 **Signature:** `workbench.types.TypeIndex(records)`
@@ -2612,7 +1713,6 @@ assert TypeIndex(records).get(record.index) is record
 ```
 
 ## `workbench.types.TypeIndex.find`
-
 Look up all records with an exact type name.
 
 **Signature:** `workbench.types.TypeIndex.find(name, include_forward=True)`
@@ -2634,7 +1734,6 @@ assert types.find("ExampleRecord", False)[0].index == record.index
 ```
 
 ## `workbench.types.TypeIndex.from_pdb`
-
 Build a name/index lookup from the PDB’s decoded TPI stream.
 
 **Signature:** `workbench.types.TypeIndex.from_pdb(p)`
@@ -2656,7 +1755,6 @@ assert TypeIndex.from_pdb(pdb).find("ExampleRecord", False)[0].index == record.i
 ```
 
 ## `workbench.types.TypeIndex.get`
-
 Look up one numeric TypeIndex in the supplied index.
 
 **Signature:** `workbench.types.TypeIndex.get(index)`
@@ -2678,7 +1776,6 @@ assert types.get(record.index) is record
 ```
 
 ## `workbench.types.TypeIndex.members`
-
 Decode the referenced field list of a complete type.
 
 **Signature:** `workbench.types.TypeIndex.members(record, *, allow_nested=True)`

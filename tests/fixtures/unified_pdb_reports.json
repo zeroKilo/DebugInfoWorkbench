@@ -1,0 +1,701 @@
+{
+  "compiler": {
+    "expected": {
+      "compiler": [
+        [
+          "minimal.obj",
+          "01000000d000010002000300040005000600070008004465636c6172656420636f6d70696c657200"
+        ]
+      ],
+      "contributions": [
+        [
+          1,
+          32,
+          40,
+          1610612768,
+          "minimal.obj"
+        ]
+      ],
+      "data": [],
+      "functions": [
+        [
+          "main",
+          "minimal.obj",
+          1,
+          32,
+          40,
+          4368,
+          [
+            "signature",
+            [
+              "primitive",
+              116
+            ],
+            [],
+            0,
+            0,
+            null
+          ],
+          []
+        ]
+      ],
+      "gsi_count": 1,
+      "identity": [
+        "ec3ed1031aa3abb54c4c44205044422e",
+        1
+      ],
+      "items": [],
+      "machine": 34404,
+      "module_data": [],
+      "modules": [
+        [
+          "minimal.obj",
+          "minimal.obj"
+        ]
+      ],
+      "publics": [
+        [
+          "main",
+          1,
+          32,
+          2
+        ]
+      ],
+      "sections": "2e7465787400000048000000001000000002000000040000000000000000000000000000200000602e7264617461000074000000002000000002000000060000000000000000000000000000400000402e706461746100001800000000300000000200000008000000000000000000000000000040000040",
+      "types": [
+        [
+          5381,
+          "ExampleRecord",
+          false,
+          8,
+          5,
+          0,
+          null,
+          null,
+          [
+            [
+              5389,
+              "reserved0",
+              5,
+              3,
+              [
+                "primitive",
+                105
+              ],
+              null
+            ],
+            [
+              5389,
+              "reserved1",
+              6,
+              3,
+              [
+                "primitive",
+                105
+              ],
+              null
+            ],
+            [
+              5389,
+              "reserved2",
+              7,
+              3,
+              [
+                "primitive",
+                105
+              ],
+              null
+            ],
+            [
+              5389,
+              "state",
+              4,
+              3,
+              [
+                "named",
+                5383,
+                "ExampleState",
+                false
+              ],
+              null
+            ],
+            [
+              5389,
+              "value",
+              0,
+              3,
+              [
+                "primitive",
+                117
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          5383,
+          "ExampleState",
+          false,
+          null,
+          2,
+          0,
+          [
+            "primitive",
+            105
+          ],
+          null,
+          [
+            [
+              5378,
+              "Idle",
+              0,
+              3,
+              null,
+              null
+            ],
+            [
+              5378,
+              "Ready",
+              3,
+              3,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    "legacy_sha256": "37cc3b6013a303f935d67562eabdeb3820c7f259f45d366732d6bae0effcfe16",
+    "spec": {
+      "backend_version": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "frontend_version": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "language": "cpp",
+      "name": "Declared compiler"
+    }
+  },
+  "detached": {
+    "collections": {
+      "enums": [
+        {
+          "decision": "RETAIN_COMPLETE",
+          "evidence": [
+            "fixture:enum"
+          ],
+          "id": "State",
+          "name": "ExampleState",
+          "underlying": "uint8",
+          "values": [
+            {
+              "name": "Idle",
+              "value": 0
+            },
+            {
+              "name": "Ready",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "evidence": [
+            "fixture:procedure"
+          ],
+          "id": "Main",
+          "length": 40,
+          "module_id": "mod",
+          "name": "main",
+          "parameters": [],
+          "return_type": {
+            "builtin": "int32"
+          },
+          "rva": 4128
+        }
+      ],
+      "modules": [
+        {
+          "evidence": [
+            "fixture:compiler-object"
+          ],
+          "id": "mod",
+          "name": "minimal.obj"
+        }
+      ],
+      "publics": [
+        {
+          "evidence": [
+            "fixture:public"
+          ],
+          "flags": 2,
+          "function_id": "Main",
+          "id": "PublicMain",
+          "name": "main",
+          "rva": 4128
+        }
+      ],
+      "types": [
+        {
+          "decision": "RETAIN_COMPLETE",
+          "evidence": [
+            "fixture:record-layout"
+          ],
+          "fields": [
+            {
+              "name": "value",
+              "offset": 0,
+              "type": {
+                "builtin": "uint32"
+              }
+            },
+            {
+              "name": "state",
+              "offset": 4,
+              "type": {
+                "identity": "State",
+                "indirection": "value"
+              }
+            },
+            {
+              "name": "reserved0",
+              "offset": 5,
+              "type": {
+                "builtin": "uint8"
+              }
+            },
+            {
+              "name": "reserved1",
+              "offset": 6,
+              "type": {
+                "builtin": "uint8"
+              }
+            },
+            {
+              "name": "reserved2",
+              "offset": 7,
+              "type": {
+                "builtin": "uint8"
+              }
+            }
+          ],
+          "id": "Record",
+          "kind": "struct",
+          "name": "ExampleRecord",
+          "size": 8
+        }
+      ]
+    },
+    "expected": {
+      "compiler": [],
+      "contributions": [
+        [
+          1,
+          32,
+          40,
+          1610612768,
+          "minimal.obj"
+        ]
+      ],
+      "data": [],
+      "functions": [
+        [
+          "main",
+          "minimal.obj",
+          1,
+          32,
+          40,
+          4368,
+          [
+            "signature",
+            [
+              "primitive",
+              116
+            ],
+            [],
+            0,
+            0,
+            null
+          ],
+          []
+        ]
+      ],
+      "gsi_count": 1,
+      "identity": [
+        "1234567890abcdef1234567890abcdef",
+        1
+      ],
+      "items": [],
+      "machine": 34404,
+      "module_data": [],
+      "modules": [
+        [
+          "minimal.obj",
+          "minimal.obj"
+        ]
+      ],
+      "publics": [
+        [
+          "main",
+          1,
+          32,
+          2
+        ]
+      ],
+      "sections": "2e7465787400000048000000001000000002000000040000000000000000000000000000200000602e7264617461000034000000002000000002000000060000000000000000000000000000400000402e706461746100001800000000300000000200000008000000000000000000000000000040000040",
+      "types": [
+        [
+          5381,
+          "ExampleRecord",
+          false,
+          8,
+          5,
+          0,
+          null,
+          null,
+          [
+            [
+              5389,
+              "reserved0",
+              5,
+              3,
+              [
+                "primitive",
+                105
+              ],
+              null
+            ],
+            [
+              5389,
+              "reserved1",
+              6,
+              3,
+              [
+                "primitive",
+                105
+              ],
+              null
+            ],
+            [
+              5389,
+              "reserved2",
+              7,
+              3,
+              [
+                "primitive",
+                105
+              ],
+              null
+            ],
+            [
+              5389,
+              "state",
+              4,
+              3,
+              [
+                "named",
+                5383,
+                "ExampleState",
+                false
+              ],
+              null
+            ],
+            [
+              5389,
+              "value",
+              0,
+              3,
+              [
+                "primitive",
+                117
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          5383,
+          "ExampleState",
+          false,
+          null,
+          2,
+          0,
+          [
+            "primitive",
+            105
+          ],
+          null,
+          [
+            [
+              5378,
+              "Idle",
+              0,
+              3,
+              null,
+              null
+            ],
+            [
+              5378,
+              "Ready",
+              3,
+              3,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    "identity": {
+      "age": 1,
+      "guid_bytes": "1234567890abcdef1234567890abcdef",
+      "path": "doc-detached.pdb"
+    },
+    "legacy_sha256": "0bebd067e983eaa16865df3317c6220035919ca44522f4b3692f27c742df3d4f",
+    "reference_archive_sha256": "93f60858f4197ad7ce7fb555ac4be59d4f1dbe47338b466621faafa4ecc3c283",
+    "reference_path": "native_tests/test_base_native_parity_True_0/17/comparison.json",
+    "source": "unified_pdb_detached.exe",
+    "source_sha256": "58840a38958876715eb05d25db84aee3e9bbe7560b68cb46fbfb76af15c3fec3"
+  },
+  "reports": {
+    "abi": {
+      "abi": {
+        "evidence_certified": false,
+        "functions": {
+          "Main": {
+            "function_options": 0,
+            "option_evidence": [
+              "ordinary main signature in bundled native PDB"
+            ]
+          }
+        },
+        "types": {}
+      }
+    },
+    "combined": {
+      "abi": {
+        "evidence_certified": false,
+        "functions": {
+          "Main": {
+            "function_options": 0,
+            "option_evidence": [
+              "ordinary main signature in bundled native PDB"
+            ]
+          }
+        },
+        "types": {}
+      },
+      "data": {
+        "rows": {
+          "InitBytes": {
+            "address": {
+              "extent_known": true,
+              "file_bytes": 8,
+              "offset": 0,
+              "segment": 2,
+              "storage": "file_backed"
+            },
+            "alias_of": null,
+            "evidence": [
+              "fixture main RIP-relative load at RVA 0x102c, eight bytes; reconstructed label"
+            ],
+            "extent": 8,
+            "id": "InitBytes",
+            "linkage": "unknown",
+            "module_id": null,
+            "name": "example_initialization_bytes",
+            "rva": 8192,
+            "scope": {
+              "kind": "global",
+              "name": null
+            },
+            "storage_id": "init_bytes",
+            "type": null
+          }
+        },
+        "statics": {}
+      }
+    },
+    "data_v1": {
+      "data": {
+        "rows": {
+          "InitBytes": {
+            "address": {
+              "extent_known": true,
+              "file_bytes": 8,
+              "offset": 0,
+              "segment": 2,
+              "storage": "file_backed"
+            },
+            "alias_of": null,
+            "evidence": [
+              "synthetic file ownership of fixture initialization bytes"
+            ],
+            "extent": 8,
+            "id": "InitBytes",
+            "linkage": "internal",
+            "module_id": "mod",
+            "name": "example_initialization_bytes",
+            "rva": 8192,
+            "scope": {
+              "kind": "file",
+              "name": "mod"
+            },
+            "storage_id": "init_bytes",
+            "type": null
+          }
+        },
+        "statics": {}
+      }
+    },
+    "data_v2": {
+      "data": {
+        "rows": {
+          "InitBytes": {
+            "address": {
+              "extent_known": true,
+              "file_bytes": 8,
+              "offset": 0,
+              "segment": 2,
+              "storage": "file_backed"
+            },
+            "alias_of": null,
+            "evidence": [
+              "fixture main RIP-relative load at RVA 0x102c, eight bytes; reconstructed label"
+            ],
+            "extent": 8,
+            "id": "InitBytes",
+            "linkage": "unknown",
+            "module_id": null,
+            "name": "example_initialization_bytes",
+            "rva": 8192,
+            "scope": {
+              "kind": "global",
+              "name": null
+            },
+            "storage_id": "init_bytes",
+            "type": null
+          }
+        },
+        "statics": {}
+      }
+    },
+    "ipi_v1": {
+      "ipi": {
+        "holds": [],
+        "items": {
+          "Evaluate": {
+            "item_leaf": "LF_FUNC_ID",
+            "owner_forward": false,
+            "qualified_name": "evaluate",
+            "required_tpi_leaf": "LF_PROCEDURE"
+          },
+          "Main": {
+            "item_leaf": "LF_FUNC_ID",
+            "owner_forward": false,
+            "qualified_name": "main",
+            "required_tpi_leaf": "LF_PROCEDURE"
+          }
+        }
+      }
+    },
+    "ipi_v2": {
+      "ipi": {
+        "holds": [
+          "Main"
+        ],
+        "items": {
+          "Evaluate": {
+            "item_leaf": "LF_FUNC_ID",
+            "owner_forward": false,
+            "qualified_name": "evaluate",
+            "required_tpi_leaf": "LF_PROCEDURE"
+          }
+        }
+      }
+    },
+    "ipi_v3": {
+      "ipi": {
+        "holds": [],
+        "items": {
+          "Evaluate": {
+            "item_leaf": "LF_FUNC_ID",
+            "owner_forward": false,
+            "qualified_name": "evaluate",
+            "required_tpi_leaf": "LF_PROCEDURE"
+          },
+          "Main": {
+            "item_leaf": "LF_MFUNC_ID",
+            "owner_forward": true,
+            "qualified_name": "DocForward::main",
+            "required_tpi_leaf": "LF_MFUNCTION"
+          }
+        }
+      }
+    },
+    "parameters": {
+      "parameters": {
+        "Evaluate": [
+          {
+            "evidence": [
+              "exact fixture declaration"
+            ],
+            "index": 0,
+            "location_status": "NOT_PROVEN_NAME_ONLY",
+            "name": "record",
+            "parameter_type": {
+              "reference": {
+                "const": true,
+                "modifier": {
+                  "identity": "Record"
+                }
+              }
+            },
+            "source_id": "fixture"
+          }
+        ]
+      }
+    },
+    "typed": {
+      "data": {
+        "rows": {
+          "InitBytes": {
+            "address": {
+              "extent_known": true,
+              "file_bytes": 8,
+              "offset": 0,
+              "segment": 2,
+              "storage": "file_backed"
+            },
+            "alias_of": null,
+            "evidence": [
+              "fixture main RIP-relative load at RVA 0x102c, eight bytes; reconstructed label"
+            ],
+            "extent": 8,
+            "id": "InitBytes",
+            "linkage": "unknown",
+            "module_id": null,
+            "name": "example_initialization_bytes",
+            "rva": 8192,
+            "scope": {
+              "kind": "global",
+              "name": null
+            },
+            "storage_id": "init_bytes",
+            "type": null
+          }
+        },
+        "statics": {}
+      }
+    }
+  },
+  "source_sha256": "c5b6cb3dbcc911effe4bd8951a35bf12937e93b29977cdf3916e826a82bd5a73"
+}

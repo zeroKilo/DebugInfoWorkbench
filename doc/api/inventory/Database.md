@@ -188,7 +188,7 @@ workbench.database.Database.manifest_query(manifest, query_name, parameters=())
 ctx.db.open(name, read_only=True)
 ```
 
-**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1218](../../../workbench/context.py#L1218)
+**Kind:** method · **Scope:** reference-scope · **Source:** [workbench/context.py:1172](../../../workbench/context.py#L1172)
 
 ## `workbench.database.open`
 

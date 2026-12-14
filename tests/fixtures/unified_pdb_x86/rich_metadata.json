@@ -1,0 +1,320 @@
+{
+  "callable_types": [
+    {
+      "calling_convention": "cdecl",
+      "evidence": [
+        "source Callback"
+      ],
+      "id": "callable:40c82a2781a38caedccf0e4d291d6a56fc6079ebc5dc0a857e38d7ff5ba57e94",
+      "parameters": [
+        {
+          "builtin": "uint32"
+        }
+      ],
+      "pointer_width": 4,
+      "return_type": {
+        "builtin": "uint32"
+      }
+    }
+  ],
+  "enums": [
+    {
+      "decision": "RETAIN_COMPLETE",
+      "evidence": [
+        "source State"
+      ],
+      "id": "enum:State",
+      "name": "State",
+      "underlying": "uint32",
+      "unique_name": ".?AW4State@@",
+      "values": [
+        {
+          "name": "Idle",
+          "value": 0
+        },
+        {
+          "name": "Ready",
+          "value": 3
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "calling_convention": "thiscall",
+      "code_sha256": "ee608c8856f5234b324a4261d95ef19dee21fe444b65c03f7b78fe7a9944c6fd",
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "id": "Record::read",
+      "length": 27,
+      "method": {
+        "calling_convention": "thiscall",
+        "is_static": false,
+        "owner_identity": "type:Record",
+        "this_adjust": 0,
+        "this_const": true
+      },
+      "module_id": "mod",
+      "name": "Record::read",
+      "parameters": [
+        {
+          "reference": {
+            "const": true,
+            "modifier": {
+              "identity": "enum:State"
+            },
+            "volatile": false
+          },
+          "rvalue": false
+        }
+      ],
+      "return_type": {
+        "builtin": "uint32"
+      },
+      "rva": 4096,
+      "signature_evidence": [
+        "source Record::read"
+      ]
+    },
+    {
+      "calling_convention": "cdecl",
+      "code_sha256": "9bf8794c945e437462aba34150e4d1d3d5f1692d49732cf1e97b8af96b1478e6",
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "id": "Record::twice",
+      "length": 13,
+      "method": {
+        "calling_convention": "cdecl",
+        "is_static": true,
+        "owner_identity": "type:Record",
+        "this_adjust": 0,
+        "this_const": false
+      },
+      "module_id": "mod",
+      "name": "Record::twice",
+      "parameters": [
+        {
+          "builtin": "uint32"
+        }
+      ],
+      "return_type": {
+        "builtin": "uint32"
+      },
+      "rva": 4128,
+      "signature_evidence": [
+        "source Record::twice"
+      ]
+    },
+    {
+      "calling_convention": "cdecl",
+      "code_sha256": "2e7b9349ea600cf3efd33bff02c756165fcbf63a039129a1fb7a98da082c24e4",
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "id": "call_it",
+      "length": 31,
+      "module_id": "mod",
+      "name": "call_it",
+      "parameters": [
+        {
+          "pointer": {
+            "identity": "type:Record"
+          }
+        },
+        {
+          "pointer": {
+            "identity": "type:Opaque"
+          }
+        },
+        {
+          "pointer": {
+            "callable": "callable:40c82a2781a38caedccf0e4d291d6a56fc6079ebc5dc0a857e38d7ff5ba57e94"
+          }
+        }
+      ],
+      "return_type": {
+        "builtin": "uint32"
+      },
+      "rva": 4144,
+      "signature_evidence": [
+        "source call_it"
+      ]
+    }
+  ],
+  "ipi_holds": [
+    {
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "function_id": "call_it",
+      "public_ids": [
+        "public:call_it"
+      ],
+      "reason": "synthetic explicit hold",
+      "reason_code": "LEGACY_X86_EXPLICIT_HOLD"
+    }
+  ],
+  "ipi_items": [
+    {
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "function_id": "Record::read",
+      "kind": "instance",
+      "name": "read",
+      "owner_identity": "type:Record",
+      "public_ids": [
+        "public:Record::read"
+      ],
+      "scope": null
+    },
+    {
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "function_id": "Record::twice",
+      "kind": "static",
+      "name": "twice",
+      "owner_identity": "type:Record",
+      "public_ids": [
+        "public:Record::twice"
+      ],
+      "scope": null
+    }
+  ],
+  "manifest": {
+    "payload_sha256": "400643f9ac585e846b10338d40c47b7eb360952d1cea3679032ebe4fb4a5682f"
+  },
+  "modules": [
+    {
+      "evidence": [
+        "compiler object"
+      ],
+      "id": "mod",
+      "name": "rich.obj"
+    }
+  ],
+  "pdb_identity": {
+    "age": 1,
+    "embedded_path": "/mnt/data/u07c/compiler/x86_rich/rich.pdb",
+    "guid_bytes": "ec6c32d0d3d782994c4c44205044422e",
+    "mode": "linked"
+  },
+  "policies": [
+    {
+      "coverage": "explicit_partial",
+      "forward_static": false,
+      "id": "ipi"
+    }
+  ],
+  "publics": [
+    {
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "flags": 2,
+      "function_id": "Record::read",
+      "id": "public:Record::read",
+      "name": "?read@Record@@QBEIABW4State@@@Z",
+      "rva": 4096
+    },
+    {
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "flags": 2,
+      "function_id": "Record::twice",
+      "id": "public:Record::twice",
+      "name": "?twice@Record@@SAII@Z",
+      "rva": 4128
+    },
+    {
+      "evidence": [
+        "compiler PDB sha256:bbd0ca9d609ad91b2aceef4a3cdb81a6f5fc1bca2622431a22fc9bf6bfbe971a"
+      ],
+      "flags": 2,
+      "function_id": "call_it",
+      "id": "public:call_it",
+      "name": "_call_it",
+      "rva": 4144
+    }
+  ],
+  "schema": "workbench.pdb.metadata.v1",
+  "source_sha256": "e888a90fb6f4d0c7a992e3f99ed0af4c3917a0a0a8871ec0b94855be2d975a6a",
+  "types": [
+    {
+      "decision": "EMIT_TRUE_EMPTY_FORWARD",
+      "evidence": [
+        "source Opaque"
+      ],
+      "fields": [],
+      "id": "type:Opaque",
+      "kind": "struct",
+      "name": "Opaque",
+      "size": null
+    },
+    {
+      "decision": "RETAIN_COMPLETE",
+      "evidence": [
+        "source Record"
+      ],
+      "fields": [
+        {
+          "access": "public",
+          "name": "value",
+          "offset": 0,
+          "type": {
+            "builtin": "uint32"
+          }
+        },
+        {
+          "access": "public",
+          "name": "next",
+          "offset": 4,
+          "type": {
+            "pointer": {
+              "identity": "type:Record"
+            }
+          }
+        },
+        {
+          "access": "public",
+          "name": "samples",
+          "offset": 8,
+          "type": {
+            "array": {
+              "builtin": "uint32"
+            },
+            "count": 2,
+            "index_type": "uint32"
+          }
+        }
+      ],
+      "id": "type:Record",
+      "kind": "struct",
+      "layout_evidence": {
+        "alignment": 4,
+        "members": [
+          {
+            "name": "value",
+            "offset": 0
+          },
+          {
+            "name": "next",
+            "offset": 4
+          },
+          {
+            "name": "samples",
+            "offset": 8
+          }
+        ],
+        "size": 16,
+        "source": "compiler-checked source static_asserts"
+      },
+      "name": "Record",
+      "size": 16
+    }
+  ]
+}

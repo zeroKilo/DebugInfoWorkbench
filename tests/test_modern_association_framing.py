@@ -1,13 +1,14 @@
 """Synthetic public-only association controls; no original ABI claims."""
 import hashlib
 from pathlib import Path
-import runpy
 import struct
 import os
 import shutil
 import subprocess
 import pytest
-from workbench import pdb, msf, module_symbols, public_procedures, fresh_metadata as fm, fresh_pdb_g3 as g3
+from workbench import pdb, msf, module_symbols, public_procedures
+from pdb_base_fixture import base_rows, flat_model, SOURCE
+from workbench._pdb_model.assemble import assemble
 from workbench.errors import PdbError
 from workbench.pe import PE
 from workbench.validation import validate_public_procedure_candidate, validate_public_procedure_batch_candidate
@@ -19,8 +20,7 @@ def sha(path):
 
 @pytest.fixture
 def modern(tmp_path):
-    ns=runpy.run_path(str(ROOT/'tests/test_pdb_base_contracts.py'))
-    pe=ns['SOURCE']; doc=ns['payload'](11); doc['functions']=[]; doc['publics']=[]; image=PE(pe)
+    pe=SOURCE; doc=base_rows(); doc['functions']=[]; doc['publics']=[]; image=PE(pe)
     rows=[]
     with pdb.open(pe.with_suffix('.pdb')) as db:
         names={(p.segment,p.offset):p.name for p in db.publics()}
@@ -28,7 +28,7 @@ def modern(tmp_path):
             name=names[(ref.section,ref.offset)]
             doc['publics'].append(dict(id=f'Public{i}',name=name,rva=image.sections[ref.section-1]['rva']+ref.offset,flags=2,evidence=['synthetic compiler fixture public']))
             rows.append(dict(name=name,section=ref.section,offset=ref.offset,module_index=0,length=ref.length,evidence={'prototype':'hypothetical contract only','range':'compiler fixture exact record','abi':'hypothetical contract only'}))
-    src=tmp_path/'source.pdb';g3.build(fm.stamp(doc),pe).write(src)
+    src=tmp_path/'source.pdb'; model=flat_model(doc,pe); assemble(model).write(model,src)
     return src,rows
 
 def geometry(path):
