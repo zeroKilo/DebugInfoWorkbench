@@ -38,6 +38,7 @@ DIRECT = {
     'symbols': ('PDB', 'SymbolIndex'),
     'editing': ('Types', 'Field BitField Reference Base Editor edit'),
     'pdb_builder': ('PDB', 'PDBBuilder'),
+    'pdb_editor': ('PDB', 'PDBEditor'),
     'dwarf_builder': ('ELF-DWARF', 'DWARFBuilder'),
     'procedures': ('CodeView', 'Prototype DirectProcedure ReferenceType decode_modifier decode_reference decode_type direct_records'),
     'module_symbols': ('CodeView', 'ModuleInfo ProcedureReference modules references association_candidates'),

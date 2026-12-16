@@ -12,7 +12,7 @@ ctx.pe.audit_allowed_changesAudit two archive PE members for exact declared file
 
 **Signature:** `ctx.pe.audit_allowed_changes(original_name, candidate_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1133](../../workbench/context.py#L1133)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1063](../../workbench/context.py#L1063)
 
 **Inputs:** original_name,candidate_name: archive members. Required keyword allowed: list/tuple of exact coordinate,start,size,before_hex,after_hex dictionaries (coordinate=file_offset, rva or preferred va; byte lengths exact); expected_source_sha256: lowercase 64-digit hash; optional expected_candidate_sha256. Budgets: chunk_size=65536, max_regions=1024, max_allowed_bytes=16 MiB, max_file_bytes=2 GiB, max_report_runs=256.
 
@@ -27,7 +27,6 @@ ctx.pe.audit_allowed_changesAudit two archive PE members for exact declared file
 ```python
 ctx.pe.audit_allowed_changes("minimal.exe", "minimal.exe", allowed=[], expected_source_sha256=pin)
 ```
-
 
 ## `workbench.pe.audit_allowed_changes`
 
@@ -51,7 +50,6 @@ workbench.pe.audit_allowed_changesAudit an existing candidate against an exact, 
 audit_allowed_changes(exe, exe, allowed=[], expected_source_sha256=pin)
 ```
 
-
 ## `workbench.pe.PE.audit_exception_directory`
 
 workbench.pe.PE.audit_exception_directorySummarize every AMD64 exception row while retaining only bounded detail.
@@ -74,14 +72,13 @@ workbench.pe.PE.audit_exception_directorySummarize every AMD64 exception row whi
 image.audit_exception_directory(limit=1)
 ```
 
-
 ## `ctx.pe.audit_reserved_ranges`
 
 ctx.pe.audit_reserved_rangesAudit named caller-declared ranges against an archive PE.
 
 **Signature:** `ctx.pe.audit_reserved_ranges(source_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1139](../../workbench/context.py#L1139)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1069](../../workbench/context.py#L1069)
 
 **Inputs:** source_name: archive member. Required expected_source_sha256 lowercase hash; reservations, occupied, candidates: named interval lists with name,namespace,coordinate,start,size,provenance (pe_file coordinates file_offset/rva/va; ram_stub requires VA). Limits max_intervals=1024, max_interval_bytes=16 MiB, max_report_collisions=256.
 
@@ -96,7 +93,6 @@ ctx.pe.audit_reserved_rangesAudit named caller-declared ranges against an archiv
 ```python
 ctx.pe.audit_reserved_ranges("minimal.exe", expected_source_sha256=pin, reservations=[], occupied=[], candidates=[])
 ```
-
 
 ## `workbench.pe.audit_reserved_ranges`
 
@@ -120,14 +116,13 @@ workbench.pe.audit_reserved_rangesReport collisions between caller-declared rang
 audit_reserved_ranges(exe, expected_source_sha256=pin, reservations=[], occupied=[], candidates=[])
 ```
 
-
 ## `ctx.pe.compare_images`
 
 ctx.pe.compare_imagesCompare two archive PE members at equal RVAs.
 
 **Signature:** `ctx.pe.compare_images(left_name, right_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1128](../../workbench/context.py#L1128)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1058](../../workbench/context.py#L1058)
 
 **Inputs:** left_name,right_name: archive members. start_rva and size: byte interval (default to largest image end); view: raw or mapped; normalize_relocations: optional validated DIR64 comparison; max_regions: retained changed runs; chunk_size: 8 bytes to 1 MiB; max_relocation_blocks/max_relocation_entries: scan budgets.
 
@@ -142,7 +137,6 @@ ctx.pe.compare_imagesCompare two archive PE members at equal RVAs.
 ```python
 ctx.pe.compare_images("minimal.exe", "minimal.exe", start_rva=0x1000, size=8)
 ```
-
 
 ## `workbench.pe.compare_images`
 
@@ -168,7 +162,6 @@ workbench.pe.compare_imagesCompare two PE images at equal RVAs, irrespective of 
 compare_images(image, image, start_rva=image.entry_point_rva, size=8)
 ```
 
-
 ## `workbench.pe.PE.directory_inventory`
 
 workbench.pe.PE.directory_inventoryDescribe data directories and their on-disk mapping status.
@@ -193,7 +186,6 @@ workbench.pe.PE.directory_inventoryDescribe data directories and their on-disk m
 image.directory_inventory()
 ```
 
-
 ## `workbench.pe.PE.exception_table_location`
 
 workbench.pe.PE.exception_table_locationFind the raw AMD64 RUNTIME_FUNCTION table without certifying entries.
@@ -216,7 +208,6 @@ workbench.pe.PE.exception_table_locationFind the raw AMD64 RUNTIME_FUNCTION tabl
 image.exception_table_location()
 ```
 
-
 ## `workbench.pe_target_profile.for_pe`
 
 workbench.pe_target_profile.for_peSelect the validated target geometry used by profile-aware PE/CodeView operations.
@@ -238,7 +229,6 @@ workbench.pe_target_profile.for_peSelect the validated target geometry used by p
 ```python
 for_pe(image, allow_x86=True)
 ```
-
 
 ## `workbench.pe.PE.iter_base_relocations`
 
@@ -264,7 +254,6 @@ workbench.pe.PE.iter_base_relocationsInspect ordinary AMD64 PE32+ base relocatio
 list(image.iter_base_relocations())
 ```
 
-
 ## `workbench.pe.PE.iter_exception_records`
 
 workbench.pe.PE.iter_exception_recordsInspect physical AMD64 exception table rows, retaining invalid rows for diagnostics.
@@ -286,7 +275,6 @@ workbench.pe.PE.iter_exception_recordsInspect physical AMD64 exception table row
 ```python
 list(image.iter_exception_records())
 ```
-
 
 ## `workbench.pe.PE.iter_imports`
 
@@ -312,7 +300,6 @@ workbench.pe.PE.iter_importsInspect ordinary AMD64 PE32+ import table entries.
 list(image.iter_imports())
 ```
 
-
 ## `workbench.pe.PE.iter_rva_runs`
 
 workbench.pe.PE.iter_rva_runsDescribe mapping provenance across an RVA interval without reading its contents. AMD64 PE32+ only.
@@ -337,14 +324,13 @@ workbench.pe.PE.iter_rva_runsDescribe mapping provenance across an RVA interval 
 list(image.iter_rva_runs(image.entry_point_rva, 8))
 ```
 
-
 ## `ctx.pe.open`
 
 ctx.pe.openParse a PE member of the verified task archive.
 
 **Signature:** `ctx.pe.open(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1119](../../workbench/context.py#L1119)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1049](../../workbench/context.py#L1049)
 
 **Inputs:** name: exact archive member; not a host path.
 
@@ -359,7 +345,6 @@ ctx.pe.openParse a PE member of the verified task archive.
 ```python
 ctx.pe.open("minimal.exe")
 ```
-
 
 ## `workbench.pe.PE`
 
@@ -384,7 +369,6 @@ workbench.pe.PEParse the on-disk PE header and section table, without executing 
 ```python
 PE(exe)
 ```
-
 
 ## `workbench.pe_target_profile.PETargetProfile`
 
@@ -412,7 +396,6 @@ workbench.pe_target_profile.PETargetProfileImmutable record describing a target 
 assert isinstance(for_pe(image), PETargetProfile)
 ```
 
-
 ## `workbench.pe.PE.read_rva`
 
 workbench.pe.PE.read_rvaRead an RVA interval with provenance instead of guessing unavailable bytes. AMD64 PE32+ only.
@@ -437,7 +420,6 @@ workbench.pe.PE.read_rvaRead an RVA interval with provenance instead of guessing
 image.read_rva(image.entry_point_rva, 8)
 ```
 
-
 ## `workbench.pe.PE.runtime_function_at`
 
 workbench.pe.PE.runtime_function_atFind a runtime-function range at an RVA using a cached sorted table.
@@ -459,7 +441,6 @@ workbench.pe.PE.runtime_function_atFind a runtime-function range at an RVA using
 ```python
 image.runtime_function_at(image.entry_point_rva, exact_start=True)
 ```
-
 
 ## `workbench.pe.PE.runtime_functions`
 
@@ -483,7 +464,6 @@ workbench.pe.PE.runtime_functionsRead strict AMD64 runtime-function intervals fr
 image.runtime_functions()
 ```
 
-
 ## `workbench.pe.PE.rva_to_offset`
 
 workbench.pe.PE.rva_to_offsetConvert a section-backed RVA to its raw file offset.
@@ -505,7 +485,6 @@ workbench.pe.PE.rva_to_offsetConvert a section-backed RVA to its raw file offset
 ```python
 image.rva_to_offset(image.entry_point_rva)
 ```
-
 
 ## `workbench.pe.PE.sections_by_name`
 
@@ -529,7 +508,6 @@ workbench.pe.PE.sections_by_nameFind all section headers matching a display name
 image.sections_by_name(".text")
 ```
 
-
 ## `workbench.pe.PE.unwind_chain`
 
 workbench.pe.PE.unwind_chainInspect chained Windows x64 UNWIND_INFO for an exact function start.
@@ -551,7 +529,6 @@ workbench.pe.PE.unwind_chainInspect chained Windows x64 UNWIND_INFO for an exact
 ```python
 image.unwind_chain(image.entry_point_rva)
 ```
-
 
 ## `workbench.pe.PE.va_to_rva`
 
@@ -575,7 +552,6 @@ workbench.pe.PE.va_to_rvaSubtract the preferred image base from a virtual addres
 image.va_to_rva(image.image_base + image.entry_point_rva)
 ```
 
-
 ## `workbench.aslr.validate`
 
 workbench.aslr.validateValidate section-relative debug-record address arithmetic at simulated load bases.
@@ -598,14 +574,13 @@ workbench.aslr.validateValidate section-relative debug-record address arithmetic
 validate(exe, pdb, load_bases=[0x180000000, 0x7ff6a8fc0000])
 ```
 
-
 ## `ctx.pe.validate_aslr_addresses`
 
 ctx.pe.validate_aslr_addressesValidate a matching PE/PDB pair in the input archive at simulated load bases.
 
 **Signature:** `ctx.pe.validate_aslr_addresses(pe_name, pdb_name, **options)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1123](../../workbench/context.py#L1123)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1053](../../workbench/context.py#L1053)
 
 **Inputs:** pe_name,pdb_name: exact archive members. Required load_bases: list/tuple of 1–32 unsigned integer bases; preferred base prepended and duplicates removed. expected_rvas: optional dict keyed by (stream,record_offset) tuple. max_records=1,000,000 (up to 2,000,000); max_symbol_bytes=128 MiB (up to 512 MiB). Optional lowercase SHA-256 pins; both required for detached PE without RSDS.
 

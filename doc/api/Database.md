@@ -27,7 +27,6 @@ assert r.affected({"B"}) == {"A", "B"}
 reject(lambda: r.add({}))
 ```
 
-
 ## `workbench.research.DependencyIndex.affected`
 
 workbench.research.DependencyIndex.affectedCompute changed IDs plus all transitively dependent owners.
@@ -50,7 +49,6 @@ workbench.research.DependencyIndex.affectedCompute changed IDs plus all transiti
 assert index.affected({"Leaf"}) == {"Leaf", "Mid", "Root", "Held"}
 assert index.affected({"Ptr"}) == {"Ptr", "Root"}
 ```
-
 
 ## `workbench.database.Database.assert_schema`
 
@@ -75,7 +73,6 @@ assert db.assert_schema(required_tables=("types", "deps"), user_version=3)
 reject(lambda: db.assert_schema(user_version=4))
 ```
 
-
 ## `workbench.research.DependencyIndex.blockers`
 
 workbench.research.DependencyIndex.blockersFind direct required dependencies that are unverified or incomplete.
@@ -98,7 +95,6 @@ workbench.research.DependencyIndex.blockersFind direct required dependencies tha
 assert index.blockers("Held", {"Leaf"})[0]["reason"] == "UNVERIFIED_DEPENDENCY"
 assert index.blockers("Root", {"Leaf"})[0]["target"] == "Mid"
 ```
-
 
 ## `workbench.database.Database.cached_query`
 
@@ -123,7 +119,6 @@ assert cached.cached_query("SELECT id FROM types WHERE status=? ORDER BY id", ("
 assert cached.cached_query("SELECT id FROM types WHERE status=? ORDER BY id", ("complete",)) == [{"id": "Leaf"}]
 ```
 
-
 ## `workbench.database.Database.catalog`
 
 workbench.database.Database.catalogConstruct a schema-configured read-only research catalog.
@@ -146,7 +141,6 @@ workbench.database.Database.catalogConstruct a schema-configured read-only resea
 r = db.catalog("types", "id", status="status", provenance="source")
 assert r.get("Leaf")["status"] == "complete"
 ```
-
 
 ## `workbench.research.Catalog`
 
@@ -173,7 +167,6 @@ r = Catalog(db, "types", "id", status="status", provenance="source")
 assert r.fields == {"id", "status", "source"}
 ```
 
-
 ## `workbench.database.Database.close`
 
 workbench.database.Database.closeClose the SQLite connection.
@@ -198,7 +191,6 @@ assert r.close() is None
 reject(lambda: r.query("SELECT 1"))
 ```
 
-
 ## `workbench.database.Database.columns`
 
 workbench.database.Database.columnsRead SQLite PRAGMA table_info for a table.
@@ -222,7 +214,6 @@ assert [r["name"] for r in db.columns("types")] == ["id", "status", "source"]
 reject(lambda: db.columns("types; DROP TABLE types"))
 ```
 
-
 ## `workbench.research.Catalog.counts`
 
 workbench.research.Catalog.countsCount rows by configured status, or count all rows if no status column configured.
@@ -245,7 +236,6 @@ workbench.research.Catalog.countsCount rows by configured status, or count all r
 assert catalog.counts() == {"complete": 1, "pending": 4}
 assert Catalog(db, "types", "id").counts() == {"total": 5}
 ```
-
 
 ## `workbench.database.Database`
 
@@ -272,7 +262,6 @@ with Database(source) as r:
     assert r.scalar("SELECT COUNT(*) FROM types") == 5
 reject(lambda: Database(source, read_only=False))
 ```
-
 
 ## `workbench.research.Dependency`
 
@@ -301,7 +290,6 @@ r = Dependency("Root", "Mid", "by_value", True, "synthetic")
 assert r.owner == "Root" and r.target == "Mid" and r.verified
 ```
 
-
 ## `workbench.database.Database.dependency_graph`
 
 workbench.database.Database.dependency_graphProject owner-to-target edges from explicitly named SQLite columns.
@@ -324,7 +312,6 @@ workbench.database.Database.dependency_graphProject owner-to-target edges from e
 r = db.dependency_graph("deps", "owner", "target", "WHERE verified=?", (1,))
 assert r.dependencies("Root") == {"Mid", "Leaf", "Ptr"}
 ```
-
 
 ## `workbench.research.DependencyIndex`
 
@@ -351,7 +338,6 @@ r = DependencyIndex([Dependency("A", "B")])
 assert r.affected({"B"}) == {"A", "B"}
 ```
 
-
 ## `workbench.research.DependencyIndex.eligible_by_dependencies`
 
 workbench.research.DependencyIndex.eligible_by_dependenciesFind not-yet-complete owners with all required direct dependencies satisfied.
@@ -376,7 +362,6 @@ assert index.eligible_by_dependencies({"Leaf"}, holds={"Mid": ["layout"]}) == []
 assert index.eligible_by_dependencies({"Leaf"}, holds={"Mid": ["layout"]}, include_held=True)[0]["status"] == "HELD_OTHER_GATES"
 ```
 
-
 ## `workbench.research.DependencyIndex.from_database`
 
 workbench.research.DependencyIndex.from_databaseLoad declared owner/target relations and optional evidence fields from SQLite.
@@ -399,7 +384,6 @@ workbench.research.DependencyIndex.from_databaseLoad declared owner/target relat
 r = DependencyIndex.from_database(db, "deps", "owner", "target", relationship="kind", verified="verified", source="source")
 assert r.blockers("Held", {"Leaf"})[0]["source"] == "synthetic"
 ```
-
 
 ## `workbench.research.Catalog.get`
 
@@ -425,7 +409,6 @@ assert catalog.get("absent") is None
 reject(lambda: Catalog(db, "duplicate_keys", "id").get("dup"))
 ```
 
-
 ## `workbench.database.Database.indexes`
 
 workbench.database.Database.indexesRead SQLite PRAGMA index_list for a table.
@@ -447,7 +430,6 @@ workbench.database.Database.indexesRead SQLite PRAGMA index_list for a table.
 ```python
 assert "types_status" in {r["name"] for r in db.indexes("types")}
 ```
-
 
 ## `workbench.research.Catalog.iter`
 
@@ -472,7 +454,6 @@ assert [r["id"] for r in catalog.iter(status="pending", limit=2)] == ["Held", "M
 reject(lambda: list(catalog.iter(limit=-1)))
 ```
 
-
 ## `workbench.database.Database.iter_rows`
 
 workbench.database.Database.iter_rowsStream dictionary rows from a trusted SQL statement.
@@ -494,7 +475,6 @@ workbench.database.Database.iter_rowsStream dictionary rows from a trusted SQL s
 ```python
 assert list(db.iter_rows("SELECT id FROM types WHERE status=? ORDER BY id", ("complete",))) == [{"id": "Leaf"}]
 ```
-
 
 ## `workbench.database.Database.manifest_query`
 
@@ -519,14 +499,13 @@ assert db.manifest_query(manifest, "by_status", ("complete",)) == [{"id": "Leaf"
 reject(lambda: db.manifest_query(manifest, "unknown"))
 ```
 
-
 ## `ctx.db.open`
 
 ctx.db.openOpen an archived research SQLite database read-only, with task cache integration.
 
 **Signature:** `ctx.db.open(name, read_only=True)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1148](../../workbench/context.py#L1148)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1078](../../workbench/context.py#L1078)
 
 **Inputs:** name: archive member; read_only must be true.
 
@@ -543,7 +522,6 @@ with ctx.db.open("research.sqlite") as r:
     assert r.source_hash == pin and r.user_version() == 3
 reject(lambda: ctx.db.open("research.sqlite", read_only=False))
 ```
-
 
 ## `workbench.database.open`
 
@@ -568,7 +546,6 @@ with database_open(source, source_hash=pin) as r:
     assert r.source_hash == pin and r.quick_check() == "ok"
 ```
 
-
 ## `workbench.database.Database.query`
 
 workbench.database.Database.queryMaterialize all result rows into a list.
@@ -591,7 +568,6 @@ workbench.database.Database.queryMaterialize all result rows into a list.
 assert db.query("SELECT id FROM types WHERE id=:key", {"key": "Mid"}) == [{"id": "Mid"}]
 ```
 
-
 ## `workbench.database.Database.quick_check`
 
 workbench.database.Database.quick_checkRead the first result of SQLite PRAGMA quick_check.
@@ -613,7 +589,6 @@ workbench.database.Database.quick_checkRead the first result of SQLite PRAGMA qu
 ```python
 assert db.quick_check() == "ok"
 ```
-
 
 ## `workbench.research.DependencyIndex.reevaluate`
 
@@ -639,7 +614,6 @@ assert r["Root"]["status"] == "HELD_OTHER_GATES" and r["Mid"]["proposed_complete
 assert r["Held"]["status"] == "HELD_DEPENDENCY"
 ```
 
-
 ## `workbench.research.Catalog.related`
 
 workbench.research.Catalog.relatedQuery a related table using a bound relationship field and optional ordering column.
@@ -661,7 +635,6 @@ workbench.research.Catalog.relatedQuery a related table using a bound relationsh
 ```python
 assert [r["target"] for r in catalog.related("deps", "owner", "Root", order_by="target")] == ["Mid", "Ptr"]
 ```
-
 
 ## `workbench.database.Database.scalar`
 
@@ -686,7 +659,6 @@ assert db.scalar("SELECT id FROM types WHERE id=?", ("absent",), default="missin
 assert db.scalar("SELECT NULL", default="missing") is None
 ```
 
-
 ## `workbench.database.Database.schema`
 
 workbench.database.Database.schemaInspect noninternal SQLite schema records.
@@ -708,7 +680,6 @@ workbench.database.Database.schemaInspect noninternal SQLite schema records.
 ```python
 assert any(r["name"] == "types" and r["type"] == "table" for r in db.schema())
 ```
-
 
 ## `workbench.database.Database.tables`
 
@@ -732,7 +703,6 @@ workbench.database.Database.tablesList SQLite table names.
 assert db.tables() == ["deps", "duplicate_keys", "types"]
 assert set(db.tables()) <= set(db.tables(include_internal=True))
 ```
-
 
 ## `workbench.database.Database.user_version`
 

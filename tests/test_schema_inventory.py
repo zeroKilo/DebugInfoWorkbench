@@ -41,8 +41,10 @@ def test_registered_profiles_match_runtime():
     assert canonical['role'] == 'input' and canonical['profiles'] == []
     assert canonical['admission'] == 'DWARFBuilder.add_metadata / validate'
     assert canonical['writer_or_use'] == 'DWARFBuilder.save'
-    assert sum(r['role']=='input' for r in rows.values()) == 3
-    assert sum(r['role']=='output' for r in rows.values()) == 25
+    assert sum(r['role']=='input' for r in rows.values()) == 5
+    assert rows['workbench.pdb.edit_metadata.v1']['writer_or_use'] == 'private fixed-row staging; canonical editor lowering'
+    assert not any(k.startswith('workbench.pdb.combined_edit.') for k in rows)
+    assert sum(r['role']=='output' for r in rows.values()) == 24
     assert sum(len(r['profiles']) for r in rows.values()) == 0
 
 @pytest.mark.parametrize('name', ['recovered_c11','symbols_only','collision','experimental_combined'])

@@ -37,7 +37,10 @@ def test_task_services_have_no_unlisted_public_methods():
     actual = {row['api'] for row in entries() if row['surface'] == 'task'}
     assert expected == actual
     assert 'ctx.inspect_cooked_blueprint_calls' not in actual
-    assert next(row for row in entries() if row['api'] == 'ctx.pdb.integrate_fixture_catalog')['status'] == 'fixture-limited'
+    assert 'ctx.pdb.integrate_fixture_catalog' not in actual
+    assert 'ctx.pdb.assess_fixture_catalog' not in actual
+    assert 'ctx.pdb.integrate_fixture_mixed_candidate' not in actual
+    assert next(row for row in entries() if row['api'] == 'ctx.pdb.integrate_fixture_enum_method')['status'] == 'fixture-limited'
 
 def _resolve(name):
     if name.startswith('ctx.'):

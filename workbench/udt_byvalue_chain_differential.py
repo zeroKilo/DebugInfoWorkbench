@@ -5,16 +5,16 @@ structural candidate check only, NOT whole-PDB/ABI dependency certification.
 """
 import hashlib
 import struct
-import zlib
 from pathlib import Path
 from .util import file_sha256
 from .codeview import LF_MEMBER, LF_CLASS, LF_STRUCTURE
 from .editing import BUILTINS
 from .errors import PdbError
 from .msf import MSF
+from .pdb_edit_compare import compare_expected_tpi
 from .types import TypeIndex
 from .udt_member_rename_differential import _records, _members
-from .udt_byvalue_growth_differential import inspect_pair, _v1_name_hash
+from .udt_byvalue_growth_differential import inspect_pair
 from .typed_source_differential import inspect_source_udt
 
 
@@ -121,35 +121,13 @@ def compare_candidate_udt_byvalue_chain(source,candidate,*,child_index,child_nam
     if new!=expected:_fail('UNEXPECTED_TYPE_RECORD')
     for ix in (shape['parent_field_index'],shape['grandparent_field_index']):
         if new[ix-0x1000]!=old[ix-0x1000]:_fail('PARENT_FIELDLIST_CHANGED')
-    hs,aux=struct.unpack_from('<HH',x[2],20)
-    if aux!=0xffff:_fail('AUX_HASH')
-    allowed={2};header=bytearray(x[2][:56]);struct.pack_into('<I',header,16,sum(map(len,expected)))
-    if hs!=0xffff:
-        if not 5<=hs<len(x):_fail('HASH_INDEX')
-        allowed.add(hs);buckets=struct.unpack_from('<I',x[2],28)[0]
-        if not 0x1000<=buckets<=0x40000:_fail('HASH_BUCKETS')
-        values=bytearray(x[hs][:len(old)*4])
-        if len(values)!=len(old)*4:_fail('HASH_RECORD_COUNT')
-        for ix,name in ((child_index,child_name),(parent_index,parent_name),
-                        (grandparent_index,grandparent_name)):
-            struct.pack_into('<I',values,(ix-0x1000)*4,_v1_name_hash(name,buckets))
-        struct.pack_into('<I',values,fi*4,(zlib.crc32(expected[fi],0xffffffff)^0xffffffff)%buckets)
-        entries=[];offset=0
-        for j,record in enumerate(expected):
-            if not entries or (offset+len(record))//8192>offset//8192:
-                entries.append((j+0x1000,offset))
-            offset+=len(record)
-        sparse=b''.join(struct.pack('<II',*r) for r in entries)
-        struct.pack_into('<6i',header,32,0,len(values),len(values),len(sparse),len(values),0)
-        if y[hs]!=bytes(values)+sparse:_fail('HASH_SPARSE_DIFF')
-    elif struct.unpack_from('<I',x[2],4)[0]!=56:_fail('HASHLESS_HEADER')
-    if y[2]!=bytes(header)+b''.join(expected):_fail('TPI_BYTES')
-    for ix,(a,b) in enumerate(zip(x,y)):
-        if ix not in allowed and a!=b:_fail('UNRELATED_STREAM_CHANGED')
+    changed_streams = compare_expected_tpi(x, y, old, expected,
+        named={child_index: child_name, parent_index: parent_name, grandparent_index: grandparent_name},
+        fieldlists=(fi + 0x1000,))
     return dict(status='independent_three_owner_chain_oracle_pass',
                 source_sha256=file_sha256(source),
                 candidate_sha256=file_sha256(candidate),
-                changed_logical_streams=sorted(ix for ix in allowed if x[ix]!=y[ix]),
+                changed_logical_streams=changed_streams,
                 indices=[child_index,parent_index,grandparent_index],
                 original_sizes=[size,shape['parent_size'],shape['grandparent_size']],
                 candidate_sizes=[size+width,shape['parent_size']+width,shape['grandparent_size']+width],

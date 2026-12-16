@@ -11,6 +11,7 @@ from pathlib import Path
 from .util import file_sha256
 from .errors import PdbError
 from .msf import MSF
+from .pdb_edit_compare import compare_stream_changes
 from .codeview import LF_MEMBER, LF_CLASS, LF_STRUCTURE, numeric_leaf, parse_tpi
 LF_FIELDLIST=0x1203
 from .editing import BUILTINS
@@ -134,12 +135,10 @@ def compare_complete_udt_correction(source,candidate,*,type_index,name,correctio
         expect_hash=(zlib.crc32(new,0xffffffff)^0xffffffff)%bucket
         expected_hash=bytearray(hashes);struct.pack_into('<I',expected_hash,pos,expect_hash)
         if next_hash!=bytes(expected_hash):_bad('WRONG_HASH_SLOT_OR_SPARSE_INDEX')
-    for index in range(len(before)):
-        if index not in allowed and before[index]!=after[index]:
-            _bad('UNRELATED_LOGICAL_STREAM_CHANGED')
+    changed_streams = compare_stream_changes(before, after, allowed)
     if before[2]==after[2]:_bad('NO_TPI_CHANGE')
     return {'source_sha256':_sha(source),'candidate_sha256':_sha(candidate),
-            'changed_logical_streams':[i for i in sorted(allowed) if before[i]!=after[i]],
+            'changed_logical_streams':changed_streams,
             'type_index':type_index,'fieldlist_index':target,
             'corrected_members':len(matched),'exact_record_byte_differential':True,
             'source_type_indices_preserved':True,'source_geometry_preserved':True,

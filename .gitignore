@@ -44,3 +44,11 @@ private/
 # Reviewed compiler-backed Build-ID and x86 public-symbol fixtures
 !tests/fixtures/elf_arm32_build_id/witness.stripped.so
 !tests/fixtures/unified_pdb_x86/public_functions.dll
+
+# Reviewed historical exact-fixture regression inputs recovered in V17
+!tests/fixtures/gw08_compiler/gw08.pdb
+!tests/fixtures/gw09_forward/source.pdb
+!tests/fixtures/gw09_forward/witness.pdb
+!tests/fixtures/gw11_families/source.pdb
+!tests/fixtures/native_inheritance_compiler.pdb
+!tests/fixtures/v5_forward_ipi/eligible.pdb

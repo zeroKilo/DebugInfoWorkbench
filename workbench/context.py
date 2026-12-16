@@ -186,6 +186,11 @@ class PDBService:
         from .pdb_builder import PDBBuilder
         return PDBBuilder(self.ctx, source, detached_identity=detached_identity)
 
+    def edit(self, source, *, expected_source_sha256=None):
+        """Stage edits to an original PDB using the canonical edit contract."""
+        from .pdb_editor import PDBEditor
+        return PDBEditor(self.ctx, source, expected_source_sha256=expected_source_sha256)
+
     def plan_edit(self, source_name, *, expected_source_sha256, intents,
                   source_evidence, producer_profile=None, pe_name=None,
                   expected_pe_sha256=None, max_intents=64,
@@ -215,28 +220,6 @@ class PDBService:
             return p.plan_catalog_edits(catalog=catalog,
                 expected_source_sha256=expected_source_sha256,**options)
 
-    def assess_fixture_catalog(self, source_name, catalog_name, *, plan, expected_source_sha256):
-        """Pass12 read-only fixed-fixture preflight."""
-        from .generic_catalog_import import decode_json_file
-        catalog=decode_json_file(self.ctx.input(catalog_name))
-        with self.open(source_name) as p:
-            return p.assess_fixture_catalog(plan=plan,catalog=catalog,
-                    expected_source_sha256=expected_source_sha256)
-
-    def integrate_fixture_catalog(self, source_name, catalog_name, output_name, *,
-                                  plan, expected_source_sha256):
-        """Pass12 exact-fixture candidate, disabled in research mode."""
-        if self.ctx.mode == 'research':
-            raise WorkbenchError('PDB editing is disabled in research mode')
-        safe_name(output_name)
-        if not output_name.lower().endswith('.pdb'):
-            raise WorkbenchError('Fixture catalog candidate must be .pdb')
-        from .generic_catalog_import import decode_json_file
-        catalog=decode_json_file(self.ctx.input(catalog_name))
-        from .generic_catalog_fixture import publish_fixture
-        return publish_fixture(self.ctx.input(source_name),self.ctx.output(output_name),
-                     plan=plan,catalog=catalog,expected_source_sha256=expected_source_sha256)
-
     def inspect_generic_producer_profiles(self, source_name, **options):
         """GW Pass05 read-only; producer names never grant writing."""
         with self.open(source_name) as p:
@@ -249,36 +232,6 @@ class PDBService:
         with self.open(source_name) as p:
             return p.inspect_generic_candidate_preflight(plan=plan,
                         pe_path=pe_path,**limits)
-
-    def integrate_fixture_mixed_candidate(self, source_name, output_name, *,
-                                          profile, expected_source_sha256=None):
-        """Pass08 narrow exact-test-fixture writer; still unavailable in research mode."""
-        if self.ctx.mode == 'research':
-            raise WorkbenchError('PDB editing is disabled in research mode')
-        safe_name(output_name)
-        if not output_name.lower().endswith('.pdb'):
-            raise WorkbenchError('Fixture mixed candidate must be .pdb')
-        if expected_source_sha256 is None:
-            expected_source_sha256=self.ctx._archive.hashes[source_name]
-        from .generic_mixed_candidate import publish_fixture
-        return publish_fixture(self.ctx.input(source_name),self.ctx.output(output_name),
-             expected_source_sha256=expected_source_sha256,profile=profile)
-
-    def integrate_fixture_forward_completion(self, source_name, output_name, *,
-                                           profile, expected_target_record_sha256,
-                                           expected_source_sha256=None):
-        """GW Pass09: pinned synthetic source only; research mode refuses edits."""
-        if self.ctx.mode == 'research':
-            raise WorkbenchError('PDB editing is disabled in research mode')
-        safe_name(output_name)
-        if not output_name.lower().endswith('.pdb'):
-            raise WorkbenchError('Fixture forward completion candidate must be .pdb')
-        if expected_source_sha256 is None:
-            expected_source_sha256=self.ctx._archive.hashes[source_name]
-        from .generic_forward_complete_fixture import publish_fixture
-        return publish_fixture(self.ctx.input(source_name),self.ctx.output(output_name),
-             expected_source_sha256=expected_source_sha256,profile=profile,
-             expected_target_record_sha256=expected_target_record_sha256)
 
     def inspect_producer_geometry(self, name, **limits):
         """Read-only original producer stream/header diagnostics."""
@@ -399,30 +352,6 @@ class PDBService:
         return compare(self.ctx.input(source_name),candidate,
             targets=targets,expected_source_sha256=expected_source_sha256,
             producer_profile=producer_profile)
-
-    def assess_fixture_indexed_ipi_forward(self, name, *, plan,
-                                           expected_source_sha256=None):
-        """GW Pass10: immutable plan preflight; no generic write authorization."""
-        if expected_source_sha256 is None:
-            expected_source_sha256=self.ctx._archive.hashes[name]
-        from .generic_indexed_ipi_forward import assess
-        return assess(self.ctx.input(name),plan=plan,
-                      expected_source_sha256=expected_source_sha256)
-
-    def integrate_fixture_indexed_ipi_forward(self, source_name, output_name, *,
-                                              plan, expected_source_sha256=None):
-        """GW Pass10: fixture-only atomic candidate; original producers held."""
-        from .archive import safe_name
-        if self.ctx.mode=='research':
-            raise WorkbenchError('PDB editing is disabled in research mode')
-        safe_name(output_name)
-        if not output_name.lower().endswith('.pdb'):
-            raise WorkbenchError('Integrated candidate must have .pdb extension')
-        if expected_source_sha256 is None:
-            expected_source_sha256=self.ctx._archive.hashes[source_name]
-        from .generic_indexed_ipi_forward import publish_fixture
-        return publish_fixture(self.ctx.input(source_name),self.ctx.output(output_name),
-                               plan=plan,expected_source_sha256=expected_source_sha256)
 
     def assess_fixture_enum_method(self, source_name, *, plan, expected_source_sha256=None):
         """GW11 exact fixture preflight, no generic write permission."""
@@ -770,7 +699,8 @@ class PDBService:
         with self.open(name) as p:
             return p.inspect_producer_compatibility(**options)
 
-    def edit(self,name):
+    def edit_types(self,name):
+        """Retained low-level type editor; formerly ctx.pdb.edit."""
         if self.ctx.mode=='research':raise WorkbenchError('PDB editing is disabled in research mode')
         path=Path(name)
         if not path.is_absolute():path=self.ctx.input(name)

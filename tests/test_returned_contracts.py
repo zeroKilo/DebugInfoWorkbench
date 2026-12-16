@@ -42,7 +42,7 @@ def check(report):
 def test_exact_inventory_and_regeneration():
     inv=json.loads((ROOT/'doc/schemas/inventory.json').read_text())
     assert set(INDEX)=={r['schema'] for r in inv['schemas'] if r['role']=='output'}
-    assert len(INDEX)==25 and sum(map(len,INDEX.values()))==27
+    assert len(INDEX)==24 and sum(map(len,INDEX.values()))==25
     subprocess.run([sys.executable,str(ROOT/'tools/build_returned_reference.py'),'--check'],check=True,cwd=ROOT)
 
 def test_reference_rendering_uses_source_not_ast_unparse(monkeypatch):

@@ -12,7 +12,7 @@ workbench.ContextConstruct the task services manually. Most users should let the
 
 **Signature:** `workbench.Context(archive, stage, outputs, cache, mode='standard')`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1160](../../workbench/context.py#L1160)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1090](../../workbench/context.py#L1090)
 
 **Constructor:** explicit.
 
@@ -32,14 +32,13 @@ workbench.ContextConstruct the task services manually. Most users should let the
 Context(archive, root / "stage", root / "outputs", root / "cache")
 ```
 
-
 ## `workbench.context.Context`
 
 workbench.context.ContextConstruct the task services manually. Most users should let the runner create ctx. Both import paths name the same class.
 
 **Signature:** `workbench.context.Context(archive, stage, outputs, cache, mode='standard')`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1160](../../workbench/context.py#L1160)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1090](../../workbench/context.py#L1090)
 
 **Constructor:** explicit.
 
@@ -57,14 +56,13 @@ workbench.context.ContextConstruct the task services manually. Most users should
 Context(archive, root / "stage", root / "outputs", root / "cache")
 ```
 
-
 ## `ctx.input`
 
 ctx.inputGet a filesystem path for a member of the input archive.
 
 **Signature:** `ctx.input(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1193](../../workbench/context.py#L1193)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1123](../../workbench/context.py#L1123)
 
 **Inputs:** name: exact portable ZIP member name, not an external path.
 
@@ -80,14 +78,13 @@ ctx.inputGet a filesystem path for a member of the input archive.
 ctx.input("minimal.exe")
 ```
 
-
 ## `ctx.output`
 
 ctx.outputReserve a named path for a new task output.
 
 **Signature:** `ctx.output(name)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1195](../../workbench/context.py#L1195)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1125](../../workbench/context.py#L1125)
 
 **Inputs:** name: relative portable result-archive member name.
 
@@ -103,14 +100,13 @@ ctx.outputReserve a named path for a new task output.
 ctx.output("findings/manual.txt").write_text("hello", encoding="utf-8")
 ```
 
-
 ## `ctx.require_file`
 
 ctx.require_fileAssert input member identity before using evidence.
 
 **Signature:** `ctx.require_file(name, sha256=None, size=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1207](../../workbench/context.py#L1207)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1137](../../workbench/context.py#L1137)
 
 **Inputs:** name: exact member name; sha256: optional expected digest (case-insensitive comparison); size: optional byte length.
 
@@ -126,14 +122,13 @@ ctx.require_fileAssert input member identity before using evidence.
 ctx.require_file("minimal.exe", sha256=pin, size=exe.stat().st_size)
 ```
 
-
 ## `ctx.require_source`
 
 ctx.require_sourceCheck caller-supplied top-level manifest fields against a validated input manifest.
 
 **Signature:** `ctx.require_source(**fields)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1197](../../workbench/context.py#L1197)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1127](../../workbench/context.py#L1127)
 
 **Inputs:** Keyword names and exact expected values; comparison uses Python equality, not recursive subset matching.
 
@@ -148,7 +143,6 @@ ctx.require_sourceCheck caller-supplied top-level manifest fields against a vali
 ```python
 ctx.require_source(format="pdb-workbench-input")
 ```
-
 
 ## `workbench.runner.run`
 
@@ -172,14 +166,13 @@ workbench.runner.runRun a trusted Python task and produce a result ZIP; this is 
 run(input_zip, script, root / "result.zip")
 ```
 
-
 ## `ctx.set_mode`
 
 ctx.set_modeChoose the task integrity guard before emitting files.
 
 **Signature:** `ctx.set_mode(mode)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1179](../../workbench/context.py#L1179)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1109](../../workbench/context.py#L1109)
 
 **Inputs:** mode: standard, research or integrate.
 

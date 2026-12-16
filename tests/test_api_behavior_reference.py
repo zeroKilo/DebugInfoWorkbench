@@ -159,7 +159,7 @@ def test_documented_pdb_fixture_plans_and_fragments():
     namespace = runpy.run_path(str(ROOT / 'examples/api_reference_pdb_fixtures.py'))
     def check_snippets(values):
         fragments = list(namespace['fragments']())
-        assert len(fragments) == 37
+        assert len(fragments) == 25
         for name, snippet in fragments:
             exec(compile(snippet, name, 'exec'), dict(values))
     namespace['main'](check_snippets=check_snippets)
@@ -227,14 +227,14 @@ def test_fragment_selectors_partition_the_inventory():
         'pdb_diagnostics': 'diagnostic_fragments', 'pdb_planning': 'planning_fragments',
         'pdb_completion': 'completion_fragments', 'pdb_specialized': 'specialized_fragments',
         'pdb_resize': 'resize_fragments', 'pdb_associations': 'fragments', 'pdb_fixtures': 'fragments',
-        'pdb_final': 'fragments', 'pdb_builder': 'fragments', 'database': 'fragments', 'journal_validation': 'fragments',
+        'pdb_final': 'fragments', 'pdb_builder': 'fragments', 'pdb_editor': 'fragments', 'database': 'fragments', 'journal_validation': 'fragments',
     }
     for script, selector in selectors.items():
         namespace = runpy.run_path(str(ROOT / f'examples/api_reference_{script}.py'))
         selected.extend(name for name, _ in namespace[selector]())
     inventory = json.loads((ROOT / 'doc/api/inventory.json').read_text())
     assert Counter(selected) == Counter(row['api'] for row in inventory['entries'])
-    assert len(selected) == 499
+    assert len(selected) == 495
 
 def test_documented_unified_builder_fragments():
     import runpy

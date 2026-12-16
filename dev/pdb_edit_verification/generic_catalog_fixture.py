@@ -8,15 +8,15 @@ import copy
 from pathlib import Path
 import struct
 
-from .errors import PdbError
-from .util import file_sha256
-from .generic_catalog_import import SCHEMA, normalize, plan_catalog_edits
-from .generic_edit_plan import _canonical, EditPlan
-from .generic_leaf_codec import member,base,fieldlist,udt,public,indexed_tpi_append
-from .generic_family_codec import enum_definition, INTEGRALS
-from .candidate_lifecycle import CandidateTransaction
-from .pdb import PDB
-from . import msf
+from workbench.errors import PdbError
+from workbench.util import file_sha256
+from workbench.generic_catalog_import import SCHEMA, normalize, plan_catalog_edits
+from workbench.generic_edit_plan import _canonical, EditPlan
+from workbench.generic_leaf_codec import member,base,fieldlist,udt,public,indexed_tpi_append
+from workbench.generic_family_codec import enum_definition, INTEGRALS
+from workbench.candidate_lifecycle import CandidateTransaction
+from workbench.pdb import PDB
+from workbench import msf
 
 SOURCE_SHA256 = '345f9dfc5eabef1d7aab22fc0d0458ec18ba31b9af59073b09e49e5dd7ff6671'
 PROFILE = 'GW12_EXACT_20_INTENT_MINIMAL_INDEXED_V80'
@@ -133,7 +133,7 @@ def publish_fixture(source,output,*,plan,catalog,expected_source_sha256):
         if any(row['rejections'] for row in pubplan['rows']) or any(
            item['status']!='OBSERVED_READ_ONLY' for item in pubplan['physical_producer_families'].values()):
             _fail('PRODUCER_READ_ONLY_PREFLIGHT_HELD')
-        from .public_append_transaction import _psi_hash
+        from workbench.public_append_transaction import _psi_hash
         globals_=original.msf.read_stream(8)
         oldpubs=[(p.record_offset,p.name,p.segment,p.offset) for p in original.publics()]
         newpubs=[]

@@ -10,7 +10,9 @@ import os
 import struct
 from pathlib import Path
 from .util import file_sha256
-from . import codeview,indexed_tpi,msf
+from .pdb_edit_source import check_edit_paths, read_edit_tpi
+from .pdb_edit_records import append_inline_member, rebuild_same_index_tpi
+from . import codeview,msf
 from .candidate_transaction import _HASH
 from .editing import BUILTINS
 from .candidate_lifecycle import CandidateTransaction
@@ -42,10 +44,7 @@ def publish_udt_tail_growth(source,output,*,expected_source_sha256,type_index,
     if (type(evidence) is not dict or set(evidence)!={'declaration','layout','dependency_review'} or
             any(type(v) is not str or not v.strip() or len(v.encode('utf-8'))>2048 for v in evidence.values())):
         _fail('EXTERNAL_LAYOUT_AND_DEPENDENCY_EVIDENCE_REQUIRED')
-    source=Path(source).resolve(strict=True);output=Path(output).absolute()
-    if source==output or output.exists() or output.is_symlink() or not output.parent.is_dir():
-        _fail('OUTPUT_MUST_BE_ABSENT_DISTINCT')
-    if _sha(source)!=expected_source_sha256:_fail('SOURCE_SHA_STALE')
+    source, output = check_edit_paths(source, output, expected_source_sha256)
     from .pdb import PDB
     with PDB(source) as pdb:
         impact=inspect_udt_resize_impact(pdb,type_index=type_index,name=name)
@@ -67,20 +66,9 @@ def publish_udt_tail_growth(source,output,*,expected_source_sha256,type_index,
         owner=inspect_source_udt(pdb.tpi()['records'],type_index)
         field=owner['field_list_index'];size=owner['size'];ti,width=BUILTINS[new_field['type']]
         if size%width or size+width>=0x8000:_fail('ALIGNMENT_OR_INLINE_SIZE_ENCODING')
-        rows=[];data=pdb.msf.read_stream(2);hash_index,aux=struct.unpack_from('<HH',data,20)
-        if aux!=0xffff:_fail('AUX_HASH_UNSUPPORTED')
-        if hash_index!=0xffff:
-            if not 5<=hash_index<len(pdb.msf.streams):_fail('HASH_STREAM_UNSUPPORTED')
-            old_hash=pdb.msf.read_stream(hash_index)
-            rows=list(indexed_tpi.inspect(data,old_hash)['records'])
-        else:
-            if struct.unpack_from('<I',data,4)[0]!=56:_fail('HASHLESS_HEADER')
-            pos=56
-            while pos<len(data):
-                n=struct.unpack_from('<H',data,pos)[0]+2
-                if n<4 or n%4 or pos+n>len(data):_fail('HASHLESS_RECORD_FRAMING')
-                rows.append(data[pos:pos+n]);pos+=n
-        if len(rows)!=len(pdb.tpi()['records']):_fail('SOURCE_RECORD_COUNT_DISAGREEMENT')
+        source_tpi = read_edit_tpi(pdb, pdb.tpi()['records'])
+        source_rows = source_tpi.rows
+        rows = list(source_rows)
         raw_owner=bytearray(rows[type_index-0x1000]);raw_field=rows[field-0x1000]
         if len(raw_owner)<23 or struct.unpack_from('<H',raw_owner,20)[0]!=size:
             _fail('OWNER_INLINE_SIZE_NOT_SUPPORTED')
@@ -94,20 +82,12 @@ def publish_udt_tail_growth(source,output,*,expected_source_sha256,type_index,
                 and not r.forward and r.field_list==field]
         if owners!=[type_index]:_fail('FIELDLIST_SHARED')
         label=new_field['name']
-        leaf=struct.pack('<HHIH',codeview.LF_MEMBER,3,ti,size)+label.encode('utf-8')+b'\0'
-        pad=(-len(leaf))%4;leaf+=bytes(range(0xf0+pad,0xf0,-1))
-        body=raw_field[2:]+leaf
-        if len(body)+2>0xffff or (len(body)+2)%4:_fail('FIELDLIST_LENGTH_UNSUPPORTED')
+        new_field_record = append_inline_member(raw_field, ti, size, label)
         struct.pack_into('<H',raw_owner,4,count+1)
         struct.pack_into('<H',raw_owner,20,size+width)
         rows[type_index-0x1000]=bytes(raw_owner)
-        rows[field-0x1000]=struct.pack('<H',len(body))+body
-        if hash_index!=0xffff:
-            newdata,newhash=indexed_tpi.build(data,old_hash,rows,(type_index,field))
-            changes={2:newdata,hash_index:newhash}
-        else:
-            hdr=bytearray(data[:56]);struct.pack_into('<I',hdr,16,sum(map(len,rows)))
-            changes={2:bytes(hdr)+b''.join(rows)}
+        rows[field-0x1000]=new_field_record
+        changes = rebuild_same_index_tpi(source_tpi, rows, (type_index, field))
     with CandidateTransaction(source, output, expected_source_sha256, prefix='.wb-udt-tail-growth-') as tx:
         candidate=tx.candidate
         msf.clone_with_replacements(source,candidate,changes)

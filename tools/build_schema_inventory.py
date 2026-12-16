@@ -10,9 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = re.compile(r'(?:pe_pdb_workbench|workbench)\.[\w.]+(?:v\d+|experimental_\w+)\Z')
 # Roles are reviewed classifications, not inferred from a version number.
 INPUTS = {
+    'workbench.pdb.edit': ('Canonical existing PDB edit', 'PDBEditor.add_metadata / validate', 'PDBEditor.save'),
+    'workbench.pdb.edit_metadata': ('Internal edit draft', '_EditMetadata.add_metadata / validate', 'private fixed-row staging; canonical editor lowering'),
     'workbench.pdb.metadata': ('PDB unified', 'PDBBuilder.add_metadata / validate', 'PDBBuilder.save'),
     'workbench.dwarf.metadata': ('DWARF unified', 'DWARFBuilder.add_metadata / validate', 'DWARFBuilder.save'),
-    'pe_pdb_workbench.generic_catalog': ('Planning', 'generic_catalog_import.normalize', 'read-only plan; exact fixture adapter separately bounded'),
+    'pe_pdb_workbench.generic_catalog': ('Planning', 'generic_catalog_import.normalize', 'read-only plan; fixed developer witness separately bounded'),
 }
 # These IDs label returned records, not incoming generation schemas.
 OUTPUTS = {
@@ -25,7 +27,7 @@ OUTPUTS = {
  
  'pe_pdb_workbench.generic_candidate_host.v1',
  'pe_pdb_workbench.generic_catalog_plan.v1','pe_pdb_workbench.generic_dependency_impact.v1',
- 'pe_pdb_workbench.generic_edit_plan.v1','pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1',
+ 'pe_pdb_workbench.generic_edit_plan.v1',
  'pe_pdb_workbench.generic_producer_profiles.v1','workbench.layout_audit.v1',
  'pe_pdb_workbench.readonly_producer_module_reference_compat.v1','pe_pdb_workbench.public_symbol_counts.v1',
  'pe_pdb_workbench.procedure_identity_reconciliation.v1','pe_pdb_workbench.partial_producer_v1',

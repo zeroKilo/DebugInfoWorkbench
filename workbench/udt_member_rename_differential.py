@@ -6,11 +6,11 @@ TPI/hash stream bytes including updated indexed sparse offsets.
 """
 import hashlib
 import struct
-import zlib
 from pathlib import Path
 from .util import file_sha256
 from .errors import PdbError
 from .msf import MSF
+from .pdb_edit_compare import compare_expected_tpi
 from .codeview import LF_MEMBER, LF_CLASS, LF_STRUCTURE, numeric_leaf, parse_tpi
 from .types import TypeIndex
 
@@ -125,36 +125,7 @@ def compare_candidate_udt_member_rename(source,candidate,*,type_index,name,renam
     for i,row in enumerate(old):
         if i!=field-0x1000 and row!=updated[i]:_fail('OTHER_RECORD_CHANGED')
     target_rows=list(old);target_rows[field-0x1000]=expected_field
-    expected_tpi=bytearray(x[2][:56]);struct.pack_into('<I',expected_tpi,16,sum(map(len,target_rows)))
-    hs,aux=struct.unpack_from('<HH',x[2],20)
-    if aux!=0xffff:_fail('UNSUPPORTED_AUX_HASH')
-    allowed={2}
-    if hs!=0xffff:
-        if hs<5 or hs>=len(x):_fail('HASH_STREAM_UNSUPPORTED')
-        allowed.add(hs)
-        buckets=struct.unpack_from('<I',x[2],28)[0]
-        if buckets<0x1000 or buckets>0x40000:_fail('HASH_BUCKETS_INVALID')
-        original_hash=x[hs]
-        count=len(old)
-        if len(original_hash)<count*4:_fail('HASH_TRUNCATED')
-        slot=(field-0x1000)*4
-        values=bytearray(original_hash[:count*4]);digest=(zlib.crc32(expected_field,0xffffffff)^0xffffffff)%buckets
-        struct.pack_into('<I',values,slot,digest)
-        offsets=[];position=0
-        for k,row in enumerate(target_rows):
-            if not offsets or (position+len(row))//8192>position//8192:
-                offsets.append((0x1000+k,position))
-            position+=len(row)
-        offsetbytes=b''.join(struct.pack('<II',*r) for r in offsets)
-        struct.pack_into('<6i',expected_tpi,32,0,len(values),len(values),len(offsetbytes),len(values),0)
-        expected_hash=bytes(values)+offsetbytes
-        if y[hs]!=expected_hash:_fail('HASH_OR_SPARSE_OFFSET_MISMATCH')
-    else:
-        if struct.unpack_from('<I',x[2],4)[0]!=56:_fail('HASHLESS_HEADER_UNSUPPORTED')
-    if y[2]!=bytes(expected_tpi)+b''.join(target_rows):
-        _fail('TPI_HEADER_OR_TYPE_BYTES_CHANGED')
-    for idx in range(len(x)):
-        if idx not in allowed and x[idx]!=y[idx]:_fail('UNRELATED_STREAM_CHANGED')
+    changed_streams = compare_expected_tpi(x, y, old, target_rows, named={}, fieldlists=(field,))
     original_sha=file_sha256(source)
     candidate_sha=file_sha256(candidate)
     return {'source_sha256':original_sha,'candidate_sha256':candidate_sha,
@@ -164,7 +135,7 @@ def compare_candidate_udt_member_rename(source,candidate,*,type_index,name,renam
             'new_fieldlist_record_bytes':len(expected_field),
             'fieldlist_byte_length_changed':len(expected_field)!=len(old[field-0x1000]),
             'old_tpi_bytes':len(x[2]),'new_tpi_bytes':len(y[2]),
-            'changed_logical_streams':[i for i in sorted(allowed) if x[i]!=y[i]],
+            'changed_logical_streams':changed_streams,
             'exact_original_record_indices_retained':True,
             'unaffected_type_records_and_streams_identical':True,
             'independent_record_hash_and_sparse_offset_oracle':True,

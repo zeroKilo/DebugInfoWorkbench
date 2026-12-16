@@ -7,11 +7,11 @@ The caller remains responsible for proving native layout semantics.
 """
 import hashlib
 import struct
-import zlib
 from pathlib import Path
 from .util import file_sha256
 from .errors import PdbError
 from .msf import MSF
+from .pdb_edit_compare import compare_expected_tpi
 from .codeview import LF_CLASS, LF_STRUCTURE, LF_MEMBER
 from .types import TypeIndex
 from .udt_member_rename_differential import _records, _members
@@ -136,53 +136,14 @@ def compare_candidate_udt_member_split(source,candidate,*,type_index,name,split,
     owner_record=bytearray(old[oi]);struct.pack_into('<H',owner_record,4,count+1)
     expected=list(old);expected[oi]=bytes(owner_record);expected[fi]=target
     if new!=expected:_fail('WRONG_OWNER_FIELDLIST_OR_OTHER_TYPE_RECORD')
-    raw_header=bytearray(x[2][:56]);struct.pack_into('<I',raw_header,16,sum(map(len,expected)))
-    hs,aux=struct.unpack_from('<HH',x[2],20)
-    if aux!=0xffff:_fail('UNSUPPORTED_AUX_HASH')
-    allowed={2}
-    if hs!=0xffff:
-        if hs<5 or hs>=len(x):_fail('HASH_INDEX_INVALID')
-        allowed.add(hs)
-        bucket=struct.unpack_from('<I',x[2],28)[0]
-        if not 0x1000<=bucket<=0x40000:_fail('BUCKET_COUNT')
-        original_hash=x[hs];length=len(old)*4
-        if len(original_hash)<length:_fail('SHORT_HASH')
-        values=bytearray(original_hash[:length])
-        for index in (oi,fi):
-            if index==oi:
-                # Independent V1 name hash used for complete, unscoped UDT leaves.
-                rawname=name.encode('utf-8')
-                word=0
-                for start in range(0,len(rawname)//4*4,4):
-                    word^=struct.unpack_from('<I',rawname,start)[0]
-                tail=rawname[len(rawname)//4*4:]
-                if len(tail)>=2:word^=struct.unpack_from('<H',tail)[0]
-                if len(tail)&1:word^=tail[-1]
-                word|=0x20202020
-                word^=word>>11
-                digest=(word^(word>>16))%bucket
-            else:
-                digest=(zlib.crc32(expected[index],0xffffffff)^0xffffffff)%bucket
-            struct.pack_into('<I',values,index*4,digest)
-        positions=[];pos=0
-        for i,r in enumerate(expected):
-            if not positions or (pos+len(r))//8192>pos//8192:
-                positions.append((0x1000+i,pos))
-            pos+=len(r)
-        offsets=b''.join(struct.pack('<II',*t) for t in positions)
-        struct.pack_into('<6i',raw_header,32,0,len(values),len(values),len(offsets),len(values),0)
-        if y[hs]!=bytes(values)+offsets:_fail('HASH_AND_SPARSE_DIFFERENTIAL')
-    else:
-        if struct.unpack_from('<I',x[2],4)[0]!=56:_fail('HASHLESS_HEADER')
-    if y[2]!=bytes(raw_header)+b''.join(expected):_fail('FULL_TPI_DIFFERENTIAL')
-    for i in range(len(x)):
-        if i not in allowed and x[i]!=y[i]:_fail('UNRELATED_STREAM_CHANGED')
+    changed_streams = compare_expected_tpi(x, y, old, expected, named={type_index: name},
+                                           fieldlists=(owner.field_list,))
     return {'source_sha256':file_sha256(source),
             'candidate_sha256':file_sha256(candidate),
             'owner_index':type_index,'fieldlist_index':owner.field_list,
             'old_member_count':count,'new_member_count':count+1,
             'old_fieldlist_record_bytes':len(old[fi]),'new_fieldlist_record_bytes':len(target),
-            'changed_logical_streams':[i for i in sorted(allowed) if x[i]!=y[i]],
+            'changed_logical_streams':changed_streams,
             'historical_type_indices_retained':True,'unrelated_streams_preserved':True,
             'complete_original_member_geometry_retained':True,
             'independent_full_hash_sparse_binary_oracle':True,'native_abi_certified':False}

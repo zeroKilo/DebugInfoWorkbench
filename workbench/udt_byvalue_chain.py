@@ -5,7 +5,9 @@ import struct
 import tempfile
 from pathlib import Path
 from .util import file_sha256
-from . import codeview,indexed_tpi,msf
+from .pdb_edit_source import check_edit_paths, read_edit_tpi
+from .pdb_edit_records import append_inline_member, rebuild_same_index_tpi
+from . import indexed_tpi,msf
 from .candidate_transaction import _HASH
 from .editing import BUILTINS
 from .errors import PdbError
@@ -72,10 +74,7 @@ def publish_udt_byvalue_chain(source,output,*,expected_source_sha256,
             _fail('OWNER_IDENTITY')
     if len({child_index,parent_index,grandparent_index})!=3 or len({child_name,parent_name,grandparent_name})!=3:
         _fail('DUPLICATE_OWNER_IDENTITY')
-    source=Path(source).resolve(strict=True);output=Path(output).absolute()
-    if source==output or output.exists() or output.is_symlink() or not output.parent.is_dir():
-        _fail('OUTPUT_MUST_BE_ABSENT')
-    if _sha(source)!=expected_source_sha256:_fail('STALE_SOURCE_PIN')
+    source, output = check_edit_paths(source, output, expected_source_sha256)
     from .pdb import PDB
     with PDB(source) as pdb:
         decoded=pdb.tpi()['records']
@@ -87,21 +86,9 @@ def publish_udt_byvalue_chain(source,output,*,expected_source_sha256,
         if any(idx not in nodes for idx in ids):_fail('MISSING_GRAPH_NODE')
         if any(r.forward and r.name in (child_name,parent_name,grandparent_name) for r in decoded):
             _fail('FORWARD_ALIAS_HOLD')
-        raw=pdb.msf.read_stream(2)
-        hash_index,aux=struct.unpack_from('<HH',raw,20)
-        if aux!=0xffff:_fail('AUX_HASH_UNSUPPORTED')
-        if hash_index!=0xffff:
-            if not 5<=hash_index<len(pdb.msf.streams):_fail('HASH_STREAM_OUT_OF_RANGE')
-            raw_hash=pdb.msf.read_stream(hash_index)
-            records=list(indexed_tpi.inspect(raw,raw_hash)['records'])
-        else:
-            if struct.unpack_from('<I',raw,4)[0]!=56:_fail('HASHLESS_HEADER')
-            pos=56;records=[]
-            while pos<len(raw):
-                length=struct.unpack_from('<H',raw,pos)[0]+2
-                if length<4 or length%4 or pos+length>len(raw):_fail('HASHLESS_RECORD_FRAMING')
-                records.append(raw[pos:pos+length]);pos+=length
-        if len(records)!=len(decoded):_fail('ORIGINAL_TPI_COUNT')
+        source_tpi = read_edit_tpi(pdb, decoded)
+        source_rows = source_tpi.rows
+        records = list(source_rows)
         shape=inspect_chain(decoded,records,child_index=child_index,child_name=child_name,
                   parent_index=parent_index,parent_name=parent_name,
                   grandparent_index=grandparent_index,grandparent_name=grandparent_name)
@@ -137,24 +124,15 @@ def publish_udt_byvalue_chain(source,output,*,expected_source_sha256,
             _fail('PARENT_MEMBER_ALIGNMENT')
         if any(m['offset']%(parent_align if m['type']==parent_index else primitive[m['type']]) for m in gm):
             _fail('GRAND_MEMBER_ALIGNMENT')
-        leaf=struct.pack('<HHIH',codeview.LF_MEMBER,3,width_index,old_size)+new_field['name'].encode('utf-8')+b'\0'
-        padding=(-len(leaf))%4
-        leaf+=bytes(range(0xf0+padding,0xf0,-1))
-        body=records[fi][2:]+leaf
-        if len(body)+2>65535 or (len(body)+2)%4:_fail('FIELDLIST_LENGTH')
+        new_field_record = append_inline_member(records[fi], width_index, old_size, new_field['name'])
         for ix,old in ((child_index,old_size),(parent_index,shape['parent_size']),
                        (grandparent_index,shape['grandparent_size'])):
             row=bytearray(records[ix-0x1000]);struct.pack_into('<H',row,20,old+width)
             if ix==child_index:struct.pack_into('<H',row,4,shape['child_count']+1)
             records[ix-0x1000]=bytes(row)
-        records[fi]=struct.pack('<H',len(body))+body
-        if hash_index!=0xffff:
-            changed=(child_index,parent_index,grandparent_index,shape['child_field_index'])
-            new_tpi,new_hash=indexed_tpi.build(raw,raw_hash,records,changed)
-            changes={2:new_tpi,hash_index:new_hash}
-        else:
-            header=bytearray(raw[:56]);struct.pack_into('<I',header,16,sum(map(len,records)))
-            changes={2:bytes(header)+b''.join(records)}
+        records[fi]=new_field_record
+        changed = (child_index, parent_index, grandparent_index, shape['child_field_index'])
+        changes = rebuild_same_index_tpi(source_tpi, records, changed)
     handle,tmp=tempfile.mkstemp(prefix='.wb-chain-',suffix='.pdb',dir=output.parent)
     os.close(handle);temp=Path(tmp);temp.unlink()
     try:

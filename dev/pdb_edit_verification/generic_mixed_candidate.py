@@ -8,12 +8,12 @@ TPI-only or public-only PDB ever serves as an intermediate source.
 from pathlib import Path
 import hashlib
 import struct
-from .errors import PdbError
-from .pdb import PDB
-from . import msf
-from .candidate_lifecycle import CandidateTransaction
-from .util import file_sha256
-from .generic_leaf_codec import member, base, fieldlist, udt, public, indexed_tpi_append
+from workbench.errors import PdbError
+from workbench.pdb import PDB
+from workbench import msf
+from workbench.candidate_lifecycle import CandidateTransaction
+from workbench.util import file_sha256
+from workbench.generic_leaf_codec import member, base, fieldlist, udt, public, indexed_tpi_append
 
 _FIXTURES = {
     '345f9dfc5eabef1d7aab22fc0d0458ec18ba31b9af59073b09e49e5dd7ff6671':
@@ -59,8 +59,8 @@ def publish_fixture(source,output,*,expected_source_sha256,profile):
         _fail('PROFILE_MISMATCH')
     if source.stat().st_size>1<<20:_fail('SOURCE_SIZE_BUDGET')
     symbol={'name':'GW08MixedSymbol','segment':1,'offset':offset,'flags':2}
-    from . import procedures
-    from .public_append_transaction import _psi_hash
+    from workbench import procedures
+    from workbench.public_append_transaction import _psi_hash
     with PDB(source) as old:
         if any(r.name in {'GW08Root','GW08Middle','GW08Final'} for r in old.tpi()['records']):
             _fail('TYPE_COLLISION')
@@ -73,7 +73,7 @@ def publish_fixture(source,output,*,expected_source_sha256,profile):
         if len({2,sid,gid,pid,glob})!=5:_fail('STREAM_ROLE_COLLISION')
         oldhash=old.msf.read_stream(sid)
         if oldhash is None:_fail('HASH_STREAM_UNAVAILABLE')
-        from .indexed_tpi import inspect
+        from workbench.indexed_tpi import inspect
         idx=inspect(original_tpi,oldhash)
         records=build_new_types(old.tpi()['end_index'])
         newtpi,newhash=indexed_tpi_append(original_tpi,oldhash,records)
@@ -91,7 +91,7 @@ def publish_fixture(source,output,*,expected_source_sha256,profile):
               for v in public_plan['physical_producer_families'].values()):
             _fail('PRODUCER_PREFLIGHT_HELD')
         oldpubs=[(r.record_offset,r.name,r.segment,r.offset) for r in old.publics()]
-        from .generic_leaf_codec import public as encode_public
+        from workbench.generic_leaf_codec import public as encode_public
         pubbytes=encode_public(**symbol)
         newglobals=original_globals+pubbytes
         newpsi=_psi_hash(oldpubs+[(len(original_globals),symbol['name'],symbol['segment'],symbol['offset'])])

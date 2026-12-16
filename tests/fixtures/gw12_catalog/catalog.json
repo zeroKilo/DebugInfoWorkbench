@@ -1,0 +1,302 @@
+{
+  "enums": [
+    {
+      "enumerators": [
+        {
+          "name": "First",
+          "value": -3
+        },
+        {
+          "name": "Second",
+          "value": 4
+        }
+      ],
+      "id": "e00",
+      "name": "GW12Mode00",
+      "underlying": "int16"
+    },
+    {
+      "enumerators": [
+        {
+          "name": "First",
+          "value": 0
+        },
+        {
+          "name": "Second",
+          "value": 12
+        }
+      ],
+      "id": "e01",
+      "name": "GW12Mode01",
+      "underlying": "uint8"
+    },
+    {
+      "enumerators": [
+        {
+          "name": "First",
+          "value": -20000
+        },
+        {
+          "name": "Second",
+          "value": 20000
+        }
+      ],
+      "id": "e02",
+      "name": "GW12Mode02",
+      "underlying": "int32"
+    },
+    {
+      "enumerators": [
+        {
+          "name": "First",
+          "value": 1
+        },
+        {
+          "name": "Second",
+          "value": 4294967296
+        }
+      ],
+      "id": "e03",
+      "name": "GW12Mode03",
+      "underlying": "uint64"
+    }
+  ],
+  "methods": [],
+  "publics": [
+    {
+      "flags": 2,
+      "id": "p00",
+      "name": "GW12Public00",
+      "offset": 544,
+      "segment": 1
+    },
+    {
+      "flags": 2,
+      "id": "p01",
+      "name": "GW12Public01",
+      "offset": 576,
+      "segment": 1
+    },
+    {
+      "flags": 2,
+      "id": "p02",
+      "name": "GW12Public02",
+      "offset": 608,
+      "segment": 1
+    },
+    {
+      "flags": 2,
+      "id": "p03",
+      "name": "GW12Public03",
+      "offset": 640,
+      "segment": 1
+    }
+  ],
+  "schema": "pe_pdb_workbench.generic_catalog.v1",
+  "source_evidence": "Fixed synthetic/compiled minimal PDB; every new structure, enum and public symbol is synthetic metadata for writer verification, not original ABI evidence.",
+  "source_sha256": "345f9dfc5eabef1d7aab22fc0d0458ec18ba31b9af59073b09e49e5dd7ff6671",
+  "types": [
+    {
+      "fields": [
+        {
+          "access": "public",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u00",
+      "name": "GW12Type00",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "private",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u01",
+      "name": "GW12Type01",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "protected",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u02",
+      "name": "GW12Type02",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "public",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u03",
+      "name": "GW12Type03",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "private",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u04",
+      "name": "GW12Type04",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "protected",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u05",
+      "name": "GW12Type05",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "public",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u06",
+      "name": "GW12Type06",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "private",
+          "name": "value",
+          "offset": 0,
+          "type": "int32"
+        }
+      ],
+      "id": "u07",
+      "name": "GW12Type07",
+      "size": 4,
+      "udt_kind": "class"
+    },
+    {
+      "bases": [
+        {
+          "access": "protected",
+          "offset": 0,
+          "type": {
+            "catalog_id": "u00"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "access": "public",
+          "name": "tail",
+          "offset": 4,
+          "type": "uint32"
+        }
+      ],
+      "id": "u08",
+      "name": "GW12Type08",
+      "size": 8,
+      "udt_kind": "class"
+    },
+    {
+      "bases": [
+        {
+          "access": "protected",
+          "offset": 0,
+          "type": {
+            "catalog_id": "u01"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "access": "public",
+          "name": "tail",
+          "offset": 4,
+          "type": "uint32"
+        }
+      ],
+      "id": "u09",
+      "name": "GW12Type09",
+      "size": 8,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "private",
+          "name": "embedded",
+          "offset": 0,
+          "type": {
+            "catalog_id": "u02"
+          }
+        },
+        {
+          "access": "public",
+          "name": "tail",
+          "offset": 4,
+          "type": "uint32"
+        }
+      ],
+      "id": "u10",
+      "name": "GW12Type10",
+      "size": 8,
+      "udt_kind": "class"
+    },
+    {
+      "fields": [
+        {
+          "access": "private",
+          "name": "embedded",
+          "offset": 0,
+          "type": {
+            "catalog_id": "u03"
+          }
+        },
+        {
+          "access": "public",
+          "name": "tail",
+          "offset": 4,
+          "type": "uint32"
+        }
+      ],
+      "id": "u11",
+      "name": "GW12Type11",
+      "size": 8,
+      "udt_kind": "class"
+    }
+  ]
+}

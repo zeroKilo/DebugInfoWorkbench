@@ -35,3 +35,7 @@ U08C: the historical generation and migration test modules are retired from the 
 The active canonical fixtures and tests exercise source binding, declarations, native symbol geometry, semantic admission and the public builder. The `elf_arm32_virtuals` fixture is a synthetic compiler-backed virtual-table example; the canonical cases retain exact source hashes. Historical profile fixtures and migration implementations are retained in offline checkpoints, not the public runtime. See [DWARF metadata](../doc/schemas/DWARF_METADATA.md).
 
 `test_pdb_x86_publics.py` uses the pinned compiler-built `public_functions.dll` and its bundled C++ source to check public-only and mixed typed/untyped generation, without inventing function extents or types. The independent compiler PDB and LLVM logs are retained in the development qualification checkpoint.
+
+## Existing-PDB editing
+
+The canonical editor regression tests cover bounded type and symbol edits, transactional staging and no-overwrite publication. The recovered GW08–GW12 exact synthetic inputs are retained for developer-only replay except the GW11 legacy bridge, whose original and edited PDBs fail independent LLVM readback. The fixture binaries are never executed. See the [limitations register](../doc/guides/pdb/EDIT_LIMITATIONS.md).

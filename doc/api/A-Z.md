@@ -14,6 +14,7 @@
 | [`workbench.editing.Editor.add_forward`](Types.md#workbencheditingeditoradd_forward) | Types | reference-scope |
 | [`workbench.dwarf_builder.DWARFBuilder.add_metadata`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilderadd_metadata) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.add_metadata`](PDB.md#workbenchpdb_builderpdbbuilderadd_metadata) | PDB | reference-scope |
+| [`workbench.pdb_editor.PDBEditor.add_metadata`](PDB.md#workbenchpdb_editorpdbeditoradd_metadata) | PDB | reference-scope |
 | [`workbench.editing.Editor.add_modifier`](Types.md#workbencheditingeditoradd_modifier) | Types | reference-scope |
 | [`workbench.editing.Editor.add_pointer`](Types.md#workbencheditingeditoradd_pointer) | Types | reference-scope |
 | [`workbench.editing.Editor.add_procedure_type`](Types.md#workbencheditingeditoradd_procedure_type) | Types | reference-scope |
@@ -28,12 +29,8 @@
 | [`workbench.errors.ArchiveError`](Utilities.md#workbencherrorsarchiveerror) | Utilities | reference-scope |
 | [`workbench.database.Database.assert_schema`](Database.md#workbenchdatabasedatabaseassert_schema) | Database | reference-scope |
 | [`workbench.generic_edit_plan.ProducerRegistry.assess`](PDB.md#workbenchgeneric_edit_planproducerregistryassess) | PDB | reference-scope |
-| [`ctx.pdb.assess_fixture_catalog`](PDB.md#ctxpdbassess_fixture_catalog) | PDB | fixture-limited |
-| [`workbench.pdb.PDB.assess_fixture_catalog`](PDB.md#workbenchpdbpdbassess_fixture_catalog) | PDB | fixture-limited |
 | [`ctx.pdb.assess_fixture_enum_method`](PDB.md#ctxpdbassess_fixture_enum_method) | PDB | fixture-limited |
 | [`workbench.pdb.PDB.assess_fixture_enum_method`](PDB.md#workbenchpdbpdbassess_fixture_enum_method) | PDB | fixture-limited |
-| [`ctx.pdb.assess_fixture_indexed_ipi_forward`](PDB.md#ctxpdbassess_fixture_indexed_ipi_forward) | PDB | fixture-limited |
-| [`workbench.pdb.PDB.assess_fixture_indexed_ipi_forward`](PDB.md#workbenchpdbpdbassess_fixture_indexed_ipi_forward) | PDB | fixture-limited |
 | [`ctx.pdb.assess_namespace_replacement`](PDB.md#ctxpdbassess_namespace_replacement) | PDB | reference-scope |
 | [`workbench.pdb.assess_namespace_replacement`](PDB.md#workbenchpdbassess_namespace_replacement) | PDB | reference-scope |
 | [`workbench.editing.Editor.assess_procedure_association`](Types.md#workbencheditingeditorassess_procedure_association) | Types | reference-scope |
@@ -159,6 +156,7 @@
 | [`workbench.editing.edit`](Types.md#workbencheditingedit) | Types | reference-scope |
 | [`workbench.pdb.edit`](PDB.md#workbenchpdbedit) | PDB | reference-scope |
 | [`workbench.pdb.edit_capabilities`](PDB.md#workbenchpdbedit_capabilities) | PDB | reference-scope |
+| [`ctx.pdb.edit_types`](PDB.md#ctxpdbedit_types) | PDB | reference-scope |
 | [`workbench.generic_edit_plan.EditIntent`](PDB.md#workbenchgeneric_edit_planeditintent) | PDB | reference-scope |
 | [`workbench.graph_contract.EditIntent`](Types.md#workbenchgraph_contracteditintent) | Types | reference-scope |
 | [`workbench.editing.Editor`](Types.md#workbencheditingeditor) | Types | reference-scope |
@@ -182,6 +180,7 @@
 | [`workbench.pe_target_profile.for_pe`](PE.md#workbenchpe_target_profilefor_pe) | PE | reference-scope |
 | [`workbench.dwarf_builder.DWARFBuilder.fragment`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilderfragment) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.fragment`](PDB.md#workbenchpdb_builderpdbbuilderfragment) | PDB | reference-scope |
+| [`workbench.pdb_editor.PDBEditor.fragment`](PDB.md#workbenchpdb_editorpdbeditorfragment) | PDB | reference-scope |
 | [`workbench.research.DependencyIndex.from_database`](Database.md#workbenchresearchdependencyindexfrom_database) | Database | reference-scope |
 | [`workbench.generic_edit_plan.EditPlan.from_dict`](PDB.md#workbenchgeneric_edit_planeditplanfrom_dict) | PDB | reference-scope |
 | [`workbench.generic_edit_plan.EditIntent.from_mapping`](PDB.md#workbenchgeneric_edit_planeditintentfrom_mapping) | PDB | reference-scope |
@@ -271,16 +270,8 @@
 | [`ctx.pdb.integrate_disposable_forward_format`](PDB.md#ctxpdbintegrate_disposable_forward_format) | PDB | fixture-limited |
 | [`ctx.pdb.integrate_enum_forward_completion`](PDB.md#ctxpdbintegrate_enum_forward_completion) | PDB | reference-scope |
 | [`workbench.pdb.PDB.integrate_enum_forward_completion`](PDB.md#workbenchpdbpdbintegrate_enum_forward_completion) | PDB | reference-scope |
-| [`ctx.pdb.integrate_fixture_catalog`](PDB.md#ctxpdbintegrate_fixture_catalog) | PDB | fixture-limited |
-| [`workbench.pdb.PDB.integrate_fixture_catalog`](PDB.md#workbenchpdbpdbintegrate_fixture_catalog) | PDB | fixture-limited |
 | [`ctx.pdb.integrate_fixture_enum_method`](PDB.md#ctxpdbintegrate_fixture_enum_method) | PDB | fixture-limited |
 | [`workbench.pdb.PDB.integrate_fixture_enum_method`](PDB.md#workbenchpdbpdbintegrate_fixture_enum_method) | PDB | fixture-limited |
-| [`ctx.pdb.integrate_fixture_forward_completion`](PDB.md#ctxpdbintegrate_fixture_forward_completion) | PDB | fixture-limited |
-| [`workbench.pdb.PDB.integrate_fixture_forward_completion`](PDB.md#workbenchpdbpdbintegrate_fixture_forward_completion) | PDB | fixture-limited |
-| [`ctx.pdb.integrate_fixture_indexed_ipi_forward`](PDB.md#ctxpdbintegrate_fixture_indexed_ipi_forward) | PDB | fixture-limited |
-| [`workbench.pdb.PDB.integrate_fixture_indexed_ipi_forward`](PDB.md#workbenchpdbpdbintegrate_fixture_indexed_ipi_forward) | PDB | fixture-limited |
-| [`ctx.pdb.integrate_fixture_mixed_candidate`](PDB.md#ctxpdbintegrate_fixture_mixed_candidate) | PDB | fixture-limited |
-| [`workbench.pdb.PDB.integrate_fixture_mixed_candidate`](PDB.md#workbenchpdbpdbintegrate_fixture_mixed_candidate) | PDB | fixture-limited |
 | [`ctx.pdb.integrate_forward_completion`](PDB.md#ctxpdbintegrate_forward_completion) | PDB | reference-scope |
 | [`workbench.pdb.PDB.integrate_forward_completion`](PDB.md#workbenchpdbpdbintegrate_forward_completion) | PDB | reference-scope |
 | [`ctx.pdb.integrate_heterogeneous_member_batch`](PDB.md#ctxpdbintegrate_heterogeneous_member_batch) | PDB | reference-scope |
@@ -375,6 +366,7 @@
 | [`ctx.emit.path`](Output.md#ctxemitpath) | Output | reference-scope |
 | [`workbench.pdb.PDB`](PDB.md#workbenchpdbpdb) | PDB | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder`](PDB.md#workbenchpdb_builderpdbbuilder) | PDB | reference-scope |
+| [`workbench.pdb_editor.PDBEditor`](PDB.md#workbenchpdb_editorpdbeditor) | PDB | reference-scope |
 | [`workbench.errors.PdbError`](Utilities.md#workbencherrorspdberror) | Utilities | reference-scope |
 | [`workbench.pe.PE`](PE.md#workbenchpepe) | PE | reference-scope |
 | [`workbench.pe_target_profile.PETargetProfile`](PE.md#workbenchpe_target_profilepetargetprofile) | PE | reference-scope |
@@ -437,6 +429,7 @@
 | [`ctx.require_source`](Context.md#ctxrequire_source) | Context | reference-scope |
 | [`workbench.signatures.review_decompiler`](Types.md#workbenchsignaturesreview_decompiler) | Types | reference-scope |
 | [`workbench.graph_contract.Node.revision`](Types.md#workbenchgraph_contractnoderevision) | Types | reference-scope |
+| [`workbench.pdb_editor.PDBEditor.revision`](PDB.md#workbenchpdb_editorpdbeditorrevision) | PDB | reference-scope |
 | [`workbench.dwarf_builder.DWARFBuilder.row_digest`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuilderrow_digest) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.row_digest`](PDB.md#workbenchpdb_builderpdbbuilderrow_digest) | PDB | reference-scope |
 | [`workbench.runner.run`](Context.md#workbenchrunnerrun) | Context | reference-scope |
@@ -447,6 +440,7 @@
 | [`workbench.dwarf_builder.DWARFBuilder.save`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuildersave) | ELF-DWARF | reference-scope |
 | [`workbench.editing.Editor.save`](Types.md#workbencheditingeditorsave) | Types | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.save`](PDB.md#workbenchpdb_builderpdbbuildersave) | PDB | reference-scope |
+| [`workbench.pdb_editor.PDBEditor.save`](PDB.md#workbenchpdb_editorpdbeditorsave) | PDB | reference-scope |
 | [`workbench.database.Database.scalar`](Database.md#workbenchdatabasedatabasescalar) | Database | reference-scope |
 | [`workbench.database.Database.schema`](Database.md#workbenchdatabasedatabaseschema) | Database | reference-scope |
 | [`workbench.pe.PE.sections_by_name`](PE.md#workbenchpepesections_by_name) | PE | reference-scope |
@@ -456,6 +450,7 @@
 | [`workbench.dwarf_builder.DWARFBuilder.snapshot`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuildersnapshot) | ELF-DWARF | reference-scope |
 | [`workbench.graph_contract.Snapshot`](Types.md#workbenchgraph_contractsnapshot) | Types | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.snapshot`](PDB.md#workbenchpdb_builderpdbbuildersnapshot) | PDB | reference-scope |
+| [`workbench.pdb_editor.PDBEditor.snapshot`](PDB.md#workbenchpdb_editorpdbeditorsnapshot) | PDB | reference-scope |
 | [`workbench.graph_contract.snapshot_of`](Types.md#workbenchgraph_contractsnapshot_of) | Types | reference-scope |
 | [`ctx.progress.snapshots`](Progress.md#ctxprogresssnapshots) | Progress | reference-scope |
 | [`workbench.graph_contract.Source`](Types.md#workbenchgraph_contractsource) | Types | reference-scope |
@@ -489,6 +484,7 @@
 | [`workbench.aslr.validate`](PE.md#workbenchaslrvalidate) | PE | reference-scope |
 | [`workbench.dwarf_builder.DWARFBuilder.validate`](ELF-DWARF.md#workbenchdwarf_builderdwarfbuildervalidate) | ELF-DWARF | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.validate`](PDB.md#workbenchpdb_builderpdbbuildervalidate) | PDB | reference-scope |
+| [`workbench.pdb_editor.PDBEditor.validate`](PDB.md#workbenchpdb_editorpdbeditorvalidate) | PDB | reference-scope |
 | [`ctx.pe.validate_aslr_addresses`](PE.md#ctxpevalidate_aslr_addresses) | PE | reference-scope |
 | [`workbench.validation.validate_procedure_candidate`](Validation.md#workbenchvalidationvalidate_procedure_candidate) | Validation | reference-scope |
 | [`workbench.validation.validate_public_procedure_batch_candidate`](Validation.md#workbenchvalidationvalidate_public_procedure_batch_candidate) | Validation | reference-scope |

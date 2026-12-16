@@ -1319,6 +1319,12 @@
       "schema": "workbench.dwarf.metadata.v1"
     },
     {
+      "file": "tests/fixtures/gw12_catalog/catalog.json",
+      "path": "/",
+      "profile": null,
+      "schema": "pe_pdb_workbench.generic_catalog.v1"
+    },
+    {
       "file": "tests/fixtures/minimal_pe_pdb/fixture_manifest.json",
       "path": "/",
       "profile": null,
@@ -1337,7 +1343,7 @@
       "schema": "workbench.pdb.metadata.v1"
     }
   ],
-  "runtime_version": "16.250.446",
+  "runtime_version": "17.251.447",
   "schemas": [
     {
       "admission": null,
@@ -1401,7 +1407,7 @@
       "profiles": [],
       "role": "input",
       "schema": "pe_pdb_workbench.generic_catalog.v1",
-      "writer_or_use": "read-only plan; exact fixture adapter separately bounded"
+      "writer_or_use": "read-only plan; fixed developer witness separately bounded"
     },
     {
       "admission": null,
@@ -1465,22 +1471,6 @@
       "profiles": [],
       "role": "output",
       "schema": "pe_pdb_workbench.generic_producer_profiles.v1",
-      "writer_or_use": null
-    },
-    {
-      "admission": null,
-      "experimental_identifier": false,
-      "group": "Returned records",
-      "occurrences": [
-        {
-          "line": 18,
-          "source": "workbench/generic_indexed_ipi_forward.py"
-        }
-      ],
-      "profile_declared": false,
-      "profiles": [],
-      "role": "output",
-      "schema": "pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1",
       "writer_or_use": null
     },
     {
@@ -1569,7 +1559,7 @@
       "group": "Returned records",
       "occurrences": [
         {
-          "line": 191,
+          "line": 150,
           "source": "workbench/pdb.py"
         }
       ],
@@ -1722,6 +1712,38 @@
       "role": "output",
       "schema": "workbench.pdb.companion.v1",
       "writer_or_use": null
+    },
+    {
+      "admission": "PDBEditor.add_metadata / validate",
+      "experimental_identifier": false,
+      "group": "Canonical existing PDB edit",
+      "occurrences": [
+        {
+          "line": 29,
+          "source": "workbench/pdb_edit_combined.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "input",
+      "schema": "workbench.pdb.edit.v1",
+      "writer_or_use": "PDBEditor.save"
+    },
+    {
+      "admission": "_EditMetadata.add_metadata / validate",
+      "experimental_identifier": false,
+      "group": "Internal edit draft",
+      "occurrences": [
+        {
+          "line": 23,
+          "source": "workbench/pdb_edit_metadata.py"
+        }
+      ],
+      "profile_declared": false,
+      "profiles": [],
+      "role": "input",
+      "schema": "workbench.pdb.edit_metadata.v1",
+      "writer_or_use": "private fixed-row staging; canonical editor lowering"
     },
     {
       "admission": "PDBBuilder.add_metadata / validate",

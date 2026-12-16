@@ -29,7 +29,6 @@ j.close()
 assert count_rows(root / "rollback.sqlite", "entities") == 0
 ```
 
-
 ## `workbench.journal.Journal.counts`
 
 workbench.journal.Journal.countsFlush buffered rows and count stored entities grouped by status.
@@ -55,7 +54,6 @@ with Journal(root / "counts.sqlite", source_sha256=pin, vacuum=False) as j:
     assert j.counts() == {"HELD": 1}
     assert j.examined == j.saved == 2
 ```
-
 
 ## `workbench.journal.Journal.dependency`
 
@@ -83,7 +81,6 @@ with Journal(root / "deps.sqlite", source_sha256=pin, mode="sparse", vacuum=Fals
 assert count_rows(root / "deps.sqlite", "dependencies") == 1
 ```
 
-
 ## `workbench.journal.Journal.evidence`
 
 workbench.journal.Journal.evidenceAttach a caller-described evidence reference and optional JSON details.
@@ -109,7 +106,6 @@ with Journal(root / "evidence.sqlite", source_sha256=pin, mode="sparse", vacuum=
     assert j.evidence("type", "A", "fixture", "local", {"size": 4})
 assert count_rows(root / "evidence.sqlite", "evidence") == 1
 ```
-
 
 ## `workbench.journal.Journal.flush`
 
@@ -139,7 +135,6 @@ assert count_rows(j.path, "entities") == 1
 reject(j.flush)
 ```
 
-
 ## `workbench.journal.Journal`
 
 workbench.journal.JournalOpen a buffered output-only SQLite research journal.
@@ -167,14 +162,13 @@ with Journal(root / "constructor.sqlite", source_sha256=pin, mode="sparse", vacu
 reject(lambda: Journal(root / "bad.sqlite", source_sha256=pin, read_only=True))
 ```
 
-
 ## `ctx.journal.open`
 
 ctx.journal.openOpen an output journal in the task output directory.
 
 **Signature:** `ctx.journal.open(name='research/journal.sqlite', **kwargs)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1156](../../workbench/context.py#L1156)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1086](../../workbench/context.py#L1086)
 
 **Inputs:** name: relative output path; kwargs forwarded to Journal except source_sha256, which is supplied by the context archive identity.
 
@@ -191,7 +185,6 @@ with ctx.journal.open("research/task.sqlite", vacuum=False) as j:
     assert j.source_sha256 == ctx._archive_hash()
     assert j.record("type", "A", "REVIEW_READY")
 ```
-
 
 ## `workbench.journal.Journal.record`
 

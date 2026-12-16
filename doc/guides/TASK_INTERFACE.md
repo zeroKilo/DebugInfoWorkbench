@@ -30,7 +30,7 @@ The runner checks input archive CRC, filename integrity, and supported root mani
 ```python
 def main(ctx):
     ctx.set_mode('research')  # or 'integrate', or leave standard
-    # research mode rejects ctx.pdb.edit() and candidate .pdb output
+    # research mode permits canonical edit staging but rejects save and low-level edit_types()
 ```
 
 This replaces the former CLI `--mode` switch. Research/integration modes are not a sandbox. Programmatic `workbench.runner.run(...)` retains optional `workspace`, `cache`, and `mode` keyword parameters for Python-only use; none are CLI flags. Task scripts can also use `ctx.cache` without a command-line cache path.

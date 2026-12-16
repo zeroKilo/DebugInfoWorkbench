@@ -17,6 +17,9 @@ def _check(value,reason):
         raise PdbError('PUBLIC_APPEND_DIFFERENTIAL_'+reason)
 
 def compare(source,candidate,*,symbols,expected_source_sha256=None):
+    return _compare_public_append(source,candidate,symbols=symbols,expected_source_sha256=expected_source_sha256)
+
+def _compare_public_append(source,candidate,*,symbols,expected_source_sha256=None,verified_type_streams=()):
     original=file_sha256(source)
     if expected_source_sha256 is not None:
         _check(original==expected_source_sha256,'STALE_SOURCE_PIN')
@@ -28,13 +31,15 @@ def compare(source,candidate,*,symbols,expected_source_sha256=None):
         dbi=old.dbi();_check(dbi==new.dbi(),'DBI_ROLE_CHANGE')
         sid=dbi['symbol_stream'];pid=dbi['public_stream']
         _check(sid!=pid and sid>=5 and pid>=5,'INVALID_STREAM_IDS')
+        type_streams=set(verified_type_streams)
+        _check(not type_streams & {sid,pid,dbi['global_stream'],1,3,4},'STREAM_ROLE_ALIAS')
         changed=[]
         for i in range(len(old.msf.streams)):
             old_bytes=old.msf.read_stream(i);new_bytes=new.msf.read_stream(i)
             if old_bytes!=new_bytes:
                 changed.append(i)
-                _check(i in (sid,pid),'UNEXPECTED_LOGICAL_STREAM_CHANGE')
-        _check(sorted(changed)==sorted([sid,pid]),'MISSING_REQUIRED_STREAM_CHANGE')
+                _check(i in (sid,pid) or i in type_streams,'UNEXPECTED_LOGICAL_STREAM_CHANGE')
+        _check(set(changed)=={sid,pid}|type_streams,'MISSING_REQUIRED_STREAM_CHANGE')
         oldglobals=old.msf.read_stream(sid);newglobals=new.msf.read_stream(sid)
         _check(newglobals.startswith(oldglobals),'HISTORICAL_SYMBOL_PREFIX_MUTATED')
         old_spans=procedures._raw_spans(oldglobals,1)
@@ -50,6 +55,7 @@ def compare(source,candidate,*,symbols,expected_source_sha256=None):
             flags,offset,segment=struct.unpack_from('<IIH',body)
             term=body.find(b'\0',10)
             _check(term>10 and all(x==0 for x in body[term+1:]),'PUBLIC_NAME_OR_PADDING')
+            _check(start%4==0 and end%4==0 and len(body)-term-1==(-(4+term+1))%4,'PUBLIC_RECORD_ALIGNMENT')
             try:
                 name=body[10:term].decode('ascii','strict')
             except UnicodeError as exc:

@@ -10,7 +10,9 @@ import tempfile
 from pathlib import Path
 
 from .util import file_sha256
-from . import codeview,indexed_tpi,msf
+from .pdb_edit_source import check_edit_paths, read_edit_tpi
+from .pdb_edit_records import append_inline_member, rebuild_same_index_tpi
+from . import msf
 from .candidate_transaction import _HASH
 from .editing import BUILTINS
 from .errors import PdbError
@@ -63,10 +65,7 @@ def publish_udt_byvalue_fanout(source,output,*,expected_source_sha256,child_inde
     if (type(evidence) is not dict or set(evidence)!=needed or any(type(v) is not str or
             not v.strip() or len(v.encode('utf-8'))>2048 for v in evidence.values())):
         _fail('EXTERNAL_FANOUT_EVIDENCE_REQUIRED')
-    source=Path(source).resolve(strict=True);output=Path(output).absolute()
-    if source==output or output.exists() or output.is_symlink() or not output.parent.is_dir():
-        _fail('OUTPUT_MUST_BE_ABSENT_DISTINCT')
-    if _sha(source)!=expected_source_sha256:_fail('STALE_SOURCE_PIN')
+    source, output = check_edit_paths(source, output, expected_source_sha256)
     from .pdb import PDB
     with PDB(source) as pdb:
         parsed=pdb.tpi()['records']
@@ -87,22 +86,10 @@ def publish_udt_byvalue_fanout(source,output,*,expected_source_sha256,child_inde
                    e.state!='supported' for e in graph.edges):
                 _fail('UNCLASSIFIED_TARGETED_TPI_EDGE')
         if any(inbound(idx) for idx,_ in specs):_fail('PARENT_HAS_INBOUND_TPI_EDGE')
-        raw_tpi=pdb.msf.read_stream(2)
-        hash_index,aux=struct.unpack_from('<HH',raw_tpi,20)
-        if aux!=0xffff:_fail('AUX_HASH_UNSUPPORTED')
-        if hash_index!=0xffff:
-            if not 5<=hash_index<len(pdb.msf.streams):_fail('HASH_INDEX_UNSUPPORTED')
-            raw_hash=pdb.msf.read_stream(hash_index)
-            rows=list(indexed_tpi.inspect(raw_tpi,raw_hash)['records'])
-        else:
-            if struct.unpack_from('<I',raw_tpi,4)[0]!=56:_fail('HASHLESS_HEADER')
-            pos=56;rows=[]
-            while pos<len(raw_tpi):
-                n=struct.unpack_from('<H',raw_tpi,pos)[0]+2
-                if n<4 or n%4 or pos+n>len(raw_tpi):_fail('HASHLESS_FRAMING')
-                rows.append(raw_tpi[pos:pos+n]);pos+=n
+        source_tpi = read_edit_tpi(pdb, parsed)
+        source_rows = source_tpi.rows
+        rows = list(source_rows)
         pairs=inspect_fanout_pairs(parsed,rows,child_index=child_index,child_name=child_name,parents=parents)
-        if len(rows)!=len(parsed):_fail('DECODED_RECORD_COUNT')
         actual=inbound(child_index)
         if len(actual)!=len(pairs) or any(e.relation!='field_member' for e in actual):
             _fail('CHILD_PHYSICAL_INBOUND_FANOUT_NOT_EXACT')
@@ -127,25 +114,16 @@ def publish_udt_byvalue_fanout(source,output,*,expected_source_sha256,child_inde
                 _fail('PARENT_ABI_ALIGNMENT_OR_PADDING_UNSUPPORTED')
         if new_field['name'] in {m['name'] for m in _members(rows[child_fi])}:
             _fail('FIELD_NAME_COLLISION')
-        leaf=struct.pack('<HHIH',codeview.LF_MEMBER,3,width_idx,old_size)+new_field['name'].encode('utf-8')+b'\0'
-        padding=(-len(leaf))%4
-        leaf+=bytes(range(0xf0+padding,0xf0,-1))
-        body=rows[child_fi][2:]+leaf
-        if len(body)+2>65535 or (len(body)+2)%4:_fail('FIELDLIST_SIZE')
+        new_field_record = append_inline_member(rows[child_fi], width_idx, old_size, new_field['name'])
         child_row=bytearray(rows[child_index-0x1000]);struct.pack_into('<H',child_row,4,pairs[0]['child_count']+1)
         struct.pack_into('<H',child_row,20,old_size+width)
         rows[child_index-0x1000]=bytes(child_row)
-        rows[child_fi]=struct.pack('<H',len(body))+body
+        rows[child_fi]=new_field_record
         for p in pairs:
             row=bytearray(rows[p['parent_index']-0x1000]);struct.pack_into('<H',row,20,p['parent_size']+width)
             rows[p['parent_index']-0x1000]=bytes(row)
-        if hash_index!=0xffff:
-            changes_rows=(child_index,pairs[0]['child_field_index'])+tuple(p['parent_index'] for p in pairs)
-            tpi_new,hash_new=indexed_tpi.build(raw_tpi,raw_hash,rows,changes_rows)
-            changes={2:tpi_new,hash_index:hash_new}
-        else:
-            header=bytearray(raw_tpi[:56]);struct.pack_into('<I',header,16,sum(map(len,rows)))
-            changes={2:bytes(header)+b''.join(rows)}
+        changes_rows = (child_index, pairs[0]['child_field_index']) + tuple(p['parent_index'] for p in pairs)
+        changes = rebuild_same_index_tpi(source_tpi, rows, changes_rows)
     fd,tmp=tempfile.mkstemp(prefix='.wb-fanout-',suffix='.pdb',dir=output.parent)
     os.close(fd);candidate=Path(tmp);candidate.unlink()
     try:

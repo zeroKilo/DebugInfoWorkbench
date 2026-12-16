@@ -184,44 +184,6 @@
       "producer": "inspect"
     }
   ],
-  "pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1": [
-    {
-      "keys": [
-        "schema",
-        "status",
-        "source_sha256",
-        "plan_sha256",
-        "selected_type_indices",
-        "ipi_nonempty_indexed_profile",
-        "general_producer_writer_admitted",
-        "plan_writer_admission",
-        "explicit_holds"
-      ],
-      "line": 85,
-      "producer": "assess"
-    },
-    {
-      "keys": [
-        "schema",
-        "status",
-        "plan_sha256",
-        "source_sha256",
-        "candidate_sha256",
-        "converted_type_indices",
-        "changed_logical_streams",
-        "original_type_indices_preserved",
-        "original_ipi_and_indexes_preserved",
-        "independent_saved_binary_oracle",
-        "one_candidate_not_chained_edits",
-        "generic_writer_admitted",
-        "original_producer_admitted",
-        "native_abi_certified",
-        "external_ida_certified"
-      ],
-      "line": 115,
-      "producer": "publish_fixture"
-    }
-  ],
   "pe_pdb_workbench.integrated_capabilities.v1": [
     {
       "keys": [
@@ -358,7 +320,7 @@
         "native_abi_certified",
         "seed_promotion_authorized"
       ],
-      "line": 191,
+      "line": 150,
       "producer": "inspect_public_symbol_counts"
     }
   ],

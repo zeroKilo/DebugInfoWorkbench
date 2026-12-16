@@ -1,13 +1,13 @@
 """GW12 independent saved-MSF catalog differential: no encoder/writer imports."""
 import struct
 from pathlib import Path
-from .errors import PdbError
-from .pdb import PDB
-from .util import file_sha256
-from .generic_leaf_oracle import compare_indexed_append,read_fieldlist,read_udt,read_public
-from .generic_family_oracle import decode_enumerators
+from workbench.errors import PdbError
+from workbench.pdb import PDB
+from workbench.util import file_sha256
+from workbench.generic_leaf_oracle import compare_indexed_append,read_fieldlist,read_udt,read_public
+from workbench.generic_family_oracle import decode_enumerators
 from .generic_mixed_oracle import _frames
-from . import procedures
+from workbench import procedures
 
 PRIMITIVES={'int8':0x68,'uint8':0x69,'int16':0x72,'uint16':0x73,
             'int32':0x74,'uint32':0x75,'int64':0x76,'uint64':0x77}

@@ -1,6 +1,13 @@
 # Changelog
 
-## 16.250.446 — release candidate (generic infrastructure and cleanup)
+## 17.251.447 — release candidate (unified existing-PDB editing)
+
+- Add `ctx.pdb.edit()` with one source-pinned metadata envelope, incremental staging, read-only validation and atomic publication. The former low-level service is now `ctx.pdb.edit_types()`.
+- Consolidate bounded fixed-size changes, dependency-aware resizing, scalar/enum additions, forward completion, public additions and direct procedure assignments. Retain all documented producer and geometry restrictions.
+- Move historical metadata migration and four exact fixture bridges into developer tooling, preserving their regression witnesses. Retain the native-unqualified GW11 fixture path explicitly.
+- Maintain a [limitations register](guides/pdb/EDIT_LIMITATIONS.md) for subsequent development. CLI protocol API_VERSION remains 1.
+
+## 16.250.446 — stable (accepted 2026-12-15; generic infrastructure and cleanup)
 
 - Relocate root documentation and manifests; repair deterministic release verification and packaging from clean Git exports.
 - Share iterative dependency algorithms and permit distinct case-sensitive C++ type identities.

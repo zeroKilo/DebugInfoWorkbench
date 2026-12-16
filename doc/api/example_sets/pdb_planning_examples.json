@@ -1,7 +1,7 @@
 [
   "ctx.pdb.check_reference_transaction",
   "ctx.pdb.compare_candidate_tpi_append",
-  "ctx.pdb.edit",
+  "ctx.pdb.edit_types",
   "ctx.pdb.inspect_generic_candidate_preflight",
   "ctx.pdb.integrate_tpi_append",
   "ctx.pdb.integrate_tpi_typed_append",

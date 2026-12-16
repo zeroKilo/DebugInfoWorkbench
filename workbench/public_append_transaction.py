@@ -42,14 +42,11 @@ def _psi_hash(publics):
     addressblob=b''.join(struct.pack('<I',pos) for pos,_,_,_ in addresses)
     return struct.pack('<7I',len(hashblob),len(addressblob),0,0,0,0,0)+hashblob+addressblob
 
-def publish(source,output,*,expected_source_sha256,symbols,producer_profile,evidence):
-    """Create 1-16 fully verified synthetic-profile append candidates or HOLD."""
+def _prepare_public_append(source,*,expected_source_sha256,symbols,producer_profile,evidence,build=False):
+    """Shared source admission; return stream pins, optionally lower new bytes."""
     source=Path(source).resolve(strict=True)
-    output=Path(output).absolute()
     if type(expected_source_sha256) is not str or _SHA.fullmatch(expected_source_sha256) is None:
         _fail('INVALID_SOURCE_PIN')
-    if source==output or output.exists() or output.is_symlink() or not output.parent.is_dir():
-        _fail('OUTPUT_MUST_BE_ABSENT')
     if producer_profile!=_PROFILE:
         _fail('UNSUPPORTED_PRODUCER_PROFILE')
     if type(evidence) is not str or not 12<=len(evidence.strip())<=2048:
@@ -77,7 +74,6 @@ def publish(source,output,*,expected_source_sha256,symbols,producer_profile,evid
             _fail('INVALID_SECTION_OFFSET')
         rows.append(dict(item))
     rows.sort(key=lambda x:(x['segment'],x['offset'],x['name']))
-    from .public_append_differential import compare
     from .gsi_producer_audit import inspect as inspect_gsi
     with pdb_module.PDB(source) as old:
         profile=old.inspect_public_symbol_append_plan(
@@ -114,17 +110,41 @@ def publish(source,output,*,expected_source_sha256,symbols,producer_profile,evid
         if not original_segments or any(row['segment'] not in original_segments for row in rows):
             _fail('SYNTHETIC_SEGMENT_NOT_PRESENT_IN_SOURCE')
         existing=[(p.record_offset,p.name,p.segment,p.offset) for p in old.publics()]
-        added=[];newdata=bytearray(old_data)
-        for row in rows:
-            offset=len(newdata)
-            raw=_new_record(row)
-            newdata.extend(raw)
-            added.append((offset,row['name'],row['segment'],row['offset']))
-        newpsi=_psi_hash(existing+added)
+        import hashlib
+        # Reject stream aliases with the TPI/IPI hash roles. The two
+        # symbol streams are the only streams this preparation can change.
+        for stream in (2,4):
+            header=old.msf.read_stream(stream)
+            if header is not None and len(header)>=24:
+                if {sid,pid} & set(struct.unpack_from('<HH',header,20)):
+                    _fail('TYPE_HASH_STREAM_ALIAS')
+        plan=dict(symbols=rows,original_publics=len(existing),symbol_stream=sid,public_stream=pid,
+                  symbol_sha256=hashlib.sha256(old_data).hexdigest(),
+                  public_sha256=hashlib.sha256(old.msf.read_stream(pid)).hexdigest())
+        replacements={}
+        if build:
+            added=[];newdata=bytearray(old_data)
+            for row in rows:
+                offset=len(newdata)
+                newdata.extend(_new_record(row))
+                added.append((offset,row['name'],row['segment'],row['offset']))
+            replacements={sid:bytes(newdata),pid:_psi_hash(existing+added)}
     if file_sha256(source)!=expected_source_sha256:
         _fail('SOURCE_CHANGED_DURING_PREFLIGHT')
+    return plan,replacements
+
+def publish(source,output,*,expected_source_sha256,symbols,producer_profile,evidence):
+    """Create 1-16 fully verified synthetic-profile append candidates or HOLD."""
+    source=Path(source).resolve(strict=True)
+    output=Path(output).absolute()
+    if source==output or output.exists() or output.is_symlink() or not output.parent.is_dir():
+        _fail('OUTPUT_MUST_BE_ABSENT')
+    plan,replacements=_prepare_public_append(source,expected_source_sha256=expected_source_sha256,
+        symbols=symbols,producer_profile=producer_profile,evidence=evidence,build=True)
+    rows=plan['symbols'];sid=plan['symbol_stream'];pid=plan['public_stream']
+    from .public_append_differential import compare
     with CandidateTransaction(source,output,expected_source_sha256,prefix='.wb-v5-07-') as tx:
-        msf.clone_with_replacements(source,tx.candidate,{sid:bytes(newdata),pid:newpsi})
+        msf.clone_with_replacements(source,tx.candidate,replacements)
         report=compare(source,tx.candidate,symbols=rows,
                        expected_source_sha256=expected_source_sha256)
         if (report['changed_logical_streams']!=[min(sid,pid),max(sid,pid)] or
@@ -134,7 +154,7 @@ def publish(source,output,*,expected_source_sha256,symbols,producer_profile,evid
     return {'status':'validated_synthetic_candidate_published',
             'scope':_PROFILE,'source_sha256':expected_source_sha256,
             'candidate_sha256':report['candidate_sha256'],
-            'new_publics':len(rows),'original_publics':len(existing),
+            'new_publics':len(rows),'original_publics':plan['original_publics'],
             'changed_logical_streams':report['changed_logical_streams'],
             'independent_psi_and_global_differential':True,
             'gsi_dbi_and_all_other_streams_preserved':True,

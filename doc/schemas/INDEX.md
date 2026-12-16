@@ -11,6 +11,7 @@ A metadata document is a structured description of the information a task has es
 - [Unified DWARF metadata](DWARF_METADATA.md) — canonical envelope, row families, types and semantic constraints.
 - [Offline DWARF migration](DWARF_MIGRATION.md) — pinned historical conversion and development envelope cleanup.
 - [Unified DWARF creation](../guides/elf/UNIFIED_CREATION.md) — canonical staged metadata and native companion generation.
+- [Canonical existing-PDB edit metadata](PDB_EDIT_DRAFT.md) — single public envelope and bounded edit lifecycle.
 - [Shared data and planning contracts](SHARED.md) — generic edit catalog, graph identities, evidence and direct declarations.
 - [Python data structure reference](DATA_STRUCTURES.md) — current annotated dataclasses.
 - [Returned records and reports](RETURNED_RECORDS.md) — current versioned labels, conditional result fields and important unversioned reports.

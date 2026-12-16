@@ -6,7 +6,7 @@ This repository provides a programmable Python toolkit for inspecting native bin
 
 Use these instructions both when working on the library itself and when using it to research a separate program. Respect the user's authorization, the surrounding environment's rules, and the provenance and permitted use of inputs. Do not execute target binaries merely to inspect them.
 
-This is the 16.250.446 release candidate, based on the 15.249.445 public candidate whose hosted checks the maintainer reported passing on 2026-12-15. V16 hosted checks and formal stable promotion remain separate. Check `metadata/VERSION_HISTORY.json` and the actual implementation before assuming any capability. Both formats now use unified creation workflows. The public-facing rename does not change Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped and has no public entry point. See [source provenance](doc/release/SOURCE_PROVENANCE.md).
+This is the 17.251.447 release candidate, based on the immutable 16.250.446 STABLE archive accepted on 2026-12-15. V17 hosted checks and formal stable promotion remain separate. Check `metadata/VERSION_HISTORY.json` and the actual implementation before assuming any capability. Both formats now use unified creation workflows. The public-facing rename does not change Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped and has no public entry point. See [source provenance](doc/release/SOURCE_PROVENANCE.md).
 
 ## Start here
 
@@ -59,7 +59,7 @@ The output ZIP includes `results/manifest.json` and a report. Verify the archive
 | PE/PDB inspection | `examples/minimal_pe_pdb_task.py` |
 | Fresh PDB from sealed metadata | `examples/unified_pdb_save_task.py` |
 | ABI properties, scoped data and typed-address companions | `examples/unified_pdb_companion_task.py` |
-| Existing PDB update | `doc/API_REFERENCE.md` and the relevant guarded integration example |
+| Existing PDB update | `doc/schemas/PDB_EDIT_DRAFT.md` and `examples/api_reference_pdb_editor.py` |
 | ELF32 ARM inspection | `examples/elf_inventory_task.py` |
 | Unified detached ELF/DWARF generation | `examples/unified_dwarf_task.py` |
 | Offline ASLR address checks | `examples/aslr_address_validation_task.py` and [ASLR guide](doc/guides/pe/ASLR_ADDRESS_VALIDATION.md) |

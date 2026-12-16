@@ -47,35 +47,6 @@ class PDB:
         return GenericCandidateHost(self.path,plan,pe_path=pe_path,
                      max_source_bytes=max_source_bytes).recheck()
 
-    def integrate_fixture_mixed_candidate(self, output, *, expected_source_sha256, profile):
-        """GW Pass08: only two *exact SHA-pinned compiler fixture* mixed edits.
-
-        Not a generic writer and never an admission of an original application PDB.
-        """
-        from .generic_mixed_candidate import publish_fixture
-        return publish_fixture(self.path, output,
-             expected_source_sha256=expected_source_sha256,profile=profile)
-
-    def integrate_fixture_forward_completion(self, output, *, expected_source_sha256,
-                                               profile, expected_target_record_sha256):
-        """GW Pass09: exact test fixture only, same-index forward and by-value owner."""
-        from .generic_forward_complete_fixture import publish_fixture
-        return publish_fixture(self.path,output,
-             expected_source_sha256=expected_source_sha256,profile=profile,
-             expected_target_record_sha256=expected_target_record_sha256)
-
-    def assess_fixture_indexed_ipi_forward(self, *, plan, expected_source_sha256):
-        """GW Pass10: read-only indexed nonempty-IPI exact-fixture eligibility."""
-        from .generic_indexed_ipi_forward import assess
-        return assess(self.path,plan=plan,expected_source_sha256=expected_source_sha256)
-
-    def integrate_fixture_indexed_ipi_forward(self, output, *, plan,
-                                              expected_source_sha256):
-        """GW Pass10: immutable generic-plan bridge to proven V5-10 fixture writer."""
-        from .generic_indexed_ipi_forward import publish_fixture
-        return publish_fixture(self.path,output,plan=plan,
-                               expected_source_sha256=expected_source_sha256)
-
     def assess_fixture_enum_method(self, *, plan, expected_source_sha256):
         """GW11 read-only exact synthetic enum/method fixture preflight."""
         from .generic_family_fixture import assess
@@ -91,18 +62,6 @@ class PDB:
         from .generic_catalog_import import plan_catalog_edits
         return plan_catalog_edits(self,catalog=catalog,
                    expected_source_sha256=expected_source_sha256,**options)
-
-    def assess_fixture_catalog(self, *, plan, catalog, expected_source_sha256):
-        """Pass12 exact-fixture admission inspection; not generalized permission."""
-        from .generic_catalog_fixture import assess
-        return assess(self.path,plan=plan,catalog=catalog,
-                      expected_source_sha256=expected_source_sha256)
-
-    def integrate_fixture_catalog(self, output, *, plan, catalog, expected_source_sha256):
-        """Pass12 only: SHA-pinned one-shot 20-intent synthetic fixture candidate."""
-        from .generic_catalog_fixture import publish_fixture
-        return publish_fixture(self.path,output,plan=plan,catalog=catalog,
-                               expected_source_sha256=expected_source_sha256)
 
     def inspect_type_record_views(self, *, stream='TPI', indices=(),
                                   expected_source_sha256, include_raw=False,

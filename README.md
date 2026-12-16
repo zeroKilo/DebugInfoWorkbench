@@ -106,6 +106,12 @@ Open `output.zip` and look at `findings/minimal_pe_pdb.json` and `results/report
 
 Every task uses the same three-argument command: an input ZIP, a Python task script and an output ZIP. Only run task scripts you trust; the runner is not a security sandbox.
 
+## Edit an existing PDB
+
+For existing PDBs, use the [canonical editing workflow](doc/schemas/PDB_EDIT_DRAFT.md): `ctx.pdb.edit(source)`, `add_metadata`, `validate`, `save`. It stages bounded, source-pinned edits and publishes a new PDB without overwriting the original. The older low-level type editor is available as `ctx.pdb.edit_types(source)`; see the [limitations register](doc/guides/pdb/EDIT_LIMITATIONS.md).
+
+The runnable task is `examples/unified_pdb_edit_task.py` (input ZIP: `original.pdb` and sealed `edits.json`).
+
 ## Generate a new PDB (x86 or x64)
 
 Unlike inspection or editing of an existing PDB, fresh generation requires only the matching PE and evidence-backed metadata. The current release candidate has one generation API, one flat metadata contract, and no separate architecture-specific builders. In a trusted `main(ctx)` task:
@@ -158,7 +164,7 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Project status
 
-Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **14.248.444 STABLE** was accepted on 2026-12-14 and remains immutable. **16.250.446** is the current release candidate, based on **15.249.445**, whose hosted checks the maintainer reported passing on 2026-12-15. V16 hosted checks and stable promotion remain separate. The optional engine-specific reader is not available in this edition.
+Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **16.250.446 STABLE** was accepted on 2026-12-15 and remains immutable. **17.251.447** is the current release candidate, with a unified existing-PDB editor. Hosted Python 3.10/3.13 checks and V17 stable promotion remain separate. The optional engine-specific reader is not available in this edition.
 
 The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](doc/release/PUBLIC_TEST_RESULTS.md) and [source provenance](doc/release/SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
 

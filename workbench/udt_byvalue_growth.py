@@ -11,7 +11,9 @@ import tempfile
 from pathlib import Path
 
 from .util import file_sha256
-from . import codeview, indexed_tpi, msf
+from .pdb_edit_source import check_edit_paths, read_edit_tpi
+from .pdb_edit_records import append_inline_member, rebuild_same_index_tpi
+from . import msf
 from .candidate_transaction import _HASH
 from .editing import BUILTINS
 from .errors import PdbError
@@ -52,12 +54,7 @@ def publish_udt_byvalue_growth(source, output, *, expected_source_sha256,
             any(type(v) is not str or not v.strip() or len(v.encode('utf-8')) > 2048
                 for v in evidence.values())):
         _fail('EXTERNAL_CHILD_PARENT_DEPENDENCY_EVIDENCE_REQUIRED')
-    source = Path(source).resolve(strict=True)
-    output = Path(output).absolute()
-    if source == output or output.exists() or output.is_symlink() or not output.parent.is_dir():
-        _fail('OUTPUT_MUST_BE_ABSENT_DISTINCT')
-    if _sha(source) != expected_source_sha256:
-        _fail('SOURCE_SHA_STALE')
+    source, output = check_edit_paths(source, output, expected_source_sha256)
     from .pdb import PDB
     with PDB(source) as pdb:
         parsed = pdb.tpi()['records']
@@ -101,27 +98,9 @@ def publish_udt_byvalue_growth(source, output, *, expected_source_sha256,
                               n.location.type_index==r.index]
                 if len(alias_node)!=1 or physical_in(alias_node[0].id):
                     _fail('PARENT_FORWARD_HAS_PHYSICAL_DEPENDENTS')
-        raw_tpi = pdb.msf.read_stream(2)
-        hash_index, aux = struct.unpack_from('<HH', raw_tpi, 20)
-        if aux != 0xffff:
-            _fail('AUX_HASH_UNSUPPORTED')
-        if hash_index != 0xffff:
-            if not 5 <= hash_index < len(pdb.msf.streams):
-                _fail('HASH_STREAM_UNSUPPORTED')
-            raw_hash = pdb.msf.read_stream(hash_index)
-            rows = list(indexed_tpi.inspect(raw_tpi, raw_hash)['records'])
-        else:
-            if struct.unpack_from('<I', raw_tpi, 4)[0] != 56:
-                _fail('HASHLESS_HEADER')
-            pos = 56
-            rows = []
-            while pos < len(raw_tpi):
-                n = struct.unpack_from('<H', raw_tpi, pos)[0]+2
-                if n < 4 or n % 4 or pos+n > len(raw_tpi):
-                    _fail('HASHLESS_RECORD_FRAMING')
-                rows.append(raw_tpi[pos:pos+n]);pos += n
-        if len(rows) != len(parsed):
-            _fail('SOURCE_RECORD_COUNT_DISAGREEMENT')
+        source_tpi = read_edit_tpi(pdb, parsed)
+        source_rows = source_tpi.rows
+        rows = list(source_rows)
         pair = inspect_pair(parsed, rows, child_index=child_index, child_name=child_name,
                             parent_index=parent_index, parent_name=parent_name,
                             child_forward_index=child_forward_index)
@@ -147,27 +126,14 @@ def publish_udt_byvalue_growth(source, output, *, expected_source_sha256,
         child_field = rows[pair['child_field_index']-0x1000]
         if new_field['name'] in {m['name'] for m in _members(child_field)}:
             _fail('NEW_FIELD_NAME_COLLISION')
-        suffix = struct.pack('<HHIH',codeview.LF_MEMBER,3,width_index,child_size)
-        suffix += new_field['name'].encode('utf-8')+b'\0'
-        pad=(-len(suffix))%4
-        suffix += bytes(range(0xf0+pad,0xf0,-1))
-        body=child_field[2:]+suffix
-        if len(body)+2>65535 or (len(body)+2)%4:
-            _fail('FIELDLIST_RECORD_LENGTH_UNSUPPORTED')
+        new_field_record = append_inline_member(child_field, width_index, child_size, new_field['name'])
         struct.pack_into('<H',child_row,4,pair['child_count']+1)
         struct.pack_into('<H',child_row,20,child_size+width)
         struct.pack_into('<H',parent_row,20,parent_size+width)
         rows[child_index-0x1000] = bytes(child_row)
         rows[parent_index-0x1000] = bytes(parent_row)
-        rows[pair['child_field_index']-0x1000] = struct.pack('<H',len(body))+body
-        if hash_index != 0xffff:
-            tpi_new,hash_new=indexed_tpi.build(raw_tpi,raw_hash,rows,
-                (child_index,parent_index,pair['child_field_index']))
-            changes={2:tpi_new,hash_index:hash_new}
-        else:
-            header=bytearray(raw_tpi[:56])
-            struct.pack_into('<I',header,16,sum(map(len,rows)))
-            changes={2:bytes(header)+b''.join(rows)}
+        rows[pair['child_field_index']-0x1000] = new_field_record
+        changes = rebuild_same_index_tpi(source_tpi, rows, (child_index, parent_index, pair['child_field_index']))
     fd,tmp=tempfile.mkstemp(prefix='.wb-byvalue-growth-',suffix='.pdb',dir=output.parent)
     os.close(fd);candidate=Path(tmp);candidate.unlink()
     try:

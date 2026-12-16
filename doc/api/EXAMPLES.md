@@ -13,6 +13,7 @@ python examples/api_reference_type_inspection.py
 python examples/api_reference_type_construction.py
 python examples/api_reference_pdb_inspection.py
 python examples/api_reference_pdb_builder.py
+python examples/api_reference_pdb_editor.py
 python examples/api_reference_pdb_diagnostics.py
 python examples/api_reference_pdb_planning.py
 python examples/api_reference_pdb_completion.py
@@ -53,7 +54,7 @@ The [bounded resize example](../../examples/api_reference_pdb_resize.py) execute
 
 The [procedure and symbol association example](../../examples/api_reference_pdb_associations.py) executes 26 API fragments across six writer families and a single-association comparator. The four compiler-derived source/candidate pairs passed LLVM 19.1.7 full readback; the legacy hand-built canonical source and its candidates fail external readback and serve only as internal contract controls. All edits are temporary.
 
-The [fixture and plan examples](../../examples/api_reference_pdb_fixtures.py) distinguish positive exact-source mixed/catalog operations from intentional admission rejections for historical fixture-only APIs.
+The [fixture and plan examples](../../examples/api_reference_pdb_fixtures.py) exercise the remaining read-only plan and fixture admission controls. Retired GW08, GW09, GW10 and GW12 transactions are preserved under [developer verification tooling](../../dev/pdb_edit_verification/README.md), not a public writer.
 
 The [final PDB examples](../../examples/api_reference_pdb_final.py) cover raw MSF streaming and typed x64 VMT tables. All six remaining PDB entries are documented.
 
@@ -61,3 +62,5 @@ The [database and research example](../../examples/api_reference_database.py) ex
 
 The [journal and validation example](../../examples/api_reference_journal_validation.py) executes the final 20 fragments, including buffered output, rollback, sparse tracking, candidate checks and evidence-neutral audit reports. The legacy canonical procedure controls remain internally tested but not LLVM-qualified. The historical documentation coverage is preserved in the accepted baseline; the active inventory above is authoritative for this package.
 
+
+The [canonical existing-PDB examples](../../examples/api_reference_pdb_editor.py) exercise all eight public edit entrypoints and model methods. For the actual task-runner lifecycle, see [the existing-PDB contract](../schemas/PDB_EDIT_DRAFT.md) and [the edit task](../../examples/unified_pdb_edit_task.py).

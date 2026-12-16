@@ -6,13 +6,13 @@ geometry is checked by an independent preexisting GSI/PSI raw reader.
 """
 import struct
 from pathlib import Path
-from .errors import PdbError
-from .pdb import PDB
-from .util import file_sha256
-from .generic_leaf_oracle import (read_fieldlist,read_udt,read_public,
+from workbench.errors import PdbError
+from workbench.pdb import PDB
+from workbench.util import file_sha256
+from workbench.generic_leaf_oracle import (read_fieldlist,read_udt,read_public,
     compare_indexed_append)
-from .gsi_producer_audit import _inspect_gsi
-from . import procedures
+from workbench.gsi_producer_audit import _inspect_gsi
+from workbench import procedures
 
 
 def _need(value,code):
@@ -125,8 +125,8 @@ def verify_compiler_witness(compiler_pdb, *, expected_sha256):
     They are ignored for *storage* comparison, not claimed reconstructed.
     """
     _need(file_sha256(compiler_pdb)==expected_sha256,'COMPILER_WITNESS_SHA')
-    from .generic_leaf_oracle import _number as _num, _name as _str, _aligned as _align
-    from .codeview import LF_CLASS, LF_STRUCTURE
+    from workbench.generic_leaf_oracle import _number as _num, _name as _str, _aligned as _align
+    from workbench.codeview import LF_CLASS, LF_STRUCTURE
     want={
        'GW08Root':(4,[('field','root_value',0,1,'uint32')]),
        'GW08Middle':(8,[('base','GW08Root',0,2,'by_value'),

@@ -9,7 +9,6 @@ notes={
 'generic_dependency_impact':'Observed reference graph and bounded producer census with provisional allocations and declared dependency order. Name-only forward aliases are ambiguous, not proven identity. Limits can truncate observed hits; no complete closure.',
 'generic_edit_plan':'Canonical JSON body and plan digest. Original record pins and operation gates describe requested changes and holds, not permission to serialize. Serialized EditPlan adds plan_sha256 (digest of the body excluding itself).',
 'generic_producer_profiles':'Reports physical stream observations and candidate operation profiles against a pinned source/plan. Distinguish an observed producer shape from source-specific writer admission.',
-'gw_r03_indexed_ipi_forward':'Bounded indexed-IPI forward transaction: preflight and saved candidate have different status/fields. The candidate oracle verifies the admitted subset, not arbitrary producer compatibility or source ABI.',
 'integrated_capabilities':'Descriptive family registry, optionally filtered to one operation ID. Common guards apply to the reported families; an entry does not prove a specific input is eligible.',
 'partial_producer_v1':'Partial producer readback separates independently verified and held components. A readable component cannot grant write permission or whole-PDB closure.',
 'procedure_identity_reconciliation':'Counts all observed references but caps detailed entries. Exact name/address matches are distinct from unresolved decorated-name identity; no inferred equivalence or source ABI proof.',

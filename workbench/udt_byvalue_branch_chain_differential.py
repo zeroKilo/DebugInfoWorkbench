@@ -5,7 +5,6 @@ physical source/candidate MSF/TPI/hash changes, not external native ABI truth.
 """
 import hashlib
 import struct
-import zlib
 from pathlib import Path
 
 from .util import file_sha256
@@ -13,11 +12,11 @@ from .codeview import LF_MEMBER
 from .editing import BUILTINS
 from .errors import PdbError
 from .msf import MSF
+from .pdb_edit_compare import compare_expected_tpi
 from .typed_source_differential import inspect_source_udt
 from .udt_member_rename_differential import _records, _members
 from .udt_byvalue_fanout_differential import inspect_fanout_pairs, validate_parent_specs
 from .udt_byvalue_chain_differential import inspect_chain
-from .udt_byvalue_growth_differential import _v1_name_hash
 
 
 def _fail(message):
@@ -121,35 +120,13 @@ def compare_candidate_udt_byvalue_branch_chain(source,candidate,*,child_index,ch
     if after!=expected:_fail('UNEXPECTED_ORIGINAL_TPI_RECORD_MUTATION')
     for idx in shape['field_indices'][1:]:
         if before[idx-0x1000]!=after[idx-0x1000]:_fail('PARENT_FIELDLIST_MUTATION')
-    header=bytearray(x[2][:56]);struct.pack_into('<I',header,16,sum(map(len,expected)))
-    hs,aux=struct.unpack_from('<HH',x[2],20)
-    if aux!=0xffff:_fail('AUX_HASH_UNSUPPORTED')
-    allowed={2}
-    if hs!=0xffff:
-        if not 5<=hs<len(x):_fail('HASH_STREAM_OUT_OF_RANGE')
-        allowed.add(hs);buckets=struct.unpack_from('<I',x[2],28)[0]
-        if not 0x1000<=buckets<=0x40000:_fail('HASH_BUCKETS')
-        values=bytearray(x[hs][:len(before)*4])
-        if len(values)!=len(before)*4:_fail('HASH_COUNT')
-        for t,name in [(child_index,child_name)]+shape['specs']+[(grandparent_index,grandparent_name)]:
-            struct.pack_into('<I',values,(t-0x1000)*4,_v1_name_hash(name,buckets))
-        struct.pack_into('<I',values,fi*4,(zlib.crc32(expected[fi],0xffffffff)^0xffffffff)%buckets)
-        sparse=[];offset=0
-        for j,row in enumerate(expected):
-            if not sparse or (offset+len(row))//8192>offset//8192:
-                sparse.append((j+0x1000,offset))
-            offset+=len(row)
-        sparse_bytes=b''.join(struct.pack('<II',*e) for e in sparse)
-        struct.pack_into('<6i',header,32,0,len(values),len(values),len(sparse_bytes),len(values),0)
-        if y[hs]!=bytes(values)+sparse_bytes:_fail('INDEXED_HASH_AND_SPARSE_MUTATION')
-    elif struct.unpack_from('<I',x[2],4)[0]!=56:_fail('HASHLESS_HEADER')
-    if y[2]!=bytes(header)+b''.join(expected):_fail('TPI_STREAM_DIFFERENTIAL')
-    for j,(a,b) in enumerate(zip(x,y)):
-        if j not in allowed and a!=b:_fail('UNRELATED_STREAM_CHANGED')
+    changed_streams = compare_expected_tpi(x, y, before, expected,
+        named=dict([(child_index, child_name)] + shape['specs'] + [(grandparent_index, grandparent_name)]),
+        fieldlists=(fi + 0x1000,))
     return dict(status='independent_four_owner_branch_chain_oracle_pass',
          source_sha256=file_sha256(source),
          candidate_sha256=file_sha256(candidate),
-         changed_logical_streams=sorted(j for j in allowed if x[j]!=y[j]),
+         changed_logical_streams=changed_streams,
          owner_indices=shape['owner_indices'],original_sizes=sizes,
          candidate_sizes={t:n+width for t,n in sizes.items()},
          historical_type_indices_preserved=True,parent_fieldlists_preserved=True,

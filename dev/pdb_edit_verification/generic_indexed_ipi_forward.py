@@ -8,12 +8,12 @@ independent saved-binary oracle. Original-game producers remain HELD.
 """
 from pathlib import Path
 
-from .errors import PdbError
-from .generic_edit_plan import EditPlan
-from .generic_candidate_host import GenericCandidateHost
-from .synthetic_ipi_forward_differential import PROFILE as LEGACY_PROFILE, compare
-from .synthetic_ipi_forward_transaction import publish as legacy_publish
-from .util import file_sha256
+from workbench.errors import PdbError
+from workbench.generic_edit_plan import EditPlan
+from workbench.generic_candidate_host import GenericCandidateHost
+from workbench.synthetic_ipi_forward_differential import PROFILE as LEGACY_PROFILE, compare
+from workbench.synthetic_ipi_forward_transaction import publish as legacy_publish
+from workbench.util import file_sha256
 
 SCHEMA = 'pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1'
 FIXTURE_SOURCE_SHA256 = '32429554db325823fba17ac1cc2872ab8cdb317ec9c9b0138163e568d1c597af'

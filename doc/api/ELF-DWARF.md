@@ -7,6 +7,7 @@ Entries are alphabetical by qualified API name. Code fragments use the imports a
 Read [ELF concepts](../concepts/ELF.md), [DWARF concepts](../concepts/DWARF.md), [unified creation](../guides/elf/UNIFIED_CREATION.md). The reader and projection outputs are not writer inputs. A detached companion is not a replacement executable.
 
 ## `workbench.dwarf_builder.DWARFBuilder.add_metadata`
+
 workbench.dwarf_builder.DWARFBuilder.add_metadataAtomically accumulate sealed canonical metadata.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.add_metadata(metadata)`
@@ -28,8 +29,8 @@ builder = ctx.elf.create('witness.stripped.so', language='c11')
 assert builder.add_metadata(canonical_dwarf_doc) > 0
 ```
 
-
 ## `ctx.elf.create`
+
 ctx.elf.createCreate one empty canonical DWARF model bound to an exact source ELF.
 
 **Signature:** `ctx.elf.create(source, *, language='c++', capacity='standard')`
@@ -50,8 +51,8 @@ ctx.elf.createCreate one empty canonical DWARF model bound to an exact source EL
 builder = ctx.elf.create('witness.stripped.so', language='c11')
 ```
 
-
 ## `workbench.elf_dwarf_reader.decode_sections`
+
 workbench.elf_dwarf_reader.decode_sectionsDecode explicitly supplied DWARF section bytes rather than an ELF container.
 
 **Signature:** `workbench.elf_dwarf_reader.decode_sections(info, abbrev, strings=b'', *, max_dies=MAX_DIES)`
@@ -72,15 +73,13 @@ workbench.elf_dwarf_reader.decode_sectionsDecode explicitly supplied DWARF secti
 assert dr.decode_sections(info, abbrev)["counts"]["dies"] == 1
 ```
 
-
 ## `workbench.dwarf_builder.DWARFBuilder`
+
 workbench.dwarf_builder.DWARFBuilderTask-facing canonical DWARF creation object; prefer ctx.elf.create.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder(ctx, source, *, language='c++', capacity='standard')`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/dwarf_builder.py:16](../../workbench/dwarf_builder.py#L16)
-
-**Constructor:** explicit.
 
 **Constructor:** explicit.
 
@@ -99,15 +98,13 @@ from workbench.dwarf_builder import DWARFBuilder
 builder = DWARFBuilder(ctx, 'witness.stripped.so', language='c11')
 ```
 
-
 ## `workbench.elf_dwarf_reader.DwarfReadError`
+
 workbench.elf_dwarf_reader.DwarfReadErrorIdentify an expected physical DWARF decoding, target or resource-limit failure.
 
 **Signature:** `workbench.elf_dwarf_reader.DwarfReadError (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_dwarf_reader.py:22](../../workbench/elf_dwarf_reader.py#L22)
-
-**Constructor:** inherited or implicit; inspect source.
 
 **Constructor:** inherited or implicit; inspect source.
 
@@ -125,15 +122,13 @@ workbench.elf_dwarf_reader.DwarfReadErrorIdentify an expected physical DWARF dec
 assert isinstance(dr.DwarfReadError("example diagnostic"), WorkbenchError)
 ```
 
-
 ## `workbench.elf.ElfError`
+
 workbench.elf.ElfErrorIdentify an expected ELF inventory or identity failure.
 
 **Signature:** `workbench.elf.ElfError (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf.py:20](../../workbench/elf.py#L20)
-
-**Constructor:** inherited or implicit; inspect source.
 
 **Constructor:** inherited or implicit; inspect source.
 
@@ -151,17 +146,13 @@ workbench.elf.ElfErrorIdentify an expected ELF inventory or identity failure.
 assert isinstance(elf.ElfError("example diagnostic"), WorkbenchError)
 ```
 
-
 ## `workbench.elf.ElfInventory`
+
 workbench.elf.ElfInventoryHold the parsed ELF inventory and its source identity.
 
 **Signature:** `workbench.elf.ElfInventory (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf.py:40](../../workbench/elf.py#L40)
-
-**Constructor:** dataclass fields.
-
-**Declared fields:** `sha256: str`, `file_size: int`, `machine: int`, `abi_flags: int`, `elf_type: int`, `sections: tuple`, `segments: tuple`, `symbols: tuple`, `section_header_sha256: str`, `program_header_sha256: str`.
 
 **Constructor:** dataclass fields.
 
@@ -181,8 +172,8 @@ workbench.elf.ElfInventoryHold the parsed ELF inventory and its source identity.
 assert isinstance(inv, elf.ElfInventory)
 ```
 
-
 ## `workbench.dwarf_builder.DWARFBuilder.fragment`
+
 workbench.dwarf_builder.DWARFBuilder.fragmentSeal locally authored metadata collections for the current model.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.fragment(**collections)`
@@ -204,8 +195,8 @@ builder = ctx.elf.create('witness.stripped.so', language='c11')
 fragment = builder.fragment(types=canonical_dwarf_doc['types'])
 ```
 
-
 ## `ctx.elf.inspect`
+
 ctx.elf.inspectInspect an ELF archive member using the same read-only inventory.
 
 **Signature:** `ctx.elf.inspect(name, *, expected_sha256=None)`
@@ -226,8 +217,8 @@ ctx.elf.inspectInspect an ELF archive member using the same read-only inventory.
 ctx.elf.inspect("fixture.stripped.so", expected_sha256=source_pin)
 ```
 
-
 ## `workbench.elf.inspect`
+
 workbench.elf.inspectInspect the actual ELF file and retain physical symbol identities.
 
 **Signature:** `workbench.elf.inspect(path, *, expected_sha256=None, max_bytes=MAX_SOURCE)`
@@ -248,8 +239,8 @@ workbench.elf.inspectInspect the actual ELF file and retain physical symbol iden
 elf.inspect(source, expected_sha256=source_pin)
 ```
 
-
 ## `workbench.elf_dwarf_catalog.project`
+
 workbench.elf_dwarf_catalog.projectProject type and namespace facts from a decoded physical graph.
 
 **Signature:** `workbench.elf_dwarf_catalog.project(graph)`
@@ -270,8 +261,8 @@ workbench.elf_dwarf_catalog.projectProject type and namespace facts from a decod
 dc.project(graph)
 ```
 
-
 ## `workbench.elf_dwarf_program_catalog.project`
+
 workbench.elf_dwarf_program_catalog.projectProject type, function and variable facts from a decoded physical graph.
 
 **Signature:** `workbench.elf_dwarf_program_catalog.project(graph)`
@@ -292,8 +283,8 @@ workbench.elf_dwarf_program_catalog.projectProject type, function and variable f
 pc.project(graph)
 ```
 
-
 ## `workbench.elf_dwarf_reader.read`
+
 workbench.elf_dwarf_reader.readDecode the physical DIE graph from an ELF containing supported DWARF sections.
 
 **Signature:** `workbench.elf_dwarf_reader.read(path, *, expected_sha256=None, max_dies=MAX_DIES)`
@@ -314,8 +305,8 @@ workbench.elf_dwarf_reader.readDecode the physical DIE graph from an ELF contain
 dr.read(companion, expected_sha256=file_sha256(companion))
 ```
 
-
 ## `workbench.elf_dwarf_catalog.read_catalog`
+
 workbench.elf_dwarf_catalog.read_catalogRead DWARF and project type and namespace facts in one call.
 
 **Signature:** `workbench.elf_dwarf_catalog.read_catalog(path, *, expected_sha256=None, max_dies=1000000)`
@@ -336,8 +327,8 @@ workbench.elf_dwarf_catalog.read_catalogRead DWARF and project type and namespac
 dc.read_catalog(companion)
 ```
 
-
 ## `workbench.elf_dwarf_program_catalog.read_catalog`
+
 workbench.elf_dwarf_program_catalog.read_catalogRead DWARF and project type, function and variable facts in one call.
 
 **Signature:** `workbench.elf_dwarf_program_catalog.read_catalog(path, *, expected_sha256=None, max_dies=1000000)`
@@ -358,8 +349,8 @@ workbench.elf_dwarf_program_catalog.read_catalogRead DWARF and project type, fun
 pc.read_catalog(companion)
 ```
 
-
 ## `ctx.elf.read_dwarf_graph`
+
 ctx.elf.read_dwarf_graphDecode physical DWARF records from an input archive member.
 
 **Signature:** `ctx.elf.read_dwarf_graph(name, *, expected_sha256=None, max_dies=1000000)`
@@ -380,8 +371,8 @@ ctx.elf.read_dwarf_graphDecode physical DWARF records from an input archive memb
 ctx.elf.read_dwarf_graph("companion.debug")
 ```
 
-
 ## `ctx.elf.read_dwarf_program_catalog`
+
 ctx.elf.read_dwarf_program_catalogRead and project type, function and variable facts from an archive member.
 
 **Signature:** `ctx.elf.read_dwarf_program_catalog(name, *, expected_sha256=None, max_dies=1000000)`
@@ -402,8 +393,8 @@ ctx.elf.read_dwarf_program_catalogRead and project type, function and variable f
 ctx.elf.read_dwarf_program_catalog("companion.debug")
 ```
 
-
 ## `ctx.elf.read_dwarf_type_catalog`
+
 ctx.elf.read_dwarf_type_catalogRead and project type and namespace facts from an archive member.
 
 **Signature:** `ctx.elf.read_dwarf_type_catalog(name, *, expected_sha256=None, max_dies=1000000)`
@@ -424,8 +415,8 @@ ctx.elf.read_dwarf_type_catalogRead and project type and namespace facts from an
 ctx.elf.read_dwarf_type_catalog("companion.debug")
 ```
 
-
 ## `workbench.dwarf_builder.DWARFBuilder.refine`
+
 workbench.dwarf_builder.DWARFBuilder.refineRefine held or forward declarations under exact revision and row pins.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.refine(*, expected_revision, changes)`
@@ -452,8 +443,8 @@ change = dict(family='types', id=r['id'], expected_sha256=builder.row_digest('ty
 assert builder.refine(expected_revision=old['manifest']['payload_sha256'], changes=[change]) == 1
 ```
 
-
 ## `workbench.dwarf_builder.DWARFBuilder.row_digest`
+
 workbench.dwarf_builder.DWARFBuilder.row_digestGet the exact current content digest for a staged row.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.row_digest(family, ident)`
@@ -476,8 +467,8 @@ builder.add_metadata(canonical_dwarf_doc)
 row_hash = builder.row_digest('types', 'int')
 ```
 
-
 ## `workbench.dwarf_builder.DWARFBuilder.save`
+
 workbench.dwarf_builder.DWARFBuilder.saveGenerate and atomically publish one new detached native companion.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.save(output, *, producer=None)`
@@ -500,8 +491,8 @@ builder.add_metadata(canonical_dwarf_doc)
 report = builder.save('api-example.debug')
 ```
 
-
 ## `workbench.dwarf_builder.DWARFBuilder.snapshot`
+
 workbench.dwarf_builder.DWARFBuilder.snapshotReturn a deterministic detached canonical metadata checkpoint.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.snapshot()`
@@ -524,8 +515,8 @@ builder.add_metadata(canonical_dwarf_doc)
 assert builder.snapshot() == canonical_dwarf_doc
 ```
 
-
 ## `workbench.elf_symbol_facts.source_identity`
+
 workbench.elf_symbol_facts.source_identityExtract the source identity used to pin ELF metadata.
 
 **Signature:** `workbench.elf_symbol_facts.source_identity(inv)`
@@ -547,8 +538,8 @@ from workbench.elf_symbol_facts import source_identity
 assert source_identity(witness_inv)["sha256"] == witness_pin
 ```
 
-
 ## `workbench.elf.ElfInventory.summary`
+
 workbench.elf.ElfInventory.summarySummarize a parsed ELF inventory without serializing every row.
 
 **Signature:** `workbench.elf.ElfInventory.summary()`
@@ -569,8 +560,8 @@ workbench.elf.ElfInventory.summarySummarize a parsed ELF inventory without seria
 assert inv.summary()["elf_class"] == 32
 ```
 
-
 ## `workbench.dwarf_builder.DWARFBuilder.validate`
+
 workbench.dwarf_builder.DWARFBuilder.validatePerform complete supported semantic admission without native serialization.
 
 **Signature:** `workbench.dwarf_builder.DWARFBuilder.validate()`

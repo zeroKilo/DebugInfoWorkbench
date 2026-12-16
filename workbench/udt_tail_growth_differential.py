@@ -5,11 +5,11 @@ is not a native ABI or whole-PDB dependency certification.
 """
 import hashlib
 import struct
-import zlib
 from pathlib import Path
 from .util import file_sha256
 from .errors import PdbError
 from .msf import MSF
+from .pdb_edit_compare import compare_expected_tpi
 from .udt_member_rename_differential import _records, _members
 from .codeview import LF_STRUCTURE,LF_CLASS,LF_MEMBER
 from .types import TypeIndex
@@ -81,47 +81,13 @@ def compare_candidate_udt_tail_growth(source,candidate,*,type_index,name,new_fie
     struct.pack_into('<H',expected_owner,20,new_size)
     exp=list(old);exp[fi]=expected_field;exp[oi]=bytes(expected_owner)
     if new!=exp:_fail('OWNER_FIELDLIST_OR_UNRELATED_TYPE_CHANGED')
-    hdr=bytearray(x[2][:56]);struct.pack_into('<I',hdr,16,sum(map(len,exp)))
-    hs,aux=struct.unpack_from('<HH',x[2],20)
-    if aux!=0xffff:_fail('AUX_HASH_UNSUPPORTED')
-    allowed={2}
-    if hs!=0xffff:
-        if hs<5 or hs>=len(x):_fail('HASH_STREAM_UNSUPPORTED')
-        allowed.add(hs)
-        bucket=struct.unpack_from('<I',x[2],28)[0]
-        if not 0x1000<=bucket<=0x40000:_fail('BUCKET')
-        hashed=x[hs];hashlength=len(old)*4
-        if hashed is None or len(hashed)<hashlength:_fail('SHORT_HASH')
-        values=bytearray(hashed[:hashlength])
-        rawname=name.encode('utf-8');value=0
-        for offset in range(0,len(rawname)//4*4,4):
-            value^=struct.unpack_from('<I',rawname,offset)[0]
-        tail=rawname[len(rawname)//4*4:]
-        if len(tail)>=2:value^=struct.unpack_from('<H',tail)[0]
-        if len(tail)&1:value^=tail[-1]
-        value|=0x20202020;value^=value>>11
-        digest=(value^(value>>16))%bucket
-        struct.pack_into('<I',values,oi*4,digest)
-        digest=(zlib.crc32(exp[fi],0xffffffff)^0xffffffff)%bucket
-        struct.pack_into('<I',values,fi*4,digest)
-        entries=[];position=0
-        for i,raw in enumerate(exp):
-            if not entries or (position+len(raw))//8192>position//8192:
-                entries.append((0x1000+i,position))
-            position+=len(raw)
-        sparse=b''.join(struct.pack('<II',*e) for e in entries)
-        struct.pack_into('<6i',hdr,32,0,len(values),len(values),len(sparse),len(values),0)
-        if y[hs]!=bytes(values)+sparse:_fail('HASH_OR_SPARSE_DIFFERENTIAL')
-    else:
-        if struct.unpack_from('<I',x[2],4)[0]!=56:_fail('HASHLESS_HEADER')
-    if y[2]!=bytes(hdr)+b''.join(exp):_fail('TPI_BYTE_DIFFERENTIAL')
-    for i in range(len(x)):
-        if i not in allowed and x[i]!=y[i]:_fail('UNRELATED_STREAM_CHANGED')
+    changed_streams = compare_expected_tpi(x, y, old, exp, named={type_index: name},
+                                           fieldlists=(owner.field_list,))
     return {'source_sha256':file_sha256(a),
             'candidate_sha256':file_sha256(b),
             'type_index':type_index,'original_size':owner.size,'candidate_size':new_size,
             'field_list_index':owner.field_list,'old_member_count':count,
-            'new_member_count':count+1,'changed_logical_streams':[i for i in sorted(allowed) if x[i]!=y[i]],
+            'new_member_count':count+1,'changed_logical_streams':changed_streams,
             'historical_type_indices_retained':True,'unrelated_streams_preserved':True,
             'independent_full_tpi_hash_sparse_oracle':True,
             'whole_pdb_dependency_closure_certified':False,'native_abi_certified':False,

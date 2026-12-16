@@ -24,7 +24,7 @@ Other importable declarations are implementation details or not yet classified f
 | [Files](Files.md) | 21 |
 | [Journal](Journal.md) | 8 |
 | [Output](Output.md) | 7 |
-| [PDB](PDB.md) | 237 |
+| [PDB](PDB.md) | 233 |
 | [PE](PE.md) | 26 |
 | [Progress](Progress.md) | 3 |
 | [Reports](Reports.md) | 3 |

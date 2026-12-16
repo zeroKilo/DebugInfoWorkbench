@@ -1,13 +1,25 @@
 # Release candidate qualification
 
-**16.250.446 — candidate, not stable.** Based on 15.249.445, whose hosted checks the maintainer reported passing on 2026-12-15. The immutable accepted 14.248.444 archive is retained; formal promotion of V16 is separate. CLI runner API_VERSION remains 1.
+**17.251.447 — public release candidate; not stable.** Based on immutable 16.250.446 STABLE. The separate P09 qualification report records actual local regression, native readback and deterministic archive evidence. Hosted Python 3.10/3.13 checks and explicit promotion remain pending. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
 
-## Current local qualification
+## V17 local qualification
+
+- Clean-extracted versioned candidate regression: 1,656 tests and 31 subtests passed on Python 3.13.5, in four disjoint groups (465 ELF/DWARF, 385 PDB generation, 542 editing, 264 shared/documentation/integrity). Python 3.10 syntax parsing succeeds for all 309 repository Python files; actual Python 3.10 runtime and hosted checks are separate.
+- Fresh generation and same-size editing: 40 generated PDBs reproduce the qualified V16 bytes, including the case-sensitive C++ identity and 10,000-structure witnesses. The two edit source fixtures and two compiler reference PDBs also pass LLVM full readback (44 checks). The truncated control is rejected.
+- Fresh DWARF: 48 ordinary/compiler-backed companions, 32,768- and 262,144-symbol capacity companions and a 10,000-structure companion reproduce the qualified bytes and pass LLVM 19.1.7 and GNU readelf (51 each). The large-capacity run required a separate retry after an interrupted attempt; overflow rejection is verified. Capacity is limited to the documented profiles.
+- All 82 archived canonical editing transactions reproduce their metadata snapshots, plans/reports (apart from the historical envelope revision), native bytes and deterministic repeats. LLVM accepts all 164 source/candidate checks; the additional 28 direct-procedure symbol-record readbacks pass. Five relocated exact-fixture cases pass ten further source/candidate LLVM checks. GW11 remains native-unqualified: its source and candidate both fail LLVM with the inherited string-buffer diagnostic, although the original internal oracle and historical bytes are reproduced. That pair is excluded from successful native counts.
+- The 495-entry API reference, five runtime input schema identifiers (including internal/read-only contracts), 24-item limitations register, runtime source ledger and deterministic package are retained. The final package includes all restored regression inputs in the Git export. No new producer admission or ABI claim is made.
+
+## Prior V16 release qualification
+
+**16.250.446 — stable, accepted 2026-12-15.** The maintainer reported the hosted checks passing; the tested release archive was frozen byte-for-byte. CLI runner API_VERSION remains 1.
+
+## Historical V16 local qualification
 
 - Python 3.13.5 / pytest 9.0.2: release regression covers 1,141 collected tests and four subtests. The clean-extraction results are retained in the separate P08 qualification archive. Python 3.10 syntax parsing succeeds for all 265 repository Python files; actual Python 3.10 execution remains a hosted CI task.
 - 48 ordinary and compiler-backed DWARF companions, two recovered-symbol capacity companions (32,768 and 262,144), and a 10,000-structure native DWARF witness reproduce previously qualified bytes. Fresh LLVM 19.1.7 `llvm-dwarfdump --verify` and GNU binutils 2.44 readback pass for all 51. The recovered-symbol capacity tests reject additional rows atomically. Capacity tests are not claims of arbitrary ABI coverage.
 - 29 existing PDB generation fixtures, three new independent x86-public cases, six same-size member edits, one case-sensitive C++ type witness and one 10,000-structure PDB reproduce qualified bytes. The two edit source fixtures and two independent compiler reference PDBs also pass full LLVM 19.1.7 readback, giving 44 successful PDB readbacks in all. A deliberately corrupted PDB control rejects. The PDB count includes source/reference files, not just generated candidates.
-- The 499-entry API reference, three input schema labels, generated inventories, runtime source hashes, and single-blank-line source convention are covered by the repository tests. The public package uses a relocated exact manifest and deterministic build tool. The GitHub Actions matrix covers Python 3.10 and 3.13 and clean Git export packaging; hosted V16 results remain pending.
+- The 499-entry API reference, three input schema labels, generated inventories, runtime source hashes, and single-blank-line source convention are covered by the repository tests. The public package uses a relocated exact manifest and deterministic build tool. The GitHub Actions matrix covers Python 3.10 and 3.13 and clean Git export packaging; hosted V16 results were subsequently reported passing.
 
 Native replay scripts, reports and logs are retained in a separate qualification checkpoint, together with the pinned development archives. Internal development artifacts and external tool binaries are not included in this repository ZIP. This local qualification does not imply stable promotion or actual debugger import certification.
 

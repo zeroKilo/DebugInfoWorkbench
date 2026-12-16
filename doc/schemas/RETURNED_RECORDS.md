@@ -211,44 +211,6 @@ Additional or conditional fields (including replacements):
 | --- | --- |
 | `profile_report_sha256` | `hashlib.sha256(raw).hexdigest()` |
 
-### `pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1`
-
-Bounded indexed-IPI forward transaction: preflight and saved candidate have different status/fields. The candidate oracle verifies the admitted subset, not arbitrary producer compatibility or source ABI.
-
-Producer: [`assess`](../../workbench/generic_indexed_ipi_forward.py#L82). Construction at line 85.
-
-| Field | Source construction / value |
-| --- | --- |
-| `schema` | `SCHEMA` |
-| `status` | `'EXACT_FIXTURE_CANDIDATE_ONLY'` |
-| `source_sha256` | `FIXTURE_SOURCE_SHA256` |
-| `plan_sha256` | `digest` |
-| `selected_type_indices` | `[r['type_index'] for r in targets]` |
-| `ipi_nonempty_indexed_profile` | `'REQUIRED_AND_RECHECKED_BY_LEGACY_WRITER'` |
-| `general_producer_writer_admitted` | `False` |
-| `plan_writer_admission` | `False` |
-| `explicit_holds` | `['ORIGINAL_PRODUCER_UNVERIFIED', 'IPI_HASH16_AND_SOURCE_LINE_REPAIR_UNSUPPORTED', 'INBOUND_BYVALUE_AND_ALIAS_REWRITES_UNSUPPORTED', 'WINDOWS_IDA_AND_NATIVE_ABI_NOT_CERTIFIED']` |
-
-Producer: [`publish_fixture`](../../workbench/generic_indexed_ipi_forward.py#L96). Construction at line 115.
-
-| Field | Source construction / value |
-| --- | --- |
-| `schema` | `SCHEMA` |
-| `status` | `'VERIFIED_SYNTHETIC_FIXTURE_CANDIDATE'` |
-| `plan_sha256` | `digest` |
-| `source_sha256` | `FIXTURE_SOURCE_SHA256` |
-| `candidate_sha256` | `readback['candidate_sha256']` |
-| `converted_type_indices` | `readback['converted_type_indices']` |
-| `changed_logical_streams` | `readback['changed_logical_streams']` |
-| `original_type_indices_preserved` | `True` |
-| `original_ipi_and_indexes_preserved` | `True` |
-| `independent_saved_binary_oracle` | `True` |
-| `one_candidate_not_chained_edits` | `True` |
-| `generic_writer_admitted` | `False` |
-| `original_producer_admitted` | `False` |
-| `native_abi_certified` | `False` |
-| `external_ida_certified` | `False` |
-
 ### `pe_pdb_workbench.integrated_capabilities.v1`
 
 Descriptive family registry, optionally filtered to one operation ID. Common guards apply to the reported families; an entry does not prove a specific input is eligible.
@@ -377,7 +339,7 @@ Producer: [`inspect`](../../workbench/public_append_preflight.py#L71). Construct
 
 Allocation-light physical symbol census. Counts S_PUB32 records, not unique names or source functions. Packed versus aligned framing is observed; no GSI/PSI verification.
 
-Producer: [`inspect_public_symbol_counts`](../../workbench/pdb.py#L155). Construction at line 191.
+Producer: [`inspect_public_symbol_counts`](../../workbench/pdb.py#L114). Construction at line 150.
 
 | Field | Source construction / value |
 | --- | --- |

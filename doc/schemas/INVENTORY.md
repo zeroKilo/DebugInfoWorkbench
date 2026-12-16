@@ -1,6 +1,6 @@
 # Schema and record inventory
 
-Source-pinned inventory for runtime 16.250.446. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
+Source-pinned inventory for runtime 17.251.447. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
 
 [Machine-readable inventory](inventory.json) · [Data contract roadmap](CONTRACT_COVERAGE.md)
 
@@ -8,8 +8,10 @@ Source-pinned inventory for runtime 16.250.446. This is a navigation map, not a 
 
 | Schema | Accepted profile identifier(s) | Admission / dispatch | Source |
 | --- | --- | --- | --- |
-| `pe_pdb_workbench.generic_catalog.v1` | — | `generic_catalog_import.normalize` → `read-only plan; exact fixture adapter separately bounded` | [source](../../workbench/generic_catalog_import.py#L13) |
+| `pe_pdb_workbench.generic_catalog.v1` | — | `generic_catalog_import.normalize` → `read-only plan; fixed developer witness separately bounded` | [source](../../workbench/generic_catalog_import.py#L13) |
 | `workbench.dwarf.metadata.v1` | — | `DWARFBuilder.add_metadata / validate` → `DWARFBuilder.save` | [source](../../workbench/_dwarf_model/contract.py#L9) |
+| `workbench.pdb.edit.v1` | — | `PDBEditor.add_metadata / validate` → `PDBEditor.save` | [source](../../workbench/pdb_edit_combined.py#L29) |
+| `workbench.pdb.edit_metadata.v1` | — | `_EditMetadata.add_metadata / validate` → `private fixed-row staging; canonical editor lowering` | [source](../../workbench/pdb_edit_metadata.py#L23) |
 | `workbench.pdb.metadata.v1` | — | `PDBBuilder.add_metadata / validate` → `PDBBuilder.save` | [source](../../workbench/_pdb_model/model.py#L18) |
 
 Unified PDB and DWARF generation each use one canonical input schema. Historical generation schemas are retired and may be migrated offline using pinned development checkpoints.
@@ -27,13 +29,12 @@ These identify reports, plans, catalogs or transaction results. Do not feed them
 | `pe_pdb_workbench.generic_dependency_impact.v1` | [source](../../workbench/generic_dependency_plan.py#L16) |
 | `pe_pdb_workbench.generic_edit_plan.v1` | [source](../../workbench/generic_edit_plan.py#L16) |
 | `pe_pdb_workbench.generic_producer_profiles.v1` | [source](../../workbench/generic_producer_profiles.py#L17) |
-| `pe_pdb_workbench.gw_r03_indexed_ipi_forward.v1` | [source](../../workbench/generic_indexed_ipi_forward.py#L18) |
 | `pe_pdb_workbench.integrated_capabilities.v1` | [source](../../workbench/capability_matrix.py#L14) |
 | `pe_pdb_workbench.partial_producer_v1` | [source](../../workbench/producer_partial.py#L14) |
 | `pe_pdb_workbench.procedure_identity_reconciliation.v1` | [source](../../workbench/procedure_identity.py#L162) |
 | `pe_pdb_workbench.producer_capabilities.v1` | [source](../../workbench/capability_matrix.py#L138) |
 | `pe_pdb_workbench.public_append_preflight.v1` | [source](../../workbench/public_append_preflight.py#L221) |
-| `pe_pdb_workbench.public_symbol_counts.v1` | [source](../../workbench/pdb.py#L191) |
+| `pe_pdb_workbench.public_symbol_counts.v1` | [source](../../workbench/pdb.py#L150) |
 | `pe_pdb_workbench.readonly_producer_module_reference_compat.v1` | [source](../../workbench/module_reference_compat.py#L124) |
 | `pe_pdb_workbench.type_record_views.v1` | [source](../../workbench/type_record_views.py#L15) |
 | `workbench.aslr_address_validation.v1` | [source](../../workbench/aslr.py#L266) |

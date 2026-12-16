@@ -11,7 +11,9 @@ import tempfile
 from pathlib import Path
 
 from .util import file_sha256
-from . import codeview,indexed_tpi,msf
+from .pdb_edit_source import check_edit_paths, read_edit_tpi
+from .pdb_edit_records import append_inline_member, rebuild_same_index_tpi
+from . import indexed_tpi,msf
 from .candidate_transaction import _HASH
 from .editing import BUILTINS
 from .errors import PdbError
@@ -77,18 +79,16 @@ def publish_udt_byvalue_branch_chain(source,output,*,expected_source_sha256,
     if (type(evidence) is not dict or set(evidence)!=needed or any(type(v) is not str or
            not v.strip() or len(v.encode('utf-8'))>2048 for v in evidence.values())):
         _fail('EXTERNAL_EVIDENCE_REQUIRED')
-    source=Path(source).resolve(strict=True);output=Path(output).absolute()
-    if source==output or output.exists() or output.is_symlink() or not output.parent.is_dir():
-        _fail('OUTPUT_MUST_BE_ABSENT_AND_DISTINCT')
-    if _sha(source)!=expected_source_sha256:_fail('STALE_SOURCE_PIN')
+    source, output = check_edit_paths(source, output, expected_source_sha256)
     from .pdb import PDB
     with PDB(source) as pdb:
         parsed=pdb.tpi()['records']
         graph,_=pdb.reference_graph_tpi()
         if pdb.validate_reference_graph(graph)['source_sha256']!=expected_source_sha256:
             _fail('SOURCE_GRAPH_HASH_CHANGED')
-        raw,hs,hraw,rows=_raw_rows(pdb)
-        if len(parsed)!=len(rows):_fail('TPI_RECORD_COUNT_MISMATCH')
+        source_tpi = read_edit_tpi(pdb, parsed)
+        source_rows = source_tpi.rows
+        rows = list(source_rows)
         shape=inspect_branch_chain(parsed,rows,child_index=child_index,child_name=child_name,
              parents=parents,chain_parent_index=chain_parent_index,
              grandparent_index=grandparent_index,grandparent_name=grandparent_name)
@@ -113,24 +113,16 @@ def publish_udt_byvalue_branch_chain(source,output,*,expected_source_sha256,
         index,width=BUILTINS[new_field['type']]
         _alignment(shape,rows,new_field)
         fi=shape['child_field_index']-0x1000;old_size=shape['child_size']
-        leaf=struct.pack('<HHIH',codeview.LF_MEMBER,3,index,old_size)+new_field['name'].encode('utf-8')+b'\0'
-        pad=(-len(leaf))%4;leaf+=bytes(range(0xf0+pad,0xf0,-1))
-        body=rows[fi][2:]+leaf
-        if len(body)+2>65535 or (len(body)+2)%4:_fail('FIELDLIST_SIZE')
-        rows[fi]=struct.pack('<H',len(body))+body
+        new_field_record = append_inline_member(rows[fi], index, old_size, new_field['name'])
+        rows[fi]=new_field_record
         sizes={child_index:old_size,grandparent_index:shape['chain']['grandparent_size']}
         sizes.update({p['parent_index']:p['parent_size'] for p in shape['pairs']})
         for ix,size in sizes.items():
             r=bytearray(rows[ix-0x1000]);struct.pack_into('<H',r,20,size+width)
             if ix==child_index:struct.pack_into('<H',r,4,shape['child_count']+1)
             rows[ix-0x1000]=bytes(r)
-        if hs!=0xffff:
-            changed=list(sizes)+[shape['child_field_index']]
-            new_tpi,new_hash=indexed_tpi.build(raw,hraw,rows,changed)
-            replacements={2:new_tpi,hs:new_hash}
-        else:
-            header=bytearray(raw[:56]);struct.pack_into('<I',header,16,sum(map(len,rows)))
-            replacements={2:bytes(header)+b''.join(rows)}
+        changed = list(sizes) + [shape['child_field_index']]
+        replacements = rebuild_same_index_tpi(source_tpi, rows, changed)
     handle,tmp=tempfile.mkstemp(prefix='.wb-branch-chain-',suffix='.pdb',dir=output.parent)
     os.close(handle);tmp_path=Path(tmp);tmp_path.unlink()
     try:

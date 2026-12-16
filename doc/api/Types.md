@@ -32,7 +32,6 @@ g.add("A", "B")
 assert g.dependents("B") == {"A"}
 ```
 
-
 ## `workbench.editing.Editor.add_array`
 
 workbench.editing.Editor.add_arrayDescribe a fixed-size contiguous array.
@@ -56,7 +55,6 @@ ed = editing.edit(source)
 a = ed.add_array("uint8", 12)
 assert ed.by_index[a].kind == editing.LF_ARRAY
 ```
-
 
 ## `workbench.editing.Editor.add_callable_pointer`
 
@@ -82,7 +80,6 @@ s = ed.add_procedure_type("int32", ["int32"], evidence=proof)
 assert ed.add_callable_pointer(s) > s
 ```
 
-
 ## `workbench.editing.Editor.add_enum`
 
 workbench.editing.Editor.add_enumAuthor a complete enum with explicit enumerators.
@@ -106,7 +103,6 @@ ed = editing.edit(source)
 i = ed.add_enum("TutorialState", [("Ready", 1)], underlying="uint8")
 assert not ed.by_index[i].forward
 ```
-
 
 ## `workbench.editing.Editor.add_enum_forward`
 
@@ -132,7 +128,6 @@ i = ed.add_enum_forward("TutorialState", underlying="uint8")
 assert ed.by_index[i].forward
 ```
 
-
 ## `workbench.editing.Editor.add_forward`
 
 workbench.editing.Editor.add_forwardReserve an incomplete type identity.
@@ -157,7 +152,6 @@ i = ed.add_forward("TutorialNode")
 assert ed.by_index[i].forward
 ```
 
-
 ## `workbench.editing.Editor.add_modifier`
 
 workbench.editing.Editor.add_modifierAppend a modifier that qualifies the target itself.
@@ -181,7 +175,6 @@ ed = editing.edit(source)
 assert ed.add_modifier("int32", const=True, volatile=True) >= 0x1000
 ```
 
-
 ## `workbench.editing.Editor.add_pointer`
 
 workbench.editing.Editor.add_pointerAppend an ordinary eight-byte near64 pointer record.
@@ -204,7 +197,6 @@ workbench.editing.Editor.add_pointerAppend an ordinary eight-byte near64 pointer
 ed = editing.edit(source)
 assert ed.add_pointer("int32", const=True) >= 0x1000
 ```
-
 
 ## `workbench.editing.Editor.add_procedure_type`
 
@@ -230,7 +222,6 @@ s = ed.add_procedure_type("int32", ["uint32"], evidence=proof)
 assert ed.by_index[s].kind == procedures.LF_PROCEDURE
 ```
 
-
 ## `workbench.editing.Editor.add_reference`
 
 workbench.editing.Editor.add_referenceBuild an eight-byte lvalue/rvalue reference record.
@@ -253,7 +244,6 @@ workbench.editing.Editor.add_referenceBuild an eight-byte lvalue/rvalue referenc
 ed = editing.edit(source)
 assert ed.add_reference("int32", const=True, rvalue=True) >= 0x1000
 ```
-
 
 ## `workbench.editing.Editor.add_structure`
 
@@ -279,7 +269,6 @@ i = ed.add_structure("TutorialValue", 4, [editing.Field("value", "int32", 0)])
 assert ed.by_index[i].size == 4
 ```
 
-
 ## `workbench.layout.align_up`
 
 workbench.layout.align_upRound a nonnegative byte count up to a power-of-two boundary.
@@ -301,7 +290,6 @@ workbench.layout.align_upRound a nonnegative byte count up to a power-of-two bou
 ```python
 assert layout.align_up(5, 4) == 8
 ```
-
 
 ## `workbench.editing.Editor.apply_type_repair_batch`
 
@@ -328,7 +316,6 @@ expect_error(lambda: ed.apply_type_repair_batch([]))
 assert ed.next_index == start
 ```
 
-
 ## `workbench.editing.Editor.assess_procedure_association`
 
 workbench.editing.Editor.assess_procedure_associationTriage an existing S_PROCREF-backed untyped procedure.
@@ -353,7 +340,6 @@ s = ed.add_procedure_type("int32", [], evidence=proof)
 assert ed.assess_procedure_association("Absent", 1, 0, s)["status"] == "held_missing_evidence"
 ```
 
-
 ## `workbench.editing.Editor.assess_public_procedure_association`
 
 workbench.editing.Editor.assess_public_procedure_associationAssess one public-only association without creating records.
@@ -376,7 +362,6 @@ workbench.editing.Editor.assess_public_procedure_associationAssess one public-on
 ed = editing.edit(source)
 assert ed.assess_public_procedure_association("Absent", 1, 0, 0)["status"] == "unsupported"
 ```
-
 
 ## `workbench.editing.Editor.assess_public_procedure_batch`
 
@@ -401,7 +386,6 @@ ed = editing.edit(source)
 assert ed.assess_public_procedure_batch([])["status"] == "unsupported"
 ```
 
-
 ## `workbench.editing.Editor.assess_type_repair_batch`
 
 workbench.editing.Editor.assess_type_repair_batchAssess a bounded batch of same-index repairs without applying it.
@@ -424,7 +408,6 @@ workbench.editing.Editor.assess_type_repair_batchAssess a bounded batch of same-
 ed = editing.edit(source)
 assert ed.assess_type_repair_batch([])["status"] == "held"
 ```
-
 
 ## `workbench.editing.Editor.associate_public_procedure`
 
@@ -449,7 +432,6 @@ ed = editing.edit(source)
 expect_error(lambda: ed.associate_public_procedure("Absent", 1, 0, 0, length=4, module_index=0, evidence={}))
 ```
 
-
 ## `workbench.editing.Editor.associate_public_procedure_batch`
 
 workbench.editing.Editor.associate_public_procedure_batchStage all public-only associations atomically after assessment.
@@ -473,7 +455,6 @@ ed = editing.edit(source)
 expect_error(lambda: ed.associate_public_procedure_batch([]))
 assert not ed.public_links
 ```
-
 
 ## `workbench.editing.Editor.associate_verified_procedure`
 
@@ -500,7 +481,6 @@ expect_error(lambda: ed.associate_verified_procedure("Absent", 1, 0, s))
 assert not ed.module_links
 ```
 
-
 ## `workbench.layout_audit.audit`
 
 workbench.layout_audit.auditInventory encoded native UDT layout facts and explicitly hold unsupported geometry.
@@ -523,7 +503,6 @@ workbench.layout_audit.auditInventory encoded native UDT layout facts and explic
 assert layout_audit.audit(records)["cannot_certify_from_codeview_alone"]
 ```
 
-
 ## `workbench.enum_diagnostics.audit_type_fields`
 
 workbench.enum_diagnostics.audit_type_fieldsInspect enums, direct forward enum dependencies and virtual-function-table references.
@@ -545,7 +524,6 @@ workbench.enum_diagnostics.audit_type_fieldsInspect enums, direct forward enum d
 ```python
 assert any(e["name"] == "ExampleState" for e in ed.audit_type_fields(records)["enums"])
 ```
-
 
 ## `workbench.editing.Base`
 
@@ -574,7 +552,6 @@ base = editing.Base("TutorialBase", offset=0, size=4)
 assert base.size == 4
 ```
 
-
 ## `workbench.editing.BitField`
 
 workbench.editing.BitFieldDescribe a bitfield inside a known integral storage unit.
@@ -602,7 +579,6 @@ f = editing.BitField("enabled", "uint32", 0, 1, 0)
 assert f.bit_length == 1 and f.storage_offset == 0
 ```
 
-
 ## `workbench.editing.Editor.build_tpi`
 
 workbench.editing.Editor.build_tpiSerialize the staged original and new type records into a candidate TPI stream.
@@ -626,7 +602,6 @@ ed = editing.edit(source)
 i = ed.add_pointer("int32")
 assert codeview.parse_tpi(ed.build_tpi())["records"][-1].index == i
 ```
-
 
 ## `workbench.graph_contract.ChangeSet`
 
@@ -654,7 +629,6 @@ workbench.graph_contract.ChangeSetGroup proposed graph intents under one base sn
 assert gc.ChangeSet(snapshot.id, (intent,), changes.reason).id == changes.id
 ```
 
-
 ## `workbench.layout.check_spans`
 
 workbench.layout.check_spansReport gaps, overlaps and out-of-bounds byte spans.
@@ -678,7 +652,6 @@ assert layout.check_spans(8, spans)["gaps"] == []
 assert layout.check_spans(8, [layout.Span("x", 0, 4)])["gaps"] == [{"offset": 4, "size": 4}]
 ```
 
-
 ## `workbench.signatures.classify`
 
 workbench.signatures.classifyTriage supplied public rows for signature review without claiming certification.
@@ -701,7 +674,6 @@ workbench.signatures.classifyTriage supplied public rows for signature review wi
 rows, counts = sig.classify(publics, [])
 assert rows[0]["status"] == "HELD" and counts["held"] == 1
 ```
-
 
 ## `workbench.editing.Editor.complete_enum_forward`
 
@@ -727,7 +699,6 @@ i = ed.add_enum_forward("TutorialState", underlying="uint8")
 assert ed.complete_enum_forward("TutorialState", [("Ready", 1)], "uint8", {"source": "synthetic declaration", "enumerators": "synthetic complete list"}) == i
 ```
 
-
 ## `workbench.editing.Editor.complete_enum_unknown_underlying_forward`
 
 workbench.editing.Editor.complete_enum_unknown_underlying_forwardRepair an empty T_VOID enum forward to an independently established integral type at its original index.
@@ -752,7 +723,6 @@ ed.add_enum_forward("TutorialState", underlying="uint8")
 # Negative control: this enum already has a known underlying type.
 expect_error(lambda: ed.complete_enum_unknown_underlying_forward("TutorialState", [("Ready", 1)], "uint8", evidence={"source":"synthetic", "enumerators":"synthetic", "abi":"synthetic", "enumerator_count":1, "underlying_cv_index":0x69, "underlying_width":1}, owners=[]))
 ```
-
 
 ## `workbench.editing.Editor.complete_forward`
 
@@ -780,7 +750,6 @@ assert ed.complete_forward("TutorialNode", 8, [editing.Field("next", p, 0)]) == 
 assert not ed.by_index[i].forward
 ```
 
-
 ## `workbench.dependencies.Graph.components`
 
 workbench.dependencies.Graph.componentsGroup strongly connected vertices in deterministic dependency-first order using iterative traversal, useful for detecting cycles.
@@ -803,7 +772,6 @@ workbench.dependencies.Graph.componentsGroup strongly connected vertices in dete
 g = dep.Graph([("A", "B"), ("B", "A")])
 assert g.components() == [["A", "B"]]
 ```
-
 
 ## `workbench.graph_contract.ContractError`
 
@@ -829,7 +797,6 @@ workbench.graph_contract.ContractErrorIdentify rejected graph contract assertion
 assert isinstance(gc.ContractError("example"), ValueError)
 ```
 
-
 ## `workbench.enum_diagnostics.decode_enum_header`
 
 workbench.enum_diagnostics.decode_enum_headerRead the original enum identity, underlying type and field-list reference.
@@ -851,7 +818,6 @@ workbench.enum_diagnostics.decode_enum_headerRead the original enum identity, un
 ```python
 assert ed.decode_enum_header(enum)["name"] == "ExampleState"
 ```
-
 
 ## `workbench.signatures.decode_extended`
 
@@ -875,7 +841,6 @@ workbench.signatures.decode_extendedExtend the bounded member decoder to simple 
 assert sig.decode_extended(extended).parameters == ("int*",)
 ```
 
-
 ## `workbench.signatures.decode_member`
 
 workbench.signatures.decode_memberDecode a limited MSVC x64 member decorated name with primitive return and fixed primitive parameters.
@@ -897,7 +862,6 @@ workbench.signatures.decode_memberDecode a limited MSVC x64 member decorated nam
 ```python
 assert sig.decode_member(decorated).prototype == "int Example::Get() const"
 ```
-
 
 ## `workbench.dependencies.Graph.dependencies`
 
@@ -921,7 +885,6 @@ workbench.dependencies.Graph.dependenciesFind all transitive dependencies of one
 assert graph.dependencies("owner") == {"member", "leaf"}
 ```
 
-
 ## `workbench.dependencies.Graph.dependents`
 
 workbench.dependencies.Graph.dependentsFind all vertices transitively depending on one vertex.
@@ -943,7 +906,6 @@ workbench.dependencies.Graph.dependentsFind all vertices transitively depending 
 ```python
 assert graph.dependents("leaf") == {"owner", "member"}
 ```
-
 
 ## `workbench.graph_contract.Edge`
 
@@ -971,7 +933,6 @@ workbench.graph_contract.EdgeDescribe a graph reference between nodes, either en
 assert edge.field_offset == 4 and edge.target_node == node_b.id
 ```
 
-
 ## `workbench.editing.edit`
 
 workbench.editing.editConvenience constructor for an existing-PDB Editor.
@@ -993,7 +954,6 @@ workbench.editing.editConvenience constructor for an existing-PDB Editor.
 ```python
 assert isinstance(editing.edit(source), editing.Editor)
 ```
-
 
 ## `workbench.graph_contract.EditIntent`
 
@@ -1021,7 +981,6 @@ workbench.graph_contract.EditIntentRepresent a proposed graph operation, not an 
 assert intent.operation == "replace_node" and intent.expected_revision == node_a.revision
 ```
 
-
 ## `workbench.editing.Editor`
 
 workbench.editing.EditorOpen a supported existing PDB for staged candidate construction.
@@ -1046,7 +1005,6 @@ workbench.editing.EditorOpen a supported existing PDB for staged candidate const
 ed = editing.Editor(source)
 assert ed.next_index == ed.header["end_index"]
 ```
-
 
 ## `workbench.graph_contract.Evidence`
 
@@ -1073,7 +1031,6 @@ workbench.graph_contract.EvidenceRecord the supplied claim and byte coordinates 
 ```python
 assert ev_a.record_locator == loc_a.id
 ```
-
 
 ## `workbench.editing.Field`
 
@@ -1102,7 +1059,6 @@ f = editing.Field("value", "int32", 0, size=4)
 assert f.offset == 0 and f.access == "public"
 ```
 
-
 ## `workbench.types.TypeIndex.find`
 
 workbench.types.TypeIndex.findLook up all records with an exact type name.
@@ -1124,7 +1080,6 @@ workbench.types.TypeIndex.findLook up all records with an exact type name.
 ```python
 assert types.find("ExampleRecord", False)[0].index == record.index
 ```
-
 
 ## `workbench.types.TypeIndex.from_pdb`
 
@@ -1148,7 +1103,6 @@ workbench.types.TypeIndex.from_pdbBuild a name/index lookup from the PDB’s dec
 assert TypeIndex.from_pdb(pdb).find("ExampleRecord", False)[0].index == record.index
 ```
 
-
 ## `workbench.types.TypeIndex.get`
 
 workbench.types.TypeIndex.getLook up one numeric TypeIndex in the supplied index.
@@ -1171,7 +1125,6 @@ workbench.types.TypeIndex.getLook up one numeric TypeIndex in the supplied index
 assert types.get(record.index) is record
 ```
 
-
 ## `workbench.dependencies.Graph`
 
 workbench.dependencies.GraphCreate a directed dependency graph, where A → B means A depends on B.
@@ -1179,8 +1132,6 @@ workbench.dependencies.GraphCreate a directed dependency graph, where A → B me
 **Signature:** `workbench.dependencies.Graph(edges=())`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/dependencies.py:69](../../workbench/dependencies.py#L69)
-
-**Constructor:** explicit.
 
 **Constructor:** explicit.
 
@@ -1197,7 +1148,6 @@ workbench.dependencies.GraphCreate a directed dependency graph, where A → B me
 ```python
 assert dep.Graph([("A", "B")]).dependencies("A") == {"B"}
 ```
-
 
 ## `workbench.graph_contract.Hold`
 
@@ -1225,7 +1175,6 @@ workbench.graph_contract.HoldRecord a reason a graph subject is partial, unresol
 assert hold.kind == "insufficient_evidence"
 ```
 
-
 ## `workbench.graph_contract.ChangeSet.id`
 
 workbench.graph_contract.ChangeSet.idRead the deterministic graph contract identifier.
@@ -1247,7 +1196,6 @@ workbench.graph_contract.ChangeSet.idRead the deterministic graph contract ident
 ```python
 assert changes.id.startswith("changeset:")
 ```
-
 
 ## `workbench.graph_contract.Edge.id`
 
@@ -1271,7 +1219,6 @@ workbench.graph_contract.Edge.idRead the deterministic graph contract identifier
 assert edge.id.startswith("edge:")
 ```
 
-
 ## `workbench.graph_contract.EditIntent.id`
 
 workbench.graph_contract.EditIntent.idRead the deterministic graph contract identifier.
@@ -1293,7 +1240,6 @@ workbench.graph_contract.EditIntent.idRead the deterministic graph contract iden
 ```python
 assert intent.id.startswith("intent:")
 ```
-
 
 ## `workbench.graph_contract.Evidence.id`
 
@@ -1317,7 +1263,6 @@ workbench.graph_contract.Evidence.idRead the deterministic graph contract identi
 assert ev_a.id.startswith("evidence:")
 ```
 
-
 ## `workbench.graph_contract.Hold.id`
 
 workbench.graph_contract.Hold.idRead the deterministic graph contract identifier.
@@ -1339,7 +1284,6 @@ workbench.graph_contract.Hold.idRead the deterministic graph contract identifier
 ```python
 assert hold.id.startswith("hold:")
 ```
-
 
 ## `workbench.graph_contract.Location.id`
 
@@ -1363,7 +1307,6 @@ workbench.graph_contract.Location.idRead the deterministic graph contract identi
 assert loc_a.id.startswith("node:")
 ```
 
-
 ## `workbench.graph_contract.Node.id`
 
 workbench.graph_contract.Node.idRead the deterministic graph contract identifier.
@@ -1385,7 +1328,6 @@ workbench.graph_contract.Node.idRead the deterministic graph contract identifier
 ```python
 assert node_a.id.startswith("node:")
 ```
-
 
 ## `workbench.graph_contract.Snapshot.id`
 
@@ -1409,7 +1351,6 @@ workbench.graph_contract.Snapshot.idRead the deterministic graph contract identi
 assert snapshot.id.startswith("snapshot:")
 ```
 
-
 ## `workbench.graph_contract.Source.id`
 
 workbench.graph_contract.Source.idRead the deterministic graph contract identifier.
@@ -1431,7 +1372,6 @@ workbench.graph_contract.Source.idRead the deterministic graph contract identifi
 ```python
 assert source.id.startswith("source:")
 ```
-
 
 ## `workbench.graph_contract.Location.identity`
 
@@ -1455,7 +1395,6 @@ workbench.graph_contract.Location.identityReturn the namespace-specific identity
 assert loc_a.identity()["type_index"] == 0x1000
 ```
 
-
 ## `workbench.type_record_views.TypeRecordViews.inspect`
 
 workbench.type_record_views.TypeRecordViews.inspectFetch selected original type records, preserving record identity and bounded raw bytes.
@@ -1478,7 +1417,6 @@ workbench.type_record_views.TypeRecordViews.inspectFetch selected original type 
 result = view.inspect([record.index], include_raw=True)
 assert not result["write_authorized"] and result["records"][0]["name"] == "ExampleRecord"
 ```
-
 
 ## `workbench.editing.Editor.link_direct_procedure`
 
@@ -1504,7 +1442,6 @@ s = ed.add_procedure_type("int32", [], evidence=proof)
 # The bundled compiler fixture has no such untyped inline procedure.
 expect_error(lambda: ed.link_direct_procedure("Absent", 1, 0, s))
 ```
-
 
 ## `workbench.graph_contract.Location`
 
@@ -1532,7 +1469,6 @@ workbench.graph_contract.LocationIdentify a record by its coordinate namespace a
 assert gc.Location(source.id, "tpi", stream=2, type_index=0x1000).id == loc_a.id
 ```
 
-
 ## `workbench.types.TypeIndex.members`
 
 workbench.types.TypeIndex.membersDecode the referenced field list of a complete type.
@@ -1555,7 +1491,6 @@ workbench.types.TypeIndex.membersDecode the referenced field list of a complete 
 rows, decoded = types.members(record)
 assert decoded and rows[0].offset == 0
 ```
-
 
 ## `workbench.editing.Editor.next_index`
 
@@ -1580,7 +1515,6 @@ ed = editing.edit(source)
 start = ed.next_index
 assert ed.add_pointer("int32") == start and ed.next_index == start + 1
 ```
-
 
 ## `workbench.graph_contract.Node`
 
@@ -1608,7 +1542,6 @@ workbench.graph_contract.NodeRepresent one source-located graph record and its e
 assert gc.Node(loc_a, "synthetic A", "supported", raw_a, 8, (ev_a.id,)).id == node_a.id
 ```
 
-
 ## `workbench.graph_contract.Preflight`
 
 workbench.graph_contract.PreflightHold the result of graph-intent validation.
@@ -1635,7 +1568,6 @@ workbench.graph_contract.PreflightHold the result of graph-intent validation.
 assert isinstance(planned, gc.Preflight) and not planned.emission_authorized
 ```
 
-
 ## `workbench.graph_contract.preflight`
 
 workbench.graph_contract.preflightEvaluate a proposed change set against a pinned graph without applying it.
@@ -1658,7 +1590,6 @@ workbench.graph_contract.preflightEvaluate a proposed change set against a pinne
 result = gc.preflight(snapshot, changes)
 assert result.valid_for_graph_planning and not result.emission_authorized
 ```
-
 
 ## `workbench.editing.Reference`
 
@@ -1687,7 +1618,6 @@ r = editing.Reference("int32", const=True)
 assert r.const and not r.rvalue
 ```
 
-
 ## `workbench.signatures.review_decompiler`
 
 workbench.signatures.review_decompilerCompare a candidate signature with decompiler text using limited heuristics.
@@ -1710,7 +1640,6 @@ workbench.signatures.review_decompilerCompare a candidate signature with decompi
 assert "POSSIBLE_RETURN_WIDTH_CONFLICT" in sig.review_decompiler(signature, "__int64 Get()")
 ```
 
-
 ## `workbench.graph_contract.Node.revision`
 
 workbench.graph_contract.Node.revisionIdentify the current declared node contents for optimistic edit-intent checks.
@@ -1732,7 +1661,6 @@ workbench.graph_contract.Node.revisionIdentify the current declared node content
 ```python
 assert len(node_a.revision) == 64 and node_a.revision != node_a.raw_sha256
 ```
-
 
 ## `workbench.editing.Editor.save`
 
@@ -1762,7 +1690,6 @@ with TemporaryDirectory() as d:
         assert TypeIndex.from_pdb(db).find("TutorialValue")[0].index == i
 ```
 
-
 ## `workbench.signatures.Signature`
 
 workbench.signatures.SignatureRepresent a decoded candidate signature in the bounded MSVC x64 member grammar.
@@ -1788,7 +1715,6 @@ workbench.signatures.SignatureRepresent a decoded candidate signature in the bou
 ```python
 assert isinstance(signature, sig.Signature)
 ```
-
 
 ## `workbench.graph_contract.Snapshot`
 
@@ -1816,7 +1742,6 @@ workbench.graph_contract.SnapshotValidate and group immutable graph facts in can
 assert isinstance(snapshot, gc.Snapshot)
 ```
 
-
 ## `workbench.graph_contract.snapshot_of`
 
 workbench.graph_contract.snapshot_ofSort graph objects by identity and construct a validated Snapshot.
@@ -1838,7 +1763,6 @@ workbench.graph_contract.snapshot_ofSort graph objects by identity and construct
 ```python
 assert gc.snapshot_of([source], [ev_b, ev_a], [], [node_a, node_b], [edge]).id == snapshot.id
 ```
-
 
 ## `workbench.graph_contract.Source`
 
@@ -1866,7 +1790,6 @@ workbench.graph_contract.SourceDescribe one immutable source identity for a grap
 assert gc.Source(source.pdb_sha256, source.producer, source.provenance).id == source.id
 ```
 
-
 ## `workbench.layout.Span`
 
 workbench.layout.SpanDescribe the byte extent of one named field or storage region.
@@ -1893,7 +1816,6 @@ workbench.layout.SpanDescribe the byte extent of one named field or storage regi
 assert layout.Span("field", 4, 2).offset == 4
 ```
 
-
 ## `workbench.graph_contract.Preflight.to_dict`
 
 workbench.graph_contract.Preflight.to_dictExport graph-planning outcome for a report or JSON serialization.
@@ -1916,7 +1838,6 @@ workbench.graph_contract.Preflight.to_dictExport graph-planning outcome for a re
 assert planned.to_dict()["emission_authorized"] is False
 ```
 
-
 ## `workbench.graph_contract.Snapshot.to_dict`
 
 workbench.graph_contract.Snapshot.to_dictExport the graph and its derived identifiers as a dictionary.
@@ -1938,7 +1859,6 @@ workbench.graph_contract.Snapshot.to_dictExport the graph and its derived identi
 ```python
 assert snapshot.to_dict()["snapshot_id"] == snapshot.id
 ```
-
 
 ## `workbench.types.TypeIndex`
 
@@ -1963,7 +1883,6 @@ workbench.types.TypeIndexIndex decoded type records by exact numeric index and o
 ```python
 assert TypeIndex(records).get(record.index) is record
 ```
-
 
 ## `workbench.type_record_views.TypeRecordViews`
 
@@ -1990,7 +1909,6 @@ v = TypeRecordViews(pdb, stream="TPI", expected_source_sha256=pin)
 assert v.first_index <= record.index < v.end_index
 ```
 
-
 ## `workbench.dependencies.Graph.unresolved`
 
 workbench.dependencies.Graph.unresolvedFind missing transitive dependencies of caller-designated complete vertices.
@@ -2012,7 +1930,6 @@ workbench.dependencies.Graph.unresolvedFind missing transitive dependencies of c
 ```python
 assert graph.unresolved({"owner", "member"})["owner"] == ["leaf"]
 ```
-
 
 ## `workbench.graph_contract.Edge.writable_candidate`
 

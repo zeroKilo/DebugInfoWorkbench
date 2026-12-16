@@ -7,10 +7,10 @@ import hashlib
 import struct
 import zlib
 from pathlib import Path
-from .errors import PdbError
-from .util import file_sha256
-from .pdb import PDB
-from .generic_leaf_oracle import read_fieldlist,read_udt
+from workbench.errors import PdbError
+from workbench.util import file_sha256
+from workbench.pdb import PDB
+from workbench.generic_leaf_oracle import read_fieldlist,read_udt
 
 
 def _need(cond,why):
@@ -125,7 +125,7 @@ def verify_compiler_witness(compiler_pdb, *, expected_sha256):
     does not authorize the synthetic same-index conversion by itself.
     """
     _need(file_sha256(compiler_pdb)==expected_sha256,'COMPILER_SOURCE_PIN')
-    from .generic_leaf_oracle import _number, _name, _aligned
+    from workbench.generic_leaf_oracle import _number, _name, _aligned
     with PDB(compiler_pdb) as pdb:
         rows=pdb.tpi()['records'];byid={r.index:r for r in rows}
         result={}

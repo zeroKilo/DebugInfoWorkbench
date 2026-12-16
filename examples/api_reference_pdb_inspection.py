@@ -37,7 +37,7 @@ def inspection_fragments():
     generation += json.loads((REPO / "doc/api/example_sets/pdb_fixture_examples.json").read_text())
     generation += json.loads((REPO / "doc/api/example_sets/pdb_final_examples.json").read_text())
     for name, body in zip(parts[1::2], parts[2::2]):
-        if name in generation or name == 'ctx.pdb.create' or name.startswith('workbench.pdb_builder.'):
+        if name in generation or name in ('ctx.pdb.create', 'ctx.pdb.edit') or name.startswith(('workbench.pdb_builder.', 'workbench.pdb_editor.')):
             continue
         fragments = re.findall(r'```python\n(.*?)\n```', body, re.S)
         assert len(fragments) == 1, name

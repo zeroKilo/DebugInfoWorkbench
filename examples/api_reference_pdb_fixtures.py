@@ -8,7 +8,6 @@ from workbench import Context,pdb
 from workbench.archive import Archive,bundle
 from workbench.errors import PdbError
 from workbench.generic_edit_plan import EditIntent,EditPlan,ProducerRegistry
-from workbench.generic_catalog_fixture import fixture_catalog,create_plan
 from workbench.util import file_sha256
 
 def reject(fn):
@@ -36,25 +35,19 @@ def main(check_snippets=None,witness_dir=None):
         registry=ProducerRegistry.from_mapping(profile,pin)
         plan=db.plan_edit(expected_source_sha256=pin,intents=[intent],source_evidence=explanation,producer_profile=profile)
         snapshot=EditPlan.from_dict(plan)
-        catalog=fixture_catalog();catalog_plan=create_plan(db)
-        catalog_path=root/'catalog.json';catalog_path.write_text(json.dumps(catalog))
-        mixed_profile='SYNTHETIC_CANONICAL_2_PUBLICS_INDEXED_V80'
-        forward_profile='GW09_FIXTURE_CANONICAL_INDEXED_FWD_POINTER_V1'
         graph=db.msf.read_stream(2);graph_path=root/'graph.tpi';graph_path.write_bytes(graph)
         ns_evidence=dict(source='synthetic documentation fixture',abi='synthetic only',mapping='intentionally incomplete negative mapping',indices={})
-        with Archive(bundle(root/'input.zip',[source,catalog_path,graph_path])) as archive:
+        with Archive(bundle(root/'input.zip',[source,graph_path])) as archive:
             ctx=Context(archive,root/'stage',root/'output',root/'cache',mode='integrate')
             values=dict(globals(),**locals())
             if check_snippets is None:
                 for name,snippet in fragments(): exec(compile(snippet,name,'exec'),dict(values))
             else: check_snippets(values)
-            for tag in ('mixed','catalog'):
-                assert (root/f'{tag}-direct.pdb').read_bytes()==(root/'output'/f'{tag}-task.pdb').read_bytes()
-            assert sorted(p.name for p in (root/'output').glob('*.pdb'))==['catalog-task.pdb','mixed-task.pdb']
-            assert sorted(p.name for p in root.glob('*.pdb'))==['catalog-direct.pdb','mixed-direct.pdb']
+            assert not list((root/'output').glob('*.pdb'))
+            assert not list(root.glob('*.pdb'))
         assert file_sha256(source)==pin
         if witness_dir:
             dst=Path(witness_dir);dst.mkdir(parents=True,exist_ok=True)
-            for p in [source,root/'mixed-direct.pdb',root/'catalog-direct.pdb']:shutil.copyfile(p,dst/p.name)
+            for p in [source]:shutil.copyfile(p,dst/p.name)
         print(f'{len(list(fragments()))} fixture and plan fragments passed')
 if __name__=='__main__':main(witness_dir=sys.argv[1] if len(sys.argv)>1 else None)

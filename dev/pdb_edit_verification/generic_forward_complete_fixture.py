@@ -7,13 +7,13 @@ owner is appended in the SAME indexed TPI stream mutation and MSF clone.
 from pathlib import Path
 import hashlib
 import struct
-from .errors import PdbError
-from .util import file_sha256
-from .pdb import PDB
-from . import msf
-from .candidate_lifecycle import CandidateTransaction
-from .generic_leaf_codec import member, fieldlist, udt
-from .indexed_tpi import build, inspect
+from workbench.errors import PdbError
+from workbench.util import file_sha256
+from workbench.pdb import PDB
+from workbench import msf
+from workbench.candidate_lifecycle import CandidateTransaction
+from workbench.generic_leaf_codec import member, fieldlist, udt
+from workbench.indexed_tpi import build, inspect
 
 SOURCE_SHA256='8e73e40c0de9b3a17641df2ff04c0e4f3f3a778db21ee4268cd3ff275d153a1e'
 PROFILE='GW09_FIXTURE_CANONICAL_INDEXED_FWD_POINTER_V1'

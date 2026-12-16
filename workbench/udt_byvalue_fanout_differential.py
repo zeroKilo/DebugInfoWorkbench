@@ -5,7 +5,6 @@ only enumerated source/candidate MSF streams, exact TPI records/hash geometry.
 """
 import hashlib
 import struct
-import zlib
 from pathlib import Path
 
 from .util import file_sha256
@@ -13,7 +12,8 @@ from .codeview import LF_MEMBER
 from .editing import BUILTINS
 from .errors import PdbError
 from .msf import MSF
-from .udt_byvalue_growth_differential import inspect_pair, _v1_name_hash
+from .pdb_edit_compare import compare_expected_tpi
+from .udt_byvalue_growth_differential import inspect_pair
 from .udt_member_rename_differential import _records, _members
 
 
@@ -107,36 +107,11 @@ def compare_candidate_udt_byvalue_fanout(source,candidate,*,child_index,child_na
         if revised[p['parent_field_index']-0x1000]!=original[p['parent_field_index']-0x1000]:
             _fail('PARENT_FIELDLIST_CHANGED')
     if revised!=expected:_fail('UNEXPECTED_TPI_RECORD_CHANGE')
-    header=bytearray(x[2][:56]);struct.pack_into('<I',header,16,sum(map(len,expected)))
-    hs,aux=struct.unpack_from('<HH',x[2],20)
-    if aux!=0xffff:_fail('AUX_HASH_UNSUPPORTED')
-    allowed={2}
-    if hs!=0xffff:
-        if not 5<=hs<len(x):_fail('HASH_INDEX')
-        allowed.add(hs)
-        buckets=struct.unpack_from('<I',x[2],28)[0]
-        if not 0x1000<=buckets<=0x40000:_fail('BUCKETS')
-        values=bytearray(x[hs][:len(original)*4])
-        if len(values)!=len(original)*4:_fail('HASH_LENGTH')
-        for idx,name in [(child_index,child_name)]+specs:
-            struct.pack_into('<I',values,(idx-0x1000)*4,_v1_name_hash(name,buckets))
-        struct.pack_into('<I',values,fi*4,(zlib.crc32(expected[fi],0xffffffff)^0xffffffff)%buckets)
-        offsets=[];pos=0
-        for j,r in enumerate(expected):
-            if not offsets or (pos+len(r))//8192>pos//8192:
-                offsets.append((j+0x1000,pos))
-            pos+=len(r)
-        sparse=b''.join(struct.pack('<II',*v) for v in offsets)
-        struct.pack_into('<6i',header,32,0,len(values),len(values),len(sparse),len(values),0)
-        if y[hs]!=bytes(values)+sparse:_fail('HASH_AND_SPARSE_DIFFERENTIAL')
-    else:
-        if struct.unpack_from('<I',x[2],4)[0]!=56:_fail('HASHLESS_HEADER')
-    if y[2]!=bytes(header)+b''.join(expected):_fail('TPI_STREAM_DIFFERENTIAL')
-    for ix,(before,after) in enumerate(zip(x,y)):
-        if ix not in allowed and before!=after:_fail('UNRELATED_STREAM_CHANGED')
+    changed_streams = compare_expected_tpi(x, y, original, expected,
+        named=dict([(child_index, child_name)] + specs), fieldlists=(fi + 0x1000,))
     return dict(source_sha256=file_sha256(source),
                 candidate_sha256=file_sha256(candidate),
-                changed_logical_streams=sorted(i for i in allowed if x[i]!=y[i]),
+                changed_logical_streams=changed_streams,
                 original_child_size=child_size,new_child_size=child_size+width,
                 parents=[dict(index=p['parent_index'],name=p['parent_name'],
                         original_size=p['parent_size'],new_size=p['parent_size']+width,

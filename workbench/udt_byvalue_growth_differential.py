@@ -5,7 +5,6 @@ record, hash, stream, type-index or source identity change.
 """
 import hashlib
 import struct
-import zlib
 from pathlib import Path
 
 from .util import file_sha256
@@ -13,6 +12,7 @@ from .codeview import LF_CLASS,LF_STRUCTURE,LF_MEMBER
 from .errors import PdbError
 from .editing import BUILTINS
 from .msf import MSF
+from .pdb_edit_compare import compare_expected_tpi
 from .types import TypeIndex
 from .udt_member_rename_differential import _records,_members
 
@@ -111,15 +111,6 @@ def inspect_pair(records, raw_rows, *, child_index, child_name, parent_index, pa
             'child_count':len(child_fields),'parent_count':len(parent_fields),
             'child_field_name_in_parent':tail['name'],'child_field_offset_in_parent':tail['offset']}
 
-def _v1_name_hash(name,bucket):
-    blob=name.encode('utf-8');v=0
-    for i in range(0,len(blob)//4*4,4):v^=struct.unpack_from('<I',blob,i)[0]
-    tail=blob[len(blob)//4*4:]
-    if len(tail)>=2:v^=struct.unpack_from('<H',tail)[0]
-    if len(tail)&1:v^=tail[-1]
-    v|=0x20202020;v^=v>>11
-    return (v^(v>>16))%bucket
-
 def compare_candidate_udt_byvalue_growth(source,candidate,*,child_index,child_name,
                                            parent_index,parent_name,new_field,
                                            child_forward_index=None,max_total_bytes=512*1024*1024):
@@ -160,36 +151,11 @@ def compare_candidate_udt_byvalue_growth(source,candidate,*,child_index,child_na
     struct.pack_into('<H',p,20,pair['parent_size']+width)
     expected[ci]=bytes(c);expected[pi]=bytes(p);expected[fi]=struct.pack('<H',len(body))+body
     if new!=expected:_fail('UNEXPECTED_TYPE_RECORD_CHANGE')
-    hs,aux=struct.unpack_from('<HH',x[2],20)
-    if aux!=0xffff:_fail('AUX_HASH_UNSUPPORTED')
-    allowed={2}
-    hdr=bytearray(x[2][:56]);struct.pack_into('<I',hdr,16,sum(map(len,expected)))
-    if hs!=0xffff:
-        if not 5<=hs<len(x):_fail('HASH_INDEX')
-        allowed.add(hs)
-        bucket=struct.unpack_from('<I',x[2],28)[0]
-        if not 0x1000<=bucket<=0x40000:_fail('BUCKET')
-        values=bytearray(x[hs][:len(old)*4]);
-        if len(values)!=len(old)*4:_fail('HASH_COUNT')
-        for at,name in ((ci,child_name),(pi,parent_name)):
-            struct.pack_into('<I',values,at*4,_v1_name_hash(name,bucket))
-        struct.pack_into('<I',values,fi*4,(zlib.crc32(expected[fi],0xffffffff)^0xffffffff)%bucket)
-        entries=[];off=0
-        for j,r in enumerate(expected):
-            if not entries or (off+len(r))//8192>off//8192:
-                entries.append((j+0x1000,off))
-            off+=len(r)
-        sparse=b''.join(struct.pack('<II',*entry) for entry in entries)
-        struct.pack_into('<6i',hdr,32,0,len(values),len(values),len(sparse),len(values),0)
-        if y[hs]!=bytes(values)+sparse:_fail('INDEPENDENT_HASH_OR_SPARSE_DIFFERENTIAL')
-    else:
-        if struct.unpack_from('<I',x[2],4)[0]!=56:_fail('HASHLESS_HEADER')
-    if y[2]!=bytes(hdr)+b''.join(expected):_fail('INDEPENDENT_TPI_BYTE_DIFFERENTIAL')
-    for i,(before,after) in enumerate(zip(x,y)):
-        if i not in allowed and before!=after:_fail('UNRELATED_STREAM_CHANGED')
+    changed_streams = compare_expected_tpi(x, y, old, expected,
+        named={child_index: child_name, parent_index: parent_name}, fieldlists=(fi + 0x1000,))
     return dict(source_sha256=file_sha256(source),
         candidate_sha256=file_sha256(candidate),
-        changed_logical_streams=sorted(i for i in allowed if x[i]!=y[i]),
+        changed_logical_streams=changed_streams,
         old_child_size=size,new_child_size=size+width,
         old_parent_size=pair['parent_size'],new_parent_size=pair['parent_size']+width,
         unchanged_parent_fieldlist=True,exact_type_indices_retained=True,

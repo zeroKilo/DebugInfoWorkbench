@@ -1,6 +1,6 @@
 # Current documentation and qualification
 
-The V15.249.445 public candidate was based on immutable 14.248.444 STABLE; the V16.250.446 release candidate builds on that candidate. Historical DWARF generation paths and transitional capability gates have been removed. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for the current release qualification, and the historical sections below for prior PDB qualification. The maintainer reported V15 hosted CI passing; explicit stable promotion and hosted CI for subsequent development changes remain separate.
+The V17.251.447 public release candidate builds on immutable V16.250.446 STABLE. Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted V17 CI and explicit stable promotion remain separate.
 
 ## Active reference coverage
 
