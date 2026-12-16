@@ -97,9 +97,22 @@ def test_research_and_source_guard(setup):
     with pytest.raises(PdbError,match='RESEARCH_MODE'):editor.save('candidate.pdb')
     with pytest.raises(WorkbenchError):ctx.pdb.edit_types('original.pdb')
     ctx.set_mode('integrate')
-    path=ctx.input('original.pdb');path.write_bytes(path.read_bytes()+b'x')
-    with pytest.raises(PdbError):editor.save('candidate.pdb')
-    assert not ctx.emit.entries
+    path=ctx.input('original.pdb')
+    original_mode=path.stat().st_mode & 0o777
+    assert original_mode & 0o222 == 0
+    original_digest=file_sha256(source)
+    # Deliberately simulate external source drift without relying on root privileges.
+    try:
+        path.chmod(original_mode | 0o200)
+        path.write_bytes(path.read_bytes()+b'x')
+    finally:
+        path.chmod(original_mode)
+    assert path.stat().st_mode & 0o222 == 0
+    assert file_sha256(path)!=original_digest
+    with pytest.raises(PdbError,match='SOURCE_DRIFT'):editor.validate()
+    with pytest.raises(PdbError,match='STALE_SOURCE_SHA256'):editor.save('candidate.pdb')
+    assert file_sha256(source)==original_digest
+    assert not ctx.emit.entries and not (ctx.emit.root/'candidate.pdb').exists()
 
 def test_snapshot_and_conflict_atomic(setup):
     ctx,_,growth,rows=setup

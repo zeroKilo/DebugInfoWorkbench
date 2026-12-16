@@ -2,6 +2,10 @@
 
 **17.251.447 — public release candidate; not stable.** Based on immutable 16.250.446 STABLE. The separate P09 qualification report records actual local regression, native readback and deterministic archive evidence. Hosted Python 3.10/3.13 checks and explicit promotion remain pending. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
 
+## P09A — CI test permission correction (2026-12-16)
+
+The first hosted Python 3.13 run reported 1 failed, 1,654 passed, 1 skipped and 31 passed subtests. The single failure was `test_research_and_source_guard`: the test attempted to modify a staged input deliberately extracted with mode 0444. The original local run used root and did not reveal the defect. Reproduced under an unprivileged Linux account; the corrected test temporarily enables owner writing only in the disposable test fixture, restores its original read-only mode, verifies the changed digest and requires specific source-drift diagnostics from validation and save. It also checks the original input and absence of an emitted candidate. All 20 public-editor tests passed unprivileged after the correction. Runtime source, runtime version and native format qualification are unchanged. The P09A candidate is distinct from the original P09 archive; hosted requalification remains required.
+
 ## V17 local qualification
 
 - Clean-extracted versioned candidate regression: 1,656 tests and 31 subtests passed on Python 3.13.5, in four disjoint groups (465 ELF/DWARF, 385 PDB generation, 542 editing, 264 shared/documentation/integrity). Python 3.10 syntax parsing succeeds for all 309 repository Python files; actual Python 3.10 runtime and hosted checks are separate.

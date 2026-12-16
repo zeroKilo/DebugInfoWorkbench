@@ -9,10 +9,10 @@
   "change_summary": "Unified source-pinned existing-PDB editor; bounded type and symbol editing; canonical metadata, offline migration and fixture relocation; limitations register.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
-    "id": "V17_P09",
-    "parent_archive_sha256": "f6190364a410685ef28f65d3626d0062e50b94c16f7b7b6adbc2dca2775e5df2",
-    "parent_checkpoint": "V17_P08C",
-    "qualification_status": "Public release candidate; see separate qualification evidence; hosted CI pending"
+    "id": "V17_P09A",
+    "parent_archive_sha256": "e41a1657c86f8b1a6ebe7a5735cdd36638be716d0ca978d15cff25796f2555cd",
+    "parent_checkpoint": "V17_P09",
+    "qualification_status": "CI test permission correction; runtime unchanged; hosted rerun pending"
   },
   "distribution_status": "V17 public release candidate; hosted CI and explicit stable promotion pending",
   "license": "MIT",
