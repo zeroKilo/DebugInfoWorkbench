@@ -393,8 +393,8 @@
       "size": 3807
     },
     "doc/schemas/INVENTORY.md": {
-      "sha256": "25a6ec951cf82627cd270beff95359ef7eb40026b064d2772460c0775021e612",
-      "size": 7337
+      "sha256": "90eb888e5307e7a79122d1effc74fd90acce0ca6f5a1f00662c32f2a88d15648",
+      "size": 7250
     },
     "doc/schemas/PDB_EDIT_DRAFT.md": {
       "sha256": "d5b45a765250c5e1755c7fbbdfe776e03798fce54b7b835bcb446f136f6aa32e",
@@ -413,20 +413,20 @@
       "size": 6563
     },
     "doc/schemas/RETURNED_RECORDS.md": {
-      "sha256": "6a6ca3c061b0b052c4a5cfd49d689c6ccf889ad3821edaa7137dc4e274617e35",
-      "size": 37584
+      "sha256": "d40b9a5dc8ca99f8f87a3a2c62b590b1acecc53a20edede3fe617f5e9d6d3b17",
+      "size": 36932
     },
     "doc/schemas/SHARED.md": {
       "sha256": "6d74402729b6234ddcee6821c36c40d5c71014a17e101a19a8acf86ec73c6511",
       "size": 11998
     },
     "doc/schemas/inventory.json": {
-      "sha256": "3b1de7b8e56ff8829e75df0669f9735bb9f9857dc25ddcffe7c2431ec3d7927a",
-      "size": 48538
+      "sha256": "35ef15ed8891db291768da179e82dee9f9ee15787c34164caa240e94c99b7220",
+      "size": 46571
     },
     "doc/schemas/returned_records.json": {
-      "sha256": "3df27a1917e59a90ec3bc22be46dde756b1c0dd9b2c8ace6f43a1b87e8993108",
-      "size": 14690
+      "sha256": "41130dffb4461ff45e98c0c2509c1b77793f4bf05f785d0be6c694c0b0c9aa2d",
+      "size": 14120
     },
     "doc/tutorials/ELF_DWARF_COMPANION.md": {
       "sha256": "b0198e5427b62e8a27a54555d29dbfe64a649e96ea675edf59ed813802eadd80",
@@ -561,8 +561,8 @@
       "size": 1102
     },
     "metadata/RUNTIME_HASHES.json": {
-      "sha256": "9763db6b450d192441c05458ba2eb1b9d314e8124170b7050dba450de8a4972b",
-      "size": 19968
+      "sha256": "0f3c4f78b7d9abde0b09a61eb62c98e3735f9c7540793f7c662dde13de9ab017",
+      "size": 19779
     },
     "metadata/VERSION_HISTORY.json": {
       "sha256": "0d1dd108407504e1627df180fdc58b1a8fefad6c45a94763b293f62d5faecc8b",
