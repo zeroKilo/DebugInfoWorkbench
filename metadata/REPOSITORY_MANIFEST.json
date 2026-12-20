@@ -5,8 +5,8 @@
   },
   "files": {
     ".gitattributes": {
-      "sha256": "233f1bb77a7cd6b32d153b4f2f54fae98f12d8c02909b1a6be7066db78e8faff",
-      "size": 105
+      "sha256": "d0a6dacacbff1e36bbdd92d908dc26aaf4b2bc4cd74b619d89d11cc9866e8836",
+      "size": 103
     },
     ".github/ISSUE_TEMPLATE/bug_report.md": {
       "sha256": "31ab783b9d7b00b49ac856bad60ce25cc0dcbca0c3ec65176f02cbb588b9584e",
