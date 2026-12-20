@@ -5,8 +5,8 @@
   },
   "files": {
     ".gitattributes": {
-      "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
-      "size": 66
+      "sha256": "233f1bb77a7cd6b32d153b4f2f54fae98f12d8c02909b1a6be7066db78e8faff",
+      "size": 105
     },
     ".github/ISSUE_TEMPLATE/bug_report.md": {
       "sha256": "31ab783b9d7b00b49ac856bad60ce25cc0dcbca0c3ec65176f02cbb588b9584e",
@@ -25,16 +25,16 @@
       "size": 2049
     },
     "AGENTS.md": {
-      "sha256": "1b9075302f0ced3923961dd73938ad254061b6b23262aa99a2ba22065e2c3f99",
-      "size": 12592
+      "sha256": "d6a9d9823692b9b5d83856a4b60a8344a7dc285fdf9b0079c3dbdc98682058ac",
+      "size": 12604
     },
     "LICENSE": {
       "sha256": "e06ce96320e1c285abf2249d865f670e66c07a6aa684456efdafc77e01555081",
       "size": 1096
     },
     "README.md": {
-      "sha256": "0e5d329158c2902c8b47ff33c55ffdf474ab87d9bd6311e80bd01e516aea20a3",
-      "size": 13231
+      "sha256": "f1892c147c60cfe00f060582495e7b9f7374d0b196fd88f62fb3da25203d71bc",
+      "size": 13243
     },
     "dev/pdb_edit_migration/convert.py": {
       "sha256": "abd2618e741a038aabd764b097cb3887aaece2f9bde2b2fcb6707cf3a3320d93",
@@ -105,8 +105,8 @@
       "size": 2499
     },
     "doc/CHANGELOG.md": {
-      "sha256": "c53f8a7d6b65e084e68fabb9c3275a2d8102c38bc15e8a87bdf9bf71316f1c3e",
-      "size": 8981
+      "sha256": "6e4c22a83ca1f84fce1cb024f73ad0742f52fef41fbb5dc0d0aab486489ffba6",
+      "size": 8993
     },
     "doc/CONTRIBUTING.md": {
       "sha256": "49c76a8a545c196a1d4f9166e120dd452aebe05afdb3817e5ee455088a74331f",
@@ -289,8 +289,8 @@
       "size": 4901
     },
     "doc/contributing/DOCUMENTATION_STANDARDS.md": {
-      "sha256": "c4d49d10123b148dbc5736c82f54802b956f09be332fd2e5dfa9f66aaef48675",
-      "size": 10724
+      "sha256": "6977dbe045af1b9876970596bbdbf50124b668925b7d24ad7dc22737835be028",
+      "size": 10771
     },
     "doc/getting-started/FIRST_TASK.md": {
       "sha256": "6b1b0f2bf84abd862923b83916984e619dac7d020685e514149f0e2383d630bf",
@@ -369,8 +369,8 @@
       "size": 1643
     },
     "doc/release/PUBLIC_TEST_RESULTS.md": {
-      "sha256": "a4d5ee1e1300a912a3df3e6c3e9b28194787292c1d539b8e8ecb9aac2ea0653d",
-      "size": 9181
+      "sha256": "b777164ed2eca3166d988376a68bd1ad5bff8fdf640ea7919e8d2d04d215c9f3",
+      "size": 9193
     },
     "doc/release/SOURCE_PROVENANCE.md": {
       "sha256": "c6d6b34415d4370b287803b0684c9e520ef6ed1de6d0eb0fc92ff36a3d148042",
@@ -413,8 +413,8 @@
       "size": 6249
     },
     "doc/schemas/QUALIFICATION.md": {
-      "sha256": "7c10a7f55528c25ee0da7ea192273aa55612964321679f5d4e3272f3b7685e80",
-      "size": 6571
+      "sha256": "f0d38960e1d319aeac6f55fb1257165793576339b6a262c38930afd727f0aa5a",
+      "size": 6583
     },
     "doc/schemas/RETURNED_RECORDS.md": {
       "sha256": "245f60e755604a7ba872e46c0bfd8c097cfcbdcf6d8af26c9b6821ab59fa2436",
@@ -569,8 +569,8 @@
       "size": 19779
     },
     "metadata/VERSION_HISTORY.json": {
-      "sha256": "2321dfff0545495bb3dccfb06186b7c2d404ba29252c251230097043fa0aff96",
-      "size": 1190
+      "sha256": "d5931a99ba6f867129664d78d8452059dbc9ea3340a9d7644e434132112ae912",
+      "size": 1214
     },
     "requirements-dev.txt": {
       "sha256": "466c8318dc1efffad8caa0045ff26fd288b845bb3f0a47a3e4dc4713e68b5945",

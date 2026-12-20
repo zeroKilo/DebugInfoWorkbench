@@ -6,7 +6,7 @@
 - GSI read-only qualification of the local global-symbol families: S_LDATA32, S_GTHREAD32 and S_LPROCREF accepted (previous 0x1125/0x1108/0x1107/0x110d set); the GSI record reference count is accepted as written by the compiler. 62/62 pairs, 128,803 indexed entries, families equal LLVM `--globals` counts.
 - MSVC public append on the first-start sparse layout: public-only edits may read the sparse TPI layout; the producer-component audit accepts the `8KiB-first-start` scheme read-only (TPI alignment 4, IPI alignment 2 for 18-byte records). 54/58 MSVC pairs validated, saved and LLVM-verified.
 - Mixed isolated-structure addition + public editing on the same 54 pairs (TPI tail unchanged, public path unchanged).
-- Still held: 4 libcrypto_3/libssl_3 MSVC pairs (PSI thunk/section layout), the zlib/solo public path, module-procedure audit on the MSVC GSI layout, and field-list continuation writing. Hosted CI pending (since 2026-12-21).
+- Still held: 4 libcrypto_3/libssl_3 MSVC pairs (PSI thunk/section layout), the zlib/solo public path, module-procedure audit on the MSVC GSI layout, and field-list continuation writing. Hosted CI green: Python 3.10 + 3.13 (2026-12-20).
 
 ## 18.267.470 — stable (2026-12-20; strict MSVC image binding and real-world qualification)
 

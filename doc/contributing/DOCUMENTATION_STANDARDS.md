@@ -112,8 +112,9 @@ Rules:
   `doc/release/PUBLIC_TEST_RESULTS.md` generator lines. Change the source and run
   `tools/build_api_inventory.py`, `tools/build_schema_inventory.py` or
   `tools/build_returned_reference.py`, then reseal as described in `doc/release/PACKAGING.md`.
-- Line endings are LF (the repository `.gitattributes` has `* text=auto`). After regenerating files
-  on Windows, normalize CRLF to LF before `tools/build_release.py refresh`.
+- Line endings are LF (the repository `.gitattributes` pins `* text=auto eol=lf`, so checkout stays LF
+  on Windows too). After regenerating files on Windows, normalize CRLF to LF before
+  `tools/build_release.py refresh`.
 - Keep one blank line between adjacent function definitions (repository convention).
 - Markdown tables have a header row and a separator row; escape literal pipes in cells.
 

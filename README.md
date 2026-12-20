@@ -164,7 +164,7 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Project status
 
-Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **16.250.446 STABLE** (2026-12-15), **17.251.447 STABLE** (2026-12-16) and **18.267.470 STABLE** (2026-12-20) remain immutable. **19.271.475 STABLE** is the current release: documentation standards with an automated drift checker, read-only qualification of the local GSI symbol families, public append on the MSVC sparse first-start layout, and mixed structure-add + public editing. Hosted CI pending (since 2026-12-21). The optional engine-specific reader is not available in this edition.
+Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **16.250.446 STABLE** (2026-12-15), **17.251.447 STABLE** (2026-12-16) and **18.267.470 STABLE** (2026-12-20) remain immutable. **19.271.475 STABLE** is the current release: documentation standards with an automated drift checker, read-only qualification of the local GSI symbol families, public append on the MSVC sparse first-start layout, and mixed structure-add + public editing. Hosted CI green: Python 3.10 + 3.13 (2026-12-20). The optional engine-specific reader is not available in this edition.
 
 The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](doc/release/PUBLIC_TEST_RESULTS.md) and [source provenance](doc/release/SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
 
