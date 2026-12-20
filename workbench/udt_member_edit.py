@@ -50,9 +50,10 @@ def load_member_source(source, output, digest, type_index, name):
                   and not r.forward and r.field_list == field]
         if owners != [type_index]:
             _reject('SHARED_FIELDLIST')
-        raw, hs, hashes, rows = read_edit_tpi(prior, records)
+        native = read_edit_tpi(prior, records)
     return _MemberSource(source, output, digest, type_index, owner['size'],
-                         owner['source_member_count'], field, raw, hs, hashes, tuple(rows))
+                         owner['source_member_count'], field, native.raw, native.hash_index,
+                         native.hashes, native.rows)
 
 def rebuild_member_streams(plan, new_field, *, new_owner=None):
     """Replace only the admitted fieldlist and optional member-count record."""

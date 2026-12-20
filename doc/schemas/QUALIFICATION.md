@@ -1,6 +1,6 @@
 # Current documentation and qualification
 
-The V17.251.447 public release candidate builds on immutable V16.250.446 STABLE. Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted V17 CI and explicit stable promotion remain separate.
+The 18.267.470 stable edition builds on immutable 17.251.447 STABLE (accepted 2026-12-16). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V18 adds configurable editing resource budgets, content-based producer admission, optional PE/PDB binding, real-world MSVC corpus qualification and strict 12-slot image binding, qualified with LLVM 19.1.7 on Windows and Linux. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI on this revision remains pending.
 
 ## Active reference coverage
 

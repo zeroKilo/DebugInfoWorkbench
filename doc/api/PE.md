@@ -148,6 +148,10 @@ workbench.pe.compare_imagesCompare two PE images at equal RVAs, irrespective of 
 
 **Alias of:** `workbench.pe_image.compare_images`.
 
+**Alias of:** `workbench.pe_image.compare_images`.
+
+**Alias of:** `workbench.pe_image.compare_images`.
+
 **Inputs:** left,right: local paths or PE objects. start_rva and size: byte interval (default to largest image end); view: raw or mapped; normalize_relocations: optional validated DIR64 comparison; max_regions: retained changed runs; chunk_size: 8 bytes to 1 MiB; max_relocation_blocks/max_relocation_entries: scan budgets.
 
 **Returns:** dict with source hashes/bases, rva,size,view,normalize_relocations, counts and section_counts, regions, omitted_regions, relocation_evidence, read_only and no_equivalence_or_safety_claim. Counts partition requested bytes; raw_equal, raw_different, relocation_adjusted_equal, held_ambiguous, missing_file_backing, virtual_zero_fill, unmapped, unsupported.
@@ -169,6 +173,10 @@ workbench.pe.PE.directory_inventoryDescribe data directories and their on-disk m
 **Signature:** `workbench.pe.PE.directory_inventory()`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pe_image.py:150](../../workbench/pe_image.py#L150)
+
+**Alias of:** `workbench.pe_image.PEImageMixin.directory_inventory`.
+
+**Alias of:** `workbench.pe_image.PEImageMixin.directory_inventory`.
 
 **Alias of:** `workbench.pe_image.PEImageMixin.directory_inventory`.
 
@@ -240,6 +248,10 @@ workbench.pe.PE.iter_base_relocationsInspect ordinary AMD64 PE32+ base relocatio
 
 **Alias of:** `workbench.pe_image.PEImageMixin.iter_base_relocations`.
 
+**Alias of:** `workbench.pe_image.PEImageMixin.iter_base_relocations`.
+
+**Alias of:** `workbench.pe_image.PEImageMixin.iter_base_relocations`.
+
 **Inputs:** max_blocks/max_entries: positive scan budgets, default 100000/250000.
 
 **Returns:** Iterator of dicts: site_rva,type,type_name,width,record_rva,status; DIR64 also aligned. ABSOLUTE type 0 is padding; DIR64 type 10 width 8. Missing directory yields no rows.
@@ -286,6 +298,10 @@ workbench.pe.PE.iter_importsInspect ordinary AMD64 PE32+ import table entries.
 
 **Alias of:** `workbench.pe_image.PEImageMixin.iter_imports`.
 
+**Alias of:** `workbench.pe_image.PEImageMixin.iter_imports`.
+
+**Alias of:** `workbench.pe_image.PEImageMixin.iter_imports`.
+
 **Inputs:** max_descriptors and max_thunks: bounds for descriptor loop and per-descriptor thunk loop.
 
 **Returns:** Iterator of dicts with dll,descriptor_rva,thunk_rva,iat_rva,width,status,kind; name/hint or ordinal. Missing directory yields no rows.
@@ -307,6 +323,10 @@ workbench.pe.PE.iter_rva_runsDescribe mapping provenance across an RVA interval 
 **Signature:** `workbench.pe.PE.iter_rva_runs(rva, size, *, view='mapped')`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pe_image.py:93](../../workbench/pe_image.py#L93)
+
+**Alias of:** `workbench.pe_image.PEImageMixin.iter_rva_runs`.
+
+**Alias of:** `workbench.pe_image.PEImageMixin.iter_rva_runs`.
 
 **Alias of:** `workbench.pe_image.PEImageMixin.iter_rva_runs`.
 
@@ -356,6 +376,10 @@ workbench.pe.PEParse the on-disk PE header and section table, without executing 
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** path: local PE file; accepts PE32 or PE32+ optional header.
 
 **Returns:** PE object: path, file_size, machine, optional_magic, pe_kind, entry_point_rva, subsystem, size_of_headers, image_base, size_of_image, file_alignment, section_alignment, exception_directory, data_directories, section_table_offset, raw_section_headers, sections. Section dict keys: name, rva, virtual_size, raw_size, offset, characteristics.
@@ -382,6 +406,14 @@ workbench.pe_target_profile.PETargetProfileImmutable record describing a target 
 
 **Declared fields:** `name: str`, `machine: int`, `pe_kind: str`, `pointer_size: int`, `cv_near_pointer_kind: int`, `cv_compiler_cpu: int`, `cv_calling_conventions: tuple[int, ...]`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `machine: int`, `pe_kind: str`, `pointer_size: int`, `cv_near_pointer_kind: int`, `cv_compiler_cpu: int`, `cv_calling_conventions: tuple[int, ...]`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `machine: int`, `pe_kind: str`, `pointer_size: int`, `cv_near_pointer_kind: int`, `cv_compiler_cpu: int`, `cv_calling_conventions: tuple[int, ...]`.
+
 **Inputs:** Fields: name (str), machine (int COFF ID), pe_kind (str), pointer_size (bytes), cv_near_pointer_kind (int), cv_compiler_cpu (int), cv_calling_conventions (tuple[int,...]).
 
 **Returns:** Frozen dataclass. x64 has pointer_size=8, x86=4.
@@ -403,6 +435,10 @@ workbench.pe.PE.read_rvaRead an RVA interval with provenance instead of guessing
 **Signature:** `workbench.pe.PE.read_rva(rva, size, *, view='mapped', max_read=16 << 20)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pe_image.py:109](../../workbench/pe_image.py#L109)
+
+**Alias of:** `workbench.pe_image.PEImageMixin.read_rva`.
+
+**Alias of:** `workbench.pe_image.PEImageMixin.read_rva`.
 
 **Alias of:** `workbench.pe_image.PEImageMixin.read_rva`.
 
@@ -558,11 +594,11 @@ workbench.aslr.validateValidate section-relative debug-record address arithmetic
 
 **Signature:** `workbench.aslr.validate(pe_path, pdb_path, *, load_bases, expected_rvas=None, max_records=1000000, max_symbol_bytes=128 * 1024 * 1024, expected_pe_sha256=None, expected_pdb_sha256=None)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/aslr.py:179](../../workbench/aslr.py#L179)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/aslr.py:211](../../workbench/aslr.py#L211)
 
 **Inputs:** pe_path,pdb_path: local file paths. Required load_bases: list/tuple of 1–32 unsigned integer bases; preferred base prepended and duplicates removed. expected_rvas: optional dict keyed by (stream,record_offset) tuple. max_records=1,000,000 (up to 2,000,000); max_symbol_bytes=128 MiB (up to 512 MiB). Optional lowercase SHA-256 pins; both required for detached PE without RSDS.
 
-**Returns:** Deterministic workbench.aslr_address_validation.v1 report with status resolved/invalid/held_no_records, source_sha256, identity, architecture,address_width,preferred_base,load_bases,section_count,records,counts,invalid_records,missing_expected_records,scanned_records,other_record_kinds,loader_verified=False,promotion_authorized=False. Each supported physical record has segment/offset, stream/record_offset, canonical rva, vas in base order, backing, extent (known procedures only), round_trip and issues.
+**Returns:** Deterministic workbench.aslr_address_validation.v1 report with status resolved/resolved_with_held/invalid/held_no_records, source_sha256, identity, architecture,address_width,preferred_base,load_bases,section_count,records,counts,invalid_records,held_records,missing_expected_records,scanned_records,other_record_kinds,loader_verified=False,promotion_authorized=False. Each supported physical record has segment/offset, stream/record_offset, canonical rva, vas in base order, backing, extent (known procedures only), round_trip and issues; extended-layout zero-segment and absolute-segment records carry held_zero_segment or held_absolute_descriptor with no projected RVA/VA.
 
 **Errors and limitations:** WorkbenchError/PdbError on unsupported direct section mapping, OMAP, invalid geometry, identity mismatch, missing required pins, width overflow or budgets; row errors yield invalid status. Supports matching AMD64 PE32+ and i386 PE32. Does not validate actual loader behavior, live debugger, all symbol kinds or ABI.
 
@@ -584,7 +620,7 @@ ctx.pe.validate_aslr_addressesValidate a matching PE/PDB pair in the input archi
 
 **Inputs:** pe_name,pdb_name: exact archive members. Required load_bases: list/tuple of 1–32 unsigned integer bases; preferred base prepended and duplicates removed. expected_rvas: optional dict keyed by (stream,record_offset) tuple. max_records=1,000,000 (up to 2,000,000); max_symbol_bytes=128 MiB (up to 512 MiB). Optional lowercase SHA-256 pins; both required for detached PE without RSDS.
 
-**Returns:** Deterministic workbench.aslr_address_validation.v1 report with status resolved/invalid/held_no_records, source_sha256, identity, architecture,address_width,preferred_base,load_bases,section_count,records,counts,invalid_records,missing_expected_records,scanned_records,other_record_kinds,loader_verified=False,promotion_authorized=False. Each supported physical record has segment/offset, stream/record_offset, canonical rva, vas in base order, backing, extent (known procedures only), round_trip and issues.
+**Returns:** Deterministic workbench.aslr_address_validation.v1 report with status resolved/resolved_with_held/invalid/held_no_records, source_sha256, identity, architecture,address_width,preferred_base,load_bases,section_count,records,counts,invalid_records,held_records,missing_expected_records,scanned_records,other_record_kinds,loader_verified=False,promotion_authorized=False. Each supported physical record has segment/offset, stream/record_offset, canonical rva, vas in base order, backing, extent (known procedures only), round_trip and issues; extended-layout zero-segment and absolute-segment records carry held_zero_segment or held_absolute_descriptor with no projected RVA/VA.
 
 **Errors and limitations:** WorkbenchError/PdbError on unsupported direct section mapping, OMAP, invalid geometry, identity mismatch, missing required pins, width overflow or budgets; row errors yield invalid status. Supports matching AMD64 PE32+ and i386 PE32. Does not validate actual loader behavior, live debugger, all symbol kinds or ABI.
 

@@ -1,6 +1,10 @@
 # Release candidate qualification
 
-**17.251.447 — public release candidate; not stable.** Based on immutable 16.250.446 STABLE. The separate P09 qualification report records actual local regression, native readback and deterministic archive evidence. Hosted Python 3.10/3.13 checks and explicit promotion remain pending. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
+**18.267.470 — stable (2026-12-20).** Based on immutable 17.251.447 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
+
+## V18 local and native qualification (2026-12-20)
+
+The V18 tree adds 11 regression tests (2,200 total plus 31 subtests). The complete suite passed on Python 3.12.14 on Windows (four environment skips) and as the unprivileged `nobody` user on Python 3.13.5 in WSL2 Debian with zero skips. Native qualification used LLVM 19.1.7 on both platforms against the 62-pair project corpus (CPython 3.12.8 MSVC plus zlib 1.3.1 Clang/LLD): 131 LLVM readbacks, 1,109 sparse index entries, 40 negative identity/geometry controls and 169 LLVM arity confirmations. All ten archived P06C evidence reports reproduce byte-identically; `gates.json` changes exactly the 58 MSVC strict-binding holds from `ASLR_UNSUPPORTED_DBI_DEBUG_HEADER` to `accepted_read_only`. Hosted Python 3.10/3.13 CI on this revision remains pending.
 
 ## P09A — CI test permission correction (2026-12-16)
 

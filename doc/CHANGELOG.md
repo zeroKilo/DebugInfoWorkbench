@@ -1,5 +1,17 @@
 # Changelog
 
+## 18.267.470 — stable (2026-12-20; strict MSVC image binding and real-world qualification)
+
+- Strict 12-slot DBI debug-header image binding for MSVC PDBs (x86 slots 0, 5, 9; x64 slot 5): fixed machine-specific roles, an unused final slot, non-aliased referenced streams and the frame-zero absolute descriptor, with zero-segment and absolute-segment coordinates reported held outside ordinary address conversion.
+- Configurable per-editor resource budgets (28 parameters) with positive-integer validation and candidate-size guards.
+- Content-based producer admission: automatic packed-PSI detection, existing same-address (ICF) aliases and section-zero public preservation with stream-role protection.
+- Optional PE/PDB binding (`pe=`, `expected_pe_sha256`) with exact identity, section-header and coordinate checks.
+- Large-scale public editing: 103,441-public transactions and a 130.40 MiB source; save preparation reduced 10.16 s to 6.98 s.
+- Procedure batches and pinned reassignment on x86 and x64, combined public+procedure transactions, and a read-only module-procedure audit.
+- Wide inline numerics and editing at the exact 65,536-byte field-list boundary; field-list continuation reading preserved.
+- Real-world MSVC corpus qualification: CPython 3.12.8 (29 x86 + 29 x64) and zlib 1.3.1 Clang/LLD builds (62 PE/PDB pairs); isolated structure additions reproduced on all 58 MSVC files; 1,109 sparse index entries verified with LLVM.
+- 2,200 regression tests and 31 subtests, green as an unprivileged user on Linux (Python 3.13.5) and on Windows (Python 3.12.14); native qualification reproduced with LLVM 19.1.7 on both platforms. Hosted CI on this revision remains pending.
+
 ## 17.251.447 — release candidate (unified existing-PDB editing)
 
 - Add `ctx.pdb.edit()` with one source-pinned metadata envelope, incremental staging, read-only validation and atomic publication. The former low-level service is now `ctx.pdb.edit_types()`.

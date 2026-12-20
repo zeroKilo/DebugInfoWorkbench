@@ -83,6 +83,10 @@ workbench.dwarf_builder.DWARFBuilderTask-facing canonical DWARF creation object;
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** ctx: trusted task Context; source, language and capacity as for ctx.elf.create.
 
 **Returns:** Empty source-pinned DWARFBuilder.
@@ -105,6 +109,10 @@ workbench.elf_dwarf_reader.DwarfReadErrorIdentify an expected physical DWARF dec
 **Signature:** `workbench.elf_dwarf_reader.DwarfReadError (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf_dwarf_reader.py:22](../../workbench/elf_dwarf_reader.py#L22)
+
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
 
 **Constructor:** inherited or implicit; inspect source.
 
@@ -132,6 +140,10 @@ workbench.elf.ElfErrorIdentify an expected ELF inventory or identity failure.
 
 **Constructor:** inherited or implicit; inspect source.
 
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
+
 **Inputs:** Normal Exception arguments, typically a diagnostic message.
 
 **Returns:** WorkbenchError subclass instance; the exception text may contain a legacy diagnostic code.
@@ -153,6 +165,14 @@ workbench.elf.ElfInventoryHold the parsed ELF inventory and its source identity.
 **Signature:** `workbench.elf.ElfInventory (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/elf.py:40](../../workbench/elf.py#L40)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `sha256: str`, `file_size: int`, `machine: int`, `abi_flags: int`, `elf_type: int`, `sections: tuple`, `segments: tuple`, `symbols: tuple`, `section_header_sha256: str`, `program_header_sha256: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `sha256: str`, `file_size: int`, `machine: int`, `abi_flags: int`, `elf_type: int`, `sections: tuple`, `segments: tuple`, `symbols: tuple`, `section_header_sha256: str`, `program_header_sha256: str`.
 
 **Constructor:** dataclass fields.
 

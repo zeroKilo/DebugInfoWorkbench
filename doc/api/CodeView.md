@@ -12,7 +12,7 @@ workbench.module_symbols.association_candidatesReturn existing reference-backed 
 
 **Signature:** `workbench.module_symbols.association_candidates(pdb, identity=None)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:178](../../workbench/module_symbols.py#L178)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:265](../../workbench/module_symbols.py#L265)
 
 **Inputs:** pdb: open PDB; identity: optional (name, section, offset) triple.
 
@@ -184,6 +184,14 @@ workbench.procedures.DirectProcedureRepresent an existing inline S_GPROC32/S_LPR
 
 **Declared fields:** `name: str`, `segment: int`, `offset: int`, `type_index: int`, `record_start: int`, `type_field_offset: int`, `kind: int`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `segment: int`, `offset: int`, `type_index: int`, `record_start: int`, `type_field_offset: int`, `kind: int`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `segment: int`, `offset: int`, `type_index: int`, `record_start: int`, `type_field_offset: int`, `kind: int`.
+
 **Inputs:** name,segment,offset,type_index,record_start,type_field_offset,kind.
 
 **Returns:** Frozen DirectProcedure. No extent field in this projection; type_index may be zero.
@@ -211,6 +219,14 @@ workbench.codeview.MemberRepresent a field-list subrecord (not always an instanc
 
 **Declared fields:** `kind: int`, `name: str | None`, `type_index: int | None`, `offset: int | None`, `attributes: int`, `details: dict | None`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `kind: int`, `name: str | None`, `type_index: int | None`, `offset: int | None`, `attributes: int`, `details: dict | None`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `kind: int`, `name: str | None`, `type_index: int | None`, `offset: int | None`, `attributes: int`, `details: dict | None`.
+
 **Inputs:** kind,name,type_index,offset,attributes,details (optional dict). offset may be an instance offset, enum value, or None for non-instance declarations.
 
 **Returns:** Frozen Member. details can contain virtual-base/runtime offsets, overload count, virtual-method properties or nested declaration metadata.
@@ -232,7 +248,15 @@ workbench.module_symbols.ModuleInfoRepresent one DBI module record.
 
 **Signature:** `workbench.module_symbols.ModuleInfo (record class)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:17](../../workbench/module_symbols.py#L17)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:18](../../workbench/module_symbols.py#L18)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `index: int`, `stream: int`, `symbol_bytes: int`, `name: str`, `object_name: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `index: int`, `stream: int`, `symbol_bytes: int`, `name: str`, `object_name: str`.
 
 **Constructor:** dataclass fields.
 
@@ -259,7 +283,7 @@ workbench.module_symbols.modulesRead DBI module records and validate stream boun
 
 **Signature:** `workbench.module_symbols.modules(pdb)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:65](../../workbench/module_symbols.py#L65)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:66](../../workbench/module_symbols.py#L66)
 
 **Inputs:** pdb: open PDB instance with DBI stream.
 
@@ -397,7 +421,15 @@ workbench.module_symbols.ProcedureReferenceRepresent an existing global procedur
 
 **Signature:** `workbench.module_symbols.ProcedureReference (record class)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:25](../../workbench/module_symbols.py#L25)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:26](../../workbench/module_symbols.py#L26)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `module_index: int`, `module_stream: int`, `module_offset: int`, `reference_offset: int`, `section: int`, `offset: int`, `length: int`, `type_index: int`, `type_field_offset: int`, `record_kind: int`, `record_end: int`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `module_index: int`, `module_stream: int`, `module_offset: int`, `reference_offset: int`, `section: int`, `offset: int`, `length: int`, `type_index: int`, `type_field_offset: int`, `record_kind: int`, `record_end: int`.
 
 **Constructor:** dataclass fields.
 
@@ -430,6 +462,14 @@ workbench.procedures.PrototypeRepresent the strict decoded signature of an exist
 
 **Declared fields:** `type_index: int`, `member: bool`, `return_type: int`, `parameters: tuple`, `call: int`, `owner_type: int | None`, `this_type: int | None`, `this_adjust: int`, `receiver_const: bool`, `owner_forward: bool`, `function_options: int`, `variadic: bool`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `type_index: int`, `member: bool`, `return_type: int`, `parameters: tuple`, `call: int`, `owner_type: int | None`, `this_type: int | None`, `this_adjust: int`, `receiver_const: bool`, `owner_forward: bool`, `function_options: int`, `variadic: bool`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `type_index: int`, `member: bool`, `return_type: int`, `parameters: tuple`, `call: int`, `owner_type: int | None`, `this_type: int | None`, `this_adjust: int`, `receiver_const: bool`, `owner_forward: bool`, `function_options: int`, `variadic: bool`.
+
 **Inputs:** type_index,member,return_type,parameters (tuple of fixed TypeIndices),call,owner_type,this_type,this_adjust,receiver_const,owner_forward,function_options,variadic. The last four have defaults.
 
 **Returns:** Frozen Prototype. this_type None for free or static signatures; variadic marks a trailing encoded T_NOTYPE separate from fixed parameters.
@@ -452,6 +492,14 @@ workbench.codeview.PublicRepresent one S_PUB32 symbol at its original physical l
 **Signature:** `workbench.codeview.Public (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/codeview.py:20](../../workbench/codeview.py#L20)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `kind: int`, `name: str`, `segment: int`, `offset: int`, `flags: int`, `record_offset: int`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `kind: int`, `name: str`, `segment: int`, `offset: int`, `flags: int`, `record_offset: int`.
 
 **Constructor:** dataclass fields.
 
@@ -484,6 +532,14 @@ workbench.codeview.RecordRepresent a physical TPI/IPI record with selectively de
 
 **Declared fields:** `index: int`, `kind: int`, `payload: bytes`, `name: str | None`, `size: int | None`, `forward: bool`, `field_list: int | None`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `index: int`, `kind: int`, `payload: bytes`, `name: str | None`, `size: int | None`, `forward: bool`, `field_list: int | None`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `index: int`, `kind: int`, `payload: bytes`, `name: str | None`, `size: int | None`, `forward: bool`, `field_list: int | None`.
+
 **Inputs:** index: TypeIndex; kind: numeric leaf; payload: record body excluding framing; optional name,size,forward,field_list.
 
 **Returns:** Frozen Record. Unknown/unprojected fields may be None; forward is a decoded bit, not proof of an empty layout.
@@ -505,7 +561,7 @@ workbench.module_symbols.referencesResolve existing S_PROCREF records to existin
 
 **Signature:** `workbench.module_symbols.references(pdb, *, require_public=False)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:130](../../workbench/module_symbols.py#L130)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:216](../../workbench/module_symbols.py#L216)
 
 **Inputs:** pdb: open PDB; require_public: if True require matching physical public name, section and offset.
 
@@ -529,6 +585,14 @@ workbench.procedures.ReferenceTypeRepresent a conservatively decoded explicit C+
 **Signature:** `workbench.procedures.ReferenceType (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/procedures.py:54](../../workbench/procedures.py#L54)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `type_index: int`, `referent_type: int`, `is_const: bool`, `rvalue: bool`, `is_volatile: bool`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `type_index: int`, `referent_type: int`, `is_const: bool`, `rvalue: bool`, `is_volatile: bool`.
 
 **Constructor:** dataclass fields.
 

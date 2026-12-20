@@ -32,7 +32,7 @@ def _name(body,offset):
              'NONZERO_RECORD_PADDING')
     return body[offset:end]
 
-def _symbol_names(stream,max_symbols):
+def _symbol_names(stream,max_symbols,*,direct_starts=(),local_refs=False):
     # Recognize both packed and four-byte-aligned global symbol records.
     try:
         spans=procedures._raw_spans(stream,1)
@@ -45,8 +45,12 @@ def _symbol_names(stream,max_symbols):
         if kind==_S_PUB32:
             pub_count+=1
             continue
-        _require(kind in _INDEXED_KINDS,'UNSUPPORTED_GLOBAL_SYMBOL_KIND')
-        if kind==0x1125:
+        if kind in (procedures.S_LPROC32, procedures.S_GPROC32) and start in direct_starts:
+            continue
+        # Local references are an opt-in for the read-only module audit.
+        local = local_refs and kind == 0x1127
+        _require(local or kind in _INDEXED_KINDS,'UNSUPPORTED_GLOBAL_SYMBOL_KIND')
+        if kind==0x1125 or local:
             _require(len(body)>=11,'TRUNCATED_PROCREF')
             # A compiler may legitimately use a nonzero reference type/offset.
             # The raw module identity is validated by the separate symbol graph.
@@ -63,7 +67,7 @@ def _symbol_names(stream,max_symbols):
             _require(len(body)>=11,'TRUNCATED_GDATA32')
             name=_name(body,10)
         names[start]=(name,kind)
-        counts[_INDEXED_KINDS[kind]]+=1
+        counts['S_LPROCREF' if local else _INDEXED_KINDS[kind]]+=1
     return names,dict(sorted(counts.items())),pub_count,len(spans)
 
 def _hash_v1(name):
@@ -81,7 +85,7 @@ def _hash_v1(name):
     acc^=acc>>11
     return (acc^(acc>>16))&0xffffffff
 
-def _inspect_gsi(index,names,max_entries):
+def _inspect_gsi(index,names,max_entries,*,canonical=False):
     _require(index is not None and len(index)>=16+_BITMAP_WORDS*4,
              'MISSING_OR_TRUNCATED_GSI')
     sig,version,record_bytes,bucket_bytes=struct.unpack_from('<4I',index,0)
@@ -93,6 +97,8 @@ def _inspect_gsi(index,names,max_entries):
     _require(count<=max_entries,'ENTRY_COUNT_BUDGET')
     bitmap=struct.unpack_from('<129I',index,16+record_bytes)
     _require(bitmap[-1] in (0,1),'RESERVED_BITMAP_BITS')
+    if canonical:
+        _require(bitmap[-1]==0,'RESERVED_BITMAP_BITS')
     buckets=[b for b in range(_BUCKETS) if bitmap[b//32]&(1<<(b%32))]
     bucket_off_bytes=bucket_bytes-_BITMAP_WORDS*4
     _require(bucket_off_bytes==len(buckets)*4,'BUCKET_OFFSET_COUNT')
@@ -104,15 +110,44 @@ def _inspect_gsi(index,names,max_entries):
              'BUCKET_BOUNDARIES')
     seen=set()
     for bucket,start,stop in zip(buckets,boundary,boundary[1:]):
+        previous=None
         for idx in range(start,stop):
             offset,ref=struct.unpack_from('<II',index,16+idx*8)
             _require(offset>0 and ref==1 and offset-1 in names and offset not in seen,
                      'DANGLING_DUPLICATE_OR_NONCANONICAL_REFERENCE')
             symbol_name,_kind=names[offset-1]
             _require(_hash_v1(symbol_name)%_BUCKETS==bucket,'WRONG_NAME_BUCKET')
+            if canonical:
+                _require(symbol_name.isascii(),'UNQUALIFIED_NAME_ORDER')
+                key=(len(symbol_name),symbol_name.lower(),offset)
+                _require(previous is None or previous<key,'BUCKET_ORDER')
+                previous=key
             seen.add(offset)
     _require(seen=={offset+1 for offset in names},'INCOMPLETE_INDEX_COVERAGE')
     return count,len(buckets)
+
+def _inspect_shared_indexes(pdb, direct_starts, max_symbols, max_bytes):
+    """Prove the two packed indexes exclude every separately verified direct record."""
+    dbi=pdb.dbi()
+    sid,pid,gid=(dbi[k] for k in ('symbol_stream','public_stream','global_stream'))
+    _require(len({sid,pid,gid})==3 and all(5<=i<len(pdb.msf.streams) and
+             pdb.msf.stream_size(i) is not None and pdb.msf.stream_size(i)<=max_bytes
+             for i in (sid,pid,gid)), 'SHARED_STREAM_ROLES_OR_BUDGET')
+    raw=pdb.msf.read_stream(sid)
+    names,_,count,total=_symbol_names(raw,max_symbols,direct_starts=direct_starts)
+    _require(direct_starts and len(names)+count+len(direct_starts)==total,'DIRECT_COVERAGE')
+    entries,_=_inspect_gsi(pdb.msf.read_stream(gid),names,max_symbols,canonical=True)
+    pubs={}
+    for pos,end,kind in procedures._raw_spans(raw,1):
+        _require(pos%4==end%4==0,'SHARED_ALIGNMENT')
+        if kind==_S_PUB32:
+            pubs[pos]=(_name(raw[pos+4:end],10),kind)
+    psi=pdb.msf.read_stream(pid)
+    _require(len(psi)>=28,'SHARED_PSI_HEADER')
+    hashed=struct.unpack_from('<I',psi)[0]
+    _inspect_gsi(psi[28:28+hashed],pubs,max_symbols,canonical=True)
+    return dict(symbol_records=total,indexed_entries=entries,
+                unindexed_direct_records=len(direct_starts))
 
 def inspect(pdb,max_global_bytes=64*1024*1024,max_gsi_bytes=64*1024*1024,
             max_entries=50000,max_symbols=100000):

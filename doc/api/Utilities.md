@@ -16,6 +16,10 @@ workbench.errors.ArchiveErrorRepresent a archive handling failure.
 
 **Constructor:** inherited or implicit; inspect source.
 
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
+
 **Inputs:** Standard Exception arguments; usually diagnostic text.
 
 **Returns:** Exception instance; all three specialized exceptions inherit WorkbenchError.
@@ -61,6 +65,10 @@ workbench.errors.DwarfMetadataErrorIdentify an expected DWARF metadata loading, 
 **Signature:** `workbench.errors.DwarfMetadataError (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/errors.py:7](../../workbench/errors.py#L7)
+
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
 
 **Constructor:** inherited or implicit; inspect source.
 
@@ -161,6 +169,14 @@ workbench.textscan.LineHitHold one physical regex match location in a decoded so
 
 **Declared fields:** `line: int`, `byte_offset: int`, `text: str`, `captures: tuple`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `line: int`, `byte_offset: int`, `text: str`, `captures: tuple`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `line: int`, `byte_offset: int`, `text: str`, `captures: tuple`.
+
 **Inputs:** line: one-based line number; byte_offset: original line start byte offset; text: decoded line without trailing CR/LF; captures: tuple of captured groups.
 
 **Returns:** Frozen LineHit record. Multiple matches on one line have the same line/byte_offset.
@@ -206,6 +222,10 @@ workbench.errors.PdbErrorRepresent a PDB/CodeView reading or validation failure.
 **Signature:** `workbench.errors.PdbError (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/errors.py:4](../../workbench/errors.py#L4)
+
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
 
 **Constructor:** inherited or implicit; inspect source.
 
@@ -257,6 +277,10 @@ workbench.errors.ValidationErrorRepresent a explicit validation failure.
 
 **Constructor:** inherited or implicit; inspect source.
 
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
+
 **Inputs:** Standard Exception arguments; usually diagnostic text.
 
 **Returns:** Exception instance; all three specialized exceptions inherit WorkbenchError.
@@ -279,6 +303,10 @@ workbench.errors.WorkbenchErrorRepresent a expected Workbench input, archive or 
 **Signature:** `workbench.errors.WorkbenchError (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/errors.py:1](../../workbench/errors.py#L1)
+
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
 
 **Constructor:** inherited or implicit; inspect source.
 

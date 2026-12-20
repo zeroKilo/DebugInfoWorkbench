@@ -7,6 +7,7 @@ from .errors import PdbError
 from .pdb_edit_additions import _normalize_additions, _encode_addition
 from .pdb_edit_metadata import _hash, _integer, _text
 from .pdb_edit_source import read_edit_tpi
+from .pdb_edit_budget import _budget
 
 _KINDS = {codeview.LF_STRUCTURE: 'structure', codeview.LF_CLASS: 'structure', codeview.LF_ENUM: 'enum'}
 
@@ -15,15 +16,16 @@ def _require(condition, reason):
     if not condition:
         raise PdbError('PDB_EDIT_COMPLETION_' + reason)
 
-def _normalize_completions(rows):
-    _require(type(rows) is list and len(rows) <= 64, 'DECLARATION_BUDGET')
+def _normalize_completions(rows, budget=None):
+    budget = _budget(budget)
+    _require(type(rows) is list and len(rows) <= budget.completion_rows, 'DECLARATION_BUDGET')
     result = {}
     for r in rows:
         _require(type(r) is dict and set(r) == {'index','record_sha256','declaration'}, 'SHAPE')
         i = r['index']
         _require(_integer(i,0x1000,0xffffffff) and _hash(r['record_sha256']), 'PIN')
         _require(i not in result, 'DUPLICATE_INDEX')
-        d = _normalize_additions([r['declaration']])[0]
+        d = _normalize_additions([r['declaration']], budget)[0]
         result[i] = dict(r,declaration=d)
     _require(len({r['declaration']['name'] for r in result.values()}) == len(result), 'DUPLICATE_NAME')
     return [result[i] for i in sorted(result)]
@@ -60,15 +62,17 @@ def _original_identity(record, raw, declaration):
     _require(raw == expected, 'NONCANONICAL_FORWARD')
     return props&0x200,unique
 
-def _plan_completions(pdb, declarations, appended_count):
-    rows = _normalize_completions(declarations)
+def _plan_completions(pdb, declarations, appended_count, budget=None):
+    budget = _budget(budget)
+    rows = _normalize_completions(declarations, budget)
     if not rows:
         return []
     tpi = pdb.tpi()
     native = read_edit_tpi(pdb,tpi['records'])
     records = {r.index:r for r in tpi['records']}
-    _require(len(records)+appended_count+len(rows)<=100000,'TYPE_RECORD_BUDGET')
+    _require(len(records)+appended_count+len(rows)<=budget.candidate_tpi_records,'TYPE_RECORD_BUDGET')
     graph,summary = pdb.reference_graph_tpi()
+    _require(len(graph.edges) <= budget.dependency_edges, 'EDGE_BUDGET')
     pdb.validate_reference_graph(graph)
     _require(not summary['counts'].get('deferred_leaf_records') and not summary['counts'].get('fieldlist_unparsed_records'), 'UNKNOWN_TPI_LAYOUT')
     nodes = {n.id:n.location.type_index for n in graph.nodes}

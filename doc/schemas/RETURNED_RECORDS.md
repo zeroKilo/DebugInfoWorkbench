@@ -363,7 +363,7 @@ The expanded `counts` mapping contains `public_symbols`, `total_symbol_records`,
 
 Compares candidate read-only reference offset conventions; a unique observed convention can still be held for writing. Public link is address-only, not decorated-name identity.
 
-Producer: [`inspect`](../../workbench/module_reference_compat.py#L17). Construction at line 123.
+Producer: [`inspect`](../../workbench/module_reference_compat.py#L17). Construction at line 125.
 
 | Field | Source construction / value |
 | --- | --- |
@@ -421,12 +421,12 @@ Record rows contain index, record offset and length, kind, raw record digest, de
 
 Checks section-relative address geometry and projected VAs at specified bases, not runtime loader state. Invalid records and missing expected rows make status invalid; empty resolved sets are held. No promotion.
 
-Producer: [`validate`](../../workbench/aslr.py#L179). Construction at line 266.
+Producer: [`validate`](../../workbench/aslr.py#L211). Construction at line 318.
 
 | Field | Source construction / value |
 | --- | --- |
 | `schema` | `'workbench.aslr_address_validation.v1'` |
-| `status` | `'invalid' if errors or missing else 'resolved' if rows else 'held_no_records'` |
+| `status` | `overall` |
 | `source_sha256` | `before` |
 | `identity` | `{'guid_bytes':info['guid_bytes'],'age':info['age'], 'association':association}` |
 | `architecture` | `profile.name` |
@@ -437,6 +437,7 @@ Producer: [`validate`](../../workbench/aslr.py#L179). Construction at line 266.
 | `records` | `rows` |
 | `counts` | `{k:counts[k] for k in ('public','procedure','typed_data')}` |
 | `invalid_records` | `errors` |
+| `held_records` | `held` |
 | `missing_expected_records` | `missing` |
 | `scanned_records` | `scanned` |
 | `other_record_kinds` | `{str(k):v for k,v in sorted(kinds.items()) if k not in _PROC\|_DATA\|{codeview.S_PUB32}}` |

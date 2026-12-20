@@ -475,3 +475,40 @@ Streaming text match.
 | `text` | `str` | Required | Matched line text |
 | `captures` | `tuple` | Required | Capture group values |
 
+## pdb_edit_budget._EditBudget
+
+Private immutable execution policy, constructed from `ctx.pdb.edit(..., resource_limits=...)`. Limits are not part of the metadata identity or proof of native admission. See [execution resource policy](PDB_EDIT_DRAFT.md#execution-resource-policy).
+
+[Definition](../../workbench/pdb_edit_budget.py#L12).
+
+| Field | Annotation | Default | Meaning |
+| --- | --- | --- | --- |
+| `metadata_bytes` | `int` | `2 << 20` | Canonical metadata transport and staged snapshot bytes |
+| `fixed_rows` | `int` | `256` | Fixed member edit count |
+| `source_bytes` | `int` | `256 << 20` | Canonical source and fixed TPI byte limit |
+| `tpi_records` | `int` | `100000` | Source TPI record count |
+| `public_source_bytes` | `int` | `1 << 20` | Public append source physical file bytes |
+| `public_candidate_bytes` | `int` | `2 << 20` | Public append candidate physical file bytes |
+| `public_rows` | `int` | `16` | New public declarations per transaction |
+| `existing_publics` | `int` | `32` | Historical writer admission public count |
+| `existing_symbols` | `int` | `64` | Historical writer admission total symbol count |
+| `census_publics` | `int` | `64` | Read-only source census public count |
+| `census_symbols` | `int` | `128` | Read-only source census symbol count |
+| `source_index_bytes` | `int` | `1 << 20` | Individual source PSI/GSI/symbol stream bytes |
+| `candidate_index_bytes` | `int` | `1 << 20` | Individual resulting PSI/symbol stream bytes |
+| `candidate_publics` | `int` | `128` | Resulting public count |
+| `candidate_symbols` | `int` | `144` | Resulting total symbol count |
+| `logical_bytes` | `int` | `512 << 20` | Total logical stream lengths per file |
+| `stream_count` | `int` | `4096` | Logical MSF stream directory count |
+| `resize_owners` | `int` | `256` | Affected resize owner count |
+| `resize_members` | `int` | `4096` | Members per resize declaration |
+| `addition_rows` | `int` | `64` | New type declaration count |
+| `completion_rows` | `int` | `64` | Forward completion count |
+| `type_members` | `int` | `32` | Scalar structure members per addition or completion |
+| `enum_values` | `int` | `32` | Enumerators per addition or completion |
+| `procedure_rows` | `int` | `64` | Direct procedure declarations per transaction |
+| `procedure_parameters` | `int` | `16` | Direct procedure parameter count |
+| `procedure_evidence` | `int` | `8` | Direct procedure evidence references |
+| `dependency_edges` | `int` | `1000000` | Graph edges checked after construction |
+| `candidate_tpi_records` | `int` | `100000` | Resulting TPI record count including appended records |
+| `candidate_bytes` | `int` | `1 << 30` | Resulting physical PDB bytes |

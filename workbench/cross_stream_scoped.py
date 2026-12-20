@@ -229,6 +229,7 @@ def inspect(pdb, *, target_type_indices, expected_source_sha256,
     counts['selected_module_count']=len(selected)
     counts['available_selected_module_count']=len(module_payloads)
 
+    scope_cache={}
     if include_global_symbols:
         sid=dbi['symbol_stream']
         if sid==0xffff or sid>=len(pdb.msf.streams) or pdb.msf.stream_size(sid) is None:
@@ -257,7 +258,7 @@ def inspect(pdb, *, target_type_indices, expected_source_sha256,
                     continue
                 try:
                     name,section,offs,length,typ,typeoff,kind2,scope=module_symbols._record_at(
-                        payload,modoff,m.symbol_bytes)
+                        payload,modoff,m.symbol_bytes,scope_cache=scope_cache)
                 except PdbError:
                     holds.add('SELECTED_PROCREF_BACKING_INVALID')
                     continue

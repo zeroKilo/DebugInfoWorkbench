@@ -68,14 +68,14 @@ def test_invalid_declaration(tmp_path,changes):
     with pytest.raises(PdbError):m.add_metadata(m.fragment(procedure=dict(row,**changes)))
     assert m.snapshot()==before
 
-@pytest.mark.parametrize('mode',['ambiguous','typed','wrong_pin','absent','x86'])
+@pytest.mark.parametrize('mode',['ambiguous','typed','wrong_pin','absent','arm64'])
 def test_source_rejection(tmp_path,mode):
     base,_,_=fixture(tmp_path);source,row=direct_source(tmp_path,base,count=2 if mode=='ambiguous' else 1,initial_type=0x1000 if mode=='typed' else 0)
     if mode=='wrong_pin':row['record_sha256']='0'*64
     if mode=='absent':row['name']='missing'
-    if mode=='x86':
+    if mode=='arm64':
         with PDB(source) as p: raw=bytearray(p.msf.read_stream(3))
-        struct.pack_into('<H',raw,58,0x14c); dest=tmp_path/'x86.pdb';msf.clone_with_replacements(source,dest,{3:bytes(raw)});source=dest
+        struct.pack_into('<H',raw,58,0xaa64); dest=tmp_path/'arm64.pdb';msf.clone_with_replacements(source,dest,{3:bytes(raw)});source=dest
     m=new_model(source);m.add_metadata(m.fragment(procedure=row));out=tmp_path/'candidate.pdb'
     with pytest.raises(PdbError):_save_combined(m,out)
     assert not out.exists()

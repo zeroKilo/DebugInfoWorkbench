@@ -13,6 +13,7 @@ import struct
 from . import codeview
 from .editing import BUILTINS
 from .errors import PdbError
+from .pdb_edit_budget import _budget, _check_stream_budget, _DEFAULT_BUDGET
 from .metadata_primitives import _RowStore, canonical_utf8, encode_metadata, load_metadata
 from .pdb import PDB
 from .pdb_edit_source import read_edit_tpi
@@ -21,10 +22,10 @@ from .types import TypeIndex
 from .util import file_sha256
 
 SCHEMA = 'workbench.pdb.edit_metadata.v1'
-_MAX_BYTES = 2 * 1024 * 1024
-_MAX_EDITS = 256
-_MAX_SOURCE_BYTES = 256 * 1024 * 1024
-_MAX_RECORDS = 100000
+_MAX_BYTES = _DEFAULT_BUDGET.metadata_bytes
+_MAX_EDITS = _DEFAULT_BUDGET.fixed_rows
+_MAX_SOURCE_BYTES = _DEFAULT_BUDGET.source_bytes
+_MAX_RECORDS = _DEFAULT_BUDGET.tpi_records
 _HASH = re.compile(r'[0-9a-f]{64}')
 # Deliberately exclude pointer encodings and bool corrections. Width is not
 # evidence for C++ meaning; these are only the bounded scalar layout rules.
@@ -102,7 +103,8 @@ def _encode(value):
 
 class _EditMetadata:
     """Single-threaded draft store; exact replays are idempotent."""
-    def __init__(self, source, *, expected_source_sha256):
+    def __init__(self, source, *, expected_source_sha256, budget=None):
+        self._budget = _budget(budget)
         _require(_hash(expected_source_sha256), 'SOURCE_HASH')
         self._source = Path(source).resolve(strict=True)
         self._digest = expected_source_sha256
@@ -112,17 +114,17 @@ class _EditMetadata:
         self._base_bytes = len(self.snapshot())
 
     def _check_source(self):
-        _require(self._source.is_file() and self._source.stat().st_size <= _MAX_SOURCE_BYTES, 'SOURCE_BUDGET')
+        _require(self._source.is_file() and self._source.stat().st_size <= self._budget.source_bytes, 'SOURCE_BUDGET')
         _require(file_sha256(self._source) == self._digest, 'SOURCE_DRIFT')
 
     def fragment(self, edits):
         """Seal locally authored rows; source/layout validation remains separate."""
         payload = {'schema': SCHEMA, 'source_sha256': self._digest, 'edits': edits}
         raw = _encode(payload)
-        _require(len(raw) <= _MAX_BYTES, 'BYTE_BUDGET')
+        _require(len(raw) <= self._budget.metadata_bytes, 'BYTE_BUDGET')
         detached = json.loads(raw)
         sealed = {**detached, 'manifest': {'payload_sha256': _sha(raw)}}
-        _require(len(_encode(sealed)) <= _MAX_BYTES, 'BYTE_BUDGET')
+        _require(len(_encode(sealed)) <= self._budget.metadata_bytes, 'BYTE_BUDGET')
         return sealed
 
     def add_metadata(self, document, *, expected_sha256=None):
@@ -130,11 +132,11 @@ class _EditMetadata:
         if isinstance(document, (str, Path)):
             if expected_sha256 is not None:
                 _require(_hash(expected_sha256), 'INPUT_HASH')
-            document = load_metadata(document, _MAX_BYTES, _reject, expected_sha256=expected_sha256)
+            document = load_metadata(document, self._budget.metadata_bytes, _reject, expected_sha256=expected_sha256)
         else:
             _require(expected_sha256 is None, 'INPUT_HASH_REQUIRES_PATH')
         raw = _encode(document)
-        _require(len(raw) <= _MAX_BYTES, 'BYTE_BUDGET')
+        _require(len(raw) <= self._budget.metadata_bytes, 'BYTE_BUDGET')
         doc = json.loads(raw)
         _require(type(doc) is dict, 'DOCUMENT_SHAPE')
         _shape(doc, ('schema', 'source_sha256', 'manifest', 'edits') if 'edits' in doc else
@@ -145,7 +147,7 @@ class _EditMetadata:
         _shape(manifest, ('payload_sha256',), 'MANIFEST_SHAPE')
         _require(manifest['payload_sha256'] == _sha(_encode(doc)), 'MANIFEST_MISMATCH')
         edits = doc.get('edits', [])
-        _require(type(edits) is list and len(edits) <= _MAX_EDITS, 'ROW_BUDGET')
+        _require(type(edits) is list and len(edits) <= self._budget.fixed_rows, 'ROW_BUDGET')
         batch = self._store.batch()
         # A separate owner pin check prevents inconsistent fragments referring
         # to different versions of the same original type/field list.
@@ -157,19 +159,19 @@ class _EditMetadata:
             seen.add(key)
             _require(targets.setdefault(key[0], row['target']) == row['target'], 'OWNER_PIN_CONFLICT')
             batch.add('edits', key, _encode(row), _reject)
-        _require(self._store.count + batch.count_delta <= _MAX_EDITS, 'ROW_BUDGET')
-        _require(batch.projected_size(self._base_bytes) <= _MAX_BYTES, 'BYTE_BUDGET')
+        _require(self._store.count + batch.count_delta <= self._budget.fixed_rows, 'ROW_BUDGET')
+        _require(batch.projected_size(self._base_bytes) <= self._budget.metadata_bytes, 'BYTE_BUDGET')
         self._check_source()
         batch.commit()
         return batch.count_delta
 
     def revision(self):
-        return self._store.snapshot_token(self._header, _MAX_BYTES, _reject)[0]
+        return self._store.snapshot_token(self._header, self._budget.metadata_bytes, _reject)[0]
 
     def snapshot(self):
-        return self._store.snapshot_token(self._header, _MAX_BYTES, _reject, materialize=True)[1]
+        return self._store.snapshot_token(self._header, self._budget.metadata_bytes, _reject, materialize=True)[1]
 
-    def validate(self):
+    def validate(self, *, single_structure=False):
         """Check physical source pins and final fixed-size layouts; emit nothing."""
         self._check_source()
         revision = self.revision()
@@ -179,27 +181,32 @@ class _EditMetadata:
             grouped[row['target']['type_index']].append(row)
         plans = []
         with PDB(self._source) as pdb:
-            tpi = pdb.msf.read_stream(2)
-            _require(tpi is not None and len(tpi) <= _MAX_SOURCE_BYTES, 'TPI_BUDGET')
+            _check_stream_budget(pdb.msf, self._budget, _reject)
+            size = pdb.msf.stream_size(2)
+            _require(size is not None and size <= self._budget.source_bytes, 'TPI_BUDGET')
+            tpi = pdb.msf.read_stream_range(2, 0, min(size, 56))
             # Bound record count before the graph and decoded inventory.
             _require(len(tpi) >= 56, 'TPI_HEADER')
             first, end = struct.unpack_from('<II', tpi, 8)
-            _require(first == 0x1000 and first <= end <= first + _MAX_RECORDS, 'TPI_RECORD_BUDGET')
+            _require(first == 0x1000 and first <= end <= first + self._budget.tpi_records, 'TPI_RECORD_BUDGET')
             graph, _ = pdb.reference_graph_tpi()
+            _require(len(graph.edges) <= self._budget.dependency_edges, 'EDGE_BUDGET')
             _require(pdb.validate_reference_graph(graph)['source_sha256'] == self._digest, 'SOURCE_GRAPH')
             records = pdb.tpi()['records']
-            native = read_edit_tpi(pdb, records)
+            native = read_edit_tpi(pdb, records, single_structure=single_structure and not grouped)
             index = TypeIndex(records)
             owners = defaultdict(list)
             for record in records:
                 if record.kind in (codeview.LF_STRUCTURE, codeview.LF_CLASS, codeview.LF_UNION) and not record.forward:
                     owners[record.field_list].append(record.index)
+            continuation_targets = {e.target_node for e in graph.edges if e.relation == 'field_continuation'}
+            continued = {n.location.type_index for n in graph.nodes if n.id in continuation_targets}
             for owner, edits in sorted(grouped.items()):
                 target = edits[0]['target']
                 info = inspect_source_udt(records, owner)
                 field = info['field_list_index']
                 _require(info['name'] == target['name'] and field == target['field_list_index'], 'OWNER_IDENTITY')
-                _require(owners[field] == [owner], 'SHARED_FIELDLIST')
+                _require(owners[field] == [owner] and field not in continued, 'SHARED_FIELDLIST')
                 _require(_sha(native.rows[owner - first]) == target['record_sha256'] and
                          _sha(native.rows[field - first]) == target['field_list_sha256'], 'RECORD_PIN_MISMATCH')
                 members, complete = index.members(index.get(owner), allow_nested=False)

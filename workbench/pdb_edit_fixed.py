@@ -1,9 +1,8 @@
 """Shared fixed-size field-list encoder."""
 import struct
 
-from . import codeview
+from . import codeview, editing
 from .errors import PdbError
-from .pdb_edit_metadata import _SCALARS
 
 def _reject(reason):
     raise PdbError('PDB_EDIT_FIXED_' + reason)
@@ -31,11 +30,8 @@ def _fieldlist(raw, plan):
                     prefix = bytearray(data[pos:name_start])
                     struct.pack_into('<I', prefix, 4, part['type_index'])
                 else:
-                    # Retain the previously qualified inline numeric split.
-                    if part['offset'] + _SCALARS[part['type_index']] > 0x8000:
-                        _reject('SPLIT_INLINE_OFFSET_LIMIT')
-                    prefix = struct.pack('<HHIH', codeview.LF_MEMBER, 3,
-                                         part['type_index'], part['offset'])
+                    prefix = (struct.pack('<HHI', codeview.LF_MEMBER, 3, part['type_index']) +
+                              editing.numeric(part['offset']))
                 leaf = bytes(prefix) + part['name'].encode('utf-8') + b'\0'
                 pad = (-len(leaf)) % 4
                 pieces.append(leaf + bytes(range(0xf0 + pad, 0xf0, -1)))
@@ -43,6 +39,7 @@ def _fieldlist(raw, plan):
     if pos != len(data):
         _reject('SOURCE_FIELDLIST_TRAILING_BYTES')
     body = raw[2:4] + b''.join(pieces)
-    if len(body) + 2 > 0xffff:
+    # RecordLen excludes the two bytes of the length word.
+    if len(body) > 0xffff:
         _reject('FIELDLIST_RECORD_LIMIT')
     return struct.pack('<H', len(body)) + body

@@ -349,7 +349,7 @@
         "address_join_complete_for_observed_references",
         "explicit_holds"
       ],
-      "line": 123,
+      "line": 125,
       "producer": "inspect"
     }
   ],
@@ -393,13 +393,14 @@
         "records",
         "counts",
         "invalid_records",
+        "held_records",
         "missing_expected_records",
         "scanned_records",
         "other_record_kinds",
         "loader_verified",
         "promotion_authorized"
       ],
-      "line": 266,
+      "line": 318,
       "producer": "validate"
     }
   ],

@@ -52,3 +52,20 @@ private/
 !tests/fixtures/gw11_families/source.pdb
 !tests/fixtures/native_inheritance_compiler.pdb
 !tests/fixtures/v5_forward_ipi/eligible.pdb
+
+# Compiler-produced identical-code-folding public alias fixture
+!tests/fixtures/psi_icf_aliases/aliases.pdb
+!tests/fixtures/psi_icf_aliases/aliases.exe
+!tests/fixtures/psi_icf_aliases/aliases-x86.pdb
+!tests/fixtures/psi_icf_aliases/aliases-x86.exe
+
+# Reviewed x86 compiler base for controlled direct-procedure editing
+!tests/fixtures/p05a2_x86_compiler.pdb
+
+# Read-only two-object Clang/LLD module procedure fixtures
+!tests/fixtures/module_procedures/multi-x64.pdb
+!tests/fixtures/module_procedures/multi-x86.pdb
+
+# Clang/LLD numeric leaf and field-list continuation fixtures
+!tests/fixtures/numeric_types/dense-x86.pdb
+!tests/fixtures/numeric_types/dense-x64.pdb

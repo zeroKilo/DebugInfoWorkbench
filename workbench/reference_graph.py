@@ -114,11 +114,15 @@ def _fieldlist_slots(payload, *, allow_nested=True):
             slots.append(('field_one_method',4 + pos + 4,typ))
             pos=end+1
         elif kind == 0x1404: # LF_INDEX continuation
-            if pos + 6 > len(payload):
-                return slots, 'FIELDLIST_TRUNCATED_CONTINUATION_AT:%d' % pos
-            slots.append(('field_continuation',4 + pos + 2,
-                          struct.unpack_from('<I',payload,pos+2)[0]))
-            pos += 6
+            # LF_INDEX ends this fragment. The reserved uint16 precedes
+            # the TypeIndex, whose graph coordinate includes the record header.
+            if pos % 4 or pos + 8 != len(payload):
+                raise PdbError('TPI_GRAPH_CONTINUATION_EXTENT')
+            reserved, target = struct.unpack_from('<HI', payload, pos + 2)
+            if reserved or target < 0x1000:
+                raise PdbError('TPI_GRAPH_INVALID_CONTINUATION')
+            slots.append(('field_continuation', 4 + pos + 4, target))
+            pos += 8
         elif kind in (codeview.LF_VBCLASS,codeview.LF_IVBCLASS):
             if pos + 12 > len(payload):
                 return slots, 'FIELDLIST_TRUNCATED_VBASE_AT:%d' % pos
@@ -176,44 +180,56 @@ _ARG_LIST = 0x1201
 _PROCEDURE = 0x1008
 _MFUNCTION = 0x1009
 
+def _argument_count(raw):
+    """Check physical length without expanding a shared list for every caller."""
+    if len(raw) < 8:
+        raise PdbError('TPI_GRAPH_SHORT_ARGLIST')
+    count, = struct.unpack_from('<I', raw, 4)
+    if len(raw) != 8 + count * 4:
+        raise PdbError('TPI_GRAPH_ARGLIST_LENGTH_MISMATCH')
+    return count
 
-def _signature_slots(kind, raw, record_by_index):
-    """Return (relation, raw byte offset, referenced TI) for a bounded signature.
+def _signature_slots(kind, raw, record_by_index, *, details=None):
+    """Read physical slots and the count encoded by this record.
 
-    The existing procedure inspector remains independent. This function verifies
-    *reference geometry and argument-list arity* only; calling convention,
-    this-pointer ABI, method owner identity and vararg semantics are not certified.
-    A malformed supported signature is rejected instead of quietly held.
+    Every list is visited independently by both graph and scoped scans. Decode
+    its elements once. Check each procedure's own count against the shared list
+    without making a claim about the prototype, variadic arguments or ABI.
     """
-    payload = raw[4:]
     if kind == _ARG_LIST:
-        if len(payload) < 4:
-            raise PdbError('TPI_GRAPH_SHORT_ARGLIST')
-        count = struct.unpack_from('<I', payload)[0]
-        if len(payload) != 4 + count * 4:
-            raise PdbError('TPI_GRAPH_ARGLIST_LENGTH_MISMATCH')
-        return [('argument', 8 + 4 * n, struct.unpack_from('<I', payload, 4 + 4*n)[0])
-                for n in range(count)], count
+        count = _argument_count(raw)
+        indices = list(struct.unpack_from('<%dI' % count, raw, 8))
+        if 0 in indices[:-1]:
+            raise PdbError('TPI_GRAPH_NONTERMINAL_NO_TYPE')
+        if details is not None:
+            details['argument_type_indices'] = indices
+        return [('argument', 8 + 4*i, index) for i, index in enumerate(indices)], count
     if kind not in (_PROCEDURE, _MFUNCTION):
         raise PdbError('TPI_GRAPH_NOT_SIGNATURE_LEAF')
-    if len(payload) != (24 if kind == _MFUNCTION else 12):
+    if len(raw) != (28 if kind == _MFUNCTION else 16):
         raise PdbError('TPI_GRAPH_SIGNATURE_LENGTH_MISMATCH')
     if kind == _PROCEDURE:
-        ret, call, flags, count, args = struct.unpack('<IBBHI', payload)
+        ret, call, flags, count, args = struct.unpack_from('<IBBHI', raw, 4)
         slots = [('procedure_return', 4, ret), ('procedure_arguments', 12, args)]
     else:
-        ret, owner, this, call, flags, count, args, adjust = struct.unpack('<IIIBBHIi', payload)
+        ret, owner, this, call, flags, count, args, adjust = struct.unpack_from('<IIIBBHIi', raw, 4)
         slots = [('procedure_return', 4, ret), ('method_owner', 8, owner),
                  ('method_this', 12, this), ('method_arguments', 20, args)]
     argrow = record_by_index.get(args)
     if argrow is None:
-        # link() independently checks missing indexed destinations, too.
         raise PdbError('TPI_GRAPH_SIGNATURE_MISSING_ARGLIST:0x%x' % args)
     if argrow[2] != _ARG_LIST:
         raise PdbError('TPI_GRAPH_SIGNATURE_WRONG_ARGLIST_KIND:0x%x' % args)
-    _, argcount = _signature_slots(_ARG_LIST, argrow[3], record_by_index)
-    if argcount != count:
+    argcount = _argument_count(argrow[3])
+    terminal = bool(argcount and argrow[3][-4:] == bytes(4))
+    # Observed on ordinary near C and near stdcall procedures. Preserve the
+    # one physical T_NOTYPE entry. The same list can also be counted as one.
+    if argcount != count and not (kind == _PROCEDURE and ret and call in (0, 7)
+                                  and not flags and count == 0 and argcount == 1 and terminal):
         raise PdbError('TPI_GRAPH_SIGNATURE_ARGCOUNT_MISMATCH')
+    if details is not None:
+        details.update(argument_list_index=args, argument_list_count=argcount,
+                       terminal_no_type=terminal, counts_match=count == argcount)
     return slots, count
 
 def _raw_rows(data, parsed):
@@ -287,6 +303,7 @@ def build_tpi(pdb, *, producer='unknown', provenance='workbench PDB input'):
     signature_catalog = []
     vtshape_catalog = []
     row_index = {row[0]: row for row in rows}
+    continuations = {}
 
     def make_hold(kind, subject_id, reason, evid):
         hold = Hold(src.id, kind, subject_id, reason, (evid.id,))
@@ -296,7 +313,8 @@ def build_tpi(pdb, *, producer='unknown', provenance='workbench PDB input'):
     def link(loc, relation, raw, offset, target, ordinal):
         if offset + 4 > len(raw) or struct.unpack_from('<I', raw, offset)[0] != target:
             raise PdbError('TPI_GRAPH_INVALID_TYPE_SLOT')
-        ev = Evidence(src.id, 'TPI raw record '+relation, _SHA(raw), offset, 4, record_locator=loc.id)
+        # Every slot in a large field list shares the same record digest.
+        ev = Evidence(src.id, 'TPI raw record '+relation, record_digest, offset, 4, record_locator=loc.id)
         evidence.append(ev)
         if target < 0x1000:
             # Primitives are intentionally not manufactured as indexed nodes.
@@ -318,8 +336,9 @@ def build_tpi(pdb, *, producer='unknown', provenance='workbench PDB input'):
 
     for idx, off, kind, raw, decoded in rows:
         loc = locations[idx]
+        record_digest = _SHA(raw)
         ev = Evidence(src.id, 'framed original TPI record 0x%x'%idx,
-                      _SHA(raw), 0, len(raw), record_locator=loc.id)
+                      record_digest, 0, len(raw), record_locator=loc.id)
         evidence.append(ev)
         hold = None
         if kind in _UDT:
@@ -336,18 +355,20 @@ def build_tpi(pdb, *, producer='unknown', provenance='workbench PDB input'):
                                  'UDT_LAYOUT_NOT_CERTIFIED_PASS2A', ev)
             counts['udt_forward' if decoded.forward else 'udt_complete'] += 1
         elif kind in (_ARG_LIST, _PROCEDURE, _MFUNCTION):
-            slots, arity = _signature_slots(kind, raw, row_index)
+            details = {}
+            slots, arity = _signature_slots(kind, raw, row_index, details=details)
             ordinals = Counter()
             for relation, byte_off, target in slots:
                 link(loc, relation, raw, byte_off, target, ordinals[relation])
                 ordinals[relation] += 1
             signature_catalog.append({'type_index': idx, 'node_id': loc.id,
                 'kind': '0x%04x' % kind, 'arity': arity,
-                'reference_slots': len(slots), 'signature_abi_certified': False})
-            # Bounded offsets and count matching do not imply a checked calling
-            # convention, receiver, varargs, or member-function ABI.
-            hold = make_hold('unsupported_geometry', loc.id,
-                             'SIGNATURE_ABI_NOT_CERTIFIED_PASS2C', ev)
+                'reference_slots': len(slots), 'signature_abi_certified': False, **details})
+            reason = 'SIGNATURE_ABI_NOT_CERTIFIED_PASS2C'
+            if details.get('counts_match') is False:
+                reason = 'SIGNATURE_ZERO_COUNT_NO_TYPE_ABI_UNRESOLVED'
+                counts['zero_count_no_type_procedures'] += 1
+            hold = make_hold('unsupported_geometry', loc.id, reason, ev)
             counts['signature_records'] += 1
             counts['signature_reference_slots'] += len(slots)
             if kind == _ARG_LIST: counts['argument_list_records'] += 1
@@ -366,6 +387,10 @@ def build_tpi(pdb, *, producer='unknown', provenance='workbench PDB input'):
             slots, reason = _fieldlist_slots(raw[4:])
             ordinals = Counter()
             for relation, byte_off, target in slots:
+                if relation == 'field_continuation':
+                    if target not in row_index or row_index[target][2] != 0x1203:
+                        raise PdbError('TPI_GRAPH_CONTINUATION_TARGET')
+                    continuations[idx] = target
                 link(loc, relation, raw, byte_off, target, ordinals[relation])
                 ordinals[relation] += 1
                 counts['fieldlist_reference_slots'] += 1
@@ -405,7 +430,19 @@ def build_tpi(pdb, *, producer='unknown', provenance='workbench PDB input'):
                 link(loc, 'enum_underlying_index', raw, 8, under, 0)
         nodes.append(Node(loc, '0x%04x'%kind,
                           'partial' if hold and kind in (_UDT | {0x1203, 0x1503, _ARG_LIST, _PROCEDURE, _MFUNCTION, codeview.LF_VTSHAPE}) else 'held' if hold else 'supported',
-                          _SHA(raw), len(raw), (ev.id,), hold.id if hold else None))
+                          record_digest, len(raw), (ev.id,), hold.id if hold else None))
+
+    # Each list has at most one final continuation. Follow each edge once,
+    # including chains that are not reachable from an aggregate root.
+    finished = set()
+    for current in continuations:
+        path = set()
+        while current in continuations and current not in finished:
+            if current in path:
+                raise PdbError('TPI_GRAPH_CONTINUATION_CYCLE')
+            path.add(current)
+            current = continuations[current]
+        finished.update(path)
 
     for (kind, name), groups in sorted(identities.items()):
         for idx in groups['forward']:

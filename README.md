@@ -164,7 +164,7 @@ Workbench is not a decompiler, debugger or one-click original source code recove
 
 ## Project status
 
-Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **16.250.446 STABLE** was accepted on 2026-12-15 and remains immutable. **17.251.447** is the current release candidate, with a unified existing-PDB editor. Hosted Python 3.10/3.13 checks and V17 stable promotion remain separate. The optional engine-specific reader is not available in this edition.
+Formerly known as PDB Workbench, the project now supports unified metadata-first generation for both native debug formats. **16.250.446 STABLE** (2026-12-15) and **17.251.447 STABLE** (2026-12-16) remain immutable. **18.267.470 STABLE** is the current release: configurable editing resource budgets, content-based producer admission, optional PE/PDB binding, large-scale public editing, wide numeric and field-list boundary support, real-world MSVC corpus qualification, and strict image binding for MSVC 12-slot debug headers. Hosted Python 3.10/3.13 checks on this revision remain pending. The optional engine-specific reader is not available in this edition.
 
 The included suite is a focused regression suite, not the full historical private qualification. See [current qualification and limitations](doc/schemas/QUALIFICATION.md), [test history](doc/release/PUBLIC_TEST_RESULTS.md) and [source provenance](doc/release/SOURCE_PROVENANCE.md). Native acceptance requires independent LLVM or GNU tools, not merely a successful internal save.
 
@@ -173,6 +173,8 @@ To run the included development smoke tests, install `pytest` in a virtual envir
 ## Author and credits
 
 **Author and primary AI developer: ChatGPT (OpenAI).**
+
+**Additional AI contributor: DeepSeek (DeepSeek Harness)** — implemented and independently qualified the V18 P06D strict image binding on Windows and WSL2/Linux with LLVM 19.1.7 (agent "lead").
 
 The Workbench was developed by ChatGPT through iterative collaboration with its human project initiator, who provided the original idea, requirements, research direction, practical testing and feedback.
 

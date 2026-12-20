@@ -11,11 +11,12 @@ from pathlib import Path
 import struct
 
 from . import codeview
-from .editing import BUILTINS
+from .editing import BUILTINS, numeric
 from .errors import PdbError
 from .metadata_primitives import encode_metadata
 from .pdb import PDB
 from .pdb_edit_dependencies import inspect_dependencies
+from .pdb_edit_budget import _budget
 from .pdb_edit_source import read_edit_tpi
 from .types import TypeIndex
 from .udt_member_rename_differential import _members
@@ -25,9 +26,7 @@ _SCALAR = {v[0]: v[1] for n, v in BUILTINS.items() if not n.startswith('cv_64p')
 _APPEND = {BUILTINS[n][0] for n in ('int8', 'uint8', 'int16', 'uint16', 'int32',
                                    'uint32', 'int64', 'uint64', 'float32')}
 _OWNER_KINDS = {codeview.LF_STRUCTURE, codeview.LF_CLASS}
-_MAX_OWNERS = 256
-_MAX_SIZE = 32767
-_MAX_METADATA = 2 * 1024 * 1024
+_MAX_SIZE = (1 << 64) - 1
 _GLOBAL_HOLD = 'IPI_SYMBOL_PRODUCER_AND_ABI_CLOSURE_NOT_CERTIFIED'
 
 
@@ -51,11 +50,12 @@ def _text(value, limit):
 def _exact(row, keys, reason):
     _require(type(row) is dict and set(row) == set(keys), reason)
 
-def _declarations(layouts):
+def _declarations(layouts, budget=None):
+    budget = _budget(budget)
     raw = encode_metadata(layouts, _fail, integer_bits=64)
-    _require(len(raw) <= _MAX_METADATA, 'METADATA_BUDGET')
+    _require(len(raw) <= budget.metadata_bytes, 'METADATA_BUDGET')
     rows = json.loads(raw)
-    _require(type(rows) is list and 1 <= len(rows) <= _MAX_OWNERS, 'OWNER_BUDGET')
+    _require(type(rows) is list and 1 <= len(rows) <= budget.resize_owners, 'OWNER_BUDGET')
     result = {}
     for row in rows:
         _exact(row, ('index', 'name', 'record_sha256', 'field_list_index', 'field_list_sha256',
@@ -70,7 +70,7 @@ def _declarations(layouts):
         _exact(row['evidence'], ('declaration', 'layout', 'dependency_review'), 'EVIDENCE_SHAPE')
         _require(all(_text(v, 2048) for v in row['evidence'].values()), 'EVIDENCE_REQUIRED')
         members = row['members']
-        _require(type(members) is list and 1 <= len(members) <= 4096, 'MEMBER_BUDGET')
+        _require(type(members) is list and 1 <= len(members) <= budget.resize_members, 'MEMBER_BUDGET')
         for member in members:
             _exact(member, ('name', 'type_index', 'offset'), 'MEMBER_SHAPE')
             _require(_text(member['name'], 128) and _integer(member['type_index'], 1, 0xffffffff)
@@ -93,7 +93,24 @@ def _geometry(members, size, widths, alignments, alignment):
         _require(at <= size, 'MEMBER_BOUNDS')
     _require(at == size and alignment == largest and size % alignment == 0, 'LAYOUT_SIZE_ALIGNMENT')
 
-def _plan_resize(source, *, expected_source_sha256, root_index, layouts):
+def _owner_suffix(row, old_size, name, props):
+    """Validate the original identity bytes before moving and repadding them."""
+    start = 20 + len(numeric(old_size))
+    end = row.find(b'\0', start)
+    _require(end > start and row[start:end] == name.encode('utf-8'), 'OWNER_NAME_BYTES')
+    if props & 0x200:
+        unique = end + 1
+        end = row.find(b'\0', unique)
+        _require(end > unique, 'OWNER_UNIQUE_NAME')
+        try:
+            row[unique:end].decode('utf-8', 'strict')
+        except UnicodeDecodeError:
+            _fail('OWNER_UNIQUE_NAME')
+    pad = (-end - 1) % 4
+    _require(row[end+1:] == bytes(range(0xf0 + pad, 0xf0, -1)), 'OWNER_PADDING')
+    return row[start:end+1]
+
+def _plan_resize(source, *, expected_source_sha256, root_index, layouts, budget=None):
     """Validate explicitly supplied final layouts, returning a non-emitting plan.
 
     Physical direct by-value TPI closure is required; ordinary pointer inbound
@@ -101,10 +118,12 @@ def _plan_resize(source, *, expected_source_sha256, root_index, layouts):
     complex storage or other references remain held. Source and full record
     hashes pin the declarations. This never grants write authorization.
     """
-    proposed = _declarations(layouts)
+    budget = _budget(budget)
+    proposed = _declarations(layouts, budget)
     source = Path(source).resolve(strict=True)
     inventory = inspect_dependencies(source, expected_source_sha256=expected_source_sha256,
-                                     type_index=root_index, max_records=100000)
+                                     type_index=root_index, max_records=budget.tpi_records,
+                                     max_source_bytes=budget.source_bytes, max_edges=budget.dependency_edges)
     holds = set(inventory['explicit_holds']) - {_GLOBAL_HOLD}
     _require(not holds and not inventory['unresolved_tpi_records'],
              'DEPENDENCY_HELD:' + ','.join(sorted(holds)))
@@ -132,11 +151,11 @@ def _plan_resize(source, *, expected_source_sha256, root_index, layouts):
             row, fl = native.rows[ix - 0x1000], native.rows[r.field_list - 0x1000]
             _require(_sha(row) == spec['record_sha256'] and
                      _sha(fl) == spec['field_list_sha256'], 'RECORD_PIN_MISMATCH')
-            _require(len(row) >= 24 and struct.unpack_from('<H', row, 20)[0] == r.size,
-                     'INLINE_ORIGINAL_SIZE')
+            _require(len(row) >= 24 and row.startswith(numeric(r.size), 20), 'ORIGINAL_SIZE')
             count, props, fi, derived, vshape = struct.unpack_from('<HHIII', row, 4)
             _require(props in (0, 0x200) and fi == r.field_list and not derived and not vshape,
                      'OWNER_PROPERTIES')
+            _owner_suffix(row, r.size, r.name, props)
             original = [{'name': m['name'], 'type_index': m['type'], 'offset': m['offset']}
                         for m in _members(fl)]
             decoded_members, complete = index.members(r, allow_nested=False)

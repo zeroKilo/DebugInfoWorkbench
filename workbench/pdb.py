@@ -187,14 +187,14 @@ class PDB:
         return inspect(self, **limits)
 
     def inspect_tpi_sparse_offsets(self, **limits):
-        """Read-only indexed-TPI sparse producer schemes; never admits writes."""
-        from .indexed_tpi import inspect_sparse_readonly
-        raw=self.msf.read_stream(2)
-        if raw is None or len(raw)<56:raise PdbError('TPI_SPARSE_MISSING_TYPE_STREAM')
-        hash_id=struct.unpack_from('<H',raw,20)[0]
-        if hash_id==0xffff or hash_id>=len(self.msf.streams):
-            raise PdbError('TPI_SPARSE_HASH_STREAM_UNAVAILABLE')
-        return inspect_sparse_readonly(raw,self.msf.read_stream(hash_id),**limits)
+        """Read-only comparison of indexed TPI offset schemes.
+
+        Report all exact matches, first differences and physical boundaries.
+        An ambiguous table stays held. This diagnostic never admits a writer.
+        Check both stream sizes before materializing their contents.
+        """
+        from .indexed_tpi import _read_sparse
+        return _read_sparse(self.msf, **limits)
 
     def procedure_reference_inventory(self, **limits):
         """Read-only historical S_PROCREF listing with explicit unbacked holds."""

@@ -16,6 +16,10 @@ workbench.archive.ArchiveOpen a bounded ZIP reader. Use with for resource manage
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** path: filesystem path; verify=True: stream CRC/SHA-256 and manifest checks; max_files defaults 50,000; max_uncompressed defaults 8 GiB; individual members at most 4 GiB.
 
 **Returns:** Archive; path, entries (name to ZipInfo), hashes (name to digest after verify), manifest and manifest_path (or None).

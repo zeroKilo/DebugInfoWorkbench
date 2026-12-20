@@ -22,6 +22,53 @@ def _kind(raw):
         _fail('BAD_RECORD_FRAMING')
     return struct.unpack_from('<H', raw, 2)[0]
 
+def _check_signature(node, raw, edges, nodes, node_raw, holds, evidence):
+    """Independently verify argument edges and unresolved prototype evidence."""
+    if node.state != 'partial' or node.hold_id is None:
+        _fail('SIGNATURE_HOLD_MISSING')
+    if node.record_kind == '0x1201':
+        if len(raw) < 8:
+            _fail('ARGLIST_HEADER')
+        n, = struct.unpack_from('<I', raw, 4)
+        if len(raw) != 8 + n * 4 or len(edges) != n:
+            _fail('ARGLIST_COVERAGE')
+        positions = set()
+        for edge in edges:
+            i = edge.occurrence
+            if edge.relation != 'argument' or edge.target_space != 'tpi' or i >= n or i in positions:
+                _fail('ARGLIST_POSITION')
+            positions.add(i)
+            off = 8 + i * 4
+            ti, = struct.unpack_from('<I', raw, off)
+            if not any((evidence[x].record_byte_start, evidence[x].record_byte_width) == (off,4)
+                       for x in edge.evidence_ids):
+                _fail('ARGLIST_EVIDENCE')
+            if ti >= 0x1000:
+                if edge.state != 'supported' or edge.field_offset != off:
+                    _fail('ARGLIST_INDEXED_ARGUMENT')
+            elif (edge.state != 'held' or not edge.semantic_only or edge.target_node is not None
+                  or holds[edge.hold_id].reason != 'PRIMITIVE_TYPE_INDEX:0x%x' % ti
+                  or (ti == 0 and i != n-1)):
+                _fail('ARGLIST_PRIMITIVE_HOLD')
+        return
+    method = node.record_kind == '0x1009'
+    rel, off, size = ('method_arguments',20,28) if method else ('procedure_arguments',12,16)
+    links = [edge for edge in edges if edge.relation == rel]
+    if (len(raw) != size or len(links) != 1 or links[0].state != 'supported'
+            or links[0].field_offset != off or links[0].occurrence):
+        _fail('SIGNATURE_LIST_EDGE')
+    target = nodes[links[0].target_node]
+    arg = node_raw[target.id]
+    if target.record_kind != '0x1201' or len(arg) < 8:
+        _fail('SIGNATURE_LIST_HEADER')
+    declared, = struct.unpack_from('<H', raw, off-2)
+    actual, = struct.unpack_from('<I', arg, 4)
+    if actual != declared:
+        if (method or declared or raw[4:8] == bytes(4) or raw[8:10] not in (b'\0\0',b'\x07\0')
+                or arg[4:] != struct.pack('<II',1,0)
+                or holds[node.hold_id].reason != 'SIGNATURE_ZERO_COUNT_NO_TYPE_ABI_UNRESOLVED'):
+            _fail('SIGNATURE_COUNT_EVIDENCE')
+
 def validate_snapshot(pdb, graph, *, require_complete=False):
     """Revalidate the *supplied* graph against immutable input PDB bytes.
 
@@ -76,6 +123,9 @@ def validate_snapshot(pdb, graph, *, require_complete=False):
     node_raw = {}
     nodes = {n.id:n for n in graph.nodes}
     evid = {e.id:e for e in graph.evidence}
+    # Snapshot validation already checked unique edge identities. Resolve
+    # primitive holds without scanning every edge again for each argument.
+    edges_by_id = {e.id:e for e in graph.edges}
     holds = {h.id:h for h in graph.holds}
     mods = None
     for node in graph.nodes:
@@ -235,12 +285,16 @@ def validate_snapshot(pdb, graph, *, require_complete=False):
             _fail('UNSUPPORTED_SUPPORTED_EDGE_SOURCE')
         counts['supported_edges'] += 1
 
+    for n in graph.nodes:
+        if n.location.space == 'tpi' and n.record_kind in ('0x1008','0x1009','0x1201'):
+            _check_signature(n, node_raw[n.id], outgoing.get(n.id, ()), nodes, node_raw, holds, evid)
+
     for hold in graph.holds:
         # A hold cannot point to arbitrary evidence from another record even
         # if that evidence has the same PDB provenance.
         subject = nodes.get(hold.subject_id)
         if subject is None:
-            subject_edge = next((e for e in graph.edges if e.id == hold.subject_id), None)
+            subject_edge = edges_by_id.get(hold.subject_id)
             if subject_edge is None:
                 _fail('HOLD_SUBJECT_NOT_FOUND')
             subject = nodes[subject_edge.source_node]

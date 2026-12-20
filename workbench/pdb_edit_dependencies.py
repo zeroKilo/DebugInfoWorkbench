@@ -158,6 +158,9 @@ def _inventory(records, graph, summary, root):
     if blocked:
         holds.add('STORAGE_DEPENDENCY_CYCLE')
     impacted = {i for i in seen if records[i].kind in _AGGREGATES and not records[i].forward}
+    if any(rel == 'field_continuation' for i in impacted
+           for _, rel, _ in inbound.get(records[i].field_list, ())):
+        holds.add('SHARED_CONTINUATION_TARGET')
     # Name equality alone (even a single matching forward) is not physical
     # identity. Keep candidate evidence separate from the storage walk.
     identities = defaultdict(list)
@@ -225,9 +228,9 @@ def inspect_dependencies(source, *, expected_source_sha256, type_index,
             _fail('TPI_HEADER')
         if pdb.msf.streams[2][0] > max_source_bytes:
             _fail('TPI_BYTE_BUDGET')
-        raw = pdb.msf.read_stream(2)
-        if raw is None or len(raw) < 56:
+        if pdb.msf.stream_size(2) < 56:
             _fail('TPI_HEADER')
+        raw = pdb.msf.read_stream_range(2, 0, 56)
         first, end = struct.unpack_from('<II', raw, 8)
         if end < first or end - first > max_records:
             _fail('RECORD_BUDGET')

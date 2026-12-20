@@ -9,14 +9,15 @@ import struct
 from workbench import codeview, msf
 from workbench.candidate_lifecycle import publish_new
 from workbench.pdb import PDB
-from workbench.pdb_edit_records import append_inline_member, rebuild_same_index_tpi
+from workbench.pdb_edit_records import rebuild_same_index_tpi
 from workbench.pdb_edit_resize import _plan_resize
 from .pdb_edit_resize_compare import compare_resize
 from workbench.pdb_edit_source import check_edit_paths, read_edit_tpi
 from workbench.util import file_sha256
 
 
-from workbench.pdb_edit_resize_native import _replace_field, _reject
+from workbench.pdb_edit_resize_native import _replace_field, _replace_owner, _reject
+from workbench.pdb_edit_stream_roles import _check_type_stream_roles
 
 def _replacements(native, plan):
     if struct.unpack_from('<I', native.raw)[0] != 20040203:
@@ -31,11 +32,7 @@ def _replacements(native, plan):
         if (hashlib.sha256(original).hexdigest() != layout['record_sha256'] or
                 hashlib.sha256(field).hexdigest() != layout['field_list_sha256']):
             _reject('RECORD_PIN_DRIFT')
-        count = len(layout['members'])
-        owner = bytearray(original)
-        struct.pack_into('<H', owner, 4, count)
-        struct.pack_into('<H', owner, 20, layout['size'])
-        rows[oi - 0x1000] = bytes(owner)
+        rows[oi - 0x1000] = _replace_owner(original, layout)
         changed.append(oi)
         updated = _replace_field(field, layout)
         if updated != field:
@@ -49,6 +46,7 @@ def _save_resize(source, output, *, expected_source_sha256, root_index, layouts)
     plan = _plan_resize(source, expected_source_sha256=expected_source_sha256,
                         root_index=root_index, layouts=layouts)
     with PDB(source) as pdb:
+        _check_type_stream_roles(pdb, _reject)
         native = read_edit_tpi(pdb, pdb.tpi()['records'])
         replacements = _replacements(native, plan)
     destination = output.resolve()

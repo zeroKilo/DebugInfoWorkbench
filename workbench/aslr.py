@@ -74,6 +74,17 @@ def _pe_debug(pe):
                      'PE_CODEVIEW_GEOMETRY')
 
 def _direct_map(pe, db):
+    return _section_map(pe, db, inventory=False)
+
+def _section_map(pe, db, *, inventory):
+    """Validate DBI geometry and the PE/PDB section map.
+
+    The 24-byte, 12-slot optional debug header layout is validated identically
+    in inventory and strict modes; the `inventory` profile no longer widens
+    admission. Slot roles, remap slots, referenced streams, the section-header
+    stream, the absolute descriptor and per-section descriptors are all checked
+    before any coordinate is converted.
+    """
     d = db.msf.read_stream(3)
     _require(d is not None and len(d) >= 64, 'DBI_HEADER')
     info = db.dbi()
@@ -81,11 +92,30 @@ def _direct_map(pe, db):
     sizes = struct.unpack_from('<8i', d, 24)
     _require(all(n >= 0 for n in sizes) and 64 + sum(sizes) == len(d), 'DBI_GEOMETRY')
     debug_at = 64 + sum(sizes[:6]) + sizes[7]
-    _require(sizes[6] % 2 == 0 and sizes[6] >= 12 and sizes[6] <= 22,
+    extended = sizes[6] == 24
+    _require(extended or (sizes[6] % 2 == 0 and 12 <= sizes[6] <= 22),
              'UNSUPPORTED_DBI_DEBUG_HEADER')
     slots = [x[0] for x in struct.iter_unpack('<H', d[debug_at:])]
     for i in (3, 4, 10):  # OMAP to/from source and original section headers
         _require(i >= len(slots) or slots[i] == 0xffff, 'UNSUPPORTED_DBI_REMAP')
+    if extended:
+        # The twelfth slot (index 11) has no assigned meaning here; it must
+        # stay unused. Never follow it.
+        present = [i for i, sid in enumerate(slots) if sid != 0xffff]
+        expected = {0x14c: [0,5,9], 0x8664: [5]}
+        _require(present == expected.get(pe.machine), 'UNSUPPORTED_DBI_DEBUG_ROLES')
+        refs = {slots[i] for i in present}
+        _require(len(refs) == len(present) and
+                 all(5 <= i < len(db.msf.streams) and db.msf.stream_size(i) is not None
+                     for i in refs), 'DBI_DEBUG_STREAM_REFERENCE')
+        # Debug-header roles must not alias owned streams (modules, DBI
+        # global/public/symbol streams or TPI/IPI hash/aux references).
+        taken = {m.stream for m in module_symbols.modules(db)} | {
+            info[k] for k in ('global_stream','public_stream','symbol_stream')}
+        for stream in (2, 4):
+            if (db.msf.stream_size(stream) or 0) >= 24:
+                taken.update(struct.unpack('<HH', db.msf.read_stream_range(stream, 20, 4)))
+        _require(not taken.intersection(refs), 'DEBUG_STREAM_ALIAS')
     sid = slots[5]
     _require(sid != 0xffff and sid < len(db.msf.streams) and
              db.msf.stream_size(sid) == 40 * len(pe.sections), 'SECTION_HEADER_STREAM')
@@ -98,11 +128,13 @@ def _direct_map(pe, db):
     n = len(pe.sections)
     _require(count == logical and count in (n, n+1) and len(m) == 4+20*count,
              'UNSUPPORTED_SECTION_MAP_COUNT')
+    if extended:
+        _require(count == n + 1, 'MISSING_ABSOLUTE_MAP')
     limits = []
     for i, row in enumerate(struct.iter_unpack('<HHHHHHII', m[4:]), 1):
         flags, overlay, group, frame, name, cls, offset, length = row
         if i == n+1:
-            _require(row == (0x208, 0, 0, i, 0xffff, 0xffff, 0, 0xffffffff),
+            _require(row == (0x208, 0, 0, 0 if extended else i, 0xffff, 0xffff, 0, 0xffffffff),
                      'UNSUPPORTED_ABSOLUTE_MAP')
             continue
         s = pe.sections[i-1]
@@ -112,7 +144,7 @@ def _direct_map(pe, db):
                  length > 0 and length in (s['virtual_size'], _extent(s)),
                  'UNSUPPORTED_SECTION_MAP_DESCRIPTOR')
         limits.append(length)
-    return info, limits
+    return info, limits, extended
 
 def _spans(raw, budget):
     # Reuse the same checked packed/aligned framing as the symbol readers.
@@ -219,7 +251,7 @@ def validate(pe_path, pdb_path, *, load_bases, expected_rvas=None,
         _require(all(0 <= b and b+pe.size_of_image <= 1<<width for b in bases),
                  'ADDRESS_WIDTH_OVERFLOW')
         with PDB(pdb_path) as db:
-            dbi, limits = _direct_map(pe, db)
+            dbi, limits, extended = _direct_map(pe, db)
             info = db.info(); rsds = identity['rsds']
             _require(info['age']>0 and info['age']==dbi['age'], 'PDB_DBI_AGE_MISMATCH')
             if rsds is None:
@@ -234,6 +266,7 @@ def validate(pe_path, pdb_path, *, load_bases, expected_rvas=None,
         matched = set()
         counts = Counter()
         errors = 0
+        held = 0
         for row in rows:
             seg, off = row['segment'], row['offset']
             key = row['stream'], row['record_offset']
@@ -241,6 +274,17 @@ def validate(pe_path, pdb_path, *, load_bases, expected_rvas=None,
             issues = []
             row.update(rva=None, vas=[], backing=None, round_trip=None,
                        expected_rva=expected.get(key))
+            if extended and seg in (0, len(pe.sections) + 1):
+                # Extended MSVC layouts carry zero-segment and absolute-segment
+                # records. Keep them outside ordinary address conversion: no
+                # RVA/VA projection is attempted and they are reported as held,
+                # not as failures.
+                row['issues'] = []
+                row['status'] = ('held_zero_segment' if seg == 0
+                                 else 'held_absolute_descriptor')
+                counts[row['family']] += 1
+                held += 1
+                continue
             if not 1 <= seg <= len(pe.sections):
                 issues.append('INVALID_SECTION_INDEX')
             else:
@@ -263,13 +307,22 @@ def validate(pe_path, pdb_path, *, load_bases, expected_rvas=None,
             errors += bool(issues)
         missing = [list(k) for k in sorted(set(expected)-matched)]
         _require(before == {'pe':file_sha256(pe_path), 'pdb':file_sha256(pdb_path)}, 'SOURCE_CHANGED')
-        return {'schema':'workbench.aslr_address_validation.v1', 'status':'invalid' if errors or missing else 'resolved' if rows else 'held_no_records',
+        if errors or missing:
+            overall = 'invalid'
+        elif not rows:
+            overall = 'held_no_records'
+        elif held:
+            overall = 'resolved_with_held'
+        else:
+            overall = 'resolved'
+        return {'schema':'workbench.aslr_address_validation.v1', 'status': overall,
                 'source_sha256':before, 'identity':{'guid_bytes':info['guid_bytes'],'age':info['age'],
                                                     'association':association},
                 'architecture':profile.name, 'address_width':width, 'preferred_base':pe.image_base,
                 'load_bases':bases, 'section_count':len(pe.sections), 'records':rows,
                 'counts':{k:counts[k] for k in ('public','procedure','typed_data')},
-                'invalid_records':errors, 'missing_expected_records':missing, 'scanned_records':scanned,
+                'invalid_records':errors, 'held_records':held,
+                'missing_expected_records':missing, 'scanned_records':scanned,
                 'other_record_kinds':{str(k):v for k,v in sorted(kinds.items()) if k not in _PROC|_DATA|{codeview.S_PUB32}},
                 'loader_verified':False, 'promotion_authorized':False}
     except (struct.error, IndexError) as exc:

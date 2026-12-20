@@ -1,5 +1,6 @@
 """Independent fixed-size expected-field reconstruction."""
 from .errors import PdbError
+from .pdb_edit_compare import _numeric
 from .udt_member_rename_differential import _members
 
 def _reject(reason):
@@ -24,19 +25,17 @@ def _expected_field(raw, owner):
             _reject('ORIGINAL_MEMBER_PIN')
         for part in row['replacement']:
             # Write the independent expected leaf from the old prefix, or
-            # reconstruct the inline numeric offset for a split.
+            # reconstruct the numeric offset for a split.
             expected.extend(b'\x0d\x15\x03\x00')
             expected.extend(part['type_index'].to_bytes(4, 'little'))
             if len(row['replacement']) == 1:
                 expected.extend(member['prefix'][8:])
             else:
-                if not 0 <= part['offset'] < 0x8000:
-                    _reject('SPLIT_OFFSET')
-                expected.extend(part['offset'].to_bytes(2, 'little'))
+                expected.extend(_numeric(part['offset']))
             expected.extend(part['name'].encode('utf-8') + b'\0')
             pad = (2 - len(expected)) % 4
             expected.extend(bytes(0xf0 + n for n in range(pad, 0, -1)))
             final.append(part)
-    if final != owner['desired_members'] or len(expected) + 2 > 0xffff:
+    if final != owner['desired_members'] or len(expected) > 0xffff:
         _reject('EXPECTED_LAYOUT_OR_LENGTH')
     return len(expected).to_bytes(2, 'little') + expected

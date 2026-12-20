@@ -537,6 +537,14 @@ workbench.editing.BaseDescribe an explicitly observed nonvirtual base-class subo
 
 **Declared fields:** `type: int | str`, `offset: int`, `size: int | None`, `access: str`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `type: int | str`, `offset: int`, `size: int | None`, `access: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `type: int | str`, `offset: int`, `size: int | None`, `access: str`.
+
 **Inputs:** type: complete class/struct name or index; offset: byte position (default 0); size: optional width assertion; access: public/protected/private.
 
 **Returns:** Base with the four supplied fields.
@@ -559,6 +567,14 @@ workbench.editing.BitFieldDescribe a bitfield inside a known integral storage un
 **Signature:** `workbench.editing.BitField (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:55](../../workbench/editing.py#L55)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `underlying_type: int | str`, `storage_offset: int`, `bit_length: int`, `bit_position: int`, `access: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `underlying_type: int | str`, `storage_offset: int`, `bit_length: int`, `bit_position: int`, `access: str`.
 
 **Constructor:** dataclass fields.
 
@@ -610,6 +626,14 @@ workbench.graph_contract.ChangeSetGroup proposed graph intents under one base sn
 **Signature:** `workbench.graph_contract.ChangeSet (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/graph_contract.py:323](../../workbench/graph_contract.py#L323)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `snapshot_id: str`, `intents: tuple[EditIntent, ...]`, `reason: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `snapshot_id: str`, `intents: tuple[EditIntent, ...]`, `reason: str`.
 
 **Constructor:** dataclass fields.
 
@@ -783,6 +807,10 @@ workbench.graph_contract.ContractErrorIdentify rejected graph contract assertion
 
 **Constructor:** inherited or implicit; inspect source.
 
+**Constructor:** inherited or implicit; inspect source.
+
+**Constructor:** inherited or implicit; inspect source.
+
 **Inputs:** Ordinary exception arguments, typically diagnostic text.
 
 **Returns:** ValueError subclass instance.
@@ -919,6 +947,14 @@ workbench.graph_contract.EdgeDescribe a graph reference between nodes, either en
 
 **Declared fields:** `source_node: str`, `relation: str`, `target_space: str`, `target_node: str | None`, `state: str`, `evidence_ids: tuple[str, ...]`, `field_offset: int | None`, `field_width: int | None`, `byte_origin: str | None`, `semantic_only: bool`, `hold_id: str | None`, `occurrence: int`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_node: str`, `relation: str`, `target_space: str`, `target_node: str | None`, `state: str`, `evidence_ids: tuple[str, ...]`, `field_offset: int | None`, `field_width: int | None`, `byte_origin: str | None`, `semantic_only: bool`, `hold_id: str | None`, `occurrence: int`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_node: str`, `relation: str`, `target_space: str`, `target_node: str | None`, `state: str`, `evidence_ids: tuple[str, ...]`, `field_offset: int | None`, `field_width: int | None`, `byte_origin: str | None`, `semantic_only: bool`, `hold_id: str | None`, `occurrence: int`.
+
 **Inputs:** source_node, relation, target_space, target_node (None only when not supported), state, distinct nonempty evidence_ids, hold_id for partial/held, occurrence >=0. Encoded edges require nonnegative field_offset, positive field_width and byte_origin; semantic_only=True forbids these byte coordinates.
 
 **Returns:** Frozen Edge; stable id is relation occurrence and coordinate identity, not target/state.
@@ -967,6 +1003,14 @@ workbench.graph_contract.EditIntentRepresent a proposed graph operation, not an 
 
 **Declared fields:** `operation: str`, `subject_id: str | None`, `expected_revision: str | None`, `evidence_ids: tuple[str, ...]`, `payload: dict`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `operation: str`, `subject_id: str | None`, `expected_revision: str | None`, `evidence_ids: tuple[str, ...]`, `payload: dict`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `operation: str`, `subject_id: str | None`, `expected_revision: str | None`, `evidence_ids: tuple[str, ...]`, `payload: dict`.
+
 **Inputs:** operation: add_node, replace_node, remove_node, retarget_edge, add_edge or remove_edge; subject_id and expected_revision required except adds (must be None); distinct nonempty evidence_ids; payload dict with operation-specific fields.
 
 **Returns:** Frozen EditIntent with id and initial payload fingerprint.
@@ -988,6 +1032,10 @@ workbench.editing.EditorOpen a supported existing PDB for staged candidate const
 **Signature:** `workbench.editing.Editor(source)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:186](../../workbench/editing.py#L186)
+
+**Constructor:** explicit.
+
+**Constructor:** explicit.
 
 **Constructor:** explicit.
 
@@ -1018,6 +1066,14 @@ workbench.graph_contract.EvidenceRecord the supplied claim and byte coordinates 
 
 **Declared fields:** `source_id: str`, `claim: str`, `record_sha256: str`, `record_byte_start: int`, `record_byte_width: int`, `byte_origin: str`, `record_locator: str | None`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_id: str`, `claim: str`, `record_sha256: str`, `record_byte_start: int`, `record_byte_width: int`, `byte_origin: str`, `record_locator: str | None`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_id: str`, `claim: str`, `record_sha256: str`, `record_byte_start: int`, `record_byte_width: int`, `byte_origin: str`, `record_locator: str | None`.
+
 **Inputs:** source_id, claim, record_sha256, record_byte_start >=0, record_byte_width >0; byte_origin: raw_record, payload_after_kind, source_declaration or independent_oracle; optional record_locator: node identity.
 
 **Returns:** Frozen Evidence with content-derived id.
@@ -1039,6 +1095,14 @@ workbench.editing.FieldDescribe one physical data member of a UDT.
 **Signature:** `workbench.editing.Field (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:47](../../workbench/editing.py#L47)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `type: int | str`, `offset: int`, `size: int | None`, `access: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `type: int | str`, `offset: int`, `size: int | None`, `access: str`.
 
 **Constructor:** dataclass fields.
 
@@ -1135,6 +1199,10 @@ workbench.dependencies.GraphCreate a directed dependency graph, where A → B me
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** edges: iterable of (owner, dependency) pairs with hashable vertices; use mutually sortable identifiers for reporting.
 
 **Returns:** Graph with edges and reverse dictionaries of sets. Only vertices appearing in edges are registered.
@@ -1156,6 +1224,14 @@ workbench.graph_contract.HoldRecord a reason a graph subject is partial, unresol
 **Signature:** `workbench.graph_contract.Hold (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/graph_contract.py:146](../../workbench/graph_contract.py#L146)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_id: str`, `kind: str`, `subject_id: str`, `reason: str`, `evidence_ids: tuple[str, ...]`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_id: str`, `kind: str`, `subject_id: str`, `reason: str`, `evidence_ids: tuple[str, ...]`.
 
 **Constructor:** dataclass fields.
 
@@ -1455,6 +1531,14 @@ workbench.graph_contract.LocationIdentify a record by its coordinate namespace a
 
 **Declared fields:** `source_id: str`, `space: str`, `stream: int | None`, `type_index: int | None`, `record_offset: int | None`, `module: int | None`, `ordinal: int | None`, `segment: int | None`, `section_offset: int | None`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_id: str`, `space: str`, `stream: int | None`, `type_index: int | None`, `record_offset: int | None`, `module: int | None`, `ordinal: int | None`, `segment: int | None`, `section_offset: int | None`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `source_id: str`, `space: str`, `stream: int | None`, `type_index: int | None`, `record_offset: int | None`, `module: int | None`, `ordinal: int | None`, `segment: int | None`, `section_offset: int | None`.
+
 **Inputs:** source_id; space: tpi, ipi, module_symbol, global_symbol, raw_stream, public_index or draft. Optional nonnegative stream/type_index/record_offset/module/ordinal/segment/section_offset; required fields depend on namespace. Types require stream and index >=0x1000; module records require stream/module/offset; stream records require stream/offset; public indexes require stream/ordinal; draft uses ordinal only. Segment and section_offset must be supplied together.
 
 **Returns:** Frozen Location, with identity() and id. Address labels and physical offsets need not be identity components.
@@ -1528,6 +1612,14 @@ workbench.graph_contract.NodeRepresent one source-located graph record and its e
 
 **Declared fields:** `location: Location`, `record_kind: str`, `state: str`, `raw_sha256: str`, `raw_size: int`, `evidence_ids: tuple[str, ...]`, `hold_id: str | None`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `location: Location`, `record_kind: str`, `state: str`, `raw_sha256: str`, `raw_size: int`, `evidence_ids: tuple[str, ...]`, `hold_id: str | None`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `location: Location`, `record_kind: str`, `state: str`, `raw_sha256: str`, `raw_size: int`, `evidence_ids: tuple[str, ...]`, `hold_id: str | None`.
+
 **Inputs:** location: Location; record_kind; state supported/partial/held; raw_sha256; positive raw_size; nonempty distinct evidence_ids; hold_id required unless supported.
 
 **Returns:** Frozen Node; id is location.id; revision changes with content/metadata.
@@ -1549,6 +1641,14 @@ workbench.graph_contract.PreflightHold the result of graph-intent validation.
 **Signature:** `workbench.graph_contract.Preflight (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/graph_contract.py:338](../../workbench/graph_contract.py#L338)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `changeset_id: str`, `base_snapshot_id: str`, `valid_for_graph_planning: bool`, `emission_authorized: bool`, `reasons: tuple[str, ...]`, `affected_streams: tuple[int, ...]`, `invalidation_domains: tuple[str, ...]`, `draft_node_ids: tuple[str, ...]`, `rollback_required: bool`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `changeset_id: str`, `base_snapshot_id: str`, `valid_for_graph_planning: bool`, `emission_authorized: bool`, `reasons: tuple[str, ...]`, `affected_streams: tuple[int, ...]`, `invalidation_domains: tuple[str, ...]`, `draft_node_ids: tuple[str, ...]`, `rollback_required: bool`.
 
 **Constructor:** dataclass fields.
 
@@ -1598,6 +1698,14 @@ workbench.editing.ReferenceRequest an lvalue or rvalue reference in a signature.
 **Signature:** `workbench.editing.Reference (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:65](../../workbench/editing.py#L65)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `target: int | str`, `const: bool`, `rvalue: bool`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `target: int | str`, `const: bool`, `rvalue: bool`.
 
 **Constructor:** dataclass fields.
 
@@ -1702,6 +1810,14 @@ workbench.signatures.SignatureRepresent a decoded candidate signature in the bou
 
 **Declared fields:** `decorated: str`, `name: str`, `owner: str`, `return_type: str`, `parameters: tuple`, `receiver_const: bool`, `access: str`, `method_type: str`, `prototype: str`, `abi: str`, `argument_locations: tuple`, `return_location: str`, `indirect_types: tuple`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `decorated: str`, `name: str`, `owner: str`, `return_type: str`, `parameters: tuple`, `receiver_const: bool`, `access: str`, `method_type: str`, `prototype: str`, `abi: str`, `argument_locations: tuple`, `return_location: str`, `indirect_types: tuple`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `decorated: str`, `name: str`, `owner: str`, `return_type: str`, `parameters: tuple`, `receiver_const: bool`, `access: str`, `method_type: str`, `prototype: str`, `abi: str`, `argument_locations: tuple`, `return_location: str`, `indirect_types: tuple`.
+
 **Inputs:** decorated, name, owner, return_type, parameters tuple, receiver_const, access, method_type, prototype; abi defaults to windows_x64_member_this_rcx; argument_locations, return_location, indirect_types optional.
 
 **Returns:** Frozen Signature dataclass. Parameters exclude the receiver; argument locations describe explicit source parameters.
@@ -1723,6 +1839,14 @@ workbench.graph_contract.SnapshotValidate and group immutable graph facts in can
 **Signature:** `workbench.graph_contract.Snapshot (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/graph_contract.py:234](../../workbench/graph_contract.py#L234)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `sources: tuple[Source, ...]`, `evidence: tuple[Evidence, ...]`, `holds: tuple[Hold, ...]`, `nodes: tuple[Node, ...]`, `edges: tuple[Edge, ...]`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `sources: tuple[Source, ...]`, `evidence: tuple[Evidence, ...]`, `holds: tuple[Hold, ...]`, `nodes: tuple[Node, ...]`, `edges: tuple[Edge, ...]`.
 
 **Constructor:** dataclass fields.
 
@@ -1776,6 +1900,14 @@ workbench.graph_contract.SourceDescribe one immutable source identity for a grap
 
 **Declared fields:** `pdb_sha256: str`, `producer: str`, `provenance: str`, `pe_sha256: str | None`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `pdb_sha256: str`, `producer: str`, `provenance: str`, `pe_sha256: str | None`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `pdb_sha256: str`, `producer: str`, `provenance: str`, `pe_sha256: str | None`.
+
 **Inputs:** pdb_sha256: lowercase SHA-256; producer/provenance: nonempty labels; pe_sha256: optional lowercase SHA-256.
 
 **Returns:** Frozen Source; id derives from all declared fields.
@@ -1797,6 +1929,14 @@ workbench.layout.SpanDescribe the byte extent of one named field or storage regi
 **Signature:** `workbench.layout.Span (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/layout.py:5](../../workbench/layout.py#L5)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `offset: int`, `size: int`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `offset: int`, `size: int`.
 
 **Constructor:** dataclass fields.
 
@@ -1870,6 +2010,10 @@ workbench.types.TypeIndexIndex decoded type records by exact numeric index and o
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** records: iterable of decoded TypeRecord objects. Supply one namespace, normally TPI; the constructor reads records twice, so use a reusable sequence, not a one-shot iterator.
 
 **Returns:** TypeIndex with by_index dictionary and by_name lists. Duplicate index keys overwrite earlier rows in by_index. Names can map to multiple records.
@@ -1891,6 +2035,10 @@ workbench.type_record_views.TypeRecordViewsBuild a bounded on-demand index of or
 **Signature:** `workbench.type_record_views.TypeRecordViews(pdb, *, stream, expected_source_sha256, max_source_bytes=256 * 1024 * 1024, max_stream_bytes=128 * 1024 * 1024, max_records=200000, window_bytes=64 * 1024)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/type_record_views.py:29](../../workbench/type_record_views.py#L29)
+
+**Constructor:** explicit.
+
+**Constructor:** explicit.
 
 **Constructor:** explicit.
 

@@ -152,6 +152,10 @@ workbench.research.CatalogConfigure key/status/provenance column mapping over on
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** db: open Database; table, key; optional status and provenance column names.
 
 **Returns:** Catalog object exposing schema fields, get, iter, counts, related.
@@ -247,6 +251,10 @@ workbench.database.DatabaseRead-only SQLite connection wrapper, including schema
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** path: existing SQLite file; read_only=True; cache: optional compatible get_json/put_json service; source_hash: trusted source identity string.
 
 **Returns:** Database with sqlite3 connection, query_only enabled and dict-row helpers; supports context manager.
@@ -270,6 +278,14 @@ workbench.research.DependencyFrozen record describing one directed owner-to-targ
 **Signature:** `workbench.research.Dependency (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/research.py:61](../../workbench/research.py#L61)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `owner: str`, `target: str`, `relationship: str`, `verified: bool`, `source: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `owner: str`, `target: str`, `relationship: str`, `verified: bool`, `source: str`.
 
 **Constructor:** dataclass fields.
 
@@ -320,6 +336,10 @@ workbench.research.DependencyIndexBuild an in-memory forward/reverse index of de
 **Signature:** `workbench.research.DependencyIndex(dependencies=(), *, require_complete=('by_value', 'base', 'array_element'))`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/research.py:68](../../workbench/research.py#L68)
+
+**Constructor:** explicit.
+
+**Constructor:** explicit.
 
 **Constructor:** explicit.
 

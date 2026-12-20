@@ -186,10 +186,10 @@ class PDBService:
         from .pdb_builder import PDBBuilder
         return PDBBuilder(self.ctx, source, detached_identity=detached_identity)
 
-    def edit(self, source, *, expected_source_sha256=None):
+    def edit(self, source, *, expected_source_sha256=None, resource_limits=None, pe=None, expected_pe_sha256=None):
         """Stage edits to an original PDB using the canonical edit contract."""
         from .pdb_editor import PDBEditor
-        return PDBEditor(self.ctx, source, expected_source_sha256=expected_source_sha256)
+        return PDBEditor(self.ctx, source, expected_source_sha256=expected_source_sha256, resource_limits=resource_limits, pe=pe, expected_pe_sha256=expected_pe_sha256)
 
     def plan_edit(self, source_name, *, expected_source_sha256, intents,
                   source_evidence, producer_profile=None, pe_name=None,

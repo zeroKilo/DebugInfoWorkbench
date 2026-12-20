@@ -1,5 +1,5 @@
 """Generic, stdlib-only PE/PDB and ELF/DWARF toolkit."""
-__version__='17.251.447'
+__version__='18.267.470'
 API_VERSION=1
 from .context import Context
 from . import archive,msf,pdb,codeview,symbols,dependencies,pe,validation

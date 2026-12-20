@@ -17,6 +17,7 @@ class EditTpi(NamedTuple):
     hash_index: int
     hashes: bytes | None
     rows: tuple
+    block_starts: bool = False
 
 
 def _reject(reason):
@@ -32,8 +33,8 @@ def check_edit_paths(source, output, digest):
         _reject('STALE_SOURCE_SHA256')
     return source, output
 
-def read_edit_tpi(pdb, decoded):
-    """Read exact writable TPI rows; never admit a different producer profile.
+def read_edit_tpi(pdb, decoded, *, single_structure=False):
+    """Read exact TPI rows for the selected operation.
 
     Compare the physical records with the caller's decoded inventory. The
     supported writers address rows relative to 0x1000 and preserve the original
@@ -49,11 +50,17 @@ def read_edit_tpi(pdb, decoded):
     if aux != 0xffff:
         _reject('HASH_AUX_UNSUPPORTED')
     hashes = None
+    block_starts = False
     if hs != 0xffff:
         if not 5 <= hs < len(pdb.msf.streams):
             _reject('HASH_STREAM_UNSUPPORTED')
         hashes = pdb.msf.read_stream(hs)
-        rows = indexed_tpi.inspect(raw, hashes)['records']
+        meta = indexed_tpi._inspect(raw, hashes, single_structure=single_structure)
+        rows = meta['records']
+        block_starts = meta['block_starts']
+        if block_starts:
+            from .pdb_edit_stream_roles import _check_block_roles
+            _check_block_roles(pdb, _reject)
     else:
         rows = []
         pos = header
@@ -71,4 +78,4 @@ def read_edit_tpi(pdb, decoded):
         if (record.index != first + i or record.kind != struct.unpack_from('<H', row, 2)[0]
                 or record.payload != row[4:]):
             _reject('TPI_DECODED_RECORD_MISMATCH')
-    return EditTpi(raw, hs, hashes, tuple(rows))
+    return EditTpi(raw, hs, hashes, tuple(rows), block_starts)

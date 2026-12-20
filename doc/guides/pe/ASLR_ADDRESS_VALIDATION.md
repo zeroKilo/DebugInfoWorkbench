@@ -28,6 +28,12 @@ headers, nonoverlapping virtual and raw section geometry, a direct flat DBI
 section map, and no DBI OMAP or original-section-header remapping or PE OMAP
 entries. Both direct map forms (physical entries only, or an additional native
 absolute sentinel) are accepted; records cannot target the absolute sentinel.
+The 24-byte, 12-slot optional debug header layout is validated identically in
+inventory and strict modes: fixed machine-specific slot roles (x86 slots 0, 5, 9;
+x64 slot 5), an unused final slot, distinct non-aliased referenced streams,
+an absent remap and the frame-zero absolute descriptor. Zero-segment and
+absolute-segment records are reported as held and stay outside ordinary address
+conversion; no RVA or VA is projected for them.
 Per-section map lengths must equal the virtual size or max(virtual,raw) size.
 The record must fit both the declared map length and mapped section extent.
 
@@ -57,12 +63,17 @@ non-address records; this is not exhaustive address-bearing coverage. TLS,
 legacy symbol families, thunks, separated code and other address-bearing kinds
 are outside scope. Type correctness, scope validity and GSI/PSI membership are
 not asserted. A `resolved` status applies only to the supported physical records.
+Extended layouts may carry zero-segment (`held_zero_segment`) and
+absolute-segment (`held_absolute_descriptor`) records; those are reported per
+row with no projected RVA/VA, counted in `held_records`, and the overall status
+becomes `resolved_with_held` when nothing else fails.
 
 Optional `expected_rvas={(stream,record_offset): rva}` checks independently
 supplied RVAs, with missing locators and unequal values explicitly invalid.
 Pair-level malformed/unsupported inputs raise `WorkbenchError`/`PdbError`;
-row-level invalid locations or mismatches yield `status='invalid'`, and no
-records yields `held_no_records`. Budgets: 1,000,000 scanned symbol records,
+row-level invalid locations or mismatches yield `status='invalid'`, no
+records yields `held_no_records`, and held exceptional coordinates yield
+`resolved_with_held`. Budgets: 1,000,000 scanned symbol records,
 128 MiB symbol bytes by default, configurable up to 2,000,000 and 512 MiB;
 1–32 supplied bases. Files are rehashed after successful inspection; no files
 are written by the validator. It does not provide synchronization against a

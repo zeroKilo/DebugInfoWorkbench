@@ -254,7 +254,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 178,
+      "line": 265,
       "implementation": "workbench.module_symbols.association_candidates",
       "signature": "(pdb, identity=None)"
     },
@@ -265,7 +265,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 17,
+      "line": 18,
       "implementation": "workbench.module_symbols.ModuleInfo",
       "signature": null,
       "bases": [],
@@ -307,7 +307,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 65,
+      "line": 66,
       "implementation": "workbench.module_symbols.modules",
       "signature": "(pdb)"
     },
@@ -318,7 +318,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 25,
+      "line": 26,
       "implementation": "workbench.module_symbols.ProcedureReference",
       "signature": null,
       "bases": [],
@@ -395,7 +395,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 130,
+      "line": 216,
       "implementation": "workbench.module_symbols.references",
       "signature": "(pdb, *, require_public=False)"
     },
@@ -2137,7 +2137,7 @@
       "source": "workbench/context.py",
       "line": 189,
       "implementation": "workbench.context.PDBService.edit",
-      "signature": "(source, *, expected_source_sha256=None)"
+      "signature": "(source, *, expected_source_sha256=None, resource_limits=None, pe=None, expected_pe_sha256=None)"
     },
     {
       "api": "ctx.pdb.edit_types",
@@ -4417,9 +4417,9 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/pdb_editor.py",
-      "line": 15,
+      "line": 16,
       "implementation": "workbench.pdb_editor.PDBEditor",
-      "signature": "(ctx, source, *, expected_source_sha256=None)",
+      "signature": "(ctx, source, *, expected_source_sha256=None, resource_limits=None, pe=None, expected_pe_sha256=None)",
       "bases": [],
       "declared_fields": [],
       "observed_init_attributes": [],
@@ -4433,7 +4433,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/pdb_editor.py",
-      "line": 32,
+      "line": 48,
       "implementation": "workbench.pdb_editor.PDBEditor.add_metadata",
       "signature": "(metadata)"
     },
@@ -4444,7 +4444,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/pdb_editor.py",
-      "line": 28,
+      "line": 44,
       "implementation": "workbench.pdb_editor.PDBEditor.fragment",
       "signature": "(*, edits=None, resize=None, additions=None, completions=None, publics=None, procedure=None)"
     },
@@ -4455,7 +4455,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/pdb_editor.py",
-      "line": 43,
+      "line": 59,
       "implementation": "workbench.pdb_editor.PDBEditor.revision",
       "signature": "()"
     },
@@ -4466,7 +4466,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/pdb_editor.py",
-      "line": 51,
+      "line": 67,
       "implementation": "workbench.pdb_editor.PDBEditor.save",
       "signature": "(output)"
     },
@@ -4477,7 +4477,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/pdb_editor.py",
-      "line": 39,
+      "line": 55,
       "implementation": "workbench.pdb_editor.PDBEditor.snapshot",
       "signature": "()"
     },
@@ -4488,7 +4488,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/pdb_editor.py",
-      "line": 47,
+      "line": 63,
       "implementation": "workbench.pdb_editor.PDBEditor.validate",
       "signature": "()"
     },
@@ -4618,7 +4618,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/aslr.py",
-      "line": 179,
+      "line": 211,
       "implementation": "workbench.aslr.validate",
       "signature": "(pe_path, pdb_path, *, load_bases, expected_rvas=None, max_records=1000000, max_symbol_bytes=128 * 1024 * 1024, expected_pe_sha256=None, expected_pdb_sha256=None)"
     },
@@ -6885,11 +6885,11 @@
     }
   ],
   "discovery": {
-    "modules": 149,
-    "named_declarations": 699,
+    "modules": 152,
+    "named_declarations": 701,
     "selected_declarations": 494,
-    "unclassified_declarations": 205,
-    "excluded_names_sha256": "f7e807566d7cc3f14b8008c4dffb78a43da278c9050a335e47b9235308d3de02"
+    "unclassified_declarations": 207,
+    "excluded_names_sha256": "815ef815ef36a8b2b38e7f523d71c3be9e42d952bf63dff56974f405e6c38c63"
   },
   "service_aliases": {
     "ctx.data": "ctx.files"

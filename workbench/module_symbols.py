@@ -12,6 +12,7 @@ from . import procedures
 S_PROCREF = 0x1125
 S_LPROCREF = 0x1127
 S_END = 0x0006
+S_BLOCK32 = 0x1103
 
 @dataclass(frozen=True)
 class ModuleInfo:
@@ -64,6 +65,10 @@ def _cstring(data, offset, end):
 
 def modules(pdb):
     """Read DBI modules with zero-based Python/API ordinals."""
+    return [mod for mod, _, _ in _descriptors(pdb)]
+
+def _descriptors(pdb):
+    """Keep the original C11 and C13 extents for read-only stream audits."""
     dbi = pdb.msf.read_stream(3)
     if dbi is None or len(dbi) < 64 or struct.unpack_from('<i', dbi)[0] != -1:
         raise PdbError('Missing or unsupported DBI module header')
@@ -93,17 +98,98 @@ def modules(pdb):
             size = pdb.msf.stream_size(stream)
             if symbol_bytes + c11 + c13 + 4 > size:
                 raise PdbError('Module stream shorter than declared symbol/line payload')
-        result.append(ModuleInfo(len(result), stream, symbol_bytes, name, objname))
+        result.append((ModuleInfo(len(result), stream, symbol_bytes, name, objname), c11, c13))
     if pos != stop:
         raise PdbError('DBI module info length mismatch')
     return result
 
-def _record_at(module_data, ref_offset, symbol_bytes):
-    """Read an existing, fully framed module symbol at its exact offset."""
-    limit = 4 + symbol_bytes
-    if (len(module_data) < limit or module_data[:4] != b'\x04\x00\x00\x00'
-            or ref_offset < 4 or ref_offset + 4 > limit or ref_offset % 4):
-        raise PdbError('Malformed module symbol prefix/reference offset')
+def _procedure_starts(data, symbol_bytes, *, modern_only=False, max_records=None):
+    """Scan once from the signature to the DBI boundary, matching lexical scopes."""
+    if data[:4] != b'\x04\0\0\0' or not 4 <= symbol_bytes <= len(data) or symbol_bytes % 4:
+        raise PdbError('Malformed module symbol region')
+    limit = symbol_bytes
+    legacy = False
+    # Older line-free Workbench streams exclude the signature and have no
+    # GlobalRefsSize trailer. Never extend a modern symbol region into C13.
+    if not modern_only and len(data) == limit + 4 and any(data[limit:]):
+        from .public_procedures import _split_line_free_module
+        region, trailer, _ = _split_line_free_module(data, symbol_bytes)
+        if not trailer:
+            limit = len(region)
+            legacy = True
+    starts = set()
+    stack = []
+    pos = 4
+    count = 0
+    while pos < limit:
+        count += 1
+        if max_records is not None and count > max_records:
+            raise PdbError('Module symbol record budget exceeded')
+        size, kind = struct.unpack_from('<HH', data, pos)
+        if legacy and not size and not kind and not stack:
+            pos += 4
+            continue
+        end = pos + size + 2
+        if size < 2 or end > limit or end % 4:
+            raise PdbError('Malformed module symbol frame')
+        if stack and pos >= stack[-1][1] and kind != S_END:
+            raise PdbError('Missing framed module scope end')
+        if kind in (procedures.S_GPROC32, procedures.S_LPROC32, S_BLOCK32):
+            block = kind == S_BLOCK32
+            if end - pos < (23 if block else 40):
+                raise PdbError('Truncated procedure or block')
+            parent, stop = struct.unpack_from('<II', data, pos + 4)
+            if stop < end or stop % 4 or stop + 4 > limit:
+                raise PdbError('Module scope end outside symbol region')
+            if block:
+                if not stack or parent != stack[-1][0] or stop >= stack[-1][1]:
+                    raise PdbError('Invalid nested block scope')
+                length, off, sec = struct.unpack_from('<IIH', data, pos + 12)
+                _, _, section, lo, hi = stack[-1]
+                if modern_only and (section != sec or not lo <= off < off + length <= hi):
+                    raise PdbError('Block outside enclosing code range')
+            else:
+                if stack or parent:
+                    raise PdbError('Unexpected nested procedure scope')
+                starts.add(pos)
+                length = struct.unpack_from('<I', data, pos + 16)[0]
+                off, sec = struct.unpack_from('<IH', data, pos + 32)
+            stack.append((pos, stop, sec, off, off + length))
+        elif kind == S_END:
+            if size != 2 or not stack or stack.pop()[1] != pos:
+                raise PdbError('Mismatched module scope terminator')
+        pos = end
+    if stack:
+        raise PdbError('Unclosed module procedure scope')
+    return starts, limit, count
+
+def _strict_name(raw):
+    try:
+        if not raw:
+            raise PdbError('Empty procedure name')
+        return raw.decode('utf-8', 'strict')
+    except UnicodeDecodeError as exc:
+        raise PdbError('Invalid UTF-8 procedure name') from exc
+
+def _record_at(module_data, ref_offset, symbol_bytes, *, scope_cache=None):
+    """Require a framed procedure start and its own matched S_END."""
+    if not isinstance(module_data, bytes):
+        module_data = bytes(module_data)
+    key = (module_data, symbol_bytes)
+    if scope_cache is None:
+        scope_cache = {}
+    if key not in scope_cache:
+        try:
+            scope_cache[key] = _procedure_starts(module_data, symbol_bytes)
+        except PdbError as exc:
+            # Inventories may continue after a held reference. Cache failures too.
+            scope_cache[key] = str(exc)
+    entry = scope_cache[key]
+    if isinstance(entry, str):
+        raise PdbError(entry)
+    starts, limit, _ = entry
+    if ref_offset not in starts:
+        raise PdbError('Reference is not a framed module procedure start')
     length, kind = struct.unpack_from('<HH', module_data, ref_offset)
     end = ref_offset + length + 2
     if length < 2 or end > limit:
@@ -116,7 +202,7 @@ def _record_at(module_data, ref_offset, symbol_bytes):
     scope_end = struct.unpack_from('<I', body, 4)[0]
     proc_len = struct.unpack_from('<I', body, 12)[0]
     ty, offs, section = struct.unpack_from('<IIH', body, 24)
-    if not section or not proc_len or scope_end <= ref_offset or scope_end + 4 > limit:
+    if not section or not proc_len or offs + proc_len > (1 << 32) or scope_end < end or scope_end + 4 > limit:
         raise PdbError('Missing procedure location/range/scope end')
     end_len, end_kind = struct.unpack_from('<HH', module_data, scope_end)
     if end_len != 2 or end_kind != S_END:
@@ -124,7 +210,7 @@ def _record_at(module_data, ref_offset, symbol_bytes):
     name_end = body.find(b'\0', 35)
     if name_end < 0:
         raise PdbError('Unterminated module procedure name')
-    name = body[35:name_end].decode('utf-8', 'replace')
+    name = _strict_name(body[35:name_end])
     return name, section, offs, proc_len, ty, ref_offset + 4 + 24, kind, scope_end
 
 def references(pdb, *, require_public=False):
@@ -145,6 +231,7 @@ def references(pdb, *, require_public=False):
         spans = procedures._raw_spans(symbols, 4)
     pubkeys = {(p.name, p.segment, p.offset) for p in pdb.publics()} if require_public else set()
     cache = {}
+    scope_cache = {}
     result = []
     for start, end, kind in spans:
         if kind != S_PROCREF:
@@ -158,14 +245,14 @@ def references(pdb, *, require_public=False):
         if term < 0:
             raise PdbError('Malformed S_PROCREF name')
         module_index = decode_imod(imod, len(modlist))
-        name = body[10:term].decode('utf-8', 'replace')
+        name = _strict_name(body[10:term])
         mod = modlist[module_index]
         if mod.stream == 0xffff:
             raise PdbError('S_PROCREF targets a missing module stream')
         if mod.stream not in cache:
             cache[mod.stream] = pdb.msf.read_stream(mod.stream)
         procname, section, offs, length, typ, typeoff, rec_kind, scope_end = _record_at(
-            cache[mod.stream], modoff, mod.symbol_bytes)
+            cache[mod.stream], modoff, mod.symbol_bytes, scope_cache=scope_cache)
         if name != procname:
             raise PdbError('S_PROCREF name does not match backing procedure')
         if require_public and (name, section, offs) not in pubkeys:

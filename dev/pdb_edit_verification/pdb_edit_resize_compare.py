@@ -12,7 +12,7 @@ from workbench.udt_member_rename_differential import _members, _records
 from workbench.util import file_sha256
 
 
-from workbench.pdb_edit_resize_compare import _field, _reject
+from workbench.pdb_edit_resize_compare import _field, _expected_owner, _reject
 
 def compare_resize(source, candidate, plan):
     """Compare all logical streams, all TPI rows, and decoded desired geometry."""
@@ -47,8 +47,7 @@ def compare_resize(source, candidate, plan):
         if (hashlib.sha256(raw).hexdigest() != layout['record_sha256'] or
                 hashlib.sha256(field).hexdigest() != layout['field_list_sha256']):
             _reject('RECORD_PIN')
-        count = len(layout['members'])
-        expected[oi-0x1000] = raw[:4]+count.to_bytes(2,'little')+raw[6:20]+layout['size'].to_bytes(2,'little')+raw[22:]
+        expected[oi-0x1000] = _expected_owner(raw, layout)
         named[oi] = layout['name']
         updated = _field(field, layout)
         if updated != field:

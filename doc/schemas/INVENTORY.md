@@ -1,6 +1,6 @@
 # Schema and record inventory
 
-Source-pinned inventory for runtime 17.251.447. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
+Source-pinned inventory for runtime 18.267.470. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
 
 [Machine-readable inventory](inventory.json) · [Data contract roadmap](CONTRACT_COVERAGE.md)
 
@@ -10,8 +10,8 @@ Source-pinned inventory for runtime 17.251.447. This is a navigation map, not a 
 | --- | --- | --- | --- |
 | `pe_pdb_workbench.generic_catalog.v1` | — | `generic_catalog_import.normalize` → `read-only plan; fixed developer witness separately bounded` | [source](../../workbench/generic_catalog_import.py#L13) |
 | `workbench.dwarf.metadata.v1` | — | `DWARFBuilder.add_metadata / validate` → `DWARFBuilder.save` | [source](../../workbench/_dwarf_model/contract.py#L9) |
-| `workbench.pdb.edit.v1` | — | `PDBEditor.add_metadata / validate` → `PDBEditor.save` | [source](../../workbench/pdb_edit_combined.py#L29) |
-| `workbench.pdb.edit_metadata.v1` | — | `_EditMetadata.add_metadata / validate` → `private fixed-row staging; canonical editor lowering` | [source](../../workbench/pdb_edit_metadata.py#L23) |
+| `workbench.pdb.edit.v1` | — | `PDBEditor.add_metadata / validate` → `PDBEditor.save` | [source](../../workbench/pdb_edit_combined.py#L31) |
+| `workbench.pdb.edit_metadata.v1` | — | `_EditMetadata.add_metadata / validate` → `private fixed-row staging; canonical editor lowering` | [source](../../workbench/pdb_edit_metadata.py#L24) |
 | `workbench.pdb.metadata.v1` | — | `PDBBuilder.add_metadata / validate` → `PDBBuilder.save` | [source](../../workbench/_pdb_model/model.py#L18) |
 
 Unified PDB and DWARF generation each use one canonical input schema. Historical generation schemas are retired and may be migrated offline using pinned development checkpoints.
@@ -35,9 +35,9 @@ These identify reports, plans, catalogs or transaction results. Do not feed them
 | `pe_pdb_workbench.producer_capabilities.v1` | [source](../../workbench/capability_matrix.py#L138) |
 | `pe_pdb_workbench.public_append_preflight.v1` | [source](../../workbench/public_append_preflight.py#L221) |
 | `pe_pdb_workbench.public_symbol_counts.v1` | [source](../../workbench/pdb.py#L150) |
-| `pe_pdb_workbench.readonly_producer_module_reference_compat.v1` | [source](../../workbench/module_reference_compat.py#L124) |
+| `pe_pdb_workbench.readonly_producer_module_reference_compat.v1` | [source](../../workbench/module_reference_compat.py#L126) |
 | `pe_pdb_workbench.type_record_views.v1` | [source](../../workbench/type_record_views.py#L15) |
-| `workbench.aslr_address_validation.v1` | [source](../../workbench/aslr.py#L266) |
+| `workbench.aslr_address_validation.v1` | [source](../../workbench/aslr.py#L318) |
 | `workbench.elf_dwarf.native_catalog.v1` | [source](../../workbench/elf_dwarf_catalog.py#L227) |
 | `workbench.elf_dwarf.physical_graph.v1` | [source](../../workbench/elf_dwarf_reader.py#L185) |
 | `workbench.elf_dwarf.program_catalog.v1` | [source](../../workbench/elf_dwarf_program_catalog.py#L156) |
@@ -75,8 +75,9 @@ These are Python record definitions, not necessarily public APIs or serializable
 | `graph_contract.ChangeSet` | 3 | [source](../../workbench/graph_contract.py#L323) |
 | `graph_contract.Preflight` | 9 | [source](../../workbench/graph_contract.py#L338) |
 | `layout.Span` | 3 | [source](../../workbench/layout.py#L5) |
-| `module_symbols.ModuleInfo` | 5 | [source](../../workbench/module_symbols.py#L17) |
-| `module_symbols.ProcedureReference` | 12 | [source](../../workbench/module_symbols.py#L25) |
+| `module_symbols.ModuleInfo` | 5 | [source](../../workbench/module_symbols.py#L18) |
+| `module_symbols.ProcedureReference` | 12 | [source](../../workbench/module_symbols.py#L26) |
+| `pdb_edit_budget._EditBudget` | 29 | [source](../../workbench/pdb_edit_budget.py#L11) |
 | `pe_target_profile.PETargetProfile` | 7 | [source](../../workbench/pe_target_profile.py#L13) |
 | `procedures.Prototype` | 12 | [source](../../workbench/procedures.py#L21) |
 | `procedures.DirectProcedure` | 7 | [source](../../workbench/procedures.py#L36) |

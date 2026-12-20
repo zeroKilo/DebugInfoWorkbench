@@ -1,7 +1,8 @@
 """Bounded MSF7 TPI V80 hash-stream maintenance (no namespace replacement).
 
-Only the LLD-like 56-byte header, 4-byte hashes, absent hash adjustments,
-8-byte sparse offset pairs, and one existing hash stream are writable.
+Indexed edits require a 56-byte header, 4-byte hashes, no adjustments and
+one existing hash stream. The separate block-start path is reserved for an
+isolated structure addition. The general encoder retains the crossing rule.
 Prior hash entries are deliberately preserved: producers need not use the same
 UDT hash policy. New entries use the standard CodeView V1/JamCRC rules.
 """
@@ -68,6 +69,10 @@ def record_offsets(records,first=0x1000):
     return entries
 
 def inspect(tpi,hash_stream):
+    """General writers require the original crossing-record layout."""
+    return _inspect(tpi,hash_stream)
+
+def _inspect(tpi,hash_stream, *, single_structure=False):
     """Strictly parse supported header and bounds, return independent metadata.
 
     Historical hash *values* are not recomputed: this conservatively verifies
@@ -83,7 +88,7 @@ def inspect(tpi,hash_stream):
             end<first or head+nbytes!=len(tpi) or hs==INVALID or aux!=INVALID or
             key!=4 or not 0x1000<=buckets<=0x40000 or adj_len!=0 or
             hv_off!=0 or hv_len!=4*(end-first) or io_len%8 or io_len<8 or
-            io_off!=hv_len or adj_off not in (hv_len,hv_len+io_len) or
+            io_len>8*(end-first) or io_off!=hv_len or adj_off not in (hv_len,hv_len+io_len) or
             hash_stream is None or len(hash_stream)!=hv_len+io_len):
         raise PdbError('Unsupported indexed TPI header/hash stream layout')
     if any(x<0 for x in (hv_len,io_off,io_len,adj_off)):
@@ -100,14 +105,29 @@ def inspect(tpi,hash_stream):
     for r in parsed['records']:
         size=struct.unpack_from('<H',tpi,pos)[0]+2
         records.append(tpi[pos:pos+size]);pos+=size
-    if pos!=len(tpi) or offsets!=record_offsets(records,first):
-        raise PdbError('TPI sparse index offsets invalid or unsupported')
-    return {'hash_stream_index':hs,'bucket_count':buckets,'hashes':hashes,
+    if pos!=len(tpi):
+        raise PdbError('TPI record extent inconsistent')
+    crossing = offsets == record_offsets(records, first)
+    block = False
+    if not crossing or adj_off == hv_len + io_len:
+        matches, _, _, _ = _classify(tpi, first, end-first, memoryview(hash_stream)[io_off:])
+        if len(matches) > 1:
+            raise PdbError('TPI_SPARSE_AMBIGUOUS_WRITE')
+        if not crossing:
+            if matches != [_START] or adj_off != hv_len + io_len or buckets != 0x3ffff:
+                raise PdbError('TPI sparse index offsets invalid or unsupported')
+            if not single_structure:
+                raise PdbError('TPI_SPARSE_REQUIRES_ISOLATED_STRUCTURE')
+            block = True
+    return {'block_starts':block,'hash_stream_index':hs,'bucket_count':buckets,'hashes':hashes,
             'offsets':offsets,'records':records,'record_count':end-first,
             'header_size':head,'hash_aux_stream':aux}
 
 def build(original_tpi,original_hash,rows,replaced_indices=()):
-    metadata=inspect(original_tpi,original_hash)
+    return _build(original_tpi,original_hash,rows,replaced_indices)
+
+def _build(original_tpi,original_hash,rows,replaced_indices, *, single_structure=False):
+    metadata=_inspect(original_tpi,original_hash,single_structure=single_structure)
     old_count=metadata['record_count']
     if len(rows)<old_count:raise PdbError('Indexed TPI cannot lose records')
     changes=set(replaced_indices)
@@ -120,83 +140,161 @@ def build(original_tpi,original_hash,rows,replaced_indices=()):
     for i,row in enumerate(rows):
         if i>=old_count:hashes.append(record_hash(row,metadata['bucket_count']))
         elif i+0x1000 in changes:hashes[i]=record_hash(row,metadata['bucket_count'])
-    offsets=record_offsets(rows)
+    if metadata['block_starts']:
+        if (replaced_indices or len(rows) != old_count+2 or
+                [row[2:4] for row in rows[-2:]] != [b'\x03\x12',b'\x05\x15']):
+            raise PdbError('TPI_SPARSE_REQUIRES_ISOLATED_STRUCTURE')
+        offsets = _block_offsets(rows)
+        if offsets[:len(metadata['offsets'])] != metadata['offsets']:
+            raise PdbError('TPI_SPARSE_PREFIX_CHANGED')
+    else:
+        offsets = record_offsets(rows)
     blob=b''.join(rows)
     updated=bytearray(original_tpi[:HEADER_SIZE])
     struct.pack_into('<II',updated,12,0x1000+len(rows),len(blob))
     hash_bytes=struct.pack('<%dI'%len(hashes),*hashes)
     index_bytes=b''.join(struct.pack('<II',*x) for x in offsets)
-    struct.pack_into('<6i',updated,32,0,len(hash_bytes),len(hash_bytes),len(index_bytes),len(hash_bytes),0)
+    adjust = len(hash_bytes) + (len(index_bytes) if metadata['block_starts'] else 0)
+    struct.pack_into('<6i',updated,32,0,len(hash_bytes),len(hash_bytes),len(index_bytes),adjust,0)
     return bytes(updated)+blob,hash_bytes+index_bytes
 
-def inspect_sparse_readonly(tpi, hash_stream, *, max_type_bytes=64*1024*1024,
-                            max_records=1_000_000):
-    """Bounded alternate producer sparse-offset inspection (NEVER writer admission).
+_CROSSING = '8KiB-boundary'
+_START = '8KiB-first-start'
+_STRIDE = 'fixed-record-stride=16'
 
-    Recognizes only complete 8KiB-crossing or every-16th-record tables.
-    Existing inspect()/build() remain strict and are not called by this mode.
-    """
+def _frames(tpi, first, total):
+    pos = HEADER_SIZE
+    for i in range(total):
+        if pos + 4 > len(tpi):
+            raise PdbError('TPI_SPARSE_TRUNCATED_RECORD')
+        width = struct.unpack_from('<H', tpi, pos)[0] + 2
+        if width < 4 or width % 4 or pos + width > len(tpi):
+            raise PdbError('TPI_SPARSE_RECORD_FRAMING')
+        yield first + i, pos - HEADER_SIZE, width
+        pos += width
+    if pos != len(tpi):
+        raise PdbError('TPI_SPARSE_TRAILING_RECORD_BYTES')
+
+def _classify(tpi, first, total, table):
+    """Compare complete schedules in one walk, keeping just the first mismatch per rule."""
+    entries = len(table) // 8
+    counts = dict.fromkeys((_CROSSING, _START, _STRIDE), 0)
+    mismatch = {}
+    seen = skipped = exact = 0
+    last = -1
+
+    def actual(i):
+        if i < entries:
+            return struct.unpack_from('<II', table, 8*i)
+        return None
+
+    def compare(rule, required):
+        pos = counts[rule]
+        if rule not in mismatch:
+            found = actual(pos)
+            if found != required:
+                mismatch[rule] = dict(entry=pos, expected=list(required) if required else None,
+                                      actual=list(found) if found else None)
+        counts[rule] += 1
+
+    stored = actual(0)
+    for index, start, width in _frames(tpi, first, total):
+        pair = index, start
+        if stored and stored[0] <= index:
+            if stored != pair:
+                raise PdbError('TPI_SPARSE_INVALID_RECORD_LOCATION')
+            seen += 1
+            stored = actual(seen)
+        block = start // 8192
+        if index == first or (start + width) // 8192 > block:
+            compare(_CROSSING, pair)
+        if block != last:
+            compare(_START, pair)
+            skipped += block - last - 1
+            last = block
+        if (index - first) % 16 == 0:
+            compare(_STRIDE, pair)
+        if start and start % 8192 == 0:
+            exact += 1
+    if seen != entries:
+        raise PdbError('TPI_SPARSE_INVALID_RECORD_LOCATION')
+    for rule in counts:
+        if counts[rule] < entries and rule not in mismatch:
+            compare(rule, None)
+    matches = [rule for rule in counts if rule not in mismatch]
+    return matches, mismatch, skipped, exact
+
+def _block_offsets(rows, first=0x1000):
+    offsets = []
+    pos = 0
+    last = -1
+    for i, row in enumerate(rows):
+        if len(row) < 4 or len(row) % 4 or struct.unpack_from('<H',row)[0] + 2 != len(row):
+            raise PdbError('TPI_SPARSE_RECORD_FRAMING')
+        block = pos // 8192
+        if block != last:
+            offsets.append((first + i, pos))
+            last = block
+        pos += len(row)
+    return offsets
+
+def _bounds(size, max_type_bytes, max_records):
     if (type(max_type_bytes) is not int or max_type_bytes < HEADER_SIZE or
             type(max_records) is not int or max_records < 1):
         raise PdbError('TPI_SPARSE_INVALID_BUDGET')
-    if tpi is None or len(tpi) < HEADER_SIZE or len(tpi) > max_type_bytes:
+    if size is None or not HEADER_SIZE <= size <= max_type_bytes:
         raise PdbError('TPI_SPARSE_TYPE_SIZE_BUDGET')
-    ver,head,first,end,nbytes=struct.unpack_from('<5I',tpi)
-    hs,aux=struct.unpack_from('<HH',tpi,20)
-    key,buckets=struct.unpack_from('<II',tpi,24)
-    h_off,h_len,i_off,i_len,a_off,a_len=struct.unpack_from('<6i',tpi,32)
-    total=end-first
+
+def _read_sparse(msf, *, max_type_bytes=64*1024*1024, max_records=1_000_000):
+    size = msf.stream_size(2)
+    if size is None or size < HEADER_SIZE:
+        raise PdbError('TPI_SPARSE_MISSING_TYPE_STREAM')
+    _bounds(size, max_type_bytes, max_records)
+    header = msf.read_stream_range(2, 0, HEADER_SIZE)
+    first, end, extent, sid = struct.unpack_from('<IIIH', header, 8)
+    if sid == INVALID or not 5 <= sid < len(msf.streams):
+        raise PdbError('TPI_SPARSE_HASH_STREAM_UNAVAILABLE')
+    hsize = msf.stream_size(sid)
+    if (first != 0x1000 or not 1 <= end-first <= max_records or extent + HEADER_SIZE != size
+            or (end-first)*4 > extent or hsize is None or not 4*(end-first)+8 <= hsize <= 12*(end-first)):
+        raise PdbError('TPI_SPARSE_HEADER_OR_HASH_LAYOUT_INVALID')
+    return inspect_sparse_readonly(msf.read_stream(2), msf.read_stream(sid),
+                                   max_type_bytes=max_type_bytes, max_records=max_records)
+
+def inspect_sparse_readonly(tpi, hash_stream, *, max_type_bytes=64*1024*1024,
+                            max_records=1_000_000):
+    """Compare sparse tables against exact record starts. No writer admission."""
+    _bounds(None if tpi is None else len(tpi), max_type_bytes, max_records)
+    ver,head,first,end,nbytes = struct.unpack_from('<5I',tpi)
+    hs,aux,key,buckets = struct.unpack_from('<HHII',tpi,20)
+    h_off,h_len,i_off,i_len,a_off,a_len = struct.unpack_from('<6i',tpi,32)
+    total = end-first
     if (ver!=SUPPORTED_VERSION or head!=HEADER_SIZE or first!=0x1000 or
-            end<first or total<1 or total>max_records or head+nbytes!=len(tpi) or
-            hs==INVALID or aux!=INVALID or key!=4 or
+            not 1<=total<=max_records or head+nbytes!=len(tpi) or total*4>nbytes or
+            hs<5 or hs==INVALID or aux!=INVALID or key!=4 or
             not 0x1000<=buckets<=0x40000 or a_len!=0 or
             h_off!=0 or h_len!=4*total or i_off!=h_len or
-            i_len<8 or i_len%8 or a_off not in (h_len,h_len+i_len) or
+            not 8<=i_len<=8*total or i_len%8 or a_off not in (h_len,h_len+i_len) or
             hash_stream is None or len(hash_stream)!=h_len+i_len):
         raise PdbError('TPI_SPARSE_HEADER_OR_HASH_LAYOUT_INVALID')
-    hashes=list(struct.iter_unpack('<I',hash_stream[:h_len]))
-    if any(value>=buckets for (value,) in hashes):
+    data = memoryview(hash_stream)
+    if any(v>=buckets for v, in struct.iter_unpack('<I',data[:h_len])):
         raise PdbError('TPI_SPARSE_HASH_VALUE_OUT_OF_RANGE')
-    # Independently walk the original type frames: offsets must point to
-    # precise record starts, not a plausible prefix of otherwise malformed bytes.
+    matches, differences, skipped, exact = _classify(tpi, first, total, data[i_off:])
     from .codeview import parse_tpi
-    parsed=parse_tpi(tpi)
-    if len(parsed['records'])!=total:
+    if len(parse_tpi(tpi)['records']) != total:
         raise PdbError('TPI_SPARSE_RECORD_COUNT_MISMATCH')
-    offsets=[];pos=head;records=[]
-    for i in range(total):
-        if pos+4>len(tpi):raise PdbError('TPI_SPARSE_TRUNCATED_RECORD')
-        n=struct.unpack_from('<H',tpi,pos)[0]+2
-        if n<4 or n%4 or pos+n>len(tpi):
-            raise PdbError('TPI_SPARSE_RECORD_FRAMING')
-        offsets.append((first+i,pos-head))
-        records.append(tpi[pos:pos+n]);pos+=n
-    if pos!=len(tpi):raise PdbError('TPI_SPARSE_TRAILING_RECORD_BYTES')
-    pairs=list(struct.iter_unpack('<II',hash_stream[i_off:i_off+i_len]))
-    mapping=dict(offsets)
-    previous_idx=first-1;previous_offset=-1
-    for index,byte_offset in pairs:
-        if (not first<=index<end or index<=previous_idx or
-                byte_offset<=previous_offset or mapping[index]!=byte_offset):
-            raise PdbError('TPI_SPARSE_INVALID_RECORD_LOCATION')
-        previous_idx=index;previous_offset=byte_offset
-    expected_8k=record_offsets(records,first)
-    expected_16=[offsets[k] for k in range(0,total,16)]
-    is8=pairs==expected_8k
-    is16=pairs==expected_16
-    if is8 and not is16:
-        scheme='8KiB-boundary';stride=None
-    elif is16 and not is8:
-        scheme='fixed-record-stride=16';stride=16
-    else:
-        scheme='UNKNOWN_OR_AMBIGUOUS';stride=None
-    return {'status':'VALIDATED_READ_ONLY' if scheme!='UNKNOWN_OR_AMBIGUOUS' else 'HELD_AMBIGUOUS_OR_UNSUPPORTED',
-            'sparse_scheme':scheme,'record_stride':stride,'record_count':total,
-            'entry_count':len(pairs),'hash_stream_index':hs,'hash_count':len(hashes),
-            'hash_bucket_count':buckets,'type_record_bytes':nbytes,
-            'exact_record_start_coverage':len(pairs),
-            'table_matches_8k':is8,'table_matches_stride16':is16,
-            'pairs_strictly_increasing':True,'all_offsets_exact_record_starts':True,
-            'writer_admission':False,'source_mutated':False,
-            'explicit_holds':['READ_ONLY_ALTERNATE_PRODUCER_SCHEME_NOT_WRITABLE',
-                              'NO_INDEXED_TPI_HASH_REBUILD_OR_CANDIDATE_CERTIFICATION']}
+    unique = len(matches)==1
+    scheme = matches[0] if unique else 'UNKNOWN_OR_AMBIGUOUS'
+    return dict(status='VALIDATED_READ_ONLY' if unique else 'HELD_AMBIGUOUS_OR_UNSUPPORTED',
+                sparse_scheme=scheme, record_stride=16 if scheme==_STRIDE else None,
+                matching_schemes=matches, first_differences=differences,
+                classification='unique' if unique else 'ambiguous' if matches else 'unsupported',
+                skipped_blocks=skipped, exact_boundary_starts=exact, record_count=total,
+                entry_count=i_len//8, hash_stream_index=hs, hash_count=total,
+                hash_bucket_count=buckets, type_record_bytes=nbytes, exact_record_start_coverage=i_len//8,
+                table_matches_8k=_CROSSING in matches, table_matches_block_starts=_START in matches,
+                table_matches_stride16=_STRIDE in matches, pairs_strictly_increasing=True,
+                all_offsets_exact_record_starts=True, writer_admission=False, source_mutated=False,
+                explicit_holds=['READ_ONLY_ALTERNATE_PRODUCER_SCHEME_NOT_WRITABLE',
+                                'NO_INDEXED_TPI_HASH_REBUILD_OR_CANDIDATE_CERTIFICATION'])

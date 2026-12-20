@@ -815,7 +815,7 @@
         }
       ],
       "internal": false,
-      "line": 17,
+      "line": 18,
       "name": "module_symbols.ModuleInfo",
       "source": "workbench/module_symbols.py"
     },
@@ -883,9 +883,162 @@
         }
       ],
       "internal": false,
-      "line": 25,
+      "line": 26,
       "name": "module_symbols.ProcedureReference",
       "source": "workbench/module_symbols.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int",
+          "default": "2 << 20",
+          "name": "metadata_bytes"
+        },
+        {
+          "annotation": "int",
+          "default": "256",
+          "name": "fixed_rows"
+        },
+        {
+          "annotation": "int",
+          "default": "256 << 20",
+          "name": "source_bytes"
+        },
+        {
+          "annotation": "int",
+          "default": "100000",
+          "name": "tpi_records"
+        },
+        {
+          "annotation": "int",
+          "default": "1 << 20",
+          "name": "public_source_bytes"
+        },
+        {
+          "annotation": "int",
+          "default": "2 << 20",
+          "name": "public_candidate_bytes"
+        },
+        {
+          "annotation": "int",
+          "default": "16",
+          "name": "public_rows"
+        },
+        {
+          "annotation": "int",
+          "default": "32",
+          "name": "existing_publics"
+        },
+        {
+          "annotation": "int",
+          "default": "64",
+          "name": "existing_symbols"
+        },
+        {
+          "annotation": "int",
+          "default": "64",
+          "name": "census_publics"
+        },
+        {
+          "annotation": "int",
+          "default": "128",
+          "name": "census_symbols"
+        },
+        {
+          "annotation": "int",
+          "default": "1 << 20",
+          "name": "source_index_bytes"
+        },
+        {
+          "annotation": "int",
+          "default": "1 << 20",
+          "name": "candidate_index_bytes"
+        },
+        {
+          "annotation": "int",
+          "default": "128",
+          "name": "candidate_publics"
+        },
+        {
+          "annotation": "int",
+          "default": "144",
+          "name": "candidate_symbols"
+        },
+        {
+          "annotation": "int",
+          "default": "512 << 20",
+          "name": "logical_bytes"
+        },
+        {
+          "annotation": "int",
+          "default": "4096",
+          "name": "stream_count"
+        },
+        {
+          "annotation": "int",
+          "default": "256",
+          "name": "resize_owners"
+        },
+        {
+          "annotation": "int",
+          "default": "4096",
+          "name": "resize_members"
+        },
+        {
+          "annotation": "int",
+          "default": "64",
+          "name": "addition_rows"
+        },
+        {
+          "annotation": "int",
+          "default": "64",
+          "name": "completion_rows"
+        },
+        {
+          "annotation": "int",
+          "default": "32",
+          "name": "type_members"
+        },
+        {
+          "annotation": "int",
+          "default": "32",
+          "name": "enum_values"
+        },
+        {
+          "annotation": "int",
+          "default": "64",
+          "name": "procedure_rows"
+        },
+        {
+          "annotation": "int",
+          "default": "16",
+          "name": "procedure_parameters"
+        },
+        {
+          "annotation": "int",
+          "default": "8",
+          "name": "procedure_evidence"
+        },
+        {
+          "annotation": "int",
+          "default": "1000000",
+          "name": "dependency_edges"
+        },
+        {
+          "annotation": "int",
+          "default": "100000",
+          "name": "candidate_tpi_records"
+        },
+        {
+          "annotation": "int",
+          "default": "1 << 30",
+          "name": "candidate_bytes"
+        }
+      ],
+      "internal": true,
+      "line": 11,
+      "name": "pdb_edit_budget._EditBudget",
+      "source": "workbench/pdb_edit_budget.py"
     },
     {
       "fields": [
@@ -1343,7 +1496,7 @@
       "schema": "workbench.pdb.metadata.v1"
     }
   ],
-  "runtime_version": "17.251.447",
+  "runtime_version": "18.267.470",
   "schemas": [
     {
       "admission": null,
@@ -1575,7 +1728,7 @@
       "group": "Returned records",
       "occurrences": [
         {
-          "line": 124,
+          "line": 126,
           "source": "workbench/module_reference_compat.py"
         }
       ],
@@ -1607,7 +1760,7 @@
       "group": "Returned records",
       "occurrences": [
         {
-          "line": 266,
+          "line": 318,
           "source": "workbench/aslr.py"
         }
       ],
@@ -1719,7 +1872,7 @@
       "group": "Canonical existing PDB edit",
       "occurrences": [
         {
-          "line": 29,
+          "line": 31,
           "source": "workbench/pdb_edit_combined.py"
         }
       ],
@@ -1735,7 +1888,7 @@
       "group": "Internal edit draft",
       "occurrences": [
         {
-          "line": 23,
+          "line": 24,
           "source": "workbench/pdb_edit_metadata.py"
         }
       ],

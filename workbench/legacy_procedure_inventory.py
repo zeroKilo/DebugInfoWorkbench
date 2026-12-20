@@ -24,6 +24,7 @@ def inspect(pdb, *, max_references=100000, max_symbol_bytes=64*1024*1024):
         spans=procedures._raw_spans(raw,4)
     mods=module_symbols.modules(pdb)
     entries=[];cache={}; counts=Counter()
+    scope_cache={}
     for start,end,kind in spans:
         if kind!=module_symbols.S_PROCREF:
             continue
@@ -57,7 +58,7 @@ def inspect(pdb, *, max_references=100000, max_symbol_bytes=64*1024*1024):
                     cache[mod.stream]=pdb.msf.read_stream(mod.stream)
                 try:
                     procname,section,offs,length,typ,typeoff,rec_kind,scope_end=module_symbols._record_at(
-                        cache[mod.stream],modoff,mod.symbol_bytes)
+                        cache[mod.stream],modoff,mod.symbol_bytes,scope_cache=scope_cache)
                 except (PdbError,TypeError,IndexError,struct.error):
                     entry['reason']='BACKING_PROCEDURE_UNRESOLVED'
                 else:

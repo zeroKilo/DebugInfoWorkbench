@@ -1,20 +1,20 @@
 {
   "accepted_baseline": {
-    "accepted": "2026-12-15",
-    "archive": "DebugInfo_Workbench_v16.250.446_STABLE.zip",
-    "sha256": "0160903d4d4e9aea672fc8bdfd57096797a67c89f7079ef10cc6f6f5879aa0a8",
-    "version": "16.250.446"
+    "accepted": "2026-12-16",
+    "archive": "DebugInfo_Workbench_v17.251.447_STABLE.zip",
+    "sha256": "68e9816ebce5f349eefc4c37517c6c5a9df089a8d1ef0adf67c30909ce5338cf",
+    "version": "17.251.447"
   },
   "api_version": 1,
-  "change_summary": "Unified source-pinned existing-PDB editor; bounded type and symbol editing; canonical metadata, offline migration and fixture relocation; limitations register.",
+  "change_summary": "V18: configurable editing resource budgets, content-based producer admission, optional PE/PDB binding, large-scale public transactions, wide numeric and field-list boundary editing, real-world MSVC corpus qualification, sparse type index handling and strict 12-slot image binding.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
-    "id": "V17_P09A",
-    "parent_archive_sha256": "e41a1657c86f8b1a6ebe7a5735cdd36638be716d0ca978d15cff25796f2555cd",
-    "parent_checkpoint": "V17_P09",
-    "qualification_status": "CI test permission correction; runtime unchanged; hosted rerun pending"
+    "id": "V18_P06D",
+    "parent_archive_sha256": "1281b65b5d4e62edfe4edd8b553945e90bc3e74dd78eda85ec96babb3cf6f058",
+    "parent_checkpoint": "V18_P06C",
+    "qualification_status": "Strict 12-slot DBI image binding implemented and qualified on Windows and Linux (LLVM 19.1.7) against the 62-pair corpus; all archived P06C evidence reproduces byte-identically. Hosted CI rerun remains pending."
   },
-  "distribution_status": "V17 public release candidate; hosted CI and explicit stable promotion pending",
+  "distribution_status": "V18 public stable; hosted CI and final freeze confirmation pending",
   "license": "MIT",
-  "version": "17.251.447"
+  "version": "18.267.470"
 }

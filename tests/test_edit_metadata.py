@@ -31,8 +31,8 @@ def edit(source, index, original=None, replacement=None):
     return dict(target=target(source, index), original=original or member('A', 0),
                 replacement=replacement or [member('FirstValue', 0)], evidence=dict(EVIDENCE))
 
-def model(source):
-    return draft._EditMetadata(source, expected_source_sha256=file_sha256(source))
+def model(source, budget=None):
+    return draft._EditMetadata(source, expected_source_sha256=file_sha256(source), budget=budget)
 
 @pytest.mark.parametrize('hashless', [False, True])
 @pytest.mark.parametrize('operation', ['rename', 'correction', 'split'])
@@ -94,11 +94,17 @@ def test_multiple_owners_one_read_only_plan(tmp_path):
     assert plan['edit_count'] == 2
 
 @pytest.mark.parametrize('case', ['duplicate', 'conflict', 'owner_pin', 'row_budget', 'byte_budget', 'wrong_source', 'manifest'])
-def test_atomic_rejection(tmp_path, monkeypatch, case):
+def test_atomic_rejection(tmp_path, case):
     source, index = make_source(tmp_path)
-    store = model(source)
     one = edit(source, index)
     two = edit(source, index, original=member('B', 4), replacement=[member('Second', 4)])
+    # Configure the immutable execution policy before staging; keep the
+    # aggregate budget failure and cache-identity assertion unchanged.
+    probe = model(source)
+    probe.add_metadata(probe.fragment([one]))
+    limits = {'fixed_rows': 1} if case == 'row_budget' else (
+        {'metadata_bytes': len(probe.snapshot()) + 10} if case == 'byte_budget' else None)
+    store = model(source, limits)
     store.add_metadata(store.fragment([one]))
     before = store.snapshot(); token = store._store.cache
     rows = [two]
@@ -108,12 +114,8 @@ def test_atomic_rejection(tmp_path, monkeypatch, case):
         rows.append(edit(source, index, replacement=[member('Other', 0)]))
     elif case == 'owner_pin':
         two['target']['record_sha256'] = '1' * 64
-    elif case == 'row_budget':
-        monkeypatch.setattr(draft, '_MAX_EDITS', 1)
-    document = store.fragment(rows)
-    if case == 'byte_budget':
-        monkeypatch.setattr(draft, '_MAX_BYTES', len(before) + 10)
-    elif case == 'wrong_source':
+    document = probe.fragment(rows)
+    if case == 'wrong_source':
         document['source_sha256'] = '2' * 64
     elif case == 'manifest':
         document['manifest']['payload_sha256'] = '3' * 64

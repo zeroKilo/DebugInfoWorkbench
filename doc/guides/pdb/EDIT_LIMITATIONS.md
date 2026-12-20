@@ -1,6 +1,6 @@
 # DebugInfo Workbench — Known limitations and development backlog
 
-Snapshot: V17 P09 release candidate, 2026-12-15. Baseline: V16.250.446 STABLE (immutable).
+Historical table: V17 P09 release candidate, 2026-12-15. V18 development status is appended below; current accepted baseline 18.267.470 STABLE (immutable 17.251.447).
 
 This is an initial consolidated register of open limitations identified in the V17 plan, disposition reports, public qualification notes, current public-append source and P07D qualification. It is not an exhaustive audit of every API or historical release. IDs are proposed stable tracking identifiers. Priority/order and future version assignment are proposals, not approved scope. Existing qualified legacy functionality must be preserved until equivalent coverage exists. An implementation limit is not a format limit. Evidence-backed rejection of unsupported inputs is intentional; expand admission only with independent verification. No runtime or accepted checkpoint is changed by this register.
 
@@ -49,3 +49,136 @@ This is an initial consolidated register of open limitations identified in the V
 ## Current status
 
 P08C retains a canonical-only combined runtime and moves four exact fixture bridges offline; GW11 remains limited and native-unqualified. No native admission widening. Historical migration is explicitly offline. See the [editing contract](../../schemas/PDB_EDIT_DRAFT.md). Legacy specialized APIs remain pending parity review.
+
+
+## V18 P02B development update
+
+The canonical editor now accepts 28 immutable per-editor resource options (see the [execution resource policy](../../schemas/PDB_EDIT_DRAFT.md#execution-resource-policy)). PDB-EDIT-001, PDB-EDIT-002, PDB-EDIT-014 and CORE-001 have partial resource-policy progress, not unrestricted producer or capacity support. Local native witnesses cover 17 added public symbols, 65 type additions, 65 forward completions, 257 resize owners, 17 direct procedure parameters and 9 evidence references, and 468 fields within one native field-list record. The original producer restrictions, inline numeric representation, single field-list framing, single untyped direct slot and public/procedure composition hold remain. Four larger compiler PDBs have only passed read-only preparation with explicit budgets. Separate archive transport limits and post-construction graph/physical candidate checks are not total RAM or disk quotas. All 24 historical tracking IDs remain open or partially addressed. P03 targets content-based producer admission; P04 targets independently verified large native transactions.
+
+## V18 P03A development update
+
+PDB-EDIT-001 partially addressed: the canonical public append declaration no longer requires a producer label. The source-pinned plan reports content-detected packed PSI geometry after the existing component, coverage, alignment, stream-role and identity checks. An omitted label does not expand the accepted geometry, waive resource budgets, infer PE section binding or certify native ABI. Historical explicit declarations and standalone APIs remain compatible. See the [public additions contract](../../schemas/PDB_EDIT_DRAFT.md#public-additions-publics). Alternate layouts, independent PE section evidence and large native write qualification remain held. All 24 limitation IDs remain tracked.
+
+### V18 P04A
+
+PDB-EDIT-001 partially addressed: optional direct PE binding checks the exact RSDS GUID/age, DBI machine/age, ordered section headers and direct section map on both source and candidate. New public points must lie within the mapped virtual and DBI extent; code flags require executable file backing. PDB-only compatibility, existing-section membership and all producer/identity collision restrictions remain. Detached, remapped and ambiguous PE pairs are not qualified; no symbol semantic or ABI evidence is inferred. See [optional direct PE binding](../../schemas/PDB_EDIT_DRAFT.md#optional-direct-pe-binding).
+
+### V18 P05A1
+
+PDB-EDIT-002 partially addressed: the canonical direct-procedure path accepts source-pinned batches and explicitly pinned reassignment of supported existing primitive near-C signatures. A shared old signature and unrelated symbol slots remain unchanged. The new `procedure_rows` resource option raises the configurable option count to 29; defaults are 64 rows. No change to x64 packed direct-slot admission, primitive signature scope, or the public/procedure composition hold (PDB-EDIT-016). Module-backed procedure editing and arbitrary calling conventions remain deferred. See the [direct procedure contract](../../schemas/PDB_EDIT_DRAFT.md#direct-procedure-procedure).
+
+### V18 P05A2a
+
+PDB-EDIT-002: packed direct procedure assignments and pinned reassignment now admit x86 in addition to x64. Controlled direct records on a compiler-produced x86 PDB base, with indexed and hashless TPI and mixed enum edits, qualify this geometry. The x86 path rejects explicit near64 simple-pointer types in new and original signatures. This does not certify compiler-emitted direct records, module-backed editing, public/procedure composition, or x86 calling conventions other than primitive near-C.
+
+
+## V18 P05A2b update
+
+PDB-EDIT-016 is partially resolved for [combined procedure and public editing](../../schemas/PDB_EDIT_DRAFT.md#combined-procedure-and-public-editing). The canonical editor can append distinct public symbols while assigning or reassigning pinned direct procedure slots on the same packed x86 or x64 source. Every public row must use automatic selection. Both indexes must exclude the direct records. The verifier checks the complete original symbol prefix apart from those slots and preserves all historical address ties. PDB-EDIT-001 and PDB-EDIT-002 retain their other limits. Module-backed procedures, indexed direct records, arbitrary hash layouts and native ABI inference remain outside this scope. All 24 tracking IDs remain in the register.
+
+## V18 P05A2c module procedure inspection
+
+The developer tool `tools/inspect_module_procedures.py` traces indexed `S_PROCREF` and `S_LPROCREF` entries into compiler module streams. It reads a pinned PDB and prints JSON. A successful report grants no write permission. From the repository root, try the included x64 example.
+
+```sh
+python tools/inspect_module_procedures.py tests/fixtures/module_procedures/multi-x64.pdb --sha256 0e425fe4d35cc8f52b6a1596ef1e63aa5fc701204aa8b75e46e9d13b2d413846
+```
+
+An accepted reference has a unique physical target. The one-based module number selects a zero-based DBI descriptor. The record offset starts at the beginning of that module stream, including its four-byte signature. Both `alpha` and the first overload of `scale` begin at offset 148 in different object modules. Match the module stream and record offset together. Only the original record identifies its type field at offset +28. A zero TypeIndex remains untyped. A public at the same section and offset can have a different name, be one of several aliases or be absent altogether. The report separates these cases without demangling or choosing a public alias.
+
+The bounded audit accepts the observed x86 and x64 layouts with an indexed TPI, a conventional GSI, a zero-thunk PSI, executable section contributions, C13 line and checksum subsections, and empty global-reference trailers. Each lexical scope must close at its own framed terminator. The multiset of procedure ranges must match the C13 ranges for each object, including duplicates. The check covers line block lengths and procedure extents. It does not validate every source line or checksum, recover a source-level ABI, bind a PE, or establish complete IPI and named-stream dependencies. Unsupported geometry or conflicting evidence exits with a diagnostic. The `--max-records` option bounds the principal record scans, default 200,000. The `--max-report-entries` option limits displayed links, default 1,024. All links are checked before truncation.
+
+The existing `procedure_references()` reader continues to return global references only. It now requires an actual record boundary and the matching scope end, checks UTF-8 before comparing names and preserves the earlier line-free framing convention. The ordinary GSI profile retains its local-reference restriction. The canonical editor still accepts only its previously qualified direct slots. Specialized module paths retain their existing narrower eligibility rules. PDB-EDIT-003 remains open.
+
+## V18 P05B — Existing type edits
+
+Structure sizes and member offsets can cross the inline numeric boundary. See [numeric sizes and offsets](../../schemas/PDB_EDIT_DRAFT.md#numeric-sizes-and-offsets) for the widths and budgets. A 65,536-byte framed field list fits for fixed edits, growth, merged edits, additions and forward completions. The stored length excludes its own two bytes. A 65,540-byte list fails even when the member count fits the requested budget. The fixed edit contract still bounds replacement spans to the first 65,536 bytes. Individual layout restrictions still apply.
+
+The reader follows the terminal `LF_INDEX` reference after its reserved word and validates the target and chain. The editor preserves compiler continuations. It rejects edits of continued layouts and of fragments shared with another field list. The [compiler fixtures](../../../tests/fixtures/numeric_types/README.md) demonstrate an independent type edit alongside a continued list.
+
+Before editing types the canonical workflow checks the known stream roles. It requires the supported PDB Info 20000404 named-stream map. TPI and its writable hash must be separate from symbol and index streams, module streams, optional DBI debug streams, the IPI hash and auxiliary stream, and named streams. Unknown producer extensions and unrestricted ABI inference remain outside the tested scope. The limitations register retains all 24 entries, including PDB-EDIT-006, PDB-EDIT-007, PDB-EDIT-010, PDB-EDIT-011 and PDB-EDIT-014.
+
+## V18 P06A — Read-only inventory of local PE and PDB files
+
+Run `python tools/inventory_pdb.py DIRECTORY > inventory.json` from the repository root.
+Use a stationary local directory containing ordinary files. The tool scans `.pdb`, `.exe`,
+`.dll`, `.pyd`, `.sys` and `.ocx` recursively, case-insensitively. It rejects symlinks,
+individual inputs over 256 MiB and, by default, more than 4,096 inputs or 2 GiB total.
+An invalid file may produce a coded hold. Directory access, limit and pin failures abort
+the scan. The report contains relative filenames, identities and hashes. Review it before sharing.
+
+Repeat with `--expected-manifest-sha256 HEX` using the reported `manifest_sha256`.
+The digest covers sorted relative paths and file SHA-256 values. Directory membership
+and file hashes are checked again after scanning. Grouping requires matching GUID,
+positive age and x86 or x64 machine, including matching DBI age. The PE needs a single
+CodeView entry. Multiple matching files remain ambiguous even when byte-identical.
+Compiler labels summarize framed C or C++ records plus a separate linker record.
+They do not prove that every module came from the same toolchain.
+
+Read `identity_pairs`, `section_maps` and the per-pair `held` counts separately.
+A valid identity may lack a supported section map. Both the inventory and the strict
+binding paths recognize the 12-slot debug header layout with an absent final slot,
+fixed machine-specific roles (x86 slots 0, 5, 9; x64 slot 5), distinct non-aliased
+referenced streams and a frame-zero absolute descriptor. They require the complete PE
+section-header copy and direct map. Zero, absolute and out-of-range coordinates remain
+unresolved and are reported as held, never projected to RVAs.
+The coordinate digest covers physical records including duplicates, ordered by family,
+segment, offset and procedure size (zero for other families). Counts are per record,
+so aliases can share an address. This is a diagnostic tool. Editor admission, ABI
+checks and publication requirements remain unchanged.
+
+## V18 P06B — Reading procedure and argument counts
+
+Use `db.reference_graph_tpi()` to inspect references without assigning a source
+prototype. Each procedure and method in `summary["signature_catalog"]` keeps its
+own encoded `arity`. The fields `argument_list_index`, `argument_list_count`,
+`counts_match` and `terminal_no_type` describe its link to the original argument list.
+The list's own row contains `argument_type_indices` in physical order, including
+duplicates and a possible terminal zero. One list can serve several signatures.
+
+```python
+graph, summary = db.reference_graph_tpi()
+catalog = {row["type_index"]: row for row in summary["signature_catalog"]}
+for row in catalog.values():
+    if row.get("counts_match") is False:
+        args = catalog[row["argument_list_index"]]
+        print(row["type_index"], row["arity"], args["argument_type_indices"])
+check = db.validate_reference_graph(graph)
+assert not check["write_authorized"]
+```
+
+An ordinary `LF_PROCEDURE` with a nonzero return type index, convention byte 0 or 7,
+no function options and a declared count of zero can point at a list containing
+exactly one zero index. The graph preserves that entry as a held reference. It marks
+the procedure partial with `SIGNATURE_ZERO_COUNT_NO_TYPE_ABI_UNRESOLVED` and
+increments `zero_count_no_type_procedures` in the summary counts. When present, this
+count is per procedure, even if several procedures share one list.
+
+An empty list and a counted terminal zero remain distinct. The signature graph
+rejects other count mismatches, including mismatches on `LF_MFUNCTION`, and a zero
+before the end of a list. A stored zero alone cannot distinguish a function with
+unspecified arguments from a variadic declaration. The strict procedure decoder,
+direct replacement checks, native writer and type index admission rules retain their
+existing requirements. A graph with these holds fails `require_complete=True`.
+
+## V18 P06C — Sparse type indexes and one structure addition
+
+The type information stream (TPI) can point to the first record starting in each occupied 8 KiB block. A record spanning a complete block contributes no start in that block. The reader compares the physical pairs with this rule, the crossing-record rule and a stride of 16. It reports all matches and the first difference for each other rule. Inspection never authorizes a write.
+
+A new write path requires an unambiguous first-start table, 262143 hash buckets and an empty adjustment region at the end of the sparse table. It accepts a single isolated structure with 1 to 32 supported scalar members. Validation checks the original hashes, stream roles and type bytes. A separate comparison verifies the old record prefix, all new records, sparse addresses and all unrelated streams. Use a separate output file. No public-symbol edits, mixed operations or inferred procedure prototypes are qualified by this path.
+
+The existing crossing-record writer retains its previous header convention with an empty adjustment region at the start of the sparse table. A short table can match several rules during inspection. Ambiguity with the new trailing adjustment convention blocks writing. Independent checks of PE binding and global symbol indexing still apply.
+
+## V18 P06D — Strict image binding on the 12-slot debug header
+
+`aslr.validate()` and the optional `ctx.pdb.edit(..., pe=...)` binding now validate the
+24-byte, 12-slot DBI optional debug header in strict mode, with the same checks the
+inventory previously applied: fixed machine-specific roles (x86 slots 0, 5, 9; x64
+slot 5), an unused final slot, non-aliased referenced streams (no overlap with module,
+DBI global/public/symbol, TPI or IPI hash/aux streams), absent remap slots, the exact
+section-header stream and the frame-zero absolute descriptor. Zero-segment and
+absolute-segment symbol records stay outside ordinary address conversion and are
+reported per row as `held_zero_segment` / `held_absolute_descriptor`; the overall
+report status is `resolved_with_held` when only such holds remain. New public
+coordinates still require a real section. This admits binding inspection, not
+address-based edits; native LLVM verification on the project corpus is separate.

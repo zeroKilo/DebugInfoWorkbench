@@ -13,6 +13,17 @@ from .errors import PdbError
 def _reject(reason):
     raise PdbError('PDB_EDIT_COMPARE_' + reason)
 
+def _numeric(value):
+    if 0 <= value < 0x8000:
+        return value.to_bytes(2,'little')
+    formats = ((0x8000,1,True),(0x8001,2,True),(0x8003,4,True),(0x8009,8,True)) if value < 0 else ((0x8002,2,False),(0x8004,4,False),(0x800a,8,False))
+    for tag,width,signed in formats:
+        try:
+            return tag.to_bytes(2,'little') + value.to_bytes(width,'little',signed=signed)
+        except OverflowError:
+            continue
+    _reject('NUMERIC_RANGE')
+
 def compare_stream_changes(before, after, allowed):
     """Return actual changed streams only if every other stream is identical."""
     if len(before) != len(after):
@@ -37,7 +48,50 @@ def _name_hash(name, buckets):
     value ^= value >> 11
     return (value ^ (value >> 16)) % buckets
 
-def compare_expected_tpi(before, after, original, expected, *, named, fieldlists, appended_count=0):
+def _sparse_bytes(rows, mode):
+    """Predict physical pairs without using the writer's schedule or classifier."""
+    result = bytearray()
+    position = next_start = 0
+    for i, record in enumerate(rows):
+        if mode=='starts':
+            emit = position >= next_start
+            if emit:
+                next_start = (position | 8191) + 1
+        elif mode=='stride':
+            emit = i % 16 == 0
+        else:
+            emit = not i or len(record) >= 8192 - (position & 8191)
+        if emit:
+            result.extend(struct.pack('<II', 0x1000+i, position))
+        position += len(record)
+    return bytes(result)
+
+def _sparse_source(header, raw, original, isolated):
+    n = len(original)
+    first, end, size = struct.unpack_from('<III', header, 8)
+    base, hashes, start, count, adj, n_adj = struct.unpack_from('<6i', header, 32)
+    key, buckets = struct.unpack_from('<II', header, 24)
+    if (header[:4] != struct.pack('<I',20040203) or first != 4096 or end != first+n
+            or size != sum(map(len,original)) or base or hashes != n*4 or start != hashes
+            or count<8 or count%8 or count>n*8 or adj not in (start,start+count) or n_adj
+            or key!=4 or len(raw)!=start+count or
+            any(v>=buckets for v, in struct.iter_unpack('<I',raw[:start]))):
+        _reject('SOURCE_HASH_LAYOUT')
+    actual = raw[start:]
+    crossing = actual == _sparse_bytes(original, 'cross')
+    if crossing and adj == start:
+        return False
+    starts = actual == _sparse_bytes(original, 'starts')
+    if int(starts) + int(crossing) + int(actual == _sparse_bytes(original, 'stride')) != 1:
+        _reject('SOURCE_SPARSE_AMBIGUOUS_OR_UNSUPPORTED')
+    if crossing:
+        return False
+    if not (isolated and starts and adj==len(raw) and buckets==0x3ffff):
+        _reject('SOURCE_SPARSE_LAYOUT_OR_OPERATION')
+    return True
+
+def compare_expected_tpi(before, after, original, expected, *, named, fieldlists, appended_count=0,
+                         isolated_structure=False):
     """Verify expected existing and explicitly appended rows, header and hashes.
 
     ``named`` maps physical TypeIndices to independently established UDT names;
@@ -82,14 +136,13 @@ def compare_expected_tpi(before, after, original, expected, *, named, fieldlists
         for index in field_indices:
             crc = (zlib.crc32(expected[index - 0x1000], 0xffffffff) ^ 0xffffffff) % buckets
             struct.pack_into('<I', values, (index - 0x1000) * 4, crc)
-        sparse = bytearray()
-        pos = 0
-        for index, row in enumerate(expected, 0x1000):
-            end = pos + len(row)
-            if not sparse or end // 8192 != pos // 8192:
-                sparse += struct.pack('<II', index, pos)
-            pos = end
-        struct.pack_into('<6i', header, 32, 0, len(values), len(values), len(sparse), len(values), 0)
+        block = _sparse_source(before[2], raw_hash, original, isolated_structure)
+        if block and (appended_count!=2 or len(observed)!=2 or
+                      expected[-2][2:4]!=b'\x03\x12' or expected[-1][2:4]!=b'\x05\x15'):
+            _reject('BLOCK_APPEND_ONLY')
+        sparse = _sparse_bytes(expected, 'starts' if block else 'cross')
+        adjust = len(values)+len(sparse) if block else len(values)
+        struct.pack_into('<6i', header, 32, 0, len(values), len(values), len(sparse), adjust, 0)
         if after[hs] != bytes(values) + bytes(sparse):
             _reject('HASH_OR_SPARSE_OFFSET_MISMATCH')
     if after[2] != bytes(header) + body:

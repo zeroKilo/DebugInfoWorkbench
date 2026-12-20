@@ -145,6 +145,10 @@ workbench.journal.JournalOpen a buffered output-only SQLite research journal.
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** path: output SQLite path; source_sha256: caller-supplied identity; mode: full or sparse; include_statuses: sparse admission set; batch_size: positive int; vacuum: compact on commit.
 
 **Returns:** Journal context manager; counters examined and saved track record calls, not distinct stored entities.

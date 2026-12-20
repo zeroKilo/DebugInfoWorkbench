@@ -53,7 +53,7 @@ Stage a sealed fragment atomically.
 
 **Signature:** `workbench.pdb_editor.PDBEditor.add_metadata(metadata)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:32](../../workbench/pdb_editor.py#L32)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:48](../../workbench/pdb_editor.py#L48)
 
 **Inputs:** Canonical dictionary, archive member or absolute JSON path.
 
@@ -1310,15 +1310,15 @@ assert db.dbi()["symbol_stream"] < db.info()["stream_count"]
 
 Start the canonical in-memory edit workflow for an original PDB.
 
-**Signature:** `ctx.pdb.edit(source, *, expected_source_sha256=None)`
+**Signature:** `ctx.pdb.edit(source, *, expected_source_sha256=None, resource_limits=None, pe=None, expected_pe_sha256=None)`
 
 **Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:189](../../workbench/context.py#L189)
 
-**Inputs:** Source archive member or trusted absolute path; optional expected source SHA-256.
+**Inputs:** Source archive member or trusted absolute path; optional expected source SHA-256 and `resource_limits` mapping (see [editing resource policy](../schemas/PDB_EDIT_DRAFT.md#execution-resource-policy)); optional `pe` archive member or trusted absolute path and `expected_pe_sha256` for [direct PE binding](../schemas/PDB_EDIT_DRAFT.md#optional-direct-pe-binding).
 
 **Returns:** A PDBEditor bound to the exact original bytes.
 
-**Errors and limitations:** Rejects source drift, unavailable or oversized source. Does not certify the producer or admit writes.
+**Errors and limitations:** Rejects source drift, unavailable or oversized source and, when `pe` is supplied, unmatched RSDS identity or unsupported direct section geometry. Does not certify the producer or admit writes.
 
 **Side effects:** Named input extraction and source hashing only; allowed in research mode.
 
@@ -1410,6 +1410,14 @@ workbench.generic_edit_plan.EditIntentImmutable typed intent, holding canonical 
 
 **Declared fields:** `intent_id: str`, `kind: str`.
 
+**Constructor:** dataclass fields.
+
+**Declared fields:** `intent_id: str`, `kind: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `intent_id: str`, `kind: str`.
+
 **Inputs:** intent_id, kind and private canonical byte payload. Use from_mapping to validate rather than constructing raw bytes.
 
 **Returns:** Frozen dataclass; to_dict returns a fresh decoded mapping.
@@ -1431,6 +1439,14 @@ workbench.generic_edit_plan.EditPlanImmutable canonical snapshot of a read-only 
 **Signature:** `workbench.generic_edit_plan.EditPlan (record class)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/generic_edit_plan.py:212](../../workbench/generic_edit_plan.py#L212)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `plan_sha256: str`.
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `plan_sha256: str`.
 
 **Constructor:** dataclass fields.
 
@@ -1541,9 +1557,9 @@ Seal declarations using the one public existing-PDB edit schema.
 
 **Signature:** `workbench.pdb_editor.PDBEditor.fragment(*, edits=None, resize=None, additions=None, completions=None, publics=None, procedure=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:28](../../workbench/pdb_editor.py#L28)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:44](../../workbench/pdb_editor.py#L44)
 
-**Inputs:** Keyword-only edits, resize, additions, completions, publics, procedure; omitted lists become empty, omitted singleton declarations null.
+**Inputs:** Keyword-only edits, resize, additions, completions, publics, procedure; omitted lists become empty; resize defaults to null; procedure accepts null, one mapping or a batch list (see the canonical editing schema).
 
 **Returns:** Detached dictionary with source and payload hash.
 
@@ -2461,7 +2477,7 @@ ctx.pdb.inspect_tpi_sparse_offsetsInspect existing producer TPI sparse record-of
 
 **Inputs:** name: PDB input member or absolute path. limits: max_type_bytes (64 MiB), max_records (one million).
 
-**Returns:** Dictionary with status, sparse_scheme, record_stride, record_count, entry_count, hash_stream_index, hash_count, hash_bucket_count, type_record_bytes, offset coverage and scheme flags.
+**Returns:** Dictionary with status, sparse_scheme, record_stride, record_count, entry_count, hash_stream_index, hash_count, hash_bucket_count, type_record_bytes, offset coverage, matching_schemes and first_differences. Differences give the first mismatching entry and its expected and actual type index and byte offset. An absent pair is reported as None.
 
 **Errors and limitations:** Missing stream, malformed geometry or invalid budgets can raise PdbError. If multiple schemes match, result is held; this is not a hash rebuild or write gate. Input extraction errors may also propagate.
 
@@ -2483,7 +2499,7 @@ workbench.pdb.PDB.inspect_tpi_sparse_offsetsInspect existing producer TPI sparse
 
 **Inputs:** limits: max_type_bytes (64 MiB), max_records (one million).
 
-**Returns:** Dictionary with status, sparse_scheme, record_stride, record_count, entry_count, hash_stream_index, hash_count, hash_bucket_count, type_record_bytes, offset coverage and scheme flags.
+**Returns:** Dictionary with status, sparse_scheme, record_stride, record_count, entry_count, hash_stream_index, hash_count, hash_bucket_count, type_record_bytes, offset coverage, matching_schemes and first_differences. Differences give the first mismatching entry and its expected and actual type index and byte offset. An absent pair is reported as None.
 
 **Errors and limitations:** Missing stream, malformed geometry or invalid budgets can raise PdbError. If multiple schemes match, result is held; this is not a hash rebuild or write gate.
 
@@ -4103,6 +4119,10 @@ workbench.msf.MSFOpen an MSF 7.00 container and parse its stream directory.
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** path: filesystem path.
 
 **Returns:** MSF object with path, block_size, block_count, streams (None or (byte size, page tuple)) and read methods.
@@ -4218,6 +4238,10 @@ workbench.pdb.PDBOpen an existing MSF 7.00 PDB for inspection.
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** path: filesystem path to the PDB, not an EXE or ZIP member.
 
 **Returns:** PDB instance with path and msf attributes; type/public caches start empty.
@@ -4241,6 +4265,10 @@ workbench.pdb_builder.PDBBuilder**Signature:** `workbench.pdb_builder.PDBBuilder
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** Task Context, source name/path and optional detached identity; normally use `ctx.pdb.create`.
 
 **Returns:** Task-bound in-memory builder.
@@ -4260,17 +4288,21 @@ assert not pdb.snapshot().get('types')
 
 Task-facing canonical edit model. Prefer ctx.pdb.edit.
 
-**Signature:** `workbench.pdb_editor.PDBEditor(ctx, source, *, expected_source_sha256=None)`
+**Signature:** `workbench.pdb_editor.PDBEditor(ctx, source, *, expected_source_sha256=None, resource_limits=None, pe=None, expected_pe_sha256=None)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:15](../../workbench/pdb_editor.py#L15)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:16](../../workbench/pdb_editor.py#L16)
 
 **Constructor:** explicit.
 
-**Inputs:** Task Context, source name or absolute path, optional expected source digest.
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
+**Inputs:** Task Context, source name or absolute path, optional expected source digest and `resource_limits` mapping (see [editing resource policy](../schemas/PDB_EDIT_DRAFT.md#execution-resource-policy)); optional `pe` and `expected_pe_sha256` for [direct PE binding](../schemas/PDB_EDIT_DRAFT.md#optional-direct-pe-binding).
 
 **Returns:** In-memory editor; no native output yet.
 
-**Errors and limitations:** Same bounded edit admission as the service; archive source pin and optional source hash are checked.
+**Errors and limitations:** Same bounded edit admission as the service; archive source pin and optional source hash are checked. Optional PE identity and direct section geometry are checked on construction; new public points are checked on validate/save.
 
 **Side effects:** Resolves and hashes source; retains no open PDB handle.
 
@@ -4542,6 +4574,10 @@ workbench.generic_edit_plan.ProducerRegistryFrozen declaration registry for per-
 
 **Constructor:** dataclass fields.
 
+**Constructor:** dataclass fields.
+
+**Constructor:** dataclass fields.
+
 **Inputs:** Private canonical profile JSON bytes; prefer from_mapping.
 
 **Returns:** Immutable registry, not a certificate.
@@ -4702,7 +4738,7 @@ ctx.pdb.reference_graph_tpiBuild a source-byte-backed graph for TPI records and 
 
 **Inputs:** name: PDB input member or absolute path. producer: descriptive label; provenance: description of input origin.
 
-**Returns:** Tuple (Snapshot, summary dictionary). Summary includes source identity, graph counts/states, snapshot_id, write_authorized and udt_identity_catalog, fieldlist_catalog, vtshape_catalog and signature_catalog.
+**Returns:** Tuple (Snapshot, summary dictionary). Summary includes source identity, graph counts/states, snapshot_id, write_authorized and udt_identity_catalog, fieldlist_catalog, vtshape_catalog and signature_catalog. The signature catalog preserves encoded arity, the referenced argument list index and count, and ordered argument indices on each list. See [procedure and argument counts](../guides/pdb/EDIT_LIMITATIONS.md#v18-p06b--reading-procedure-and-argument-counts).
 
 **Errors and limitations:** Malformed or unsupported inputs can raise PdbError or yield explicit holds. Labels do not prove producer identity. Not a complete ABI graph or write permit. Input extraction errors may also propagate.
 
@@ -4724,7 +4760,7 @@ workbench.pdb.PDB.reference_graph_tpiBuild a source-byte-backed graph for TPI re
 
 **Inputs:** producer: descriptive label; provenance: description of input origin.
 
-**Returns:** Tuple (Snapshot, summary dictionary). Summary includes source identity, graph counts/states, snapshot_id, write_authorized and udt_identity_catalog, fieldlist_catalog, vtshape_catalog and signature_catalog.
+**Returns:** Tuple (Snapshot, summary dictionary). Summary includes source identity, graph counts/states, snapshot_id, write_authorized and udt_identity_catalog, fieldlist_catalog, vtshape_catalog and signature_catalog. The signature catalog preserves encoded arity, the referenced argument list index and count, and ordered argument indices on each list. See [procedure and argument counts](../guides/pdb/EDIT_LIMITATIONS.md#v18-p06b--reading-procedure-and-argument-counts).
 
 **Errors and limitations:** Malformed or unsupported inputs can raise PdbError or yield explicit holds. Labels do not prove producer identity. Not a complete ABI graph or write permit.
 
@@ -4855,7 +4891,7 @@ Return the deterministic payload digest.
 
 **Signature:** `workbench.pdb_editor.PDBEditor.revision()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:43](../../workbench/pdb_editor.py#L43)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:59](../../workbench/pdb_editor.py#L59)
 
 **Inputs:** None.
 
@@ -4920,7 +4956,7 @@ Revalidate and publish one new PDB using the combined writer and independent int
 
 **Signature:** `workbench.pdb_editor.PDBEditor.save(output)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:51](../../workbench/pdb_editor.py#L51)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:67](../../workbench/pdb_editor.py#L67)
 
 **Inputs:** Relative task output member ending in .pdb.
 
@@ -4966,7 +5002,7 @@ Export the current canonical edit metadata.
 
 **Signature:** `workbench.pdb_editor.PDBEditor.snapshot()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:39](../../workbench/pdb_editor.py#L39)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:55](../../workbench/pdb_editor.py#L55)
 
 **Inputs:** None.
 
@@ -5038,6 +5074,10 @@ workbench.msf.StreamSourceDeclare a reusable streamed MSF logical payload withou
 
 **Constructor:** explicit.
 
+**Constructor:** explicit.
+
+**Constructor:** explicit.
+
 **Inputs:** size: nonnegative integer byte count (bool is not accepted); chunks: callable returning a fresh iterable of bytes-like chunks each invocation.
 
 **Returns:** StreamSource holding size and chunks; does not consume chunks on construction.
@@ -5083,6 +5123,10 @@ workbench.symbols.SymbolIndexBuild name and location indexes from decoded public
 **Signature:** `workbench.symbols.SymbolIndex(publics)`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/symbols.py:3](../../workbench/symbols.py#L3)
+
+**Constructor:** explicit.
+
+**Constructor:** explicit.
 
 **Constructor:** explicit.
 
@@ -5266,7 +5310,7 @@ Check the proposed edits without emitting native records.
 
 **Signature:** `workbench.pdb_editor.PDBEditor.validate()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:47](../../workbench/pdb_editor.py#L47)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/pdb_editor.py:63](../../workbench/pdb_editor.py#L63)
 
 **Inputs:** None; uses staged metadata and original PDB.
 

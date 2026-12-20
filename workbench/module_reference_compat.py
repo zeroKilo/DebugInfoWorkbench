@@ -78,6 +78,7 @@ def inspect(pdb, *, expected_source_sha256=None, target_type_indices=(),
         refs.append((pos,offset,imod,name,kind))
 
     cache={}
+    scope_cache={}
     profiles={}
     resolved={}
     for convention in ('imod_direct','imod_minus_one'):
@@ -92,7 +93,8 @@ def inspect(pdb, *, expected_source_sha256=None, target_type_indices=(),
             if mod.stream not in cache:
                 cache[mod.stream]=pdb.msf.read_stream(mod.stream)
             try:
-                result=module_symbols._record_at(cache[mod.stream],offset,mod.symbol_bytes)
+                result=module_symbols._record_at(cache[mod.stream],offset,mod.symbol_bytes,
+                                                 scope_cache=scope_cache)
             except PdbError:
                 outcomes['PROCEDURE_RECORD_NOT_VERIFIED']+=1;continue
             procname,section,address,length,typ,type_offset,recordkind,scope_end=result

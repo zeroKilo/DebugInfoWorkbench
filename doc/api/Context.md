@@ -18,6 +18,14 @@ workbench.ContextConstruct the task services manually. Most users should let the
 
 **Alias of:** `workbench.context.Context`.
 
+**Constructor:** explicit.
+
+**Alias of:** `workbench.context.Context`.
+
+**Constructor:** explicit.
+
+**Alias of:** `workbench.context.Context`.
+
 **Inputs:** archive: verified Archive; stage, outputs, cache: separate filesystem directories; mode: standard, research or integrate. Keep the Archive open while using the context.
 
 **Returns:** Context with files/data alias, emit, report, progress, cache, pe, pdb, elf, db, journal, source_manifest and source_manifest_path.
@@ -39,6 +47,10 @@ workbench.context.ContextConstruct the task services manually. Most users should
 **Signature:** `workbench.context.Context(archive, stage, outputs, cache, mode='standard')`
 
 **Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/context.py:1090](../../workbench/context.py#L1090)
+
+**Constructor:** explicit.
+
+**Constructor:** explicit.
 
 **Constructor:** explicit.
 
