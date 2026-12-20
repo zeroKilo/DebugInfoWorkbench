@@ -304,8 +304,10 @@ def compare_combined(source, candidate, plan, *, budget=None):
         for stream in symbol_roles:
             type_view[stream]=x[stream]
     if plan["owners"] or additions or completions or procs:
+        # Publics do not change TPI: a single structure addition paired with
+        # public additions is still the isolated block-start TPI write.
         isolated = (len(additions)==1 and additions[0]['kind']=='structure' and
-                    1<=len(additions[0]['members'])<=32 and not (plan['owners'] or completions or procs or public_plan))
+                    1<=len(additions[0]['members'])<=32 and not (plan['owners'] or completions or procs))
         if isolated and int.from_bytes(x[2][48:52],'little') > 4*len(original):
             with PDB(source) as pdb:
                 _check_block_roles(pdb, _reject)

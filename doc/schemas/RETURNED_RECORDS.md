@@ -233,7 +233,7 @@ Producer: [`integrated_capabilities`](../../workbench/capability_matrix.py#L102)
 
 Partial producer readback separates independently verified and held components. A readable component cannot grant write permission or whole-PDB closure.
 
-Producer: [`inspect`](../../workbench/producer_partial.py#L113). Construction at line 164.
+Producer: [`inspect`](../../workbench/producer_partial.py#L130). Construction at line 181.
 
 | Field | Source construction / value |
 | --- | --- |

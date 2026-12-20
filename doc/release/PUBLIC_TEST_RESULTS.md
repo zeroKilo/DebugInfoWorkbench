@@ -1,10 +1,16 @@
-# Release candidate qualification
+# Qualification record
+
+**19.271.475 — stable (2026-12-21).** Based on immutable 18.267.470 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
+
+## V19 qualification (2026-12-21)
+
+Documentation standards: doc/contributing/DOCUMENTATION_STANDARDS.md defines the two audiences, the status vocabulary, wording rules and the release checklist; tools/check_doc_standards.py is enforced by tests/test_documentation_standards.py. GSI read-only audit: 62/62 pairs verified (128,803 indexed entries; S_LDATA32, S_GTHREAD32 and S_LPROCREF now accepted; family counts equal LLVM --globals counts). MSVC public append on the first-start sparse layout: 54/58 MSVC pairs validated, saved and read back clean with LLVM 19.1.7 (public count +1, all other counts, GUID and age preserved). Mixed isolated-structure addition + public: 54/54 pairs. Still held: the 4 libcrypto_3/libssl_3 MSVC pairs (PSI thunk/section layout) and the public path of the zlib/solo pairs. Tests: 2,200 passed + 4 environment skips + 31 subtests on Windows (Python 3.12.14); 2,204 passed, 0 skipped, 31 subtests on Linux as the unprivileged `nobody` user (Python 3.13.5, WSL2 Debian). Hosted CI pending (since 2026-12-21).
 
 **18.267.470 — stable (2026-12-20).** Based on immutable 17.251.447 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
 
 ## V18 local and native qualification (2026-12-20)
 
-The V18 tree adds 11 regression tests (2,200 total plus 31 subtests). The complete suite passed on Python 3.12.14 on Windows (four environment skips) and as the unprivileged `nobody` user on Python 3.13.5 in WSL2 Debian with zero skips. Native qualification used LLVM 19.1.7 on both platforms against the 62-pair project corpus (CPython 3.12.8 MSVC plus zlib 1.3.1 Clang/LLD): 131 LLVM readbacks, 1,109 sparse index entries, 40 negative identity/geometry controls and 169 LLVM arity confirmations. All ten archived P06C evidence reports reproduce byte-identically; `gates.json` changes exactly the 58 MSVC strict-binding holds from `ASLR_UNSUPPORTED_DBI_DEBUG_HEADER` to `accepted_read_only`. Hosted Python 3.10/3.13 CI on this revision remains pending.
+The V18 tree adds 11 regression tests (2,200 total plus 31 subtests). The complete suite passed on Python 3.12.14 on Windows (four environment skips) and as the unprivileged `nobody` user on Python 3.13.5 in WSL2 Debian with zero skips. Native qualification used LLVM 19.1.7 on both platforms against the 62-pair project corpus (CPython 3.12.8 MSVC plus zlib 1.3.1 Clang/LLD): 131 LLVM readbacks, 1,109 sparse index entries, 40 negative identity/geometry controls and 169 LLVM arity confirmations. All ten archived P06C evidence reports reproduce byte-identically; `gates.json` changes exactly the 58 MSVC strict-binding holds from `ASLR_UNSUPPORTED_DBI_DEBUG_HEADER` to `accepted_read_only`. Hosted CI green: Python 3.10 + 3.13 (2026-12-20).
 
 ## P09A — CI test permission correction (2026-12-16)
 

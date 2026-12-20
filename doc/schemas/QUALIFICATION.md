@@ -1,6 +1,6 @@
 # Current documentation and qualification
 
-The 18.267.470 stable edition builds on immutable 17.251.447 STABLE (accepted 2026-12-16). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V18 adds configurable editing resource budgets, content-based producer admission, optional PE/PDB binding, real-world MSVC corpus qualification and strict 12-slot image binding, qualified with LLVM 19.1.7 on Windows and Linux. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI on this revision remains pending.
+The 19.271.475 stable edition builds on immutable 18.267.470 STABLE (accepted 2026-12-20). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V19 adds documentation standards with an automated drift checker, read-only qualification of the local GSI symbol families, public append on the MSVC sparse first-start layout and mixed structure-add + public editing. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI pending (since 2026-12-21).
 
 ## Active reference coverage
 
@@ -37,7 +37,7 @@ The API fragment selectors partition the active inventory; the regression execut
 | U09B | 10,000 distinct addressed functions, 10,000 linked publics, 4,000 connected structures | Byte-identical to U09A implementation; LLVM full readback passed |
 | U03 closeout | Pinned offline migration and explicit scope controls | 600 tests plus four subtests; 56/56 conversions; 119/119 valid LLVM readbacks |
 
-These are recorded prior checkpoint results, not newly executed U10 benchmarks. Capacity fixtures establish bounded encoding and mapping behavior, not arbitrary source ABI. The U10 documentation pass retains the runtime unchanged. Actual Python 3.10 execution and final release qualification remain pending.
+These are recorded prior checkpoint results, not newly executed U10 benchmarks. Capacity fixtures establish bounded encoding and mapping behavior, not arbitrary source ABI. The U10 documentation pass retains the runtime unchanged. At that checkpoint actual Python 3.10 execution and final release qualification were still pending.
 
 ## U10 documentation qualification
 

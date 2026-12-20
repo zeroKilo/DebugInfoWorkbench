@@ -1,20 +1,20 @@
 {
   "accepted_baseline": {
-    "accepted": "2026-12-16",
-    "archive": "DebugInfo_Workbench_v17.251.447_STABLE.zip",
-    "sha256": "68e9816ebce5f349eefc4c37517c6c5a9df089a8d1ef0adf67c30909ce5338cf",
-    "version": "17.251.447"
+    "accepted": "2026-12-20",
+    "archive": "DebugInfo_Workbench_v18.267.470_STABLE.zip",
+    "sha256": "45b78e9ba8cf9a1ac37635298f63bc640c749180fba5770b31520db5c89dd0c5",
+    "version": "18.267.470"
   },
   "api_version": 1,
-  "change_summary": "V18: configurable editing resource budgets, content-based producer admission, optional PE/PDB binding, large-scale public transactions, wide numeric and field-list boundary editing, real-world MSVC corpus qualification, sparse type index handling and strict 12-slot image binding.",
+  "change_summary": "V19: documentation standards with an automated drift checker; GSI local-family read-only qualification (S_LDATA32, S_GTHREAD32, S_LPROCREF, compiler reference counts); MSVC public append on the first-start sparse layout; mixed isolated-structure addition + public editing.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
-    "id": "V18_P06D",
-    "parent_archive_sha256": "1281b65b5d4e62edfe4edd8b553945e90bc3e74dd78eda85ec96babb3cf6f058",
-    "parent_checkpoint": "V18_P06C",
-    "qualification_status": "Strict 12-slot DBI image binding implemented and qualified on Windows and Linux (LLVM 19.1.7) against the 62-pair corpus; all archived P06C evidence reproduces byte-identically. Hosted CI rerun remains pending."
+    "id": "V19_P04",
+    "parent_archive_sha256": "45b78e9ba8cf9a1ac37635298f63bc640c749180fba5770b31520db5c89dd0c5",
+    "parent_checkpoint": "V18 18.267.470",
+    "qualification_status": "V19: documentation standards and checker; GSI local families read-only 62/62; MSVC public append 54/58 pairs saved and LLVM-verified; mixed structure+public 54/54. Hosted CI pending (since 2026-12-21)."
   },
-  "distribution_status": "V18 public stable; hosted CI and final freeze confirmation pending",
+  "distribution_status": "stable: 19.271.475; hosted CI pending (since 2026-12-21); frozen release",
   "license": "MIT",
-  "version": "18.267.470"
+  "version": "19.271.475"
 }

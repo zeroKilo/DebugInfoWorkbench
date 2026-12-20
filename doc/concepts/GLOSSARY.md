@@ -61,3 +61,25 @@ A quick lookup for the tutorials. Format specifications and detailed record cont
 See the [documentation index](../INDEX.md) to find a relevant operation.
 
 For a fuller explanation, follow the [concept learning path](INDEX.md).
+
+## Project, status and qualification terms
+
+These process terms have one meaning across the repository. The [documentation standards](../contributing/DOCUMENTATION_STANDARDS.md) are their authoritative definitions.
+
+| Term | Meaning |
+| --- | --- |
+| STABLE | A version accepted by the maintainer after qualification: frozen, immutable, current in `metadata/VERSION_HISTORY.json`, hosted CI green on that revision. |
+| Release candidate | A fully qualified candidate waiting for hosted CI or maintainer acceptance. Not stable. |
+| Development checkpoint | A verified intermediate snapshot of a development pass (e.g. `V18_P06D`); not a release and not a version bump. |
+| Accepted | Explicitly accepted and frozen by the maintainer. |
+| Qualified | Passed the qualification evidence defined for a named scope (tool, version and counts are named). |
+| Verified / independent verification | Internal validation by the code under test versus verification with external tools (LLVM, GNU binutils). Native acceptance needs independent verification. |
+| Supported / admitted | Accepted by semantic admission for output within the documented scope. A reader accepting a record does not imply writer support. |
+| Held / hold | Explicit refusal with a recorded reason code; "unknown stays unknown". |
+| Baseline | The previous immutable accepted STABLE archive in `VERSION_HISTORY.accepted_baseline`. |
+| Freeze | The point after which a candidate tree must not change. |
+| Pass | A planned development unit named `P01`, `P02`, … |
+| Checkpoint | A verified snapshot of a pass with its manifest and hashes. |
+| Scope | The bounded set of formats, architectures, operations and input geometry a claim covers. |
+| Producer | The compiler/linker that generated an input (e.g. MSVC/LINK, Clang/LLD). |
+| Evidence / claim | Observations that support a statement (claim) needing evidence. |

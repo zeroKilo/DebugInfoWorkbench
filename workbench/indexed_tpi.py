@@ -162,20 +162,20 @@ _CROSSING = '8KiB-boundary'
 _START = '8KiB-first-start'
 _STRIDE = 'fixed-record-stride=16'
 
-def _frames(tpi, first, total):
+def _frames(tpi, first, total, *, alignment=4):
     pos = HEADER_SIZE
     for i in range(total):
         if pos + 4 > len(tpi):
             raise PdbError('TPI_SPARSE_TRUNCATED_RECORD')
         width = struct.unpack_from('<H', tpi, pos)[0] + 2
-        if width < 4 or width % 4 or pos + width > len(tpi):
+        if width < 4 or width % alignment or pos + width > len(tpi):
             raise PdbError('TPI_SPARSE_RECORD_FRAMING')
         yield first + i, pos - HEADER_SIZE, width
         pos += width
     if pos != len(tpi):
         raise PdbError('TPI_SPARSE_TRAILING_RECORD_BYTES')
 
-def _classify(tpi, first, total, table):
+def _classify(tpi, first, total, table, *, alignment=4):
     """Compare complete schedules in one walk, keeping just the first mismatch per rule."""
     entries = len(table) // 8
     counts = dict.fromkeys((_CROSSING, _START, _STRIDE), 0)
@@ -198,7 +198,7 @@ def _classify(tpi, first, total, table):
         counts[rule] += 1
 
     stored = actual(0)
-    for index, start, width in _frames(tpi, first, total):
+    for index, start, width in _frames(tpi, first, total, alignment=alignment):
         pair = index, start
         if stored and stored[0] <= index:
             if stored != pair:
@@ -262,7 +262,7 @@ def _read_sparse(msf, *, max_type_bytes=64*1024*1024, max_records=1_000_000):
                                    max_type_bytes=max_type_bytes, max_records=max_records)
 
 def inspect_sparse_readonly(tpi, hash_stream, *, max_type_bytes=64*1024*1024,
-                            max_records=1_000_000):
+                            max_records=1_000_000, record_alignment=4):
     """Compare sparse tables against exact record starts. No writer admission."""
     _bounds(None if tpi is None else len(tpi), max_type_bytes, max_records)
     ver,head,first,end,nbytes = struct.unpack_from('<5I',tpi)
@@ -280,7 +280,8 @@ def inspect_sparse_readonly(tpi, hash_stream, *, max_type_bytes=64*1024*1024,
     data = memoryview(hash_stream)
     if any(v>=buckets for v, in struct.iter_unpack('<I',data[:h_len])):
         raise PdbError('TPI_SPARSE_HASH_VALUE_OUT_OF_RANGE')
-    matches, differences, skipped, exact = _classify(tpi, first, total, data[i_off:])
+    matches, differences, skipped, exact = _classify(tpi, first, total, data[i_off:],
+                                                     alignment=record_alignment)
     from .codeview import parse_tpi
     if len(parse_tpi(tpi)['records']) != total:
         raise PdbError('TPI_SPARSE_RECORD_COUNT_MISMATCH')

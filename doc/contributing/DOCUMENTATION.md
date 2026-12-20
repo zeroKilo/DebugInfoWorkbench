@@ -2,6 +2,12 @@
 
 Human and AI users share a single reference. Keep an accessible learning path separate from exact API and data contracts, and link between them rather than duplicating behavior descriptions.
 
+The normative vocabulary and formatting rules (two audience standards, status wording, version
+references, release checklist) are in
+[Documentation standards and definitions](DOCUMENTATION_STANDARDS.md). Read it before changing a
+status statement or a version reference; `python tools/check_doc_standards.py` enforces the
+machine-checkable parts.
+
 ## Organizing a change
 
 Use the [documentation index](../INDEX.md). Put learning tasks in `getting-started/` or `tutorials/`, format explanations in `concepts/`, technical profile guides in `guides/`, API contracts in the API reference, schema contracts in `schemas/`, and AI-specific orchestration in `ai/`. Prefer descriptive names over internal ticket numbers. Preserve real schema IDs and public compatibility identifiers; explain legacy labels rather than silently changing the contract.

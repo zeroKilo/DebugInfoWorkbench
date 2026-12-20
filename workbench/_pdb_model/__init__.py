@@ -1,1 +1,1 @@
-"""Internal unified PDB implementation; public service integration is pending."""
+"""Internal unified PDB implementation used by the public PDB builder and editor services."""

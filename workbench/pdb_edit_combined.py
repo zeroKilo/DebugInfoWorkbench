@@ -64,8 +64,11 @@ def _resize_declaration(resize, budget=None):
     return dict(root_index=root, layouts=[layouts[i] for i in sorted(layouts)])
 
 def _isolated_structure(additions, resize, completions, publics, procedure):
+    # Public additions do not change TPI: a public-only mix with one isolated
+    # structure addition still writes the same two-record TPI tail, so the
+    # block-start sparse layout keeps its single-structure write gate.
     return (len(additions)==1 and additions[0]['kind']=='structure' and len(additions[0]['members'])<=32
-            and not (resize or completions or publics or procedure))
+            and not (resize or completions or procedure))
 
 class _CombinedEdit:
     """Canonical detached staging; a conflicting fragment changes no state."""
@@ -142,7 +145,11 @@ class _CombinedEdit:
         # Never retain prepared bytes between calls or expose them in the plan.
         revision = self.revision()
         single = _isolated_structure(self._additions, self._resize, self._completions, self._publics, self._procedure)
-        fixed = self._fixed.validate(single_structure=single)
+        # A public-only edit does not write TPI. The first-start sparse layout is
+        # then read-only input, so allow its decode without widening any TPI write.
+        tpi_write = bool(self._fixed._store.count or self._resize is not None or self._additions
+                         or self._completions or self._procedure)
+        fixed = self._fixed.validate(single_structure=single or not tpi_write)
         growth = None if self._resize is None else _plan_resize(
             self._source, expected_source_sha256=self._digest, budget=self._budget, **self._resize)
         layouts = {} if growth is None else {r['index']:r for r in growth['layouts']}

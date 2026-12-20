@@ -13,7 +13,8 @@ _HEADER=(0xffffffff,0xf12f091a)
 _BITMAP_WORDS=129
 _BUCKETS=4096
 _INDEXED_KINDS={0x1125:'S_PROCREF',0x1108:'S_UDT',
-                0x1107:'S_CONSTANT',0x110d:'S_GDATA32'}
+                0x1107:'S_CONSTANT',0x110d:'S_GDATA32',
+                0x110c:'S_LDATA32',0x1113:'S_GTHREAD32',0x1127:'S_LPROCREF'}
 _S_PUB32=0x110e
 
 
@@ -47,10 +48,8 @@ def _symbol_names(stream,max_symbols,*,direct_starts=(),local_refs=False):
             continue
         if kind in (procedures.S_LPROC32, procedures.S_GPROC32) and start in direct_starts:
             continue
-        # Local references are an opt-in for the read-only module audit.
-        local = local_refs and kind == 0x1127
-        _require(local or kind in _INDEXED_KINDS,'UNSUPPORTED_GLOBAL_SYMBOL_KIND')
-        if kind==0x1125 or local:
+        _require(kind in _INDEXED_KINDS,'UNSUPPORTED_GLOBAL_SYMBOL_KIND')
+        if kind in (0x1125,0x1127):
             _require(len(body)>=11,'TRUNCATED_PROCREF')
             # A compiler may legitimately use a nonzero reference type/offset.
             # The raw module identity is validated by the separate symbol graph.
@@ -64,10 +63,11 @@ def _symbol_names(stream,max_symbols,*,direct_starts=(),local_refs=False):
             _require(value is not None,'UNSUPPORTED_NUMERIC_LEAF')
             name=_name(body,pos)
         else:
+            # S_GDATA32, S_LDATA32 and S_GTHREAD32 share the same layout.
             _require(len(body)>=11,'TRUNCATED_GDATA32')
             name=_name(body,10)
         names[start]=(name,kind)
-        counts['S_LPROCREF' if local else _INDEXED_KINDS[kind]]+=1
+        counts[_INDEXED_KINDS[kind]]+=1
     return names,dict(sorted(counts.items())),pub_count,len(spans)
 
 def _hash_v1(name):
@@ -113,8 +113,12 @@ def _inspect_gsi(index,names,max_entries,*,canonical=False):
         previous=None
         for idx in range(start,stop):
             offset,ref=struct.unpack_from('<II',index,16+idx*8)
-            _require(offset>0 and ref==1 and offset-1 in names and offset not in seen,
+            _require(offset>0 and offset-1 in names and offset not in seen,
                      'DANGLING_DUPLICATE_OR_NONCANONICAL_REFERENCE')
+            # The second word is a compiler-written reference count. Only the
+            # synthetic canonical profile requires the fixed value 1.
+            if canonical:
+                _require(ref==1,'DANGLING_DUPLICATE_OR_NONCANONICAL_REFERENCE')
             symbol_name,_kind=names[offset-1]
             _require(_hash_v1(symbol_name)%_BUCKETS==bucket,'WRONG_NAME_BUCKET')
             if canonical:

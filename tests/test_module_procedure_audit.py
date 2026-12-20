@@ -59,8 +59,10 @@ def test_local_overloads_and_module_ordinals(arch):
     assert len({r['module_offset'] for r in rows}) < 7
     with PDB(source) as db:
         assert len(db.procedure_references()) == 5
-        with pytest.raises(PdbError, match='UNSUPPORTED_GLOBAL_SYMBOL_KIND'):
-            gsi_producer_audit.inspect(db)
+        gsi_report = gsi_producer_audit.inspect(db)
+        assert gsi_report['status'] == 'source_global_index_verified'
+        assert gsi_report['indexed_symbol_families'] == {
+            'S_LPROCREF': 2, 'S_PROCREF': 5}
     assert file_sha256(source) == PINS[arch]
 
 @pytest.mark.parametrize('arch', ['x86', 'x64'])

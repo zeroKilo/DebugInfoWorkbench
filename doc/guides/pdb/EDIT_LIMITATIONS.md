@@ -1,6 +1,6 @@
 # DebugInfo Workbench — Known limitations and development backlog
 
-Historical table: V17 P09 release candidate, 2026-12-15. V18 development status is appended below; current accepted baseline 18.267.470 STABLE (immutable 17.251.447).
+Historical table: V17 P09 release candidate, 2026-12-15. V18 development status is appended below; current accepted baseline 19.271.475 STABLE (immutable 18.267.470).
 
 This is an initial consolidated register of open limitations identified in the V17 plan, disposition reports, public qualification notes, current public-append source and P07D qualification. It is not an exhaustive audit of every API or historical release. IDs are proposed stable tracking identifiers. Priority/order and future version assignment are proposals, not approved scope. Existing qualified legacy functionality must be preserved until equivalent coverage exists. An implementation limit is not a format limit. Evidence-backed rejection of unsupported inputs is intentional; expand admission only with independent verification. No runtime or accepted checkpoint is changed by this register.
 
@@ -182,3 +182,15 @@ reported per row as `held_zero_segment` / `held_absolute_descriptor`; the overal
 report status is `resolved_with_held` when only such holds remain. New public
 coordinates still require a real section. This admits binding inspection, not
 address-based edits; native LLVM verification on the project corpus is separate.
+
+## V19 P02 — GSI local symbol families (read-only)
+
+The read-only producer GSI audit accepts S_LDATA32 (0x110c), S_GTHREAD32 (0x1113) and S_LPROCREF (0x1127) besides the previous indexed families. The per-record reference count is accepted as the compiler wrote it; only the synthetic canonical profile still requires 1. All 62 pairs verify (128,803 indexed entries), and the family counts equal the LLVM `--globals` record counts. This remains a read-only audit and does not authorize a GSI rewrite.
+
+## V19 P03 — Public append on the first-start sparse layout
+
+A public-only edit does not write the type stream, so it may now read the first-start sparse TPI layout. The producer-component audit accepts the 8 KiB-first-start scheme read-only: TPI records with 4-byte alignment and IPI records with 2-byte alignment (MSVC writes 18-byte IPI records). 54 of the 58 MSVC pairs validate, save and pass an independent LLVM 19.1.7 readback (public count +1, all other counts, GUID and age preserved). Held: the 4 libcrypto_3/libssl_3 pairs (`PRODUCER_PSI_UNSUPPORTED_THUNK_OR_SECTION_LAYOUT` — a PSI with a thunk map and section map), the zlib/solo public path, and the module-procedure audit on the MSVC GSI layout.
+
+## V19 P04 — Mixed structure addition + public editing
+
+One isolated structure addition may be combined with public additions on the same 54 MSVC pairs: the TPI tail is the same two-record addition and the public differential is unchanged. 54/54 validated, saved and LLVM-read-back clean.

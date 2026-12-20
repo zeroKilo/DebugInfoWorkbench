@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.271.475 — stable (2026-12-21; sparse-layout public editing and documentation standards)
+
+- Documentation standards and definitions: two-audience rules (beginner human path; AI contract layer), status vocabulary, status-wording table and a release wording checklist; automated doc-standards checker enforced by pytest. Current stale wording corrected (hosted CI green, release-candidate leftovers).
+- GSI read-only qualification of the local global-symbol families: S_LDATA32, S_GTHREAD32 and S_LPROCREF accepted (previous 0x1125/0x1108/0x1107/0x110d set); the GSI record reference count is accepted as written by the compiler. 62/62 pairs, 128,803 indexed entries, families equal LLVM `--globals` counts.
+- MSVC public append on the first-start sparse layout: public-only edits may read the sparse TPI layout; the producer-component audit accepts the `8KiB-first-start` scheme read-only (TPI alignment 4, IPI alignment 2 for 18-byte records). 54/58 MSVC pairs validated, saved and LLVM-verified.
+- Mixed isolated-structure addition + public editing on the same 54 pairs (TPI tail unchanged, public path unchanged).
+- Still held: 4 libcrypto_3/libssl_3 MSVC pairs (PSI thunk/section layout), the zlib/solo public path, module-procedure audit on the MSVC GSI layout, and field-list continuation writing. Hosted CI pending (since 2026-12-21).
+
 ## 18.267.470 — stable (2026-12-20; strict MSVC image binding and real-world qualification)
 
 - Strict 12-slot DBI debug-header image binding for MSVC PDBs (x86 slots 0, 5, 9; x64 slot 5): fixed machine-specific roles, an unused final slot, non-aliased referenced streams and the frame-zero absolute descriptor, with zero-segment and absolute-segment coordinates reported held outside ordinary address conversion.
@@ -10,7 +18,7 @@
 - Procedure batches and pinned reassignment on x86 and x64, combined public+procedure transactions, and a read-only module-procedure audit.
 - Wide inline numerics and editing at the exact 65,536-byte field-list boundary; field-list continuation reading preserved.
 - Real-world MSVC corpus qualification: CPython 3.12.8 (29 x86 + 29 x64) and zlib 1.3.1 Clang/LLD builds (62 PE/PDB pairs); isolated structure additions reproduced on all 58 MSVC files; 1,109 sparse index entries verified with LLVM.
-- 2,200 regression tests and 31 subtests, green as an unprivileged user on Linux (Python 3.13.5) and on Windows (Python 3.12.14); native qualification reproduced with LLVM 19.1.7 on both platforms. Hosted CI on this revision remains pending.
+- 2,200 regression tests and 31 subtests, green as an unprivileged user on Linux (Python 3.13.5) and on Windows (Python 3.12.14); native qualification reproduced with LLVM 19.1.7 on both platforms. Hosted CI green: Python 3.10 + 3.13 (2026-12-20).
 
 ## 17.251.447 — release candidate (unified existing-PDB editing)
 

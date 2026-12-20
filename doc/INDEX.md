@@ -54,6 +54,7 @@ Read [AGENTS.md](../AGENTS.md) and the [AI integration guide](ai/INTEGRATION.md)
 
 - [Contributing](CONTRIBUTING.md)
 - [Writing documentation](contributing/DOCUMENTATION.md)
+- [Documentation standards and definitions](contributing/DOCUMENTATION_STANDARDS.md)
 - [Changelog](CHANGELOG.md)
 - [Change requests](WORKBENCH_REQUESTS.md) and [request template](WORKBENCH_CHANGE_REQUEST_TEMPLATE.md)
 - [Public regression results](release/PUBLIC_TEST_RESULTS.md)

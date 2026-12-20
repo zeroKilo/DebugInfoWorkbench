@@ -77,12 +77,29 @@ def _inspect_type(pdb, stream_id, budget):
         return _held('DECLARED_HASH_STREAM_ABSENT', details=summary)
     if msf.stream_size(hash_id) > budget:
         return _held('HASH_STREAM_SIZE_BUDGET', details=summary)
-    from .indexed_tpi import inspect as inspect_index
+    from .indexed_tpi import inspect as inspect_index, inspect_sparse_readonly
     try:
         indexed = inspect_index(raw, msf.read_stream(hash_id))
     except PdbError as exc:
-        return _held('UNSUPPORTED_INDEXED_HASH_GEOMETRY',
-                     details={**summary, 'hash_error': str(exc)})
+        # Read-only classification of the observed first-start sparse layout
+        # (MSVC TPI and IPI; IPI records are 2-byte aligned). Never a writer
+        # admission: the strict crossing-rule inspection above stays the only
+        # accepted write geometry.
+        try:
+            sparse = inspect_sparse_readonly(
+                raw, msf.read_stream(hash_id), record_alignment=2 if stream_id == 4 else 4)
+        except PdbError:
+            return _held('UNSUPPORTED_INDEXED_HASH_GEOMETRY',
+                         details={**summary, 'hash_error': str(exc)})
+        if sparse['sparse_scheme'] != '8KiB-first-start' or sparse['classification'] != 'unique':
+            return _held('UNSUPPORTED_INDEXED_HASH_GEOMETRY',
+                         details={**summary, 'hash_error': str(exc),
+                                  'sparse_scheme': sparse['sparse_scheme']})
+        if sparse['record_count'] != len(rows):
+            return _held('HASH_RECORD_COUNT_MISMATCH', details=summary)
+        return {'status': 'PASS', 'hash_mode': 'indexed_v80_sparse_read_only',
+                'hash_stream': hash_id, 'sparse_offset_entries': sparse['entry_count'],
+                'sparse_scheme': sparse['sparse_scheme'], **summary}
     if indexed['record_count'] != len(rows):
         return _held('HASH_RECORD_COUNT_MISMATCH', details=summary)
     return {'status': 'PASS', 'hash_mode': 'indexed_v80',

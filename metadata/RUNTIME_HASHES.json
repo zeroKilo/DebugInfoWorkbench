@@ -3,7 +3,7 @@
   "scope": "V18 P06C development checkpoint",
   "source_hashes": {
     "workbench.py": "7009061ed25d49c9593f23d34ef0009a51c47334d9f91e59b789cc99b6092abf",
-    "workbench/__init__.py": "87ef877bd7eabcb6ef8b2fa4bace23e7caadfdc65d4ce47e24da2fc7a1d17d4c",
+    "workbench/__init__.py": "a99bd86e2cef2b1835cf3c0efc158d8d379f9b03aa4303de3001eb04f38e6b25",
     "workbench/_dwarf_model/__init__.py": "9947cd0702051c84b2a0d788ad4777f82bc995c288537a55e472006ee0372c2f",
     "workbench/_dwarf_model/admission.py": "adc70d8d7cd45ba2acd304c40c69e92e5d59d6fe4583f3d333c247c5058e952f",
     "workbench/_dwarf_model/contract.py": "c19634324cb92d1640509ade3dfb85f88a55d8d8f0105041f71f3ef2c1ee16ec",
@@ -17,7 +17,7 @@
     "workbench/_dwarf_model/semantic_admission.py": "66f0837721b3140253d6d1792afc29ad31f36d1e03392636e00bb3f01c37ff81",
     "workbench/_dwarf_model/type_admission.py": "da44ce1e0ea19bb8e1f6b5cc16eae6c52a05f6c0b120fcfbbd781388beb4c437",
     "workbench/_dwarf_model/virtual_admission.py": "d511377fc8470dca53d37b91b061dfd0c92b92f01ec1d54c4f8aa245b9d55f84",
-    "workbench/_pdb_model/__init__.py": "0ee41931c81aee5e0e500910c838cefe763daa53f46ff798d7e90b298be365ec",
+    "workbench/_pdb_model/__init__.py": "59f1a9326d97cf5409a13e32cb0c869f56a39835eb3240e4594e7408e1140530",
     "workbench/_pdb_model/admission.py": "3832b13d3cce67076e7732bec9e0c397a1ffeb1ea30d6a236d642246ed97e57e",
     "workbench/_pdb_model/allocate_data.py": "b2ccb9d601b3de5ab7d8517d9610ad711993a708c3b1d902a01d9e516576dd40",
     "workbench/_pdb_model/allocate_items.py": "90be376d7700f79fe0f6d375aa34089a4695c8fbc9c1af8305abf8ce77e43686",
@@ -82,10 +82,10 @@
     "workbench/generic_producer_profiles.py": "277cd8b5a56c8a99a6ac52d4044c5bab2de57c2e22f50d5a4853697e6c5f0a91",
     "workbench/graph_contract.py": "cfde6e59d04a13bea7b653c3d52784d6ecb2d339a7f4933f59971d637180fd5a",
     "workbench/gsi.py": "5dcb6ab2b76fdbcaa914049eb52967918fa65f8079d2e6b4098d67d99b414057",
-    "workbench/gsi_producer_audit.py": "d78c3f1824f47d734d37180d62174d601d6a649d3eb69b1919d522fbc272d5f6",
+    "workbench/gsi_producer_audit.py": "411fb449717b226ebba4c922daa0b35d77f0a494b90b1c49fc1c574bc5333c86",
     "workbench/heterogeneous_member_batch.py": "ce8555414c134fe0ad5ee85ea39e8edcfa8331958387dfb882403ff52d334b87",
     "workbench/heterogeneous_member_differential.py": "9e94d82ef07314eabda8e5c658f61362eb1a1a296ee90d8deabdd827e78bda5d",
-    "workbench/indexed_tpi.py": "1e52d7e75070c52f5976e37786cc17c32b2c59df8a5cba00213c520a10add56d",
+    "workbench/indexed_tpi.py": "43741de51df40fb359617aede543a8044a8eb70a8008a03c6e1c9c3f43512c1d",
     "workbench/journal.py": "5decf0415b5783f7afd4458dcce10bcdec37c7d3ada2f73de5fe1f598796dac9",
     "workbench/layout.py": "59482cb9753a19a9bb1108c16b809d3dc32936b59591b143df724e7b5dff3a88",
     "workbench/layout_audit.py": "1b7d359c1d1d77970ff57137187e8822cce9638ddcc1ad360485c538d259a3fd",
@@ -102,8 +102,8 @@
     "workbench/pdb_builder.py": "e75bc1b9c6684171a00258c1034c15f13e171d5596fc16754883c027b0c4434b",
     "workbench/pdb_edit_additions.py": "79d70af2edba4f5699a4bd8612da1731b97f55e13c23a71c372c6b1c454cf1cb",
     "workbench/pdb_edit_budget.py": "371c4d0aadde73f623fa8016aa0a50731658b62a8124c78ef1d2c3fe25f9325a",
-    "workbench/pdb_edit_combined.py": "bf916ac584e284178954eee95143c297b58b062fef7bd6ff4fa6a154fc18d542",
-    "workbench/pdb_edit_combined_compare.py": "209323202b00ec85223895a283c107266228a396aaddc943838ddb298e30a55a",
+    "workbench/pdb_edit_combined.py": "00ae7c03e5d476e1a5a627e378507c1ef0725240d46f392f5578b5535b25876f",
+    "workbench/pdb_edit_combined_compare.py": "8237cc0774f66ff64155b8cb5c9323c66506824f152a7d6007b8d4220b58778d",
     "workbench/pdb_edit_compare.py": "8452e175c6b332ff86ca431cf6737694f8fb8d12429825b4764e52afbcc3d0d8",
     "workbench/pdb_edit_completion.py": "8ab77ad1aae2332bead846f60915982c82acdba251a1ac14cb69f3ee2f12c5ca",
     "workbench/pdb_edit_dependencies.py": "3cc261e5e824e49c5db7b277c80ef92c53b1e35d7ac2bf45b896972f555a5dcd",
@@ -134,7 +134,7 @@
     "workbench/producer_module_batch_differential.py": "a410992ea7d41dcb6021aa2843136e8042e9a827455f1860c279de222c025484",
     "workbench/producer_module_differential.py": "9e1c0c06492504349338bac2bc80d4b17da291cc854a69e3600000dea88cbabe",
     "workbench/producer_module_transaction.py": "321ce1212bcad0a62c2c25cb6004e9fbbebe9fa72b75a0cdba88c3f2ac0983cc",
-    "workbench/producer_partial.py": "679fa13439fc33f75c86cbdaca3a4b4ef2f121745fadc44b1eefbc9840ea88e2",
+    "workbench/producer_partial.py": "20c31aeca79d58e14995fc84e1c29c0d9a717b573fe1844e016e61b09b2d78d3",
     "workbench/psi_producer_audit.py": "e450da449df29f7d763951fb60f791f9eab7190b523997a616d1cf01dfcc47d6",
     "workbench/public_append_differential.py": "08acd5d43fb2b5402e3a1cd03dde40adc10aad4d457845e6fbce0df7b7ad88bd",
     "workbench/public_append_preflight.py": "a0342f7de1b86420d24899afbeec257901f3825ce056287c27b1fb1f7740cc3e",
@@ -185,5 +185,5 @@
     "workbench/util.py": "3484fd499e8473ce638a943e89799097f05e15e03351e2f0eccb9ae4d7d501ee",
     "workbench/validation.py": "dfe8d88fa18e44b4e110156a9f5eec317edddc26b24c0490983d92dd9824a69c"
   },
-  "version": "18.267.470"
+  "version": "19.271.475"
 }
