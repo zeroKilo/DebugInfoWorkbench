@@ -122,8 +122,10 @@ def _compare_public_append(source,candidate,*,symbols,expected_source_sha256=Non
         oldpsi=old.msf.read_stream(pid);newpsi=new.msf.read_stream(pid)
         _check(len(newpsi)>=28,'PSI_TOO_SHORT')
         hsize,asize,*reserved=struct.unpack_from('<7I',newpsi)
-        _check(not any(reserved) and hsize>=532 and asize%4==0 and
-               28+hsize+asize==len(newpsi), 'PSI_SECTION_GEOMETRY')
+        ohsize,oasize,*oreserved=struct.unpack_from('<7I',oldpsi)
+        _check(hsize>=532 and asize%4==0 and 28+hsize+asize<=len(newpsi), 'PSI_SECTION_GEOMETRY')
+        _check(reserved==oreserved,'PSI_EXTENSION_CHANGED')
+        _check(newpsi[28+hsize+asize:]==oldpsi[28+ohsize+oasize:],'PSI_THUNK_SECTION_TAIL_CHANGED')
         pub_offsets={}
         for a,b,kind in new_spans:
             if kind!=0x110e:continue
@@ -140,7 +142,8 @@ def _compare_public_append(source,candidate,*,symbols,expected_source_sha256=Non
                len(offsets)==len(set(offsets)), 'PSI_ADDRESS_COVERAGE')
         # Original map order matters for address aliases. A sorted permutation
         # alone would accept a candidate that silently changes alias precedence.
-        old_offsets=[off for (off,) in struct.iter_unpack('<I',oldpsi[source_index['address_map_byte_offset']:])]
+        _omap=source_index['address_map_byte_offset']; _olen=4*source_index['address_map_entries']
+        old_offsets=[off for (off,) in struct.iter_unpack('<I',oldpsi[_omap:_omap+_olen])]
         _check([off for off in offsets if off<len(oldglobals)]==old_offsets,
                'ORIGINAL_PSI_ADDRESS_ORDER_CHANGED')
         addresses=[pub_offsets[off][2:] for off in offsets]

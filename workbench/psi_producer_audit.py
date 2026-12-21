@@ -11,8 +11,7 @@ import struct
 
 from . import procedures
 from .errors import PdbError
-from .gsi_producer_audit import _inspect_gsi, _name
-
+from .gsi_producer_audit import _BUCKETS, _hash_v1, _inspect_gsi, _name
 
 def _require(cond, msg):
     if not cond:
@@ -24,6 +23,77 @@ def _source_hash(path):
         for chunk in iter(lambda:source.read(1<<20),b''):
             h.update(chunk)
     return h.hexdigest()
+
+def _section_contributions(pdb):
+    """Bounded DBI section-contribution rows: (section, offset, size), read-only."""
+    data=pdb.msf.read_stream(3)
+    _require(data is not None and len(data)>=64,'DBI_HEADER')
+    modinfo,secsize=struct.unpack_from('<ii',data,24)
+    start=64+modinfo
+    _require(modinfo>=0 and secsize>=4 and start+secsize<=len(data),'DBI_SECTION_CONTRIBUTION')
+    _require(struct.unpack_from('<I',data,start)[0]==0xf12eba2d,'DBI_SECTION_CONTRIBUTION_VERSION')
+    rows=[]
+    for p in range(start+4,start+secsize-27,28):
+        isect,_,offset,size,_,imod,_,_,_=struct.unpack_from('<H2siiIH2sII',data,p)
+        rows.append((isect,offset,size))
+    return rows
+
+def _coff_short_name_buckets(pdb,publics):
+    """LLD/LLVM hashes BulkPublic::Name through a C string (strlen). A COFF short
+    name of exactly 8 bytes has no NUL terminator, so the V1 hash reads the
+    next COFF symbol fields: the object-relative Value (little endian, stopped
+    at the first NUL byte). That Value is recovered as the public offset minus
+    the covering DBI section-contribution offset. Return {record offset:
+    allowed buckets} only for names where a computed bucket differs from the
+    plain name hash. Read-only; never widens any writer admission."""
+    try:
+        contributions=_section_contributions(pdb)
+    except PdbError:
+        return {}
+    out={}
+    for off,(name,_kind,segment,offset) in publics.items():
+        if len(name)!=8:continue
+        plain=_hash_v1(name)%_BUCKETS
+        allowed={plain}
+        for isect,base,size in contributions:
+            if isect==segment and base<=offset<base+size:
+                value=offset-base
+                tail=value.to_bytes(4,'little').split(b'\0')[0]
+                if len(tail)==4:continue
+                allowed.add(_hash_v1(name+tail)%_BUCKETS)
+        if len(allowed)>1:out[off]=allowed
+    return out
+
+def _thunk_layout(index,hash_bytes,address_bytes,fields,publics):
+    """Validate the observed PSI thunk map + section map (read-only).
+
+    fields = (nThunks, cbSizeOfThunk, isectThunkTable, offThunkTable, nSects).
+    A thunk target is a flat offset mapped through the SO section map to a
+    (section, offset) pair that must be the address of an S_PUB32 record.
+    Returns the number of verified thunk targets.
+    """
+    nThunks,cbSizeOfThunk,isectThunkTable,offThunkTable,nSects=fields
+    _require(nThunks>0 and cbSizeOfThunk>0 and nSects>0 and 1<=isectThunkTable<=0xffff,'THUNK_LAYOUT')
+    tail=28+hash_bytes+address_bytes
+    _require(tail+nThunks*4+nSects*8==len(index),'THUNK_SECTION_GEOMETRY')
+    smap=[struct.unpack_from('<IHH',index,tail+nThunks*4+i*8) for i in range(nSects)]
+    _require(all(0<isect<0xffff for _off,isect,_pad in smap) and
+             all(smap[i][0]<smap[i+1][0] for i in range(nSects-1)),'THUNK_SECTION_MAP')
+    _require(any(isect==isectThunkTable for _off,isect,_pad in smap),'THUNK_TABLE_SECTION')
+    addresses={(v[2],v[3]) for v in publics.values()}
+    for v in struct.unpack_from('<%dI'%nThunks,index,tail):
+        hit=None
+        for i in range(nSects-1,-1,-1):
+            if v>=smap[i][0]:
+                hit=i
+                break
+        _require(hit is not None,'THUNK_TARGET_UNMAPPED')
+        isect,poff=smap[hit][1],v-smap[hit][0]
+        _require((isect,poff) in addresses,'THUNK_TARGET_NOT_A_PUBLIC_ADDRESS')
+    lo,hi=offThunkTable,offThunkTable+nThunks*cbSizeOfThunk
+    _require(all(not (seg==isectThunkTable and lo<=off<hi) for seg,off in addresses),
+             'THUNK_TABLE_OVERLAPS_PUBLIC')
+    return nThunks
 
 def inspect(pdb, *, max_psi_bytes=64*1024*1024,
             max_symbol_bytes=64*1024*1024, max_publics=200000,
@@ -53,10 +123,10 @@ def inspect(pdb, *, max_psi_bytes=64*1024*1024,
     globals_data=pdb.msf.read_stream(symbols_id)
     index=pdb.msf.read_stream(psi_id)
     _require(index is not None and len(index)>=44,'PSI_TRUNCATED')
-    hash_bytes,address_bytes,*extensions=struct.unpack_from('<7I',index,0)
-    _require(not any(extensions),'UNSUPPORTED_THUNK_OR_SECTION_LAYOUT')
-    _require(hash_bytes>=16+516 and address_bytes%4==0 and
-             28+hash_bytes+address_bytes==len(index),'PSI_SECTION_GEOMETRY')
+    hash_bytes,address_bytes,nThunks,cbSizeOfThunk,isectThunkTable,offThunkTable,nSects=struct.unpack_from('<7I',index,0)
+    thunked=any((nThunks,cbSizeOfThunk,isectThunkTable,offThunkTable,nSects))
+    _require(hash_bytes>=16+516 and address_bytes%4==0,'PSI_SECTION_GEOMETRY')
+    _require(thunked or 28+hash_bytes+address_bytes==len(index),'PSI_SECTION_GEOMETRY')
     public_count=address_bytes//4
     _require(public_count<=max_publics,'PUBLIC_COUNT_BUDGET')
     try:
@@ -83,9 +153,14 @@ def inspect(pdb, *, max_psi_bytes=64*1024*1024,
         publics[a]=(name,kind,segment,offset)
     _require(len(publics)==public_count,'PUBLIC_COUNT_DISAGREEMENT')
     hashed=index[28:28+hash_bytes]
+    # LLD 19 hashes an 8-byte COFF short name via strlen; the hash then
+    # includes the following COFF Value bytes. Accept only buckets computed
+    # from a covering section-contribution value for such names.
+    exceptions=_coff_short_name_buckets(pdb,publics) if any(len(v[0])==8 for v in publics.values()) else {}
     try:
         hash_records,buckets=_inspect_gsi(hashed,
-               {off:(v[0],v[1]) for off,v in publics.items()},max_publics)
+               {off:(v[0],v[1]) for off,v in publics.items()},max_publics,
+               bucket_exceptions=exceptions)
     except PdbError as exc:
         raise PdbError('PRODUCER_PSI_PUBLIC_HASH:'+str(exc)) from exc
     _require(hash_records==public_count,'PUBLIC_HASH_ENTRY_COUNT')
@@ -100,16 +175,24 @@ def inspect(pdb, *, max_psi_bytes=64*1024*1024,
         same_address+=int(previous==cur)
         previous=cur
     _require(len(seen)==len(publics),'INCOMPLETE_ADDRESS_MAP_COVERAGE')
+    thunk_targets=0
+    if thunked:
+        thunk_targets=_thunk_layout(index,hash_bytes,address_bytes,
+            (nThunks,cbSizeOfThunk,isectThunkTable,offThunkTable,nSects),publics)
     _require(_source_hash(pdb.path)==original,'SOURCE_CHANGED_DURING_AUDIT')
     return {'status':'source_psi_public_index_verified_read_only',
             'source_sha256':original,'psi_stream':psi_id,'global_symbol_stream':symbols_id,
             'psi_sha256':hashlib.sha256(index).hexdigest(),
             'global_symbol_stream_sha256':hashlib.sha256(globals_data).hexdigest(),
+            'coff_short_name_strlen_exceptions':len(exceptions),
             'symbol_framing':framing,'total_symbol_records':len(spans),
             'public_symbols':public_count,'hash_entries':hash_records,
             'nonempty_hash_buckets':buckets,'address_map_entries':public_count,
             'address_map_byte_offset':28+hash_bytes,
-            'address_map_sha256':hashlib.sha256(index[28+hash_bytes:]).hexdigest(),
+            'address_map_sha256':hashlib.sha256(index[28+hash_bytes:28+hash_bytes+address_bytes]).hexdigest(),
+            'thunk_entries':nThunks,'thunk_targets_verified':thunk_targets,
+            'section_map_entries':nSects,
+            'psi_thunk_layout':'verified_read_only' if thunked else 'zero_thunk',
             'same_section_address_adjacent_entries':same_address,
             'zero_section_publics':zero_section_publics,
             'hash_entry_encoding':'original_global_symbol_offset_plus_one',

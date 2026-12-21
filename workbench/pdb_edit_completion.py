@@ -4,7 +4,7 @@ import struct
 
 from . import codeview, editing
 from .errors import PdbError
-from .pdb_edit_additions import _normalize_additions, _encode_addition
+from .pdb_edit_additions import _addition_fields, _encode_addition, _fragment_count, _normalize_additions
 from .pdb_edit_metadata import _hash, _integer, _text
 from .pdb_edit_source import read_edit_tpi
 from .pdb_edit_budget import _budget
@@ -26,6 +26,7 @@ def _normalize_completions(rows, budget=None):
         _require(_integer(i,0x1000,0xffffffff) and _hash(r['record_sha256']), 'PIN')
         _require(i not in result, 'DUPLICATE_INDEX')
         d = _normalize_additions([r['declaration']], budget)[0]
+        _require(_fragment_count(_addition_fields(d)) == 1, 'FIELDLIST_LENGTH_UNSUPPORTED')
         result[i] = dict(r,declaration=d)
     _require(len({r['declaration']['name'] for r in result.values()}) == len(result), 'DUPLICATE_NAME')
     return [result[i] for i in sorted(result)]
@@ -99,7 +100,9 @@ def _plan_completions(pdb, declarations, appended_count, budget=None):
     return result
 
 def _encode_completion(r):
-    field,_ = _encode_addition(r)
+    fields,_ = _encode_addition(r)
+    _require(len(fields)==1,'FIELDLIST_LENGTH_UNSUPPORTED')
+    field=fields[0]
     if r['kind']=='structure':
         owner = editing._structure(r['name'],r['size'],r['field_list_index'],len(r['members']),r['native_kind'],
                                    unique_name=r['unique_name'],options=r['options'])

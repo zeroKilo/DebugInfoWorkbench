@@ -1557,11 +1557,11 @@ assert gc.Location(source.id, "tpi", stream=2, type_index=0x1000).id == loc_a.id
 
 workbench.types.TypeIndex.membersDecode the referenced field list of a complete type.
 
-**Signature:** `workbench.types.TypeIndex.members(record, *, allow_nested=True)`
+**Signature:** `workbench.types.TypeIndex.members(record, *, allow_nested=True, follow_continuations=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/types.py:20](../../workbench/types.py#L20)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/types.py:55](../../workbench/types.py#L55)
 
-**Inputs:** record: decoded type; allow_nested: permit supported LF_NESTTYPE declarations (default True).
+**Inputs:** record: decoded type; allow_nested: permit supported LF_NESTTYPE declarations (default True); follow_continuations: follow LF_INDEX-linked LF_FIELDLIST fragments (default False).
 
 **Returns:** Tuple (list of Member rows, complete_decode boolean). Missing or forward field list yields ([], False). Nested declarations have no instance offset. Dangling nested references make complete_decode false.
 

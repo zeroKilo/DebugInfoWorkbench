@@ -103,3 +103,18 @@ def rebuild(global_data, *, allow_data=False):
         len(item[1]),item[1].lower() if item[1].isascii() else item[1],item[0]))
     decode(blob,global_data, allow_data=allow_data)
     return blob
+
+def rebuild_indexed(global_data, *, max_symbols=1000000):
+    """Canonical V1 index over every indexed global-symbol family.
+
+    Uses the read-only producer audit's symbol-name reader (S_UDT, S_CONSTANT,
+    data, local/global references) and validates the result with the same
+    independent reader. No writer admission is implied beyond the returned blob.
+    """
+    from .gsi_producer_audit import _inspect_gsi, _symbol_names
+    names,counts,pub,total=_symbol_names(global_data,max_symbols)
+    rows=[(off,value[0]) for off,value in names.items()]
+    blob=_encode_v1_index(rows,sort_key=lambda item:(
+        len(item[1]),item[1].lower() if item[1].isascii() else item[1],item[0]))
+    _inspect_gsi(blob,names,max_symbols,canonical=False)
+    return blob

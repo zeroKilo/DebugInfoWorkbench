@@ -70,10 +70,17 @@ def _owner(owners, section, offset, length, ordinal):
              'CODE_OUTSIDE_MODULE_CONTRIBUTION')
     return rows[index][3]
 
-def _line_ranges(raw, mod, c11, c13, limit):
+def _line_ranges(raw, mod, c11, c13, limit, global_starts):
     pos = mod.symbol_bytes
     stop = pos + c13
-    _require(c11 == 0 and stop + 4 == len(raw) and raw[stop:] == bytes(4), 'MODULE_LAYOUT')
+    # MSVC writes a non-empty global-refs substream: a u32 byte length followed
+    # by that many record offsets into the global symbol stream. Clang/LLD
+    # fixtures have a zero-length one.
+    _require(c11 == 0 and stop + 4 <= len(raw), 'MODULE_LAYOUT')
+    refs_size = struct.unpack_from('<I', raw, stop)[0]
+    _require(stop + 4 + refs_size == len(raw) and refs_size % 4 == 0, 'MODULE_LAYOUT')
+    for offset in struct.unpack_from('<%dI' % (refs_size // 4), raw, stop + 4):
+        _require(offset in global_starts, 'MODULE_LAYOUT')
     ranges = Counter()
     seen = 0
     while pos < stop:
@@ -82,7 +89,7 @@ def _line_ranges(raw, mod, c11, c13, limit):
         kind, size = struct.unpack_from('<II', raw, pos)
         pos += 8
         end = pos + size
-        _require(kind in (0xf2, 0xf4) and end <= stop and size and size % 4 == 0, 'C13_EXTENT')
+        _require(kind in (0xf2, 0xf4, 0xf6) and end <= stop and size and size % 4 == 0, 'C13_EXTENT')
         if kind == 0xf2:  # DEBUG_S_LINES. Check ranges and the extent of each file block.
             _require(size >= 24, 'C13_LINES')
             off, section, flags, length = struct.unpack_from('<IHHI', raw, pos)
@@ -95,6 +102,10 @@ def _line_ranges(raw, mod, c11, c13, limit):
                          and cursor + extent <= end, 'C13_BLOCK')
                 cursor += extent
             ranges[(section, off, length)] += 1
+        elif kind == 0xf6:  # DEBUG_S_INLINEELINES (MSVC): normal signature only.
+            _require(size >= 4, 'C13_INLINE')
+            signature = struct.unpack_from('<I', raw, pos)[0]
+            _require(signature == 0 and (size - 4) % 12 == 0, 'C13_INLINE')
         pos = end
     return ranges
 
@@ -102,13 +113,15 @@ def _module_table(db, descriptors, owners, limit):
     by_position = {}
     observations = []
     remaining = limit
+    global_starts = {a for a, b, kind in procedures._raw_spans(
+        db.msf.read_stream(db.dbi()['symbol_stream']), 1)}
     for mod, c11, c13 in descriptors:
         raw = db.msf.read_stream(mod.stream)
         index = modules._procedure_starts(raw, mod.symbol_bytes, modern_only=True, max_records=remaining)
         starts, _, count = index
         remaining -= count
         cache = {(raw, mod.symbol_bytes): index}
-        lines = _line_ranges(raw, mod, c11, c13, limit)
+        lines = _line_ranges(raw, mod, c11, c13, limit, global_starts)
         spans = Counter()
         for pos in sorted(starts):
             name, sec, off, length, ti, slot, kind, stop = modules._record_at(
@@ -211,7 +224,10 @@ def inspect(path, expected_source_sha256, *, max_records=200000, max_report_entr
         codeview.count_symbols(raw, max_symbols=max_records, max_publics=max_records)
         names, _, _, _ = gsi._symbol_names(raw, max_records, local_refs=True)
         index = db.msf.read_stream(gid)
-        entries, _ = gsi._inspect_gsi(index, names, max_records, canonical=True)
+        try:
+            entries, _ = gsi._inspect_gsi(index, names, max_records, canonical=True)
+        except PdbError:
+            entries, _ = gsi._inspect_gsi(index, names, max_records, canonical=False)
         psi = psi_producer_audit.inspect(db, max_symbols=max_records, max_publics=max_records)
         owners = _contributions(dbi, len(descriptors), max_records)
         targets, observations = _module_table(db, descriptors, owners, max_records)

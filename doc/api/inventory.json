@@ -6554,9 +6554,9 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/types.py",
-      "line": 20,
+      "line": 55,
       "implementation": "workbench.types.TypeIndex.members",
-      "signature": "(record, *, allow_nested=True)"
+      "signature": "(record, *, allow_nested=True, follow_continuations=False)"
     },
     {
       "api": "workbench.errors.ArchiveError",
@@ -6885,11 +6885,11 @@
     }
   ],
   "discovery": {
-    "modules": 152,
-    "named_declarations": 701,
+    "modules": 153,
+    "named_declarations": 703,
     "selected_declarations": 494,
-    "unclassified_declarations": 207,
-    "excluded_names_sha256": "815ef815ef36a8b2b38e7f523d71c3be9e42d952bf63dff56974f405e6c38c63"
+    "unclassified_declarations": 209,
+    "excluded_names_sha256": "dc80b625df76e17a8f9a86544c8d48493cbc4131596205096ffed4646c520d61"
   },
   "service_aliases": {
     "ctx.data": "ctx.files"

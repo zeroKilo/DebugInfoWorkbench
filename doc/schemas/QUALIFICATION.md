@@ -1,6 +1,6 @@
 # Current documentation and qualification
 
-The 19.271.475 stable edition builds on immutable 18.267.470 STABLE (accepted 2026-12-20). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V19 adds documentation standards with an automated drift checker, read-only qualification of the local GSI symbol families, public append on the MSVC sparse first-start layout and mixed structure-add + public editing. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI green: Python 3.10 + 3.13 (2026-12-20).
+The 20.277.481 stable edition builds on immutable 19.271.475 STABLE (accepted 2026-12-21). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V20 closes the public-append producer gaps (COFF 8-byte short-name PSI hash quirk, PSI thunk/section maps → 62/62 pairs), adds LF_INDEX continuation writing for large canonical field lists, structure members from existing pointer/array/modifier TPI types, S_GDATA32 data-symbol additions with canonical GSI rebuild, and partial module-audit extensions for MSVC (solo pairs accepted). See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI pending (since 2026-12-21).
 
 ## Active reference coverage
 

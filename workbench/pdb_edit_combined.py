@@ -21,6 +21,7 @@ from .pdb_edit_records import append_member, rebuild_tpi_edits, check_layout_fra
 from .pdb_edit_additions import _normalize_additions, _plan_additions, _encode_addition
 from .pdb_edit_completion import _normalize_completions, _plan_completions, _encode_completion
 from .pdb_edit_publics import _normalize_publics, _plan_publics
+from .pdb_edit_data_symbols import _normalize_data_symbols, _plan_data_symbols, _data_symbol_replacements
 from .pdb_edit_procedure import _merge_procedures, _procedure_rows, _plan_procedure, _encode_procedure, _patch_procedure
 from .pdb_edit_source import check_edit_paths, read_edit_tpi
 from .pdb_edit_stream_roles import _check_type_stream_roles
@@ -44,13 +45,15 @@ def _encode(value, budget=None):
     _require(len(raw) <= _budget(budget).metadata_bytes, 'BYTE_BUDGET')
     return raw
 
-def _seal(digest, edits, resize, additions=None, completions=None, publics=None, procedure=None, *, budget=None):
-    for value, label in ((additions, 'ADDITIONS'), (completions, 'COMPLETIONS'), (publics, 'PUBLICS')):
+def _seal(digest, edits, resize, additions=None, completions=None, publics=None, procedure=None, data_symbols=None, *, budget=None):
+    for value, label in ((additions, 'ADDITIONS'), (completions, 'COMPLETIONS'), (publics, 'PUBLICS'),
+                         (data_symbols, 'DATA_SYMBOLS')):
         _require(value is None or type(value) is list, label + '_SHAPE')
     payload = dict(schema=EDIT_SCHEMA, source_sha256=digest, edits=edits, resize=resize,
                    additions=[] if additions is None else additions,
                    completions=[] if completions is None else completions,
-                   publics=[] if publics is None else publics, procedure=procedure)
+                   publics=[] if publics is None else publics, procedure=procedure,
+                   data_symbols=[] if data_symbols is None else data_symbols)
     return _encode(dict(payload, manifest={'payload_sha256': hashlib.sha256(_encode(payload, budget)).hexdigest()}), budget)
 
 def _resize_declaration(resize, budget=None):
@@ -82,12 +85,13 @@ class _CombinedEdit:
         self._completions = []
         self._publics = []
         self._procedure = None
+        self._data_symbols = []
 
-    def fragment(self, edits=None, resize=None, additions=None, completions=None, publics=None, procedure=None):
-        return json.loads(_seal(self._digest, [] if edits is None else edits, resize, additions, completions, publics, procedure, budget=self._budget))
+    def fragment(self, edits=None, resize=None, additions=None, completions=None, publics=None, procedure=None, data_symbols=None):
+        return json.loads(_seal(self._digest, [] if edits is None else edits, resize, additions, completions, publics, procedure, data_symbols, budget=self._budget))
 
     def snapshot(self):
-        return _seal(self._digest, json.loads(self._fixed.snapshot()).get('edits', []), self._resize, self._additions, self._completions, self._publics, self._procedure, budget=self._budget)
+        return _seal(self._digest, json.loads(self._fixed.snapshot()).get('edits', []), self._resize, self._additions, self._completions, self._publics, self._procedure, self._data_symbols, budget=self._budget)
 
     def revision(self):
         return json.loads(self.snapshot())['manifest']['payload_sha256']
@@ -100,7 +104,7 @@ class _CombinedEdit:
         doc = json.loads(_encode(document, self._budget))
         _require(type(doc) is dict, 'DOCUMENT_SHAPE')
         _require(doc.get('schema') == EDIT_SCHEMA, 'SOURCE_OR_SCHEMA')
-        _require(set(doc) == {'schema', 'source_sha256', 'edits', 'resize', 'additions', 'completions', 'publics', 'procedure', 'manifest'}, 'DOCUMENT_SHAPE')
+        _require(set(doc) == {'schema', 'source_sha256', 'edits', 'resize', 'additions', 'completions', 'publics', 'procedure', 'data_symbols', 'manifest'}, 'DOCUMENT_SHAPE')
         manifest = doc.pop('manifest')
         _require(manifest == {'payload_sha256': hashlib.sha256(_encode(doc, self._budget)).hexdigest()}, 'MANIFEST_MISMATCH')
         _require(doc['source_sha256'] == self._digest, 'SOURCE_OR_SCHEMA')
@@ -123,6 +127,12 @@ class _CombinedEdit:
             public_map[r['name']]=r
         next_publics=_normalize_publics(list(public_map.values()), self._budget)
         next_procedure=_merge_procedures(self._procedure,doc['procedure'],self._budget)
+        new_data=_normalize_data_symbols(doc['data_symbols'],self._budget)
+        data_map={r['name']:r for r in self._data_symbols}
+        for r in new_data:
+            _require(r['name'] not in data_map or data_map[r['name']]==r,'DATA_SYMBOL_CONFLICT')
+            data_map[r['name']]=r
+        next_data=_normalize_data_symbols(list(data_map.values()),self._budget)
         _require(not next_procedure or all('producer_profile' not in r for r in next_publics),
                  'PUBLIC_PROCEDURE_COMPOSITION_HELD')
         resize = _resize_declaration(doc['resize'], self._budget)
@@ -131,10 +141,10 @@ class _CombinedEdit:
         next_fixed = _EditMetadata(self._source, expected_source_sha256=self._digest, budget=self._budget)
         next_fixed.add_metadata(json.loads(self._fixed.snapshot()))
         added = next_fixed.add_metadata(next_fixed.fragment(doc['edits']))
-        _seal(self._digest, json.loads(next_fixed.snapshot()).get('edits', []), next_resize, next_adds, next_completions, next_publics, next_procedure, budget=self._budget)
+        _seal(self._digest, json.loads(next_fixed.snapshot()).get('edits', []), next_resize, next_adds, next_completions, next_publics, next_procedure, next_data, budget=self._budget)
         self._fixed._check_source()
-        count = added + int(self._resize is None and next_resize is not None) + len(next_adds) - len(self._additions) + len(next_completions) - len(self._completions) + len(next_publics) - len(self._publics) + len(_procedure_rows(next_procedure)) - len(_procedure_rows(self._procedure))
-        self._fixed, self._resize, self._additions, self._completions, self._publics, self._procedure = next_fixed, next_resize, next_adds, next_completions, next_publics, next_procedure
+        count = added + int(self._resize is None and next_resize is not None) + len(next_adds) - len(self._additions) + len(next_completions) - len(self._completions) + len(next_publics) - len(self._publics) + len(_procedure_rows(next_procedure)) - len(_procedure_rows(self._procedure)) + len(next_data) - len(self._data_symbols)
+        self._fixed, self._resize, self._additions, self._completions, self._publics, self._procedure, self._data_symbols = next_fixed, next_resize, next_adds, next_completions, next_publics, next_procedure, next_data
         return count
 
     def validate(self):
@@ -183,11 +193,15 @@ class _CombinedEdit:
                 for item in combined:
                     check_layout_framing(rows, item)
             additions = _plan_additions(pdb,self._additions,self._budget)
-            completions = _plan_completions(pdb,self._completions,2*len(additions),self._budget)
-            procedure=_plan_procedure(pdb,self._digest,self._procedure,2*len(additions)+len(completions),self._budget)
-            _require(len(pdb.tpi()['records']) + 2*len(additions) + len(completions) + 2*len(_procedure_rows(procedure)) <= self._budget.candidate_tpi_records, 'CANDIDATE_TPI_RECORD_BUDGET')
+            added_records=sum(r.get('fragment_count',1)+1 for r in additions)
+            completions = _plan_completions(pdb,self._completions,added_records,self._budget)
+            procedure=_plan_procedure(pdb,self._digest,self._procedure,added_records+len(completions),self._budget)
+            _require(len(pdb.tpi()['records']) + added_records + len(completions) + 2*len(_procedure_rows(procedure)) <= self._budget.candidate_tpi_records, 'CANDIDATE_TPI_RECORD_BUDGET')
             _require(not ({r['index'] for r in completions} & (set(owners) | set(layouts))),
                      'COMPLETION_OWNER_CONFLICT')
+            data_symbols = _plan_data_symbols(pdb, self._data_symbols, self._budget) if self._data_symbols else []
+            _require(not (data_symbols and (combined or additions or completions or procedure or self._publics)),
+                     'DATA_SYMBOL_COMPOSITION_HELD')
         publics,symbol_replacements = _plan_publics(self._source,self._digest,self._publics,
             build=build_publics,budget=self._budget,procedure_plans=_procedure_rows(procedure))
         binding = None if self._binding is None else self._binding.verify(self._source, self._digest, self._publics)
@@ -217,6 +231,9 @@ class _CombinedEdit:
                               else 'PUBLIC_PROCEDURE_COMPOSITION_HELD')
             result['explicit_holds']=sorted(set(result['explicit_holds']) | {slot_hold,
                 'NO_MODULE_ASSOCIATION_OR_ABI_CERTIFICATION',composition_hold})
+        if data_symbols:
+            result['data_symbols']=data_symbols
+            result['explicit_holds']=sorted(set(result['explicit_holds']) | {'NO_NATIVE_ABI_OR_TYPED_DATA_SEMANTICS_CERTIFICATION'})
         return result, symbol_replacements
 
 def _replacements(native, plan):
@@ -245,8 +262,12 @@ def _replacements(native, plan):
                 changed.append(ix)
     additions = plan.get('additions',[])
     for r in additions:
-        _require(r['field_list_index'] == 0x1000+len(rows) and r['index'] == 0x1001+len(rows), 'APPEND_INDEX')
-        rows.extend(_encode_addition(r))
+        _require(r['field_list_index'] == 0x1000+len(rows) and
+                 r['index'] == r['field_list_index'] + r.get('fragment_count',1), 'APPEND_INDEX')
+        fragments, owner = _encode_addition(r)
+        _require(len(fragments) == r.get('fragment_count',1), 'APPEND_INDEX')
+        rows.extend(fragments)
+        rows.append(owner)
     completions = plan.get('completions',[])
     for r in completions:
         i = r['index']
@@ -260,7 +281,7 @@ def _replacements(native, plan):
     for proc in _procedure_rows(procedure):
         _require(proc['argument_index']==0x1000+len(rows) and proc['index']==0x1001+len(rows),'PROCEDURE_APPEND_INDEX')
         rows.extend(_encode_procedure(proc))
-    return rebuild_tpi_edits(native, rows, changed, appended_count=2*len(additions)+len(completions)+2*len(_procedure_rows(procedure)))
+    return rebuild_tpi_edits(native, rows, changed, appended_count=sum(r.get('fragment_count',1)+1 for r in additions)+len(completions)+2*len(_procedure_rows(procedure)))
 
 def _merge_public_procedure(pdb, plan, replacements, public):
     """Combine the patched prefix and the append, each pinned to the same original."""
@@ -290,7 +311,7 @@ def _save_combined(model, output, *, before_publish=None):
     source, output = check_edit_paths(model._source, output, model._digest)
     plan, symbol_replacements = model._validate(build_publics=True)
     type_edits=bool(plan['owners'] or plan.get('additions') or plan.get('completions') or plan.get('procedure'))
-    _require(type_edits or plan.get('publics'), 'EMPTY_PLAN')
+    _require(type_edits or plan.get('publics') or plan.get('data_symbols'), 'EMPTY_PLAN')
     replacements={}
     if type_edits:
         with PDB(source) as pdb:
@@ -308,6 +329,10 @@ def _save_combined(model, output, *, before_publish=None):
     elif plan.get('publics'):
         _require(not set(replacements)&set(symbol_replacements),'PUBLIC_PLAN_OR_STREAM_CONFLICT')
         replacements.update(symbol_replacements)
+    if plan.get('data_symbols'):
+        _require(not replacements, 'DATA_SYMBOL_STREAM_CONFLICT')
+        with PDB(source) as pdb:
+            replacements.update(_data_symbol_replacements(pdb, plan['data_symbols'], model._budget))
     with PDB(source) as pdb:
         _check_stream_budget(pdb.msf,model._budget,_reject,replacements)
     destination, staged_pin = output.resolve(), None

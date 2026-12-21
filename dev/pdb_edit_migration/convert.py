@@ -38,7 +38,8 @@ def convert(source, document):
     new = _CombinedEdit(source, expected_source_sha256=digest)
     payload = dict(schema=EDIT_SCHEMA, source_sha256=digest, edits=doc['edits'], resize=doc['resize'],
                    additions=doc.get('additions', []), completions=doc.get('completions', []),
-                   publics=doc.get('publics', []), procedure=doc.get('procedure'))
+                   publics=doc.get('publics', []), procedure=doc.get('procedure'),
+                   data_symbols=doc.get('data_symbols', []))
     new.add_metadata(dict(payload, manifest={'payload_sha256': hashlib.sha256(_encode(payload)).hexdigest()}))
     return new.snapshot()
 

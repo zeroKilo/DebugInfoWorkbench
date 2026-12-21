@@ -365,3 +365,14 @@ def parse_methodlist(payload):
         rows.append({'attributes':attr,'signature_index':idx,'vftable_offset_bytes':slot})
     if not rows:raise PdbError('Empty LF_METHODLIST')
     return rows
+
+def fieldlist_continuation(payload):
+    """Return the LF_INDEX continuation target if the payload ends with one.
+
+    LF_INDEX is 8 bytes: kind 0x1404, reserved u16 (must be 0), target u32.
+    It must be 4-byte aligned and the final entry of the fragment.
+    """
+    if len(payload)<8 or (len(payload)-8)%4:return None
+    kind,reserved,target=struct.unpack_from('<HHI',payload,len(payload)-8)
+    if kind!=0x1404 or reserved or target<0x1000:return None
+    return target

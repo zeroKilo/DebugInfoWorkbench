@@ -36,21 +36,38 @@ def _label(name):
 def _expected_addition(r):
     # Independently encode the bounded native records from explicit declarations.
     fi = r['field_list_index']
-    body = bytearray()
+    leaves = []
     if r['kind'] == 'structure':
         members = r['members']
         for m in members:
-            leaf = struct.pack('<HHI',0x150d,3,m['type_index']) + _numeric(m['offset']) + _label(m['name'])
-            body.extend(leaf + _padding(len(leaf)))
+            leaves.append(struct.pack('<HHI',0x150d,3,m['type_index']) + _numeric(m['offset']) + _label(m['name']))
         owner = _record(0x1505,struct.pack('<HHIII',len(members),0,fi,0,0)+_numeric(r['size'])+_label(r['name']))
     elif r['kind'] == 'enum':
         for label,value in r['enumerators']:
-            leaf = struct.pack('<HH',0x1502,3) + _numeric(value) + _label(label)
-            body.extend(leaf + _padding(len(leaf)))
+            leaves.append(struct.pack('<HH',0x1502,3) + _numeric(value) + _label(label))
         owner = _record(0x1507,struct.pack('<HHII',len(r['enumerators']),0,r['underlying'],fi)+_label(r['name']))
     else:
         _reject('ADDITION_KIND')
-    return _record(0x1203,bytes(body)),owner
+    # Split into LF_FIELDLIST fragments: at most 65524 padded leaf bytes per
+    # fragment; a non-final fragment ends with LF_INDEX (0x1404, reserved 0,
+    # target = index of the next fragment).
+    sizes=[(len(leaf)+3)&~3 for leaf in leaves]
+    total=sum(sizes);chunks=[];start=0
+    while total>65532:
+        used=0;stop=start
+        while stop<len(leaves) and used+sizes[stop]<=65524:
+            used+=sizes[stop];stop+=1
+        chunks.append(leaves[start:stop]);total-=used;start=stop
+    chunks.append(leaves[start:])
+    records=[]
+    for number,chunk in enumerate(chunks):
+        body=b''
+        for leaf in chunk:
+            body+=leaf+_padding(len(leaf))
+        if number+1<len(chunks):
+            body+=struct.pack('<HHI',0x1404,0,fi+number+1)
+        records.append(_record(0x1203,body))
+    return records,owner
 
 def compare_combined(source, candidate, plan, *, budget=None):
     from .pdb_edit_budget import _budget
@@ -124,22 +141,22 @@ def compare_combined(source, candidate, plan, *, budget=None):
     additions = plan.get('additions',[])
     for r in additions:
         fi,oi = r['field_list_index'],r['index']
-        if fi != 0x1000+len(expected) or oi != fi+1:
+        fields_list,owner = _expected_addition(r)
+        if fi != 0x1000+len(expected) or oi != fi+len(fields_list):
             _reject('APPEND_INDEX')
-        field,owner = _expected_addition(r)
-        expected.extend((field,owner))
+        expected.extend(fields_list)
+        expected.append(owner)
         named[oi] = r['name']
-        fields.add(fi)
+        fields.update(range(fi,oi))
         new = new_types.get(oi)
         if new is None or new.forward or new.name != r['name'] or new.field_list != fi:
             _reject('APPEND_IDENTITY')
         if r['kind'] == 'structure':
-            members,complete = new_types.members(new,allow_nested=False)
+            members,complete = new_types.members(new,allow_nested=False,follow_continuations=True)
             if new.size != r['size'] or not complete or [dict(name=m.name,type_index=m.type_index,offset=m.offset) for m in members] != r['members']:
                 _reject('APPEND_LAYOUT')
         else:
-            entry = new_types.get(fi)
-            values,complete = codeview.parse_fieldlist(entry.payload)
+            values,complete = new_types._fieldlist_rows(fi,allow_nested=True,follow_continuations=True)
             if not complete or any(v.kind != 0x1502 for v in values) or [[v.name,v.offset] for v in values] != r['enumerators']:
                 _reject('APPEND_ENUM_VALUES')
     completions = plan.get('completions',[])
@@ -157,7 +174,10 @@ def compare_combined(source, candidate, plan, *, budget=None):
         opts = r['options']
         if opts not in (0,0x200) or bool(opts)!=bool(r['unique_name']):
             _reject('COMPLETION_OPTIONS')
-        field,_ = _expected_addition(r)
+        fields_list,_ = _expected_addition(r)
+        if len(fields_list)!=1:
+            _reject('COMPLETION_FIELD_FRAGMENTS')
+        field=fields_list[0]
         if r['kind']=='structure':
             initial = _record(old.kind,struct.pack('<HHIII',0,opts|0x80,0,0,0)+_numeric(0)+suffix)
             owner = _record(old.kind,struct.pack('<HHIII',len(r['members']),opts,fi,0,0)+_numeric(r['size'])+suffix)
@@ -312,9 +332,14 @@ def compare_combined(source, candidate, plan, *, budget=None):
             with PDB(source) as pdb:
                 _check_block_roles(pdb, _reject)
         changed = compare_expected_tpi(x,type_view,original,expected,named=named,fieldlists=fields,
-                appended_count=2*len(additions)+len(completions)+2*len(procs),isolated_structure=isolated)
+                appended_count=len(expected)-len(original),isolated_structure=isolated)
     else:
-        changed=compare_stream_changes(x,type_view,set())
+        allowed=set()
+        if plan.get('data_symbols'):
+            with PDB(source) as pdb:
+                _dbi=pdb.dbi()
+                allowed={_dbi['symbol_stream'],_dbi['global_stream']}
+        changed=compare_stream_changes(x,type_view,allowed)
     if public_plan:
         symbol_proof=_compare_public_append(source,candidate,symbols=public_plan['symbols'],
             expected_source_sha256=sh,verified_type_streams=changed,budget=budget,
@@ -326,6 +351,37 @@ def compare_combined(source, candidate, plan, *, budget=None):
             _reject('PUBLIC_DIFFERENTIAL')
     if procs:
         changed=sorted(set(changed)|{p['symbol_stream'] for p in procs})
+    if plan.get('data_symbols'):
+        data_plan=plan['data_symbols']
+        with PDB(source) as pdb:
+            _dbi=pdb.dbi(); dsid,dgid=_dbi['symbol_stream'],_dbi['global_stream']
+        olds,news=x[dsid],y[dsid]; newg=y[dgid]
+        if not (news.startswith(olds) and len(news)>len(olds)):
+            _reject('DATA_SYMBOL_STREAM_PREFIX')
+        added=news[len(olds):]; got=[]; pos=0
+        while pos<len(added):
+            if pos+4>len(added):
+                _reject('DATA_SYMBOL_FRAMING')
+            size=int.from_bytes(added[pos:pos+2],'little'); kind=int.from_bytes(added[pos+2:pos+4],'little')
+            end=pos+2+size
+            if kind!=0x110d or end>len(added):
+                _reject('DATA_SYMBOL_RECORD')
+            body=added[pos+4:end]
+            if len(body)<12 or not body.endswith(b'\0'):
+                _reject('DATA_SYMBOL_BODY')
+            typ=int.from_bytes(body[:4],'little'); off=int.from_bytes(body[4:8],'little'); seg=int.from_bytes(body[8:10],'little')
+            try:
+                nm=body[10:].split(b'\0',1)[0].decode('ascii')
+            except UnicodeDecodeError:
+                _reject('DATA_SYMBOL_NAME')
+            got.append((nm,typ,seg,off)); pos=end
+        expected=[(r['name'],r['type_index'],r['segment'],r['offset']) for r in data_plan]
+        if got!=expected:
+            _reject('DATA_SYMBOL_IDENTITY')
+        from . import gsi
+        if newg!=gsi.rebuild_indexed(news,max_symbols=budget.candidate_symbols):
+            _reject('DATA_SYMBOL_GSI')
+        changed=sorted(set(changed)|{dsid,dgid})
     if file_sha256(source) != sh or file_sha256(candidate) != ch:
         _reject('READBACK_DRIFT')
     result = dict(source_sha256=sh,candidate_sha256=ch,
@@ -345,4 +401,7 @@ def compare_combined(source, candidate, plan, *, budget=None):
             result['independent_shared_symbol_prefix_verified']=True
             result['independent_gsi_coverage_verified']=True
             result['verified_procedure_slots']=sorted(seen)
+    if plan.get('data_symbols'):
+        result['new_data_symbols']=len(plan['data_symbols'])
+        result['independent_data_symbol_differential']=True
     return result

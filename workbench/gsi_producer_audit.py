@@ -85,7 +85,7 @@ def _hash_v1(name):
     acc^=acc>>11
     return (acc^(acc>>16))&0xffffffff
 
-def _inspect_gsi(index,names,max_entries,*,canonical=False):
+def _inspect_gsi(index,names,max_entries,*,canonical=False,bucket_exceptions=None):
     _require(index is not None and len(index)>=16+_BITMAP_WORDS*4,
              'MISSING_OR_TRUNCATED_GSI')
     sig,version,record_bytes,bucket_bytes=struct.unpack_from('<4I',index,0)
@@ -120,7 +120,11 @@ def _inspect_gsi(index,names,max_entries,*,canonical=False):
             if canonical:
                 _require(ref==1,'DANGLING_DUPLICATE_OR_NONCANONICAL_REFERENCE')
             symbol_name,_kind=names[offset-1]
-            _require(_hash_v1(symbol_name)%_BUCKETS==bucket,'WRONG_NAME_BUCKET')
+            allowed=None if bucket_exceptions is None else bucket_exceptions.get(offset-1)
+            if allowed is None:
+                _require(_hash_v1(symbol_name)%_BUCKETS==bucket,'WRONG_NAME_BUCKET')
+            else:
+                _require(bucket in allowed,'WRONG_NAME_BUCKET')
             if canonical:
                 _require(symbol_name.isascii(),'UNQUALIFIED_NAME_ORDER')
                 key=(len(symbol_name),symbol_name.lower(),offset)

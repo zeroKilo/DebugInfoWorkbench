@@ -1,6 +1,6 @@
 # Schema and record inventory
 
-Source-pinned inventory for runtime 19.271.475. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
+Source-pinned inventory for runtime 20.277.481. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
 
 [Machine-readable inventory](inventory.json) · [Data contract roadmap](CONTRACT_COVERAGE.md)
 
@@ -10,7 +10,7 @@ Source-pinned inventory for runtime 19.271.475. This is a navigation map, not a 
 | --- | --- | --- | --- |
 | `pe_pdb_workbench.generic_catalog.v1` | — | `generic_catalog_import.normalize` → `read-only plan; fixed developer witness separately bounded` | [source](../../workbench/generic_catalog_import.py#L13) |
 | `workbench.dwarf.metadata.v1` | — | `DWARFBuilder.add_metadata / validate` → `DWARFBuilder.save` | [source](../../workbench/_dwarf_model/contract.py#L9) |
-| `workbench.pdb.edit.v1` | — | `PDBEditor.add_metadata / validate` → `PDBEditor.save` | [source](../../workbench/pdb_edit_combined.py#L31) |
+| `workbench.pdb.edit.v1` | — | `PDBEditor.add_metadata / validate` → `PDBEditor.save` | [source](../../workbench/pdb_edit_combined.py#L32) |
 | `workbench.pdb.edit_metadata.v1` | — | `_EditMetadata.add_metadata / validate` → `private fixed-row staging; canonical editor lowering` | [source](../../workbench/pdb_edit_metadata.py#L24) |
 | `workbench.pdb.metadata.v1` | — | `PDBBuilder.add_metadata / validate` → `PDBBuilder.save` | [source](../../workbench/_pdb_model/model.py#L18) |
 

@@ -1,6 +1,6 @@
 # DebugInfo Workbench — Known limitations and development backlog
 
-Historical table: V17 P09 release candidate, 2026-12-15. V18 development status is appended below; current accepted baseline 19.271.475 STABLE (immutable 18.267.470).
+Historical table: V17 P09 release candidate, 2026-12-15. V18 development status is appended below; current accepted baseline 20.277.481 STABLE (immutable 19.271.475).
 
 This is an initial consolidated register of open limitations identified in the V17 plan, disposition reports, public qualification notes, current public-append source and P07D qualification. It is not an exhaustive audit of every API or historical release. IDs are proposed stable tracking identifiers. Priority/order and future version assignment are proposals, not approved scope. Existing qualified legacy functionality must be preserved until equivalent coverage exists. An implementation limit is not a format limit. Evidence-backed rejection of unsupported inputs is intentional; expand admission only with independent verification. No runtime or accepted checkpoint is changed by this register.
 
@@ -194,3 +194,27 @@ A public-only edit does not write the type stream, so it may now read the first-
 ## V19 P04 — Mixed structure addition + public editing
 
 One isolated structure addition may be combined with public additions on the same 54 MSVC pairs: the TPI tail is the same two-record addition and the public differential is unchanged. 54/54 validated, saved and LLVM-read-back clean.
+
+## V20 P01a — PSI name hash: the 8-byte COFF short-name strlen quirk (read-only)
+
+LLVM/LLD 19 hashes `BulkPublic::Name` through a C string (strlen). A COFF short name of exactly 8 bytes has no NUL terminator, so the V1 hash also reads the following COFF symbol fields — the object-relative Value (little endian, stopped at the first NUL byte). The read-only PSI audit derives that Value as public offset minus the covering DBI section-contribution offset and accepts only that computed bucket. It explains 9/13/6/1 mismatching buckets on zlib x86/x64 and solo x86/x64. With it, public append validates, saves and passes an LLVM 19.1.7 readback for the four zlib/solo pairs: 58 of 62 pairs are accepted_read_only. The 4 libcrypto_3/libssl_3 pairs remain held (PSI thunk/section layout). The module audit on solo now stops at MODULE_AUDIT_C13_EXTENT.
+
+## V20 P01b — PSI thunk/section map layout (read-only)
+
+The PSI header may carry a thunk map and a section map (PSGSIHDR: nThunks, cbSizeOfThunk, isectThunkTable, offThunkTable, nSects). The read-only audit validates the exact tail geometry (nThunks×4 + nSects×8), the monotonic section map (SO off/isect), that every thunk target maps to an S_PUB32 address through the section map, and that no public address lies inside the thunk slot region. All four libcrypto_3/libssl_3 pairs pass (7294/1185/7198/1185 targets verified). The public append writer carries the original extension words and thunk/section tail; a new public inside the thunk slot region is refused. Public append is accepted_read_only on 62 of 62 pairs; all four saved candidates passed the LLVM 19.1.7 readback (public +1, rest unchanged).
+
+## V20 P01c — module-procedure audit on the MSVC layout (partial, not qualified)
+
+Read-only audit tool only: the GSI check now falls back from the canonical profile to the producer profile (real refcounts); the global-refs trailer (u32 byte length + offsets, each a global symbol record start) is accepted in addition to the empty Clang/LLD trailer; 0xf6 inlinee-lines subsections are shape-checked (signature 0, 12-byte entries). Solo/x86 and solo/x86_64 pass the module audit (2/62). MSVC still fails: 45 × scope terminator (S_SEPCODE 0x1132 / inline-site scopes are not handled by module_symbols._procedure_starts), 10 × C13_PROCEDURE_RANGES, 2 × module symbol record budget, 1 × C13_EXTENT, 2 × stream role (zlib). The module audit is NOT qualified for MSVC; P01c is partial.
+
+## V20 P02 — field-list continuation writing (canonical additions)
+
+A canonical structure/enum addition whose field list exceeds 65,536 bytes is now written as LF_INDEX-linked LF_FIELDLIST fragments: a non-final fragment takes up to 65524 padded leaf bytes plus an 8-byte LF_INDEX (0x1404, reserved 0, target = next fragment index); the final fragment may use up to 65532 bytes. The owner keeps the total count and first field-list index; indices are consecutive and the plan row records fragment_count. Completions remain single-record. Independent oracle and member inventory follow the chain (TypeIndex.members(..., follow_continuations=True)); default reader behaviour is unchanged. Qualified by a 469-member × 128-char-name addition (2 fragments, LLVM 19.1.7 readback shows LF_FIELDLIST 65532 → LF_INDEX continuation) and the 65540-byte boundary test. Edits/growth/resize of existing field lists still reject >65,536-byte results.
+
+## V20 P03 — PDB-EDIT-005 first slice: members from existing derived TPI types
+
+A canonical new structure may now have members whose type_index references an existing TPI LF_POINTER, LF_ARRAY or LF_MODIFIER record (>= 0x1000): pointer width from its attributes, array size from the record and alignment from its element, modifier passthrough. Geometry is validated at plan time from the record-derived widths/alignments. Existing structures/enums by value, function pointers, new derived-type records (no LF_POINTER/LF_ARRAY synthesis), nested UDTs, bases, unions, bitfields and VMT remain held.
+
+## V20 P04 — PDB-EDIT-004 first slice: S_GDATA32 data symbol additions
+
+A `data_symbols` declaration adds one S_GDATA32 record per row to the shared symbol stream (name, existing TypeIndex, segment, offset, evidence) and rebuilds the GSI hash index canonically over every indexed global family (gsi.rebuild_indexed, reading S_UDT/S_CONSTANT/data/reference names through the producer audit). Existing indexed name collisions and unknown type indices are rejected; data symbols cannot be combined with other operations. Verified on the synthetic fixture: save -> S_GDATA32 present, GSI rebuilt, LLVM 19.1.7 readback clean. Only S_GDATA32 (not S_LDATA32/S_GTHREAD32/TLS) and no composition; the address is not checked against other symbols or sections.

@@ -1,5 +1,11 @@
 # Qualification record
 
+**20.277.481 — stable (2026-12-21).** Based on immutable 19.271.475 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
+
+## V20 qualification (2026-12-21)
+
+Producer closure: the read-only PSI audit accepts the COFF 8-byte short-name strlen hash quirk (9/13/6/1 buckets on zlib/solo x86/x64; 58 →) and the PSI thunk/section map layout (4 libcrypto/libssl pairs); public append is accepted_read_only on 62/62 pairs, the 8 new pairs saved and LLVM 19.1.7 read-back clean. Module-procedure audit: partial — solo x86/x64 accepted (2/62); MSVC still held (scope terminator S_SEPCODE, C13 range, budget). LF_INDEX continuation writing: a canonical addition with a 65,536+-byte field list is split into linked LF_FIELDLIST fragments (LLVM read-back shows LF_FIELDLIST 65532 → LF_INDEX continuation). Structure members may reference existing TPI LF_POINTER/LF_ARRAY/LF_MODIFIER types. Data symbol additions: a data_symbols declaration appends one S_GDATA32 record per row to the shared symbol stream and rebuilds the GSI canonically over all indexed global families (fixture: saved, LLVM 19.1.7 read-back shows S_GDATA32 g_counter, no diagnostics). Composition with other operations is held. Tests: 2,219 passed + 4 environment skips + 31 subtests on Windows (Python 3.12.14); 2,223 passed, 0 skipped, 31 subtests on Linux as the unprivileged nobody user (Python 3.13.5, WSL2 Debian). Hosted CI pending (since 2026-12-21).
+
 **19.271.475 — stable (2026-12-21).** Based on immutable 18.267.470 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
 
 ## V19 qualification (2026-12-21)

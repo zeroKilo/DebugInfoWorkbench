@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.277.481 — stable (2026-12-21; producer closure, continuation writing, derived-type members and data symbols)
+
+- PSI name hash: COFF 8-byte short-name strlen quirk accepted read-only (LLD hashes BulkPublic::Name via strlen; the hash reads the following COFF Value bytes, recovered from DBI section contributions). Public append: 54 → 58/62.
+- PSI thunk/section map layout accepted read-only (nThunks thunk map + SO section map; every thunk target maps to a public address). Public append: 58 → 62/62; the 8 new pairs saved and LLVM-verified.
+- Module-procedure audit partial: GSI canonical→producer fallback, non-empty global-refs trailer, 0xf6 inlinee-lines shape; solo x86/x64 accepted (2/62), MSVC held.
+- PDB-EDIT-010: LF_INDEX continuation writing for canonical additions >65,536 bytes (greedy fragments: 65524 + 8-byte LF_INDEX, final up to 65532), independent oracle and member inventory follow the chain. Completions remain single-record; existing-list edits/growth still held.
+- PDB-EDIT-005 first slice: structure members may reference existing TPI LF_POINTER/LF_ARRAY/LF_MODIFIER records (record-derived width/alignment, geometry at plan time).
+- PDB-EDIT-004 first slice: a data_symbols declaration adds S_GDATA32 records to the shared symbol stream and rebuilds the GSI canonically over every indexed global family (gsi.rebuild_indexed); existing-name collisions and unknown type indices rejected; LLVM readback clean.
+- Held: MSVC module audit, continuation edits/growth, by-value nested UDTs/unions/bitfields/VMT. Hosted CI pending (since 2026-12-21).
+
 ## 19.271.475 — stable (2026-12-21; sparse-layout public editing and documentation standards)
 
 - Documentation standards and definitions: two-audience rules (beginner human path; AI contract layer), status vocabulary, status-wording table and a release wording checklist; automated doc-standards checker enforced by pytest. Current stale wording corrected (hosted CI green, release-candidate leftovers).

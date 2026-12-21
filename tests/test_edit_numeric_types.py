@@ -173,10 +173,20 @@ def test_exact_fieldlist_limit(tmp_path,short,size,family):
     opts={family:[row]}
     m=model(p,dict(type_members=4097))
     before=m.snapshot()
-    if size>65536:
+    if size>65536 and family=='completions':
         with pytest.raises(PdbError,match='FIELDLIST_LENGTH_UNSUPPORTED'):
             m.add_metadata(m.fragment(**opts))
         assert m.snapshot()==before
+        return
+    if size>65536:
+        # Additions split into LF_INDEX linked LF_FIELDLIST fragments.
+        m.add_metadata(m.fragment(**opts))
+        plan=m.validate()
+        assert plan['additions'][0]['fragment_count']==2
+        dest=tmp_path/'out.pdb'
+        _save_combined(m,dest)
+        rows=read_rows(dest)
+        assert rows[-3][-8:]==struct.pack('<HHI',0x1404,0,0x1000+len(rows)-2)
         return
     m.add_metadata(m.fragment(**opts))
     dest=tmp_path/'out.pdb'
@@ -209,8 +219,8 @@ def test_limits_separate_count_from_bytes(count):
     m=model(limits=dict(type_members=count-1))
     with pytest.raises(PdbError,match='MEMBER_BUDGET'):
         m.add_metadata(m.fragment(additions=[dense('Huge',count)]))
-    with pytest.raises(PdbError,match='FIELDLIST_LENGTH_UNSUPPORTED'):
-        m.add_metadata(m.fragment(additions=[wide_struct(469,name_width=128)]))
+    assert m.add_metadata(m.fragment(additions=[wide_struct(469,name_width=128)]))==1
+    assert m.validate()['additions'][0]['fragment_count']==2
     with pytest.raises(PdbError,match='BUDGET_INVALID'):
         model(limits=dict(type_members=5462))
 

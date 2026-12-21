@@ -27,6 +27,7 @@ def legacy_document(doc):
     version = max((i+2 for i, key in enumerate(FAMILIES) if payload[key]), default=1)
     for key in FAMILIES[version-1:]:
         del payload[key]
+    payload.pop('data_symbols', None)
     payload['schema'] = LEGACY_SCHEMAS[version-1]
     payload['manifest'] = {'payload_sha256': hashlib.sha256(_encode(payload)).hexdigest()}
     return payload

@@ -87,12 +87,14 @@ def test_cumulative_addition_limit():
     assert m.snapshot()==before
 
 def test_fieldlist_representation_boundary():
-    m=model(limits={'type_members':469});before=m.snapshot()
-    with pytest.raises(PdbError,match='FIELDLIST_LENGTH_UNSUPPORTED'):
-        m.add_metadata(m.fragment(additions=[wide_struct(469,name_width=128)]))
-    assert m.snapshot()==before
-    assert m.add_metadata(m.fragment(additions=[wide_struct(468,name_width=128)]))==1
-    m.validate()
+    # 468 wide members fit one LF_FIELDLIST record; 469 need two fragments.
+    single=model(limits={'type_members':468})
+    assert single.add_metadata(single.fragment(additions=[wide_struct(468,name_width=128)]))==1
+    assert single.validate()['additions'][0]['fragment_count']==1
+    m=model(limits={'type_members':469})
+    assert m.add_metadata(m.fragment(additions=[wide_struct(469,name_width=128)]))==1
+    plan=m.validate()
+    assert plan['additions'][0]['fragment_count']==2
 
 def test_completion_count_and_width(tmp_path):
     source,rows=many_forwards(tmp_path,65)

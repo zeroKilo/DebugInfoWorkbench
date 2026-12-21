@@ -36,7 +36,7 @@ def _new_record(item):
     raw+=b'\0'*((-len(raw)-2)%4)
     return struct.pack('<H',len(raw))+raw
 
-def _psi_hash(publics, *, preserve_address_ties=False):
+def _psi_hash(publics, *, preserve_address_ties=False, extension=None, tail=b''):
     """Encode PSI name hash and sorted address index using pinned V1 geometry.
 
     Independent parser in psi_producer_audit checks every name bucket and the
@@ -46,7 +46,7 @@ def _psi_hash(publics, *, preserve_address_ties=False):
         sort_key=lambda x:(len(x[1]),x[1].lower(),x[0]))
     addresses=sorted(publics,key=lambda x:(x[2],x[3]) if preserve_address_ties else (x[2],x[3],x[0]))
     addressblob=b''.join(struct.pack('<I',pos) for pos,_,_,_ in addresses)
-    return struct.pack('<7I',len(hashblob),len(addressblob),0,0,0,0,0)+hashblob+addressblob
+    return struct.pack('<7I',len(hashblob),len(addressblob),*(extension or (0,0,0,0,0)))+hashblob+addressblob+tail
 
 def _prepare_public_append(source,*,expected_source_sha256,symbols,producer_profile,evidence,
                            build=False,budget=None,procedure_plans=()):
@@ -146,7 +146,8 @@ def _prepare_public_append(source,*,expected_source_sha256,symbols,producer_prof
             # The original PSI map has already been checked as a complete sorted
             # permutation. Preserve its tie order, not physical symbol order.
             by_offset={item[0]:item for item in existing}
-            old_map=old.msf.read_stream(pid)[psi_meta['address_map_byte_offset']:]
+            _amap_off=psi_meta['address_map_byte_offset']; _alen=4*psi_meta['address_map_entries']
+            old_map=old.msf.read_stream(pid)[_amap_off:_amap_off+_alen]
             existing=[by_offset[off] for (off,) in struct.iter_unpack('<I',old_map)]
         import hashlib
         # Prefix preservation alone is insufficient if a changed stream is
@@ -191,7 +192,12 @@ def _prepare_public_append(source,*,expected_source_sha256,symbols,producer_prof
                 offset=len(newdata)
                 newdata.extend(_new_record(row))
                 added.append((offset,row['name'],row['segment'],row['offset']))
-            replacements={sid:bytes(newdata),pid:_psi_hash(existing+added,preserve_address_ties=bool(aliases))}
+            old_psi=old.msf.read_stream(pid)
+            old_hash,old_addr=struct.unpack_from('<II',old_psi,0)
+            old_extension=struct.unpack_from('<7I',old_psi,0)[2:]
+            old_tail=old_psi[28+old_hash+old_addr:] if any(old_extension) else b''
+            replacements={sid:bytes(newdata),pid:_psi_hash(existing+added,preserve_address_ties=bool(aliases),
+                                                            extension=old_extension,tail=old_tail)}
             if any(len(raw)>budget.candidate_index_bytes for raw in replacements.values()):
                 _fail('CANDIDATE_INDEX_BYTE_BUDGET')
             _check_stream_budget(old.msf,budget,_fail,replacements)
