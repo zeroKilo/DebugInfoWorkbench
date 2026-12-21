@@ -25,16 +25,16 @@
       "size": 2049
     },
     "AGENTS.md": {
-      "sha256": "b0c7645a5754f86d42b9c0d6929d8b5988970efe42cb9b532192992153a46d3d",
-      "size": 12592
+      "sha256": "d98e66a6d2512f495f1c89cd33b4e387991c065968dc796dfa6ce787829e7e55",
+      "size": 12604
     },
     "LICENSE": {
       "sha256": "e06ce96320e1c285abf2249d865f670e66c07a6aa684456efdafc77e01555081",
       "size": 1096
     },
     "README.md": {
-      "sha256": "2535cbdc16a9aca9af2de284b1aceef2b6c9745f39e0763962bbcc989baf5b70",
-      "size": 13336
+      "sha256": "e8ef9c9fc47befaf447aaba9f2c864d943b2e1e14681816aedd6b534d9b70bfc",
+      "size": 13348
     },
     "dev/pdb_edit_migration/convert.py": {
       "sha256": "4205e88e13c393de8c8e309d888f81465fe8235f6599edcec1a6fd4adddf36a4",
@@ -105,8 +105,8 @@
       "size": 2499
     },
     "doc/CHANGELOG.md": {
-      "sha256": "556d79efb25c42882eac594572f929a38ddc8739f11901d096b132db7e089948",
-      "size": 10574
+      "sha256": "1d2d4d7881eb3a8f937af56b5fec18ee57ab934e93b74a71efb4c207be92cac4",
+      "size": 10586
     },
     "doc/CONTRIBUTING.md": {
       "sha256": "49c76a8a545c196a1d4f9166e120dd452aebe05afdb3817e5ee455088a74331f",
@@ -369,8 +369,8 @@
       "size": 1643
     },
     "doc/release/PUBLIC_TEST_RESULTS.md": {
-      "sha256": "af5b8872293005e9ea36b386b230b964b8a338c4e1e24db51648dcb3052bcc92",
-      "size": 10690
+      "sha256": "7489cb61195e8c32c3e66e7c2d5aa79dddb079df24770bb3ecb3875c8840d3c0",
+      "size": 10702
     },
     "doc/release/SOURCE_PROVENANCE.md": {
       "sha256": "c6d6b34415d4370b287803b0684c9e520ef6ed1de6d0eb0fc92ff36a3d148042",
@@ -413,8 +413,8 @@
       "size": 6249
     },
     "doc/schemas/QUALIFICATION.md": {
-      "sha256": "1e2a57d5f75bc30507bf59d1192a4af36f395e198b92d1e99db0111443e8d7ed",
-      "size": 6739
+      "sha256": "f1a6688d4a3e1aa191d314b1761e6d4fa6f349483ad26b17cba3c948012f11a4",
+      "size": 6751
     },
     "doc/schemas/RETURNED_RECORDS.md": {
       "sha256": "245f60e755604a7ba872e46c0bfd8c097cfcbdcf6d8af26c9b6821ab59fa2436",
@@ -569,8 +569,8 @@
       "size": 19889
     },
     "metadata/VERSION_HISTORY.json": {
-      "sha256": "c0558438679986ffc996e131ed7c8eb303bd71010ad9e8ecc552a88364626dbd",
-      "size": 1408
+      "sha256": "f0e7f2263b607e88221a83399df2ab5a41d79613b3a42e11ef6b18fce54db77a",
+      "size": 1470
     },
     "requirements-dev.txt": {
       "sha256": "466c8318dc1efffad8caa0045ff26fd288b845bb3f0a47a3e4dc4713e68b5945",

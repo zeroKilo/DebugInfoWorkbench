@@ -12,9 +12,9 @@
     "id": "V20_P04",
     "parent_archive_sha256": "a01944e90e0b66dec8497bcc076b2f5f94f79689a33ca840fbd88527b025b05c",
     "parent_checkpoint": "V19 19.271.475",
-    "qualification_status": "V20: PSI COFF short-name hash quirk + thunk/section maps read-only; public append 62/62 accepted (8 new pairs saved + LLVM-verified); module audit solo 2/62 accepted (MSVC held); LF_INDEX continuation writing for canonical additions; derived-type members (pointer/array/modifier). S_GDATA32 data-symbol additions (fixture, LLVM 19.1.7 readback clean)."
+    "qualification_status": "V20: PSI COFF short-name hash quirk + thunk/section maps read-only; public append 62/62 accepted (8 new pairs saved + LLVM-verified); module audit solo 2/62 accepted (MSVC held); LF_INDEX continuation writing for canonical additions; derived-type members (pointer/array/modifier). S_GDATA32 data-symbol additions (fixture, LLVM 19.1.7 readback clean). Hosted CI green: Python 3.10 + 3.13 (2026-12-21)."
   },
-  "distribution_status": "stable: 20.277.481; hosted CI pending (since 2026-12-21); frozen release",
+  "distribution_status": "stable: 20.277.481; hosted CI green (Python 3.10 + 3.13, 2026-12-21); frozen release",
   "license": "MIT",
   "version": "20.277.481"
 }

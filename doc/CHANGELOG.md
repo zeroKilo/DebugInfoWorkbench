@@ -8,7 +8,7 @@
 - PDB-EDIT-010: LF_INDEX continuation writing for canonical additions >65,536 bytes (greedy fragments: 65524 + 8-byte LF_INDEX, final up to 65532), independent oracle and member inventory follow the chain. Completions remain single-record; existing-list edits/growth still held.
 - PDB-EDIT-005 first slice: structure members may reference existing TPI LF_POINTER/LF_ARRAY/LF_MODIFIER records (record-derived width/alignment, geometry at plan time).
 - PDB-EDIT-004 first slice: a data_symbols declaration adds S_GDATA32 records to the shared symbol stream and rebuilds the GSI canonically over every indexed global family (gsi.rebuild_indexed); existing-name collisions and unknown type indices rejected; LLVM readback clean.
-- Held: MSVC module audit, continuation edits/growth, by-value nested UDTs/unions/bitfields/VMT. Hosted CI pending (since 2026-12-21).
+- Held: MSVC module audit, continuation edits/growth, by-value nested UDTs/unions/bitfields/VMT. Hosted CI green: Python 3.10 + 3.13 (2026-12-21).
 
 ## 19.271.475 — stable (2026-12-21; sparse-layout public editing and documentation standards)
 
