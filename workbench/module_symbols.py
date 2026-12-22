@@ -13,6 +13,11 @@ S_PROCREF = 0x1125
 S_LPROCREF = 0x1127
 S_END = 0x0006
 S_BLOCK32 = 0x1103
+S_SEPCODE = 0x1132
+S_THUNK32 = 0x1102
+S_INLINESITE = 0x114d
+S_INLINESITE_END = 0x114e
+S_INLINESITE2 = 0x115d
 
 @dataclass(frozen=True)
 class ModuleInfo:
@@ -103,7 +108,7 @@ def _descriptors(pdb):
         raise PdbError('DBI module info length mismatch')
     return result
 
-def _procedure_starts(data, symbol_bytes, *, modern_only=False, max_records=None):
+def _procedure_starts(data, symbol_bytes, *, modern_only=False, max_records=None, spans=None):
     """Scan once from the signature to the DBI boundary, matching lexical scopes."""
     if data[:4] != b'\x04\0\0\0' or not 4 <= symbol_bytes <= len(data) or symbol_bytes % 4:
         raise PdbError('Malformed module symbol region')
@@ -132,7 +137,7 @@ def _procedure_starts(data, symbol_bytes, *, modern_only=False, max_records=None
         end = pos + size + 2
         if size < 2 or end > limit or end % 4:
             raise PdbError('Malformed module symbol frame')
-        if stack and pos >= stack[-1][1] and kind != S_END:
+        if stack and pos >= stack[-1][1] and kind not in (S_END, S_INLINESITE_END):
             raise PdbError('Missing framed module scope end')
         if kind in (procedures.S_GPROC32, procedures.S_LPROC32, S_BLOCK32):
             block = kind == S_BLOCK32
@@ -145,7 +150,7 @@ def _procedure_starts(data, symbol_bytes, *, modern_only=False, max_records=None
                 if not stack or parent != stack[-1][0] or stop >= stack[-1][1]:
                     raise PdbError('Invalid nested block scope')
                 length, off, sec = struct.unpack_from('<IIH', data, pos + 12)
-                _, _, section, lo, hi = stack[-1]
+                _, _, section, lo, hi = stack[-1][:5]
                 if modern_only and (section != sec or not lo <= off < off + length <= hi):
                     raise PdbError('Block outside enclosing code range')
             else:
@@ -154,10 +159,53 @@ def _procedure_starts(data, symbol_bytes, *, modern_only=False, max_records=None
                 starts.add(pos)
                 length = struct.unpack_from('<I', data, pos + 16)[0]
                 off, sec = struct.unpack_from('<IH', data, pos + 32)
-            stack.append((pos, stop, sec, off, off + length))
-        elif kind == S_END:
-            if size != 2 or not stack or stack.pop()[1] != pos:
+                if spans is not None:
+                    spans[(sec, off, length)] += 1
+            stack.append((pos, stop, sec, off, off + length, S_END))
+        elif kind == S_SEPCODE:
+            if end - pos < 32:
+                raise PdbError('Truncated separate code scope')
+            parent, stop = struct.unpack_from('<II', data, pos + 4)
+            if stop < end or stop % 4 or stop + 4 > limit:
+                raise PdbError('Module scope end outside symbol region')
+            if parent != (stack[-1][0] if stack else 0):
+                raise PdbError('Invalid separate code scope parent')
+            length = struct.unpack_from('<I', data, pos + 12)[0]
+            off = struct.unpack_from('<I', data, pos + 20)[0]
+            sec = struct.unpack_from('<H', data, pos + 28)[0]
+            if spans is not None:
+                spans[(sec, off, length)] += 1
+            if stack and (sec != stack[-1][2] or not stack[-1][3] <= off < off + length <= stack[-1][4]):
+                raise PdbError('Separate code scope outside enclosing code range')
+            if stop > (stack[-1][1] if stack else limit):
+                raise PdbError('Separate code scope outside enclosing scope')
+            stack.append((pos, stop, sec, off, off + length, S_END))
+        elif kind in (S_INLINESITE, S_INLINESITE2):
+            if end - pos < (18 if kind == S_INLINESITE2 else 14):
+                raise PdbError('Truncated inline site scope')
+            parent, stop = struct.unpack_from('<II', data, pos + 4)
+            if stop < end or stop % 4 or stop + 4 > limit:
+                raise PdbError('Module scope end outside symbol region')
+            if not stack or parent != stack[-1][0]:
+                raise PdbError('Invalid nested inline site scope')
+            if stop > stack[-1][1]:
+                raise PdbError('Inline site end outside enclosing scope')
+            stack.append((pos, stop, stack[-1][2], stack[-1][3], stack[-1][4], S_INLINESITE_END))
+        elif kind == S_THUNK32:
+            if end - pos < 25:
+                raise PdbError('Truncated thunk scope')
+            parent, stop = struct.unpack_from('<II', data, pos + 4)
+            if stop < end or stop % 4 or stop + 4 > limit:
+                raise PdbError('Module scope end outside symbol region')
+            if parent != (stack[-1][0] if stack else 0):
+                raise PdbError('Invalid thunk scope parent')
+            off = struct.unpack_from('<I', data, pos + 16)[0]
+            sec, length = struct.unpack_from('<HH', data, pos + 20)
+            stack.append((pos, stop, sec, off, off + length, S_END))
+        elif kind in (S_END, S_INLINESITE_END):
+            if size != 2 or not stack or stack[-1][5] != kind or stack[-1][1] != pos:
                 raise PdbError('Mismatched module scope terminator')
+            stack.pop()
         pos = end
     if stack:
         raise PdbError('Unclosed module procedure scope')

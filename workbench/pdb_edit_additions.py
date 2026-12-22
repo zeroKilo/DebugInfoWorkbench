@@ -145,7 +145,7 @@ def _member_shapes(members, index):
             widths[t], alignments[t] = _shape_of(t, index)
     return widths, alignments
 
-def _plan_additions(pdb, declarations, budget=None):
+def _plan_additions(pdb, declarations, budget=None, *, offset=0):
     budget = _budget(budget)
     rows = _normalize_additions(declarations, budget)
     tpi = pdb.tpi()
@@ -156,9 +156,9 @@ def _plan_additions(pdb, declarations, budget=None):
             _geometry(r['members'], r['size'], widths, alignments, r['alignment'])
     names = {r.name for r in tpi['records'] if r.name}
     counts = [_fragment_count(_addition_fields(r)) for r in rows]
-    _require(len(tpi['records']) + sum(count + 1 for count in counts) <= budget.candidate_tpi_records, 'TYPE_RECORD_BUDGET')
+    _require(len(tpi['records']) + offset + sum(count + 1 for count in counts) <= budget.candidate_tpi_records, 'TYPE_RECORD_BUDGET')
     result = []
-    cursor = tpi['end_index']
+    cursor = tpi['end_index'] + offset
     for n,r in enumerate(rows):
         _require(r['name'] not in names, 'EXISTING_NAME_COLLISION')
         result.append(dict(r,field_list_index=cursor,index=cursor+counts[n],fragment_count=counts[n]))

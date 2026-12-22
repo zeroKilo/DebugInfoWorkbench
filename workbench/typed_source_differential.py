@@ -43,8 +43,9 @@ def inspect_source_udt(records, index):
     count,properties,field_list,derivation,vshape=struct.unpack_from('<HHIII',row.payload)
     if properties not in (0,0x200) or field_list!=row.field_list or derivation or vshape:
         _fail('SOURCE_TYPE_UNSUPPORTED_PROPERTIES_OR_BASES')
-    members, complete_list=idx.members(row, allow_nested=False)
-    if not complete_list or count!=len(members) or not members:
+    chain=idx._fieldlist_chain(row.field_list)
+    members, complete_list=idx.members(row, allow_nested=False, follow_continuations=True)
+    if not complete_list or chain is None or count!=len(members) or not members:
         _fail('SOURCE_FIELDLIST_INCOMPLETE')
     builtin_width={v[0]:v[1] for v in BUILTINS.values()}
     spans=[];seen=set()
@@ -69,32 +70,44 @@ def inspect_source_udt(records, index):
     # The generic reader deliberately tolerates producer padding. Admission
     # into a by-value *writer* needs a stricter bounded byte oracle: no hidden
     # member leaves, truncated LF_NUMERIC, or noncanonical LF_PAD bytes.
-    from .codeview import numeric_leaf
-    payload=fields.payload
-    pos=0
-    raw_members=[]
-    while pos<len(payload):
-        if pos+10>len(payload):
-            _fail('SOURCE_RAW_FIELDLIST_TRUNCATED')
-        kind,attrs,typ=struct.unpack_from('<HHI',payload,pos)
-        if kind!=LF_MEMBER or attrs!=3:
-            _fail('SOURCE_RAW_FIELDLIST_KIND_OR_ATTRIBUTES')
-        offset,name_start=numeric_leaf(payload,pos+8)
-        if type(offset) is not int or offset<0 or name_start<=pos+8:
-            _fail('SOURCE_RAW_FIELDLIST_OFFSET_INVALID')
-        name_end=payload.find(b'\0',name_start)
-        if name_end<name_start:
-            _fail('SOURCE_RAW_FIELDLIST_NAME_UNTERMINATED')
-        try:name=payload[name_start:name_end].decode('utf-8','strict')
-        except UnicodeDecodeError:_fail('SOURCE_RAW_FIELDLIST_NAME_INVALID_UTF8')
-        nextpos=name_end+1
-        pad=(-nextpos)%4
-        if payload[nextpos:nextpos+pad]!=bytes(range(0xf0+pad,0xf0,-1)):
-            _fail('SOURCE_RAW_FIELDLIST_PADDING_NONCANONICAL')
-        pos=nextpos+pad
-        raw_members.append((name,typ,offset))
+    from .codeview import fieldlist_continuation, numeric_leaf
+    payloads = []
+    for k, ix in enumerate(chain):
+        rec = idx.get(ix)
+        if rec is None:
+            _fail('SOURCE_FIELDLIST_NOT_FOUND')
+        payload = rec.payload
+        if k < len(chain) - 1:
+            if fieldlist_continuation(payload) != chain[k + 1]:
+                _fail('SOURCE_FIELDLIST_CHAIN_TARGET')
+            payload = payload[:-8]
+        payloads.append(payload)
+    raw_members = []
+    for payload in payloads:
+        pos = 0
+        while pos < len(payload):
+            if pos+10>len(payload):
+                _fail('SOURCE_RAW_FIELDLIST_TRUNCATED')
+            kind,attrs,typ=struct.unpack_from('<HHI',payload,pos)
+            if kind!=LF_MEMBER or attrs!=3:
+                _fail('SOURCE_RAW_FIELDLIST_KIND_OR_ATTRIBUTES')
+            offset,name_start=numeric_leaf(payload,pos+8)
+            if type(offset) is not int or offset<0 or name_start<=pos+8:
+                _fail('SOURCE_RAW_FIELDLIST_OFFSET_INVALID')
+            name_end=payload.find(b'\0',name_start)
+            if name_end<name_start:
+                _fail('SOURCE_RAW_FIELDLIST_NAME_UNTERMINATED')
+            try:name=payload[name_start:name_end].decode('utf-8','strict')
+            except UnicodeDecodeError:_fail('SOURCE_RAW_FIELDLIST_NAME_INVALID_UTF8')
+            nextpos=name_end+1
+            pad=(-nextpos)%4
+            if payload[nextpos:nextpos+pad]!=bytes(range(0xf0+pad,0xf0,-1)):
+                _fail('SOURCE_RAW_FIELDLIST_PADDING_NONCANONICAL')
+            pos=nextpos+pad
+            raw_members.append((name,typ,offset))
     if raw_members!=[(m.name,m.type_index,m.offset) for m in members]:
         _fail('SOURCE_RAW_FIELDLIST_DISAGREES_WITH_DECODER')
+
     return {'index':index,'name':row.name,'kind':row.kind,'size':row.size,
             'field_list_index':row.field_list,
             'record_payload_sha256':hashlib.sha256(row.payload).hexdigest(),

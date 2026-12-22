@@ -15,13 +15,14 @@ from .metadata_primitives import encode_metadata, load_metadata
 from .pdb import PDB
 from .pdb_edit_metadata import _EditMetadata, _SCALARS
 from .pdb_edit_resize import _declarations, _geometry, _plan_resize
-from .pdb_edit_fixed import _fieldlist
-from .pdb_edit_resize_native import _replace_field, _replace_owner
+from .pdb_edit_fixed import _fieldlist, _fieldlist_continued
+from .pdb_edit_resize_native import _replace_field, _replace_owner, _grow_fieldlist_records
 from .pdb_edit_records import append_member, rebuild_tpi_edits, check_layout_framing
 from .pdb_edit_additions import _normalize_additions, _plan_additions, _encode_addition
 from .pdb_edit_completion import _normalize_completions, _plan_completions, _encode_completion
 from .pdb_edit_publics import _normalize_publics, _plan_publics
-from .pdb_edit_data_symbols import _normalize_data_symbols, _plan_data_symbols, _data_symbol_replacements
+from .pdb_edit_data_symbols import (_normalize_data_symbols, _plan_data_symbols, _data_symbol_replacements,
+                                    _data_symbol_address_observations)
 from .pdb_edit_procedure import _merge_procedures, _procedure_rows, _plan_procedure, _encode_procedure, _patch_procedure
 from .pdb_edit_source import check_edit_paths, read_edit_tpi
 from .pdb_edit_stream_roles import _check_type_stream_roles
@@ -188,20 +189,38 @@ class _CombinedEdit:
         with PDB(self._source) as pdb:
             if combined or self._additions or self._completions or self._procedure:
                 _check_type_stream_roles(pdb, _reject)
+            growth_fragments = 0
             if combined:
                 rows = read_edit_tpi(pdb, pdb.tpi()['records']).rows
                 for item in combined:
-                    check_layout_framing(rows, item)
-            additions = _plan_additions(pdb,self._additions,self._budget)
-            added_records=sum(r.get('fragment_count',1)+1 for r in additions)
+                    fp = item['fixed']
+                    if fp is not None and fp.get('field_list_chain'):
+                        _require(item['growth'] is None, 'CONTINUED_GROWTH_HELD')
+                        _fieldlist_continued([rows[ix - 0x1000] for ix in fp['field_list_chain']],
+                                             fp, fp['field_list_chain'])
+                    else:
+                        try:
+                            check_layout_framing(rows, item)
+                        except PdbError as exc:
+                            if ('FIELDLIST_LENGTH_UNSUPPORTED' not in str(exc) or item['growth'] is None
+                                    or fp is not None):
+                                raise
+                            recs = _grow_fieldlist_records(rows[item['field_list_index'] - 0x1000], item['growth'],
+                                                           0x1000 + len(rows) + growth_fragments)
+                            growth_fragments += len(recs) - 1
+                            item['growth']['growth_fragments'] = len(recs)
+            additions = _plan_additions(pdb,self._additions,self._budget,offset=growth_fragments)
+            added_records=growth_fragments+sum(r.get('fragment_count',1)+1 for r in additions)
             completions = _plan_completions(pdb,self._completions,added_records,self._budget)
             procedure=_plan_procedure(pdb,self._digest,self._procedure,added_records+len(completions),self._budget)
             _require(len(pdb.tpi()['records']) + added_records + len(completions) + 2*len(_procedure_rows(procedure)) <= self._budget.candidate_tpi_records, 'CANDIDATE_TPI_RECORD_BUDGET')
             _require(not ({r['index'] for r in completions} & (set(owners) | set(layouts))),
                      'COMPLETION_OWNER_CONFLICT')
             data_symbols = _plan_data_symbols(pdb, self._data_symbols, self._budget) if self._data_symbols else []
-            _require(not (data_symbols and (combined or additions or completions or procedure or self._publics)),
+            _require(not (data_symbols and (procedure or self._publics)),
                      'DATA_SYMBOL_COMPOSITION_HELD')
+            data_symbol_obs = (_data_symbol_address_observations(pdb, data_symbols, self._budget)
+                               if data_symbols else None)
         publics,symbol_replacements = _plan_publics(self._source,self._digest,self._publics,
             build=build_publics,budget=self._budget,procedure_plans=_procedure_rows(procedure))
         binding = None if self._binding is None else self._binding.verify(self._source, self._digest, self._publics)
@@ -233,6 +252,7 @@ class _CombinedEdit:
                 'NO_MODULE_ASSOCIATION_OR_ABI_CERTIFICATION',composition_hold})
         if data_symbols:
             result['data_symbols']=data_symbols
+            result['data_symbol_address_observations']=data_symbol_obs
             result['explicit_holds']=sorted(set(result['explicit_holds']) | {'NO_NATIVE_ABI_OR_TYPED_DATA_SEMANTICS_CERTIFICATION'})
         return result, symbol_replacements
 
@@ -247,19 +267,50 @@ def _replacements(native, plan):
         _require(hashlib.sha256(owner).hexdigest() == r['record_sha256'] and
                  hashlib.sha256(field).hexdigest() == r['field_list_sha256'], 'RECORD_PIN_DRIFT')
         f, g = r['fixed'], r['growth']
-        new_field = _fieldlist(field, f) if f is not None else field
-        if g is not None:
-            if f is None:
-                new_field = _replace_field(field, g)
-            else:
-                m = g['members'][-1]
-                new_field = append_member(new_field, m['type_index'], m['offset'], m['name'])
+        chain = None if f is None else f.get('field_list_chain')
+        gfrag = g is not None and bool(g.get('growth_fragments'))
+        if gfrag:
+            new_field = None
+        else:
+            new_field = None if chain else (_fieldlist(field, f) if f is not None else field)
+            if g is not None:
+                if f is None:
+                    new_field = _replace_field(field, g)
+                else:
+                    m = g['members'][-1]
+                    new_field = append_member(new_field, m['type_index'], m['offset'], m['name'])
         new_owner = (_replace_owner(owner, r) if g is not None else
                      owner[:4] + struct.pack('<H', len(r['members'])) + owner[6:])
-        for ix, raw in ((oi, new_owner), (fi, new_field)):
-            if raw != rows[ix-0x1000]:
-                rows[ix-0x1000] = raw
-                changed.append(ix)
+        if gfrag:
+            _require(chain is None and f is None, 'GROWTH_FRAGMENT_STATE')
+            recs = _grow_fieldlist_records(field, g, 0x1000 + len(rows))
+            _require(len(recs) == g['growth_fragments'], 'GROWTH_FRAGMENT_COUNT')
+            if recs[0] != rows[fi-0x1000]:
+                rows[fi-0x1000] = recs[0]
+                changed.append(fi)
+            for rec in recs[1:]:
+                rows.append(rec)
+                changed.append(0x1000 + len(rows) - 1)
+            if new_owner != rows[oi-0x1000]:
+                rows[oi-0x1000] = new_owner
+                changed.append(oi)
+        elif chain:
+            _require(g is None, 'CONTINUED_GROWTH_HELD')
+            raws = [rows[ix-0x1000] for ix in chain]
+            _require(all(hashlib.sha256(raw).hexdigest() == pin
+                         for raw, pin in zip(raws, f['field_list_chain_pins'])), 'FRAGMENT_PIN_DRIFT')
+            for ix, raw in zip(chain, _fieldlist_continued(raws, f, chain)):
+                if raw != rows[ix-0x1000]:
+                    rows[ix-0x1000] = raw
+                    changed.append(ix)
+            if new_owner != rows[oi-0x1000]:
+                rows[oi-0x1000] = new_owner
+                changed.append(oi)
+        else:
+            for ix, raw in ((oi, new_owner), (fi, new_field)):
+                if raw != rows[ix-0x1000]:
+                    rows[ix-0x1000] = raw
+                    changed.append(ix)
     additions = plan.get('additions',[])
     for r in additions:
         _require(r['field_list_index'] == 0x1000+len(rows) and
@@ -281,7 +332,10 @@ def _replacements(native, plan):
     for proc in _procedure_rows(procedure):
         _require(proc['argument_index']==0x1000+len(rows) and proc['index']==0x1001+len(rows),'PROCEDURE_APPEND_INDEX')
         rows.extend(_encode_procedure(proc))
-    return rebuild_tpi_edits(native, rows, changed, appended_count=sum(r.get('fragment_count',1)+1 for r in additions)+len(completions)+2*len(_procedure_rows(procedure)))
+    growth_appended = sum((r['growth'].get('growth_fragments') or 0) - 1 for r in plan['owners']
+                          if r.get('growth') and r['growth'].get('growth_fragments'))
+    return rebuild_tpi_edits(native, rows, [i for i in changed if i < 0x1000 + len(native.rows)],
+                             appended_count=sum(r.get('fragment_count',1)+1 for r in additions)+len(completions)+2*len(_procedure_rows(procedure))+growth_appended)
 
 def _merge_public_procedure(pdb, plan, replacements, public):
     """Combine the patched prefix and the append, each pinned to the same original."""
@@ -330,7 +384,10 @@ def _save_combined(model, output, *, before_publish=None):
         _require(not set(replacements)&set(symbol_replacements),'PUBLIC_PLAN_OR_STREAM_CONFLICT')
         replacements.update(symbol_replacements)
     if plan.get('data_symbols'):
-        _require(not replacements, 'DATA_SYMBOL_STREAM_CONFLICT')
+        with PDB(source) as pdb:
+            _data_dbi = pdb.dbi()
+        _data_streams = {_data_dbi['symbol_stream'], _data_dbi['global_stream']}
+        _require(not (_data_streams & set(replacements)), 'DATA_SYMBOL_STREAM_CONFLICT')
         with PDB(source) as pdb:
             replacements.update(_data_symbol_replacements(pdb, plan['data_symbols'], model._budget))
     with PDB(source) as pdb:

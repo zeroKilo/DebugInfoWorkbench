@@ -815,7 +815,7 @@
         }
       ],
       "internal": false,
-      "line": 18,
+      "line": 23,
       "name": "module_symbols.ModuleInfo",
       "source": "workbench/module_symbols.py"
     },
@@ -883,7 +883,7 @@
         }
       ],
       "internal": false,
-      "line": 26,
+      "line": 31,
       "name": "module_symbols.ProcedureReference",
       "source": "workbench/module_symbols.py"
     },
@@ -1018,6 +1018,11 @@
           "annotation": "int",
           "default": "8",
           "name": "procedure_evidence"
+        },
+        {
+          "annotation": "int",
+          "default": "16",
+          "name": "data_symbol_rows"
         },
         {
           "annotation": "int",
@@ -1496,7 +1501,7 @@
       "schema": "workbench.pdb.metadata.v1"
     }
   ],
-  "runtime_version": "20.277.481",
+  "runtime_version": "21.280.484",
   "schemas": [
     {
       "admission": null,
@@ -1872,7 +1877,7 @@
       "group": "Canonical existing PDB edit",
       "occurrences": [
         {
-          "line": 32,
+          "line": 33,
           "source": "workbench/pdb_edit_combined.py"
         }
       ],

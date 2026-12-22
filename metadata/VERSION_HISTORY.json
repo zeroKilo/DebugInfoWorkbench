@@ -1,20 +1,20 @@
 {
   "accepted_baseline": {
     "accepted": "2026-12-21",
-    "archive": "DebugInfo_Workbench_v19.271.475_STABLE.zip",
-    "sha256": "a01944e90e0b66dec8497bcc076b2f5f94f79689a33ca840fbd88527b025b05c",
-    "version": "19.271.475"
+    "archive": "DebugInfo_Workbench_v20.277.481_STABLE.zip",
+    "sha256": "446a2b7937c3e426525ff2eac3d1d3950f66905cd557e245d5c1af3e5e5da10b",
+    "version": "20.277.481"
   },
   "api_version": 1,
-  "change_summary": "V20: producer closure (COFF short-name PSI name-hash quirk, PSI thunk/section maps; public append 62/62), partial MSVC module-audit extensions, LF_INDEX continuation writing for large canonical field lists, and structure members from existing pointer/array/modifier TPI types, and S_GDATA32 data-symbol additions with canonical GSI rebuild.",
+  "change_summary": "V21: MSVC module-procedure audit closure (60/62 read-only accepted); continuation phase 2 (editing compiler-continued field lists); data-symbol phase 2 (kinds gdata32/ldata32/gthread32, own data_symbol_rows budget, composition with TPI-only edits, DBI section-map address checks).",
   "development_checkpoint": {
     "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
-    "id": "V20_P04",
-    "parent_archive_sha256": "a01944e90e0b66dec8497bcc076b2f5f94f79689a33ca840fbd88527b025b05c",
-    "parent_checkpoint": "V19 19.271.475",
-    "qualification_status": "V20: PSI COFF short-name hash quirk + thunk/section maps read-only; public append 62/62 accepted (8 new pairs saved + LLVM-verified); module audit solo 2/62 accepted (MSVC held); LF_INDEX continuation writing for canonical additions; derived-type members (pointer/array/modifier). S_GDATA32 data-symbol additions (fixture, LLVM 19.1.7 readback clean). Hosted CI green: Python 3.10 + 3.13 (2026-12-21)."
+    "id": "V21_P04",
+    "parent_archive_sha256": "446a2b7937c3e426525ff2eac3d1d3950f66905cd557e245d5c1af3e5e5da10b",
+    "parent_checkpoint": "V20 20.277.481",
+    "qualification_status": "V21: module-procedure audit 60/62 accepted_read_only (2 zlib STREAM_ROLE held); continuation phase 2 complete (edit existing continued field list + growth past 65,536 bytes via LF_INDEX chain; both LLVM verified; continued growth held); data-symbol phase 2 partial (3 kinds, own budget, TPI-only composition, section-map address bounds; publics/procedure composition held)."
   },
-  "distribution_status": "stable: 20.277.481; hosted CI green (Python 3.10 + 3.13, 2026-12-21); frozen release",
+  "distribution_status": "stable: 21.280.484; hosted CI pending (since 2026-12-21); frozen release",
   "license": "MIT",
-  "version": "20.277.481"
+  "version": "21.280.484"
 }

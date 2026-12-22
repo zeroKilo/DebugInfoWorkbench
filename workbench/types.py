@@ -64,3 +64,17 @@ class TypeIndex:
                 for m in rows):
             complete = False
         return rows, complete
+
+    def _fieldlist_chain(self,first):
+        """Record indices of a valid LF_INDEX chain (first..final), or None."""
+        chain=[];seen=set();current=first
+        for _ in range(1024):
+            if current in seen:return None
+            seen.add(current)
+            record=self.get(current)
+            if record is None or record.kind!=0x1203:return None
+            chain.append(current)
+            target=codeview.fieldlist_continuation(record.payload)
+            if target is None:return chain
+            current=target
+        return None

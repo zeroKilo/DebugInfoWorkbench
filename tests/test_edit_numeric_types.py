@@ -84,7 +84,7 @@ def completion(source, index, declaration):
                 declaration=declaration)
 
 @pytest.mark.parametrize('arch',['x86','x64'])
-def test_compiler_continuation(arch):
+def test_compiler_continuation(arch, tmp_path):
     p = COMPILER / ('dense-'+arch+'.pdb')
     assert file_sha256(p) == PINS[arch]
     with PDB(p) as db:
@@ -98,12 +98,22 @@ def test_compiler_continuation(arch):
         assert (ids[r.source_node],ids[r.target_node],r.field_offset)==(0x1009,0x1008,len(raw)-4)
         assert not summary['counts'].get('fieldlist_unparsed_records')
         assert raw[-8:] == struct.pack('<HHI',0x1404,0,0x1008)
-    # No single field-list pin can authorize changing two linked records.
+    # The chain is admissible now: the edit rewrites its fragments in place.
     row = edit(p, 0x100a, member('f1000',32768,'cv_uquad'), [member('last',32768,'cv_uquad')])
     draft = model(p)
     draft.add_metadata(draft.fragment(edits=[row]))
-    with pytest.raises(PdbError,match='FIELDLIST_INCOMPLETE'):
-        draft.validate()
+    plan = draft.validate()
+    assert plan['owners'][0]['fixed']['field_list_chain'] == [0x1009, 0x1008]
+    dest = tmp_path / ('cont-'+arch+'.pdb')
+    proof = _save_combined(draft, dest)
+    assert proof['changed_type_indices'] == [0x1008]
+    from workbench.types import TypeIndex
+    with PDB(dest) as db:
+        types = TypeIndex(db.tpi()['records'])
+        members, complete = types.members(types.get(0x100a), allow_nested=False, follow_continuations=True)
+        assert complete and any(m.name == 'last' and m.offset == 32768 for m in members)
+        rows = read_edit_tpi(db, db.tpi()['records']).rows
+        assert rows[0x1009-0x1000][-8:] == struct.pack('<HHI',0x1404,0,0x1008)
 
 @pytest.mark.parametrize('bad', [
     b'\x04\x14\x00\x00\x08\x10',
@@ -208,6 +218,11 @@ def test_size_overflow_is_a_plan_error(tmp_path,mode):
     m.add_metadata(m.fragment(**opts))
     snapshot=m.snapshot()
     out=tmp_path/'out.pdb'
+    if mode=='grow':
+        plan=m.validate()
+        assert plan['owners'][0]['growth']['growth_fragments']>=2
+        assert _save_combined(m,out)['status']=='validated_combined_candidate_published'
+        return
     with pytest.raises(PdbError,match='FIELDLIST_LENGTH_UNSUPPORTED'):
         m.validate()
     with pytest.raises(PdbError,match='FIELDLIST_LENGTH_UNSUPPORTED'):

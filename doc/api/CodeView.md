@@ -12,7 +12,7 @@ workbench.module_symbols.association_candidatesReturn existing reference-backed 
 
 **Signature:** `workbench.module_symbols.association_candidates(pdb, identity=None)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:265](../../workbench/module_symbols.py#L265)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:313](../../workbench/module_symbols.py#L313)
 
 **Inputs:** pdb: open PDB; identity: optional (name, section, offset) triple.
 
@@ -130,11 +130,11 @@ assert cv.decode_type(rec.index, rec.kind, rec.payload) == rec
 
 workbench.procedures.decode_typeValidate and decode a bounded LF_PROCEDURE or LF_MFUNCTION and its argument list.
 
-**Signature:** `workbench.procedures.decode_type(index, type_map, *, verified_unique_forward=False, allow_static_member=False, allow_forward_static_member=False, allow_function_options=False, allow_variadic=False)`
+**Signature:** `workbench.procedures.decode_type(index, type_map, *, verified_unique_forward=False, allow_static_member=False, allow_forward_static_member=False, allow_function_options=False, allow_variadic=False, readonly_profile=False)`
 
 **Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/procedures.py:188](../../workbench/procedures.py#L188)
 
-**Inputs:** index,type_map; verified_unique_forward skips the duplicate forward-name scan only when independently justified; allow_static_member,allow_forward_static_member,allow_function_options,allow_variadic opt into respective bounded forms.
+**Inputs:** index,type_map; verified_unique_forward skips the duplicate forward-name scan only when independently justified; allow_static_member,allow_forward_static_member,allow_function_options,allow_variadic opt into respective bounded forms; readonly_profile accepts the observed producer-only x86 conventions, attribute bytes, variadic count encoding, static members and reference-pointer representations for read-only audits (no write admission).
 
 **Returns:** Prototype preserving return/parameter indices, owner/receiver, adjustment, function option bits and variadic state.
 
@@ -155,7 +155,7 @@ workbench.procedures.direct_recordsFind existing inline procedure records, not m
 
 **Signature:** `workbench.procedures.direct_records(data)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/procedures.py:287](../../workbench/procedures.py#L287)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/procedures.py:302](../../workbench/procedures.py#L302)
 
 **Inputs:** data: raw framed symbol stream or None.
 
@@ -248,7 +248,7 @@ workbench.module_symbols.ModuleInfoRepresent one DBI module record.
 
 **Signature:** `workbench.module_symbols.ModuleInfo (record class)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:18](../../workbench/module_symbols.py#L18)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:23](../../workbench/module_symbols.py#L23)
 
 **Constructor:** dataclass fields.
 
@@ -283,7 +283,7 @@ workbench.module_symbols.modulesRead DBI module records and validate stream boun
 
 **Signature:** `workbench.module_symbols.modules(pdb)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:66](../../workbench/module_symbols.py#L66)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:71](../../workbench/module_symbols.py#L71)
 
 **Inputs:** pdb: open PDB instance with DBI stream.
 
@@ -421,7 +421,7 @@ workbench.module_symbols.ProcedureReferenceRepresent an existing global procedur
 
 **Signature:** `workbench.module_symbols.ProcedureReference (record class)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:26](../../workbench/module_symbols.py#L26)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:31](../../workbench/module_symbols.py#L31)
 
 **Constructor:** dataclass fields.
 
@@ -561,7 +561,7 @@ workbench.module_symbols.referencesResolve existing S_PROCREF records to existin
 
 **Signature:** `workbench.module_symbols.references(pdb, *, require_public=False)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:216](../../workbench/module_symbols.py#L216)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:264](../../workbench/module_symbols.py#L264)
 
 **Inputs:** pdb: open PDB; require_public: if True require matching physical public name, section and offset.
 

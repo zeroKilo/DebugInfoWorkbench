@@ -43,3 +43,29 @@ def _fieldlist(raw, plan):
     if len(body) > 0xffff:
         _reject('FIELDLIST_RECORD_LIMIT')
     return struct.pack('<H', len(body)) + body
+
+def _fieldlist_continued(raws, plan, chain):
+    """Rebuild an LF_INDEX chain in place, keeping the fragment member split."""
+    out = []
+    cursor = 0
+    total = len(plan['original_members'])
+    for i, raw in enumerate(raws):
+        last = i == len(raws) - 1
+        payload = raw[4:-8] if not last else raw[4:]
+        parsed, ok = codeview.parse_fieldlist(payload, allow_nested=False)
+        if not ok:
+            _reject('FIELDLIST_CHAIN_PARSE')
+        count = len(parsed)
+        sub = dict(plan, original_members=plan['original_members'][cursor:cursor + count])
+        made = _fieldlist(b'\0\0' + raw[2:4] + payload, sub)
+        new_payload = made[4:]
+        if not last:
+            new_payload += struct.pack('<HHI', 0x1404, 0, chain[i + 1])
+        length = len(new_payload) + 2
+        if length > 0xffff:
+            _reject('FIELDLIST_RECORD_LIMIT')
+        out.append(struct.pack('<H', length) + raw[2:4] + new_payload)
+        cursor += count
+    if cursor != total:
+        _reject('FIELDLIST_CHAIN_MEMBER_COUNT')
+    return out

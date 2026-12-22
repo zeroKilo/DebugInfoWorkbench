@@ -68,6 +68,7 @@ The manifest hashes compact sorted-key UTF-8 canonical JSON excluding `manifest`
 | `procedure_rows` | 64 | 1,024 |
 | `procedure_parameters` | 16 | 4,096 |
 | `procedure_evidence` | 8 | 256 |
+| `data_symbol_rows` | 16 | 1,024 |
 | `dependency_edges` | 1,000,000 | 8,000,000 |
 | `candidate_tpi_records` | 100,000 | 1,000,000 |
 | `candidate_bytes` | 1,073,741,824 | 1,073,741,824 |
@@ -121,7 +122,7 @@ Default up to 16 new rows: required `name`, `segment`, `offset`, `flags`, `evide
 
 ## Data symbol additions (`data_symbols`)
 
-V20 P04 first slice: a nonempty list (at most the `public_rows` budget, default 16) of mappings with exactly `name`, `type_index`, `segment`, `offset`, `evidence`. Printable ASCII name 1-128 characters, distinct from every indexed global symbol name; `type_index` must be an existing TPI record index (or a supported scalar); nonzero unsigned 16-bit segment; unsigned 32-bit offset; evidence 12-2048 stripped characters. Each row becomes one appended S_GDATA32 record in the shared symbol stream; the GSI hash index is rebuilt canonically over every indexed global family. Data symbols cannot be combined with other operations (`DATA_SYMBOL_COMPOSITION_HELD`).
+V21 P04: a nonempty list (at most the `data_symbol_rows` budget, default 16) of mappings with `name`, `type_index`, `segment`, `offset`, `evidence` and optional `kind`: `gdata32` (default, S_GDATA32 0x110d), `ldata32` (S_LDATA32 0x110c) or `gthread32` (S_GTHREAD32 0x1113); the record layout is the same (type u32, offset u32, segment u16, name, NUL). The segment must name a DBI section-map section and the offset must lie inside that section's length (`ADDRESS_OUT_OF_SECTION`); reuse of an address that already has a data symbol or a public is not rejected (MSVC aliases addresses) but reported in the plan as `data_symbol_address_observations` (lists of names for existing_data_symbol_clashes / public_address_clashes). Printable ASCII name 1-128 characters, distinct from every indexed global symbol name; `type_index` must be an existing TPI record index (or a supported scalar); nonzero unsigned 16-bit segment; unsigned 32-bit offset; evidence 12-2048 stripped characters. Each row becomes one appended S_GDATA32 record in the shared symbol stream; the GSI hash index is rebuilt canonically over every indexed global family. Data symbols cannot be combined with other operations (`DATA_SYMBOL_COMPOSITION_HELD`).
 
 ## Optional direct PE binding
 

@@ -254,7 +254,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 265,
+      "line": 313,
       "implementation": "workbench.module_symbols.association_candidates",
       "signature": "(pdb, identity=None)"
     },
@@ -265,7 +265,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 18,
+      "line": 23,
       "implementation": "workbench.module_symbols.ModuleInfo",
       "signature": null,
       "bases": [],
@@ -307,7 +307,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 66,
+      "line": 71,
       "implementation": "workbench.module_symbols.modules",
       "signature": "(pdb)"
     },
@@ -318,7 +318,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 26,
+      "line": 31,
       "implementation": "workbench.module_symbols.ProcedureReference",
       "signature": null,
       "bases": [],
@@ -395,7 +395,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 216,
+      "line": 264,
       "implementation": "workbench.module_symbols.references",
       "signature": "(pdb, *, require_public=False)"
     },
@@ -430,7 +430,7 @@
       "source": "workbench/procedures.py",
       "line": 188,
       "implementation": "workbench.procedures.decode_type",
-      "signature": "(index, type_map, *, verified_unique_forward=False, allow_static_member=False, allow_forward_static_member=False, allow_function_options=False, allow_variadic=False)"
+      "signature": "(index, type_map, *, verified_unique_forward=False, allow_static_member=False, allow_forward_static_member=False, allow_function_options=False, allow_variadic=False, readonly_profile=False)"
     },
     {
       "api": "workbench.procedures.direct_records",
@@ -439,7 +439,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/procedures.py",
-      "line": 287,
+      "line": 302,
       "implementation": "workbench.procedures.direct_records",
       "signature": "(data)"
     },

@@ -89,7 +89,7 @@ def _line_ranges(raw, mod, c11, c13, limit, global_starts):
         kind, size = struct.unpack_from('<II', raw, pos)
         pos += 8
         end = pos + size
-        _require(kind in (0xf2, 0xf4, 0xf6) and end <= stop and size and size % 4 == 0, 'C13_EXTENT')
+        _require(kind in (0xf2, 0xf4, 0xf6, 0xf7, 0xf8) and end <= stop and size and size % 4 == 0, 'C13_EXTENT')
         if kind == 0xf2:  # DEBUG_S_LINES. Check ranges and the extent of each file block.
             _require(size >= 24, 'C13_LINES')
             off, section, flags, length = struct.unpack_from('<IHHI', raw, pos)
@@ -102,10 +102,31 @@ def _line_ranges(raw, mod, c11, c13, limit, global_starts):
                          and cursor + extent <= end, 'C13_BLOCK')
                 cursor += extent
             ranges[(section, off, length)] += 1
-        elif kind == 0xf6:  # DEBUG_S_INLINEELINES (MSVC): normal signature only.
+        elif kind == 0xf6:  # DEBUG_S_INLINEELINES (MSVC)
             _require(size >= 4, 'C13_INLINE')
             signature = struct.unpack_from('<I', raw, pos)[0]
-            _require(signature == 0 and (size - 4) % 12 == 0, 'C13_INLINE')
+            if signature == 0:
+                _require((size - 4) % 12 == 0, 'C13_INLINE')
+            elif signature == 1:  # InlineeSourceLineEx: 12 bytes + count + count*4
+                cursor = pos + 4
+                while cursor < end:
+                    _require(cursor + 16 <= end, 'C13_INLINE')
+                    count = struct.unpack_from('<I', raw, cursor + 12)[0]
+                    cursor += 16 + count * 4
+                    _require(cursor <= end, 'C13_INLINE')
+                _require(cursor == end, 'C13_INLINE')
+            else:
+                _require(False, 'C13_INLINE')
+        elif kind == 0xf7:  # DEBUG_S_CROSSSCOPEIMPORTS: (scope u32, count u32, ids)
+            cursor = pos
+            while cursor < end:
+                _require(cursor + 8 <= end, 'C13_EXTENT')
+                count = struct.unpack_from('<I', raw, cursor + 4)[0]
+                cursor += 8 + count * 4
+                _require(cursor <= end, 'C13_EXTENT')
+            _require(cursor == end, 'C13_EXTENT')
+        elif kind == 0xf8:  # DEBUG_S_CROSSSCOPEEXPORTS: (local u32, global u32) pairs
+            _require(size % 8 == 0, 'C13_EXTENT')
         pos = end
     return ranges
 
@@ -117,12 +138,12 @@ def _module_table(db, descriptors, owners, limit):
         db.msf.read_stream(db.dbi()['symbol_stream']), 1)}
     for mod, c11, c13 in descriptors:
         raw = db.msf.read_stream(mod.stream)
-        index = modules._procedure_starts(raw, mod.symbol_bytes, modern_only=True, max_records=remaining)
+        spans = Counter()
+        index = modules._procedure_starts(raw, mod.symbol_bytes, modern_only=True, max_records=remaining, spans=spans)
         starts, _, count = index
         remaining -= count
         cache = {(raw, mod.symbol_bytes): index}
         lines = _line_ranges(raw, mod, c11, c13, limit, global_starts)
-        spans = Counter()
         for pos in sorted(starts):
             name, sec, off, length, ti, slot, kind, stop = modules._record_at(
                 raw, pos, mod.symbol_bytes, scope_cache=cache)
@@ -130,17 +151,31 @@ def _module_table(db, descriptors, owners, limit):
             _require(struct.unpack_from('<I', raw, pos + 12)[0] == 0, 'PROCEDURE_NEXT')
             _require(gsi._name(raw[pos + 4:pos + size], 35) == name.encode(), 'BACKING_NAME')
             key = sec, off, length
-            spans[key] += 1
             by_position[(mod.index, pos)] = dict(
                 module_index=mod.index, module_stream=mod.stream, module_offset=pos, name=name,
                 procedure_kind=kind, procedure_size=size, procedure_sha256=_sha(raw[pos:pos + size]),
                 scope_end=stop, section=sec, section_offset=off, length=length, type_index=ti,
                 type_field_offset=slot, c13_range_multiplicity=lines[key],
                 contribution_offset=_owner(owners, sec, off, length, mod.index))
-        _require(spans == lines, 'C13_PROCEDURE_RANGES')
+        # Read-only producer profile (MSVC): a C13 line block may be wider than
+        # the procedure range (same end / enclosing), and compiler-generated
+        # procedures (ctors/dtors/scalar deleting destructors) may have no line
+        # block at all. A line block must still overlap a code range.
+        covered = 0
+        uncovered = 0
+        for (sec, off, length), amount in spans.items():
+            if any(s2 == sec and lo <= off and off + length <= lo + ll for s2, lo, ll in lines):
+                covered += amount
+            else:
+                uncovered += amount
+        for (sec, lo, ll) in lines:
+            _require(any(s2 == sec and lo <= l2 and l2 + ll2 <= lo + ll for s2, l2, ll2 in spans),
+                     'C13_PROCEDURE_RANGES')
         observations.append(dict(index=mod.index, stream=mod.stream, name=mod.name,
                                  symbol_bytes=mod.symbol_bytes, c13_bytes=c13,
-                                 framed_records=count, procedures=len(starts), sha256=_sha(raw)))
+                                 framed_records=count, procedures=len(starts), sha256=_sha(raw),
+                                 c13_covered_ranges=covered, c13_uncovered_ranges=uncovered,
+                                 c13_line_ranges=sum(lines.values())))
     return by_position, observations
 
 def _type_map(db, limit):
@@ -150,13 +185,15 @@ def _type_map(db, limit):
     _require(first == 0x1000 and 0 <= end - first <= limit, 'TPI_BUDGET')
     hs = struct.unpack_from('<H', tpi, 20)[0]
     _require(5 <= hs < len(db.msf.streams) and hs != 0xffff, 'TPI_HASH_STREAM')
-    indexed_tpi.inspect(tpi, db.msf.read_stream(hs))
+    # Read-only: accept both the crossing layout and the observed sparse
+    # first-start scheme (single_structure); no write admission is implied.
+    indexed_tpi._inspect(tpi, db.msf.read_stream(hs), single_structure=True)
     return {r.index: r for r in db.tpi()['records']}
 
 def _signature(index, types):
     if index == 0:
         return None
-    decoded = procedures.decode_type(index, types, allow_function_options=True)
+    decoded = procedures.decode_type(index, types, allow_function_options=True, readonly_profile=True)
     record = types[index]
     arg = struct.unpack_from('<I', record.payload, 16 if decoded.member else 8)[0]
     return dict(kind=record.kind, argument_list=arg, arity=len(decoded.parameters),

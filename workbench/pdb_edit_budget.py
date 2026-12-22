@@ -35,6 +35,7 @@ class _EditBudget:
     procedure_rows: int = 64
     procedure_parameters: int = 16
     procedure_evidence: int = 8
+    data_symbol_rows: int = 16
     dependency_edges: int = 1000000
     candidate_tpi_records: int = 100000
     candidate_bytes: int = 1 << 30
@@ -64,7 +65,7 @@ _CEILINGS = dict(metadata_bytes=64<<20, fixed_rows=100000,
     resize_members=8192, addition_rows=4096, completion_rows=4096,
     # Minimum member has an eight-byte prefix, inline offset, one byte of name and NUL.
     type_members=(65536-4)//12, enum_values=4096, procedure_rows=1024, procedure_parameters=4096,
-    procedure_evidence=256, dependency_edges=8000000,
+    procedure_evidence=256, data_symbol_rows=1024, dependency_edges=8000000,
     candidate_tpi_records=1000000, candidate_bytes=1<<30)
 _DEFAULT_BUDGET = _EditBudget()
 

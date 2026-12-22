@@ -509,6 +509,7 @@ Private immutable execution policy, constructed from `ctx.pdb.edit(..., resource
 | `procedure_rows` | `int` | `64` | Direct procedure declarations per transaction |
 | `procedure_parameters` | `int` | `16` | Direct procedure parameter count |
 | `procedure_evidence` | `int` | `8` | Direct procedure evidence references |
+| `data_symbol_rows` | `int` | `16` | Data symbol rows (gdata32/ldata32/gthread32) per plan |
 | `dependency_edges` | `int` | `1000000` | Graph edges checked after construction |
 | `candidate_tpi_records` | `int` | `100000` | Resulting TPI record count including appended records |
 | `candidate_bytes` | `int` | `1 << 30` | Resulting physical PDB bytes |

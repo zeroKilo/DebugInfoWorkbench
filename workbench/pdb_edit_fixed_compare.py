@@ -1,4 +1,7 @@
 """Independent fixed-size expected-field reconstruction."""
+import struct
+
+from . import codeview
 from .errors import PdbError
 from .pdb_edit_compare import _numeric
 from .udt_member_rename_differential import _members
@@ -39,3 +42,35 @@ def _expected_field(raw, owner):
     if final != owner['desired_members'] or len(expected) > 0xffff:
         _reject('EXPECTED_LAYOUT_OR_LENGTH')
     return len(expected).to_bytes(2, 'little') + expected
+
+def _expected_field_chain(raws, owner, chain):
+    """Independent oracle for an LF_INDEX-linked field-list chain with fixed edits."""
+    out = []
+    cursor = 0
+    final_cursor = 0
+    edits = {r['original']['offset']: r for r in owner['edits']}
+    for i, raw in enumerate(raws):
+        last = i == len(raws) - 1
+        if not last:
+            target = codeview.fieldlist_continuation(raw[4:])
+            if target != chain[i + 1]:
+                _reject('CHAIN_TARGET')
+        payload = raw[4:-8] if not last else raw[4:]
+        fake = struct.pack('<H', len(payload) + 2) + raw[2:4] + payload
+        members = _members(fake)
+        orig = owner['original_members'][cursor:cursor + len(members)]
+        cnt = sum(len(edits[m['offset']]['replacement']) if m['offset'] in edits else 1 for m in orig)
+        final = owner['desired_members'][final_cursor:final_cursor + cnt]
+        sub = dict(owner, original_members=orig, desired_members=final)
+        rec = _expected_field(fake, sub)
+        body = rec[2:]
+        if not last:
+            body += struct.pack('<HHI', 0x1404, 0, chain[i + 1])
+        if len(body) > 0xffff:
+            _reject('CHAIN_FRAGMENT_LENGTH')
+        out.append(struct.pack('<H', len(body)) + body)
+        cursor += len(members)
+        final_cursor += cnt
+    if cursor != len(owner['original_members']) or final_cursor != len(owner['desired_members']):
+        _reject('CHAIN_MEMBER_COUNT')
+    return out

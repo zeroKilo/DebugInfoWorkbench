@@ -186,7 +186,8 @@ def _check_function_options(options, type_map, *, member, return_type, owner,
             raise PdbError('CxxReturnUdt requires complete class or structure return type')
 
 def decode_type(index, type_map, *, verified_unique_forward=False, allow_static_member=False,
-                allow_forward_static_member=False, allow_function_options=False, allow_variadic=False):
+                allow_forward_static_member=False, allow_function_options=False, allow_variadic=False,
+                readonly_profile=False):
     """Validate and decode a fully encoded procedure type and argument list."""
     rec=type_map.get(index)
     if rec is None or rec.kind not in (LF_PROCEDURE,LF_MFUNCTION):
@@ -200,24 +201,35 @@ def decode_type(index, type_map, *, verified_unique_forward=False, allow_static_
         if len(b)!=12:raise PdbError('Malformed LF_PROCEDURE body')
         ret,cc,attributes,count,args=struct.unpack('<IBBHI',b)
         owner=this=None;adjust=0
-    if cc!=CV_CALL_NEAR_C or (attributes!=0 and not allow_function_options):
+    if readonly_profile:
+        # Read-only producer observation (module audit): the x86 family uses
+        # near C/fast/std/sys and thiscall; attributes are opaque flags here.
+        if cc not in (0x00,0x04,0x07,0x0b,0x0c):
+            raise PdbError('Unsupported procedure attributes/calling convention')
+    elif cc!=CV_CALL_NEAR_C or (attributes!=0 and not allow_function_options):
         raise PdbError('Unsupported procedure attributes/calling convention')
     argrec=type_map.get(args)
     if argrec is None or argrec.kind!=LF_ARGLIST or len(argrec.payload)<4:
         raise PdbError('Missing LF_ARGLIST')
     num=struct.unpack_from('<I',argrec.payload)[0]
-    if num!=count or len(argrec.payload)!=4+num*4:
-        raise PdbError('Argument count/length mismatch')
-    params=struct.unpack_from('<%dI'%num,argrec.payload,4) if num else ()
+    length_ok = len(argrec.payload)==4+num*4
+    params=struct.unpack_from('<%dI'%num,argrec.payload,4) if num and length_ok else ()
     variadic = bool(params and params[-1] == 0)
-    if ret == 0 or (0 in params and (not allow_variadic or not variadic or not 2<=len(params)<=4097 or 0 in params[:-1] or attributes)):
+    if readonly_profile and length_ok and num == count+1 and variadic:
+        count = num  # producer encoding: count excludes the variadic marker
+    if num!=count or not length_ok:
+        raise PdbError('Argument count/length mismatch')
+    if readonly_profile:
+        if ret == 0 or (0 in params and (not variadic or not 1<=len(params)<=4098 or 0 in params[:-1])):
+            raise PdbError('Unsupported or malformed variadic argument marker')
+    elif ret == 0 or (0 in params and (not allow_variadic or not variadic or not 2<=len(params)<=4097 or 0 in params[:-1] or attributes)):
         raise PdbError('Unsupported or malformed variadic argument marker')
     if variadic:
         params = params[:-1]
     for typ in (ret, *params, *((owner,this) if member else ())):
         if typ>=0x1000 and typ not in type_map:
             raise PdbError('Dangling procedure type reference: 0x%x'%typ)
-        if typ>=0x1000:
+        if typ>=0x1000 and not readonly_profile:
             decode_reference(typ,type_map)
     for typ in (ret, *params):
         cursor=typ; visited=set()
@@ -235,8 +247,10 @@ def decode_type(index, type_map, *, verified_unique_forward=False, allow_static_
         if owner_record is None:
             raise PdbError('Missing method owner')
         owner_forward=bool(owner_record.forward)
-        if owner_forward:
+        if owner_forward and not readonly_profile:
             _checked_forward_owner(owner,type_map, verified_unique=verified_unique_forward)
+        if this == 0 and readonly_profile:
+            return Prototype(index,True,ret,tuple(params),cc,owner,None,0,False,owner_forward,attributes,variadic)
         if this == 0 and allow_static_member:
             if (owner_forward and not allow_forward_static_member or
                     owner_record.kind not in (codeview.LF_CLASS,codeview.LF_STRUCTURE) or adjust != 0):
@@ -248,9 +262,9 @@ def decode_type(index, type_map, *, verified_unique_forward=False, allow_static_
         if th is None or th.kind!=LF_POINTER or len(th.payload)!=8:
             raise PdbError('Method this-type must be LF_POINTER')
         pointee,attr=struct.unpack_from('<II',th.payload)
-        if (attr&31)!=PTR_NEAR64 or (attr>>5)&7 or ((attr>>13)&0x3f)!=PTR_SIZE64:
+        if not readonly_profile and ((attr&31)!=PTR_NEAR64 or (attr>>5)&7 or ((attr>>13)&0x3f)!=PTR_SIZE64):
             raise PdbError('Unsupported method this-pointer representation')
-        if owner_forward:
+        if owner_forward and not readonly_profile:
             # Accept the real compiler's 0x1040c (pointer const bit) AND the
             # writer's 0x1000c.  That bit does *not* mean a const receiver:
             # LF_MODIFIER(const Owner) is required for that classification.
@@ -262,8 +276,9 @@ def decode_type(index, type_map, *, verified_unique_forward=False, allow_static_
             if volatile:raise PdbError('Volatile member receiver unsupported')
         if pointee!=owner:
             raise PdbError('Method this pointer does not reference owner')
-    _check_function_options(attributes,type_map,member=member,return_type=ret,owner=owner,
-                            receiver_const=receiver_const,is_static=False,adjustment=adjust)
+    if not readonly_profile:
+        _check_function_options(attributes,type_map,member=member,return_type=ret,owner=owner,
+                                receiver_const=receiver_const,is_static=False,adjustment=adjust)
     return Prototype(index,member,ret,tuple(params),cc,owner,this,adjust,receiver_const,owner_forward,attributes,variadic)
 
 def _raw_spans(data, alignment):

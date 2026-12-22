@@ -10,8 +10,8 @@ from .pdb_edit_compare import _numeric, compare_expected_tpi, compare_stream_cha
 from .public_append_differential import _compare_public_append
 from .pdb import PDB
 from .pdb_edit_stream_roles import _check_public_stream_roles, _check_type_stream_roles, _check_block_roles
-from .pdb_edit_fixed_compare import _expected_field
-from .pdb_edit_resize_compare import _field, _expected_owner
+from .pdb_edit_fixed_compare import _expected_field, _expected_field_chain
+from .pdb_edit_resize_compare import _field, _expected_owner, _field_fragments
 from .types import TypeIndex
 from .udt_member_rename_differential import _records
 from .util import file_sha256
@@ -117,12 +117,40 @@ def compare_combined(source, candidate, plan, *, budget=None):
         if hashlib.sha256(raw).hexdigest() != r['record_sha256'] or hashlib.sha256(field).hexdigest() != r['field_list_sha256']:
             _reject('RECORD_PIN')
         f, g = r['fixed'], r['growth']
-        desired = _expected_field(field, f) if f is not None else field
-        if g is not None:
-            # Independently reconstruct the append after fixed edits, retaining
-            # the original root-member offsets and final desired declarations.
-            layout = g if f is None else dict(g, original_members=f['desired_members'], members=r['members'])
-            desired = _field(desired, layout)
+        chain = None if f is None else f.get('field_list_chain')
+        gfrag = g is not None and bool(g.get('growth_fragments'))
+        desired = None
+        if gfrag:
+            if f is not None or chain is not None or len(expected) != len(original):
+                _reject('GROWTH_FRAGMENT_STATE')
+            recs = _field_fragments(field, g, 0x1000 + len(original))
+            if len(recs) != g['growth_fragments']:
+                _reject('GROWTH_FRAGMENT_COUNT')
+            if recs[0] != field:
+                expected[fi - 0x1000] = recs[0]
+                fields.add(fi)
+            for rec in recs[1:]:
+                expected.append(rec)
+                fields.add(0x1000 + len(expected) - 1)
+        elif chain:
+            if g is not None:
+                _reject('CONTINUED_GROWTH_HELD')
+            raws = [original[ix - 0x1000] for ix in chain]
+            pins = f.get('field_list_chain_pins') or []
+            if len(pins) != len(chain) or any(hashlib.sha256(rw).hexdigest() != pin for rw, pin in zip(raws, pins)):
+                _reject('CHAIN_PIN')
+            wanted = _expected_field_chain(raws, f, chain)
+            for ix, rec in zip(chain, wanted):
+                if rec != original[ix - 0x1000]:
+                    expected[ix - 0x1000] = rec
+                    fields.add(ix)
+        else:
+            desired = _expected_field(field, f) if f is not None else field
+            if g is not None:
+                # Independently reconstruct the append after fixed edits, retaining
+                # the original root-member offsets and final desired declarations.
+                layout = g if f is None else dict(g, original_members=f['desired_members'], members=r['members'])
+                desired = _field(desired, layout)
         count = len(r['members'])
         owner = raw[:4] + count.to_bytes(2,'little') + raw[6:]
         if g is not None:
@@ -132,10 +160,11 @@ def compare_combined(source, candidate, plan, *, budget=None):
         if owner != raw:
             expected[oi-0x1000] = owner
             named[oi] = r['name']
-        if desired != field:
+        if chain is None and desired is not None and desired != field:
             expected[fi-0x1000] = desired
             fields.add(fi)
-        members, complete = new_types.members(new, allow_nested=False)
+        members, complete = new_types.members(new, allow_nested=False,
+                                              follow_continuations=chain is not None or gfrag)
         if not complete or [dict(name=m.name, type_index=m.type_index, offset=m.offset) for m in members] != r['members']:
             _reject('CANDIDATE_MEMBER_INVENTORY')
     additions = plan.get('additions',[])
@@ -323,6 +352,11 @@ def compare_combined(source, candidate, plan, *, budget=None):
         symbol_roles={sid,pid}
         for stream in symbol_roles:
             type_view[stream]=x[stream]
+    if plan.get('data_symbols'):
+        with PDB(source) as pdb:
+            _data_dbi=pdb.dbi()
+        for stream in (_data_dbi['symbol_stream'],_data_dbi['global_stream']):
+            type_view[stream]=x[stream]
     if plan["owners"] or additions or completions or procs:
         # Publics do not change TPI: a single structure addition paired with
         # public additions is still the isolated block-start TPI write.
@@ -364,7 +398,7 @@ def compare_combined(source, candidate, plan, *, budget=None):
                 _reject('DATA_SYMBOL_FRAMING')
             size=int.from_bytes(added[pos:pos+2],'little'); kind=int.from_bytes(added[pos+2:pos+4],'little')
             end=pos+2+size
-            if kind!=0x110d or end>len(added):
+            if kind not in (0x110d,0x110c,0x1113) or end>len(added):
                 _reject('DATA_SYMBOL_RECORD')
             body=added[pos+4:end]
             if len(body)<12 or not body.endswith(b'\0'):
@@ -374,9 +408,10 @@ def compare_combined(source, candidate, plan, *, budget=None):
                 nm=body[10:].split(b'\0',1)[0].decode('ascii')
             except UnicodeDecodeError:
                 _reject('DATA_SYMBOL_NAME')
-            got.append((nm,typ,seg,off)); pos=end
-        expected=[(r['name'],r['type_index'],r['segment'],r['offset']) for r in data_plan]
-        if got!=expected:
+            got.append((kind,nm,typ,seg,off)); pos=end
+        name_to_kind={'gdata32':0x110d,'ldata32':0x110c,'gthread32':0x1113}
+        expected_data=[(name_to_kind[r.get('kind','gdata32')],r['name'],r['type_index'],r['segment'],r['offset']) for r in data_plan]
+        if got!=expected_data:
             _reject('DATA_SYMBOL_IDENTITY')
         from . import gsi
         if newg!=gsi.rebuild_indexed(news,max_symbols=budget.candidate_symbols):

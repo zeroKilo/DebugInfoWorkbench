@@ -1,5 +1,11 @@
 # Qualification record
 
+**21.280.484 — stable (2026-12-21).** Based on immutable 20.277.481 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
+
+## V21 qualification (2026-12-21)
+
+Module-procedure audit closure (read-only): scope vocabulary S_SEPCODE/S_INLINESITE(2)/S_INLINESITE_END/S_THUNK32, C13 coverage rule (wider line blocks; 42 compiler-generated special members have no line block), 0xf6 signature 1, 0xf7, 0xf8, read-only sparse first-start TPI, decode_type readonly_profile (x86 conventions, variadic count encoding, static members), explicit max_records 1,000,000 for 4 pairs → modules 60/62 accepted_read_only; the 2 zlib full pairs stay MODULE_AUDIT_STREAM_ROLE (no module streams). Continuation phase 2: editing a compiler-continued field list (dense-x86 0x1009→0x1008) — chain pins, per-fragment rebuild, independent chain oracle; saved + LLVM 19.1.7 readback clean — and growth past 65,536 bytes: a 468×128-name struct grown by one member splits into an LF_INDEX chain (0x100C→0x100E, LLVM readback clean). Continued growth of an already-continued owner remains held; growth fragments may compose with additions/completions (see test). Data-symbol phase 2 partial: kinds gdata32/ldata32/gthread32, own data_symbol_rows budget, composition with TPI-only edits (additions/completions), DBI section-map address bounds (ADDRESS_OUT_OF_SECTION) and address-reuse observations; composition with publics/procedure held. Windows 2,229 passed + 4 environment skips + 31 subtests (Python 3.12.14); 2,233 passed, 0 skipped, 31 subtests on Linux as the unprivileged nobody user (Python 3.13.5, WSL2 Debian). Hosted CI pending (since 2026-12-21).
+
 **20.277.481 — stable (2026-12-21).** Based on immutable 19.271.475 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
 
 ## V20 qualification (2026-12-21)

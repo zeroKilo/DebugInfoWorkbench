@@ -209,7 +209,13 @@ class _EditMetadata:
                 _require(owners[field] == [owner] and field not in continued, 'SHARED_FIELDLIST')
                 _require(_sha(native.rows[owner - first]) == target['record_sha256'] and
                          _sha(native.rows[field - first]) == target['field_list_sha256'], 'RECORD_PIN_MISMATCH')
-                members, complete = index.members(index.get(owner), allow_nested=False)
+                chain = index._fieldlist_chain(field)
+                if chain is not None and len(chain) > 1:
+                    members, complete = index.members(index.get(owner), allow_nested=False,
+                                                      follow_continuations=True)
+                else:
+                    chain = None
+                    members, complete = index.members(index.get(owner), allow_nested=False)
                 _require(complete, 'FIELDLIST_INCOMPLETE')
                 prior = [{'name': m.name, 'offset': m.offset, 'type_index': m.type_index} for m in members]
                 by_offset = {r['original']['offset']: r for r in edits}
@@ -219,8 +225,12 @@ class _EditMetadata:
                          if m['offset'] in by_offset else [m])]
                 _require(len({m['name'] for m in final}) == len(final), 'FINAL_NAME_COLLISION')
                 _require(len(final) <= 65535, 'FINAL_MEMBER_COUNT')
-                plans.append({'target': target, 'size': info['size'], 'original_members': prior,
-                              'desired_members': final, 'edits': edits})
+                row = {'target': target, 'size': info['size'], 'original_members': prior,
+                       'desired_members': final, 'edits': edits}
+                if chain is not None:
+                    row['field_list_chain'] = chain
+                    row['field_list_chain_pins'] = [_sha(native.rows[ix - first]) for ix in chain]
+                plans.append(row)
         self._check_source()
         _require(self.revision() == revision, 'REVISION_DRIFT')
         return {'status': 'FIXED_SIZE_EDIT_PLAN_CHECKED', 'source_sha256': self._digest,
