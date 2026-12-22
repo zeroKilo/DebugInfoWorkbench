@@ -1,5 +1,11 @@
 # Qualification record
 
+**23.283.487 — stable (2026-12-22).** Based on immutable 22.281.485 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
+
+## V23 qualification (2026-12-22)
+
+WBCR-2 compiler-native vtable shape and virtual-method records: Editor.add_vtshape(slots) appends LF_VTSHAPE (count + packed slot-kind nibbles, 0 near, 1 far, 2 near32, 3 far32, 4 unused, 5 near64; an int count = near64 slots); add_pointer accepts an LF_VTSHAPE index; editing.VirtualMethod(name, signature, slot_offset=None, attributes=None) writes LF_ONEMETHOD with an existing LF_MFUNCTION signature — default 0x7 public virtual, 0x13 public introducing virtual when slot_offset (signed 32-bit vbaseoff) is given, or a raw attribute mask (0..0x3ff, mprop 7 rejected). Composition LF_VFUNCTAB → LF_POINTER → LF_VTSHAPE + LF_ONEMETHOD + LF_MEMBER in one UDT works. LLVM 19.1.7 readback: LF_VTSHAPE [size 8], LF_POINTER referent, LF_ONEMETHOD vftable offset 0/8 attrs public intro virtual; rc 0, no diagnostics. API inventory 498 entries; DATA_STRUCTURES 227 fields; tests/test_edit_vtshape_onemethod.py (7). Windows 2,243 passed + 4 environment skips + 31 subtests (Python 3.12.14); 2,247 passed, 0 skipped, 31 subtests on Linux as the unprivileged nobody user (Python 3.13.5, WSL2 Debian). Held: IDA acceptance external (requester); slot descriptors/attribute masks caller-supplied evidence; no automatic vtable discovery or RTTI synthesis. Hosted CI pending (since 2026-12-22).
+
 **22.281.485 — stable (2026-12-22).** Based on immutable 21.280.484 STABLE. The 24-item limitations register, including the inherited GW11 native-format defect, remains authoritative for scope.
 
 ## V22 qualification (2026-12-22)

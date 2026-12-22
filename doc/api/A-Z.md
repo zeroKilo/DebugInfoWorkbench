@@ -20,6 +20,7 @@
 | [`workbench.editing.Editor.add_procedure_type`](Types.md#workbencheditingeditoradd_procedure_type) | Types | reference-scope |
 | [`workbench.editing.Editor.add_reference`](Types.md#workbencheditingeditoradd_reference) | Types | reference-scope |
 | [`workbench.editing.Editor.add_structure`](Types.md#workbencheditingeditoradd_structure) | Types | reference-scope |
+| [`workbench.editing.Editor.add_vtshape`](Types.md#workbencheditingeditoradd_vtshape) | Types | reference-scope |
 | [`ctx.progress.advance`](Progress.md#ctxprogressadvance) | Progress | reference-scope |
 | [`workbench.research.DependencyIndex.affected`](Database.md#workbenchresearchdependencyindexaffected) | Database | reference-scope |
 | [`workbench.symbols.SymbolIndex.aliases`](PDB.md#workbenchsymbolssymbolindexaliases) | PDB | reference-scope |
@@ -496,6 +497,7 @@
 | [`workbench.archive.Archive.verify`](Files.md#workbencharchivearchiveverify) | Files | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.verify_companion`](PDB.md#workbenchpdb_builderpdbbuilderverify_companion) | PDB | reference-scope |
 | [`workbench.editing.VFuncTab`](Types.md#workbencheditingvfunctab) | Types | reference-scope |
+| [`workbench.editing.VirtualMethod`](Types.md#workbencheditingvirtualmethod) | Types | reference-scope |
 | [`workbench.errors.WorkbenchError`](Utilities.md#workbencherrorsworkbencherror) | Utilities | reference-scope |
 | [`workbench.graph_contract.Edge.writable_candidate`](Types.md#workbenchgraph_contractedgewritable_candidate) | Types | reference-scope |
 | [`workbench.seed_audit.write_audit`](Validation.md#workbenchseed_auditwrite_audit) | Validation | reference-scope |

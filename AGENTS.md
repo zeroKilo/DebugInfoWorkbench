@@ -6,7 +6,7 @@ This repository provides a programmable Python toolkit for inspecting native bin
 
 Use these instructions both when working on the library itself and when using it to research a separate program. Respect the user's authorization, the surrounding environment's rules, and the provenance and permitted use of inputs. Do not execute target binaries merely to inspect them.
 
-This is the 22.281.485 stable edition, based on the immutable 21.280.484 STABLE archive accepted on 2026-12-22. Hosted CI pending (since 2026-12-22). Check `metadata/VERSION_HISTORY.json` and the actual implementation before assuming any capability. Both formats now use unified creation workflows. The public-facing rename does not change Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped and has no public entry point. See [source provenance](doc/release/SOURCE_PROVENANCE.md).
+This is the 23.283.487 stable edition, based on the immutable 22.281.485 STABLE archive accepted on 2026-12-22. Hosted CI pending (since 2026-12-22). Check `metadata/VERSION_HISTORY.json` and the actual implementation before assuming any capability. Both formats now use unified creation workflows. The public-facing rename does not change Python imports (`workbench`) or the `workbench.py` entry point. The optional engine-specific reader is not shipped and has no public entry point. See [source provenance](doc/release/SOURCE_PROVENANCE.md).
 
 ## Start here
 

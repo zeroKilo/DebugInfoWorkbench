@@ -5061,7 +5061,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 86,
+      "line": 102,
       "implementation": "workbench.editing.Base",
       "signature": null,
       "bases": [],
@@ -5145,7 +5145,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1329,
+      "line": 1408,
       "implementation": "workbench.editing.edit",
       "signature": "(source)"
     },
@@ -5156,7 +5156,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 196,
+      "line": 212,
       "implementation": "workbench.editing.Editor",
       "signature": "(source)",
       "bases": [],
@@ -5189,7 +5189,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 411,
+      "line": 463,
       "implementation": "workbench.editing.Editor.add_array",
       "signature": "(element, count, *, index_type='uint32')"
     },
@@ -5200,7 +5200,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 312,
+      "line": 364,
       "implementation": "workbench.editing.Editor.add_callable_pointer",
       "signature": "(signature_index: int, *, pointer_width: int=8) -> int"
     },
@@ -5211,7 +5211,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 647,
+      "line": 726,
       "implementation": "workbench.editing.Editor.add_enum",
       "signature": "(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)"
     },
@@ -5222,7 +5222,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 632,
+      "line": 711,
       "implementation": "workbench.editing.Editor.add_enum_forward",
       "signature": "(name, *, underlying='int32', unique_name=None, exact_cv=False)"
     },
@@ -5233,7 +5233,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 436,
+      "line": 488,
       "implementation": "workbench.editing.Editor.add_forward",
       "signature": "(name, *, kind='struct')"
     },
@@ -5244,7 +5244,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 347,
+      "line": 399,
       "implementation": "workbench.editing.Editor.add_modifier",
       "signature": "(target, *, const=False, volatile=False, _fresh_void=False)"
     },
@@ -5255,7 +5255,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 304,
+      "line": 320,
       "implementation": "workbench.editing.Editor.add_pointer",
       "signature": "(pointee, *, const=False)"
     },
@@ -5266,7 +5266,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 932,
+      "line": 1011,
       "implementation": "workbench.editing.Editor.add_procedure_type",
       "signature": "(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, evidence=(), _allow_staged_forward=False, _fresh_static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())"
     },
@@ -5277,7 +5277,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 363,
+      "line": 415,
       "implementation": "workbench.editing.Editor.add_reference",
       "signature": "(referent, *, const=False, rvalue=False)"
     },
@@ -5288,9 +5288,20 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 566,
+      "line": 645,
       "implementation": "workbench.editing.Editor.add_structure",
       "signature": "(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())"
+    },
+    {
+      "api": "workbench.editing.Editor.add_vtshape",
+      "category": "Types",
+      "surface": "direct",
+      "kind": "method",
+      "status": "reference-scope",
+      "source": "workbench/editing.py",
+      "line": 335,
+      "implementation": "workbench.editing.Editor.add_vtshape",
+      "signature": "(slots)"
     },
     {
       "api": "workbench.editing.Editor.apply_type_repair_batch",
@@ -5299,7 +5310,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 856,
+      "line": 935,
       "implementation": "workbench.editing.Editor.apply_type_repair_batch",
       "signature": "(plan)"
     },
@@ -5310,7 +5321,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1075,
+      "line": 1154,
       "implementation": "workbench.editing.Editor.assess_procedure_association",
       "signature": "(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)"
     },
@@ -5321,7 +5332,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1147,
+      "line": 1226,
       "implementation": "workbench.editing.Editor.assess_public_procedure_association",
       "signature": "(name, segment, offset, procedure_index, *, length=None, module_index=None, evidence=None)"
     },
@@ -5332,7 +5343,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1165,
+      "line": 1244,
       "implementation": "workbench.editing.Editor.assess_public_procedure_batch",
       "signature": "(requests)"
     },
@@ -5343,7 +5354,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 763,
+      "line": 842,
       "implementation": "workbench.editing.Editor.assess_type_repair_batch",
       "signature": "(plan)"
     },
@@ -5354,7 +5365,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1158,
+      "line": 1237,
       "implementation": "workbench.editing.Editor.associate_public_procedure",
       "signature": "(name, segment, offset, procedure_index, *, length, module_index, evidence)"
     },
@@ -5365,7 +5376,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1228,
+      "line": 1307,
       "implementation": "workbench.editing.Editor.associate_public_procedure_batch",
       "signature": "(requests)"
     },
@@ -5376,7 +5387,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1119,
+      "line": 1198,
       "implementation": "workbench.editing.Editor.associate_verified_procedure",
       "signature": "(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)"
     },
@@ -5387,7 +5398,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1257,
+      "line": 1336,
       "implementation": "workbench.editing.Editor.build_tpi",
       "signature": "()"
     },
@@ -5398,7 +5409,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 663,
+      "line": 742,
       "implementation": "workbench.editing.Editor.complete_enum_forward",
       "signature": "(name, enumerators, underlying, evidence)"
     },
@@ -5409,7 +5420,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 717,
+      "line": 796,
       "implementation": "workbench.editing.Editor.complete_enum_unknown_underlying_forward",
       "signature": "(name, enumerators, underlying, *, evidence, owners)"
     },
@@ -5420,7 +5431,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 581,
+      "line": 660,
       "implementation": "workbench.editing.Editor.complete_forward",
       "signature": "(name, size, fields=(), *, bases=(), allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())"
     },
@@ -5431,7 +5442,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1044,
+      "line": 1123,
       "implementation": "workbench.editing.Editor.link_direct_procedure",
       "signature": "(name, segment, offset, procedure_index)"
     },
@@ -5442,7 +5453,7 @@
       "kind": "property",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 244,
+      "line": 260,
       "implementation": "workbench.editing.Editor.next_index",
       "signature": null,
       "annotation": null
@@ -5454,7 +5465,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1274,
+      "line": 1353,
       "implementation": "workbench.editing.Editor.save",
       "signature": "(output)"
     },
@@ -5507,7 +5518,7 @@
       "kind": "class",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 75,
+      "line": 91,
       "implementation": "workbench.editing.Reference",
       "signature": null,
       "bases": [],
@@ -5548,6 +5559,43 @@
           "name": "pointer_type",
           "annotation": "int | str",
           "default": null
+        }
+      ],
+      "observed_init_attributes": [],
+      "context_manager": false,
+      "constructor_note": "dataclass fields"
+    },
+    {
+      "api": "workbench.editing.VirtualMethod",
+      "category": "Types",
+      "surface": "direct",
+      "kind": "class",
+      "status": "reference-scope",
+      "source": "workbench/editing.py",
+      "line": 75,
+      "implementation": "workbench.editing.VirtualMethod",
+      "signature": null,
+      "bases": [],
+      "declared_fields": [
+        {
+          "name": "name",
+          "annotation": "str",
+          "default": null
+        },
+        {
+          "name": "signature",
+          "annotation": "int | str",
+          "default": null
+        },
+        {
+          "name": "slot_offset",
+          "annotation": "int | None",
+          "default": "None"
+        },
+        {
+          "name": "attributes",
+          "annotation": "int | None",
+          "default": "None"
         }
       ],
       "observed_init_attributes": [],
@@ -6908,8 +6956,8 @@
   ],
   "discovery": {
     "modules": 153,
-    "named_declarations": 704,
-    "selected_declarations": 495,
+    "named_declarations": 706,
+    "selected_declarations": 497,
     "unclassified_declarations": 209,
     "excluded_names_sha256": "dc80b625df76e17a8f9a86544c8d48493cbc4131596205096ffed4646c520d61"
   },

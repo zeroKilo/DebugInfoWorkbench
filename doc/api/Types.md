@@ -38,7 +38,7 @@ workbench.editing.Editor.add_arrayDescribe a fixed-size contiguous array.
 
 **Signature:** `workbench.editing.Editor.add_array(element, count, *, index_type='uint32')`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:411](../../workbench/editing.py#L411)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:463](../../workbench/editing.py#L463)
 
 **Inputs:** element: complete type with known width; count: positive integer; index_type: resolvable CodeView index type, default uint32.
 
@@ -62,7 +62,7 @@ workbench.editing.Editor.add_callable_pointerCreate an ordinary near64 pointer t
 
 **Signature:** `workbench.editing.Editor.add_callable_pointer(signature_index: int, *, pointer_width: int=8) -> int`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:312](../../workbench/editing.py#L312)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:364](../../workbench/editing.py#L364)
 
 **Inputs:** signature_index: existing LF_PROCEDURE or LF_MFUNCTION index; pointer_width must be 8.
 
@@ -86,7 +86,7 @@ workbench.editing.Editor.add_enumAuthor a complete enum with explicit enumerator
 
 **Signature:** `workbench.editing.Editor.add_enum(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:647](../../workbench/editing.py#L647)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:726](../../workbench/editing.py#L726)
 
 **Inputs:** name: unique name; values: iterable of (enumerator name, integer value) pairs; underlying: supported integral primitive name; unique_name: optional decorated identity (requires exact_cv); exact_cv: also admits exact CodeView integral primitive names; explicit_empty_fieldlist: emit an empty list when there are no enumerators.
 
@@ -110,7 +110,7 @@ workbench.editing.Editor.add_enum_forwardCreate an empty forward enum with an ex
 
 **Signature:** `workbench.editing.Editor.add_enum_forward(name, *, underlying='int32', unique_name=None, exact_cv=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:632](../../workbench/editing.py#L632)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:711](../../workbench/editing.py#L711)
 
 **Inputs:** name: unique name; underlying: supported integral primitive; unique_name: optional decorated name; exact_cv: enables exact CV integral names and decorated identity.
 
@@ -134,7 +134,7 @@ workbench.editing.Editor.add_forwardReserve an incomplete type identity.
 
 **Signature:** `workbench.editing.Editor.add_forward(name, *, kind='struct')`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:436](../../workbench/editing.py#L436)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:488](../../workbench/editing.py#L488)
 
 **Inputs:** name: unique type name; kind: struct, class, union or enum.
 
@@ -158,7 +158,7 @@ workbench.editing.Editor.add_modifierAppend a modifier that qualifies the target
 
 **Signature:** `workbench.editing.Editor.add_modifier(target, *, const=False, volatile=False, _fresh_void=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:347](../../workbench/editing.py#L347)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:399](../../workbench/editing.py#L399)
 
 **Inputs:** target: value type/name/index; const and volatile: booleans, at least one true; _fresh_void: internal isolated-profile flag.
 
@@ -181,7 +181,7 @@ workbench.editing.Editor.add_pointerAppend an ordinary eight-byte near64 pointer
 
 **Signature:** `workbench.editing.Editor.add_pointer(pointee, *, const=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:304](../../workbench/editing.py#L304)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:320](../../workbench/editing.py#L320)
 
 **Inputs:** pointee: builtin, unique name or type index; const: qualifies pointer itself.
 
@@ -204,7 +204,7 @@ workbench.editing.Editor.add_procedure_typeAuthor a candidate function or method
 
 **Signature:** `workbench.editing.Editor.add_procedure_type(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, evidence=(), _allow_staged_forward=False, _fresh_static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:932](../../workbench/editing.py#L932)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1011](../../workbench/editing.py#L1011)
 
 **Inputs:** return_type: builtin name/index/Reference or void; parameters: sequence of fixed argument types; owner: optional class/struct name or index; this_const: qualifier on instance receiver; is_static: static method; evidence: nonempty iterable of reference strings; function_options and option_evidence: explicit ABI assertions; variadic and variadic_evidence: explicit ellipsis assertion. Underscore-prefixed flags are internal metadata integration switches, not recommended task inputs.
 
@@ -228,7 +228,7 @@ workbench.editing.Editor.add_referenceBuild an eight-byte lvalue/rvalue referenc
 
 **Signature:** `workbench.editing.Editor.add_reference(referent, *, const=False, rvalue=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:363](../../workbench/editing.py#L363)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:415](../../workbench/editing.py#L415)
 
 **Inputs:** referent: type/name/index; const: qualifies referent via LF_MODIFIER; rvalue: selects rvalue mode.
 
@@ -251,7 +251,7 @@ workbench.editing.Editor.add_structureAuthor a complete UDT using explicit physi
 
 **Signature:** `workbench.editing.Editor.add_structure(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:566](../../workbench/editing.py#L566)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:645](../../workbench/editing.py#L645)
 
 **Inputs:** name: unique type name; size: positive native byte size; fields: Field/BitField sequence; bases: Base sequence; kind: struct/class/union; allow_gaps: permits uncovered storage explicitly; overlap_pairs: approved two-name frozensets; udt_properties: 0 or fresh-only 0x0002; property_evidence: nonempty references when asserting properties.
 
@@ -267,6 +267,30 @@ workbench.editing.Editor.add_structureAuthor a complete UDT using explicit physi
 ed = editing.edit(source)
 i = ed.add_structure("TutorialValue", 4, [editing.Field("value", "int32", 0)])
 assert ed.by_index[i].size == 4
+```
+
+## `workbench.editing.Editor.add_vtshape`
+
+workbench.editing.Editor.add_vtshapeAppend an LF_VTSHAPE (0x000a) record from generic slot kinds.
+
+**Signature:** `workbench.editing.Editor.add_vtshape(slots)`
+
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:335](../../workbench/editing.py#L335)
+
+**Inputs:** slots — a non-empty sequence of slot-kind integers (0 near, 1 far, 2 near32, 3 far32, 4 unused, 5 near64), or one integer count of near64 slots. Descriptors are packed two per byte, the first slot in the high nibble.
+
+**Returns:** Integer TPI TypeIndex of the new LF_VTSHAPE record.
+
+**Errors and limitations:** Rejects non-integers, values outside 0..5 and empty sequences. The caller supplies the slot descriptor evidence; it does not infer a vtable shape from code or certify an ABI.
+
+**Side effects:** Appends one TPI record in memory only; no source file changes.
+
+**Example:**
+
+```python
+ed = editing.edit(source)
+vts = ed.add_vtshape([5, 5])
+assert ed.by_index[vts].kind == codeview.LF_VTSHAPE
 ```
 
 ## `workbench.layout.align_up`
@@ -297,7 +321,7 @@ workbench.editing.Editor.apply_type_repair_batchStage a batch only after all row
 
 **Signature:** `workbench.editing.Editor.apply_type_repair_batch(plan)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:856](../../workbench/editing.py#L856)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:935](../../workbench/editing.py#L935)
 
 **Inputs:** plan: nonempty list/tuple of dictionaries; name, action (replace_complete or downgrade_forward), evidence with source and abi; optional exact type_index and unique_name for disambiguation. Replacement needs original size, Field/BitField and Base lists; allow_gaps requires gap_source evidence.
 
@@ -322,7 +346,7 @@ workbench.editing.Editor.assess_procedure_associationTriage an existing S_PROCRE
 
 **Signature:** `workbench.editing.Editor.assess_procedure_association(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1075](../../workbench/editing.py#L1075)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1154](../../workbench/editing.py#L1154)
 
 **Inputs:** name: exact symbol spelling; segment: one-based section number; offset: section-relative byte offset; procedure_index: newly authored LF_PROCEDURE/LF_MFUNCTION TypeIndex. evidence: collection of nonempty proof references; targeted_public: require exact public only for selected procedure when True, rather than all references.
 
@@ -346,7 +370,7 @@ workbench.editing.Editor.assess_public_procedure_associationAssess one public-on
 
 **Signature:** `workbench.editing.Editor.assess_public_procedure_association(name, segment, offset, procedure_index, *, length=None, module_index=None, evidence=None)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1147](../../workbench/editing.py#L1147)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1226](../../workbench/editing.py#L1226)
 
 **Inputs:** name: exact symbol spelling; segment: one-based section number; offset: section-relative byte offset; procedure_index: newly authored LF_PROCEDURE/LF_MFUNCTION TypeIndex. length: verified byte extent; module_index: zero-based DBI module index; evidence: dict with nonblank prototype, range and abi strings. The caller must establish the exact source identity, range and module ownership independently. The assessment allows omitted proof inputs to report a hold.
 
@@ -369,7 +393,7 @@ workbench.editing.Editor.assess_public_procedure_batchCheck every requested publ
 
 **Signature:** `workbench.editing.Editor.assess_public_procedure_batch(requests)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1165](../../workbench/editing.py#L1165)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1244](../../workbench/editing.py#L1244)
 
 **Inputs:** requests: nonempty list/tuple of dictionaries containing name, segment, offset, procedure_index, length, module_index and evidence; see single-row association contract.
 
@@ -392,7 +416,7 @@ workbench.editing.Editor.assess_type_repair_batchAssess a bounded batch of same-
 
 **Signature:** `workbench.editing.Editor.assess_type_repair_batch(plan)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:763](../../workbench/editing.py#L763)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:842](../../workbench/editing.py#L842)
 
 **Inputs:** plan: nonempty list/tuple of dictionaries; name, action (replace_complete or downgrade_forward), evidence with source and abi; optional exact type_index and unique_name for disambiguation. Replacement needs original size, Field/BitField and Base lists; allow_gaps requires gap_source evidence.
 
@@ -415,7 +439,7 @@ workbench.editing.Editor.associate_public_procedureStage one qualified public-on
 
 **Signature:** `workbench.editing.Editor.associate_public_procedure(name, segment, offset, procedure_index, *, length, module_index, evidence)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1158](../../workbench/editing.py#L1158)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1237](../../workbench/editing.py#L1237)
 
 **Inputs:** name: exact symbol spelling; segment: one-based section number; offset: section-relative byte offset; procedure_index: newly authored LF_PROCEDURE/LF_MFUNCTION TypeIndex. length: verified byte extent; module_index: zero-based DBI module index; evidence: dict with nonblank prototype, range and abi strings. The caller must establish the exact source identity, range and module ownership independently.
 
@@ -438,7 +462,7 @@ workbench.editing.Editor.associate_public_procedure_batchStage all public-only a
 
 **Signature:** `workbench.editing.Editor.associate_public_procedure_batch(requests)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1228](../../workbench/editing.py#L1228)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1307](../../workbench/editing.py#L1307)
 
 **Inputs:** requests: nonempty list/tuple of dictionaries containing name, segment, offset, procedure_index, length, module_index and evidence; see single-row association contract.
 
@@ -462,7 +486,7 @@ workbench.editing.Editor.associate_verified_procedureStage a type-slot patch via
 
 **Signature:** `workbench.editing.Editor.associate_verified_procedure(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1119](../../workbench/editing.py#L1119)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1198](../../workbench/editing.py#L1198)
 
 **Inputs:** name: exact symbol spelling; segment: one-based section number; offset: section-relative byte offset; procedure_index: newly authored LF_PROCEDURE/LF_MFUNCTION TypeIndex. evidence and targeted_public: same as assess_procedure_association.
 
@@ -531,7 +555,7 @@ workbench.editing.BaseDescribe an explicitly observed nonvirtual base-class subo
 
 **Signature:** `workbench.editing.Base (record class)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:86](../../workbench/editing.py#L86)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:102](../../workbench/editing.py#L102)
 
 **Constructor:** dataclass fields.
 
@@ -601,7 +625,7 @@ workbench.editing.Editor.build_tpiSerialize the staged original and new type rec
 
 **Signature:** `workbench.editing.Editor.build_tpi()`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1257](../../workbench/editing.py#L1257)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1336](../../workbench/editing.py#L1336)
 
 **Inputs:** No additional arguments.
 
@@ -705,7 +729,7 @@ workbench.editing.Editor.complete_enum_forwardComplete an enum without moving it
 
 **Signature:** `workbench.editing.Editor.complete_enum_forward(name, enumerators, underlying, evidence)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:663](../../workbench/editing.py#L663)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:742](../../workbench/editing.py#L742)
 
 **Inputs:** name: unique empty forward; enumerators: complete nonempty (name,value) pairs; underlying: exact original integral type; evidence: dict with nonblank source and enumerators references.
 
@@ -729,7 +753,7 @@ workbench.editing.Editor.complete_enum_unknown_underlying_forwardRepair an empty
 
 **Signature:** `workbench.editing.Editor.complete_enum_unknown_underlying_forward(name, enumerators, underlying, *, evidence, owners)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:717](../../workbench/editing.py#L717)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:796](../../workbench/editing.py#L796)
 
 **Inputs:** name, complete enumerators, underlying; evidence: source/enumerators/abi, enumerator_count, underlying_cv_index and underlying_width; owners: exact proof of every direct by-value owner (see repair.exact_owner_proof).
 
@@ -754,7 +778,7 @@ workbench.editing.Editor.complete_forwardComplete a unique existing or staged UD
 
 **Signature:** `workbench.editing.Editor.complete_forward(name, size, fields=(), *, bases=(), allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:581](../../workbench/editing.py#L581)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:660](../../workbench/editing.py#L660)
 
 **Inputs:** name: existing unique forward name; size, fields, bases, allow_gaps, overlap_pairs, udt_properties and property_evidence: same layout contract as add_structure.
 
@@ -975,7 +999,7 @@ workbench.editing.editConvenience constructor for an existing-PDB Editor.
 
 **Signature:** `workbench.editing.edit(source)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1329](../../workbench/editing.py#L1329)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1408](../../workbench/editing.py#L1408)
 
 **Inputs:** source: filesystem PDB path.
 
@@ -1031,7 +1055,7 @@ workbench.editing.EditorOpen a supported existing PDB for staged candidate const
 
 **Signature:** `workbench.editing.Editor(source)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:196](../../workbench/editing.py#L196)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:212](../../workbench/editing.py#L212)
 
 **Constructor:** explicit.
 
@@ -1500,7 +1524,7 @@ workbench.editing.Editor.link_direct_procedureStage a type-slot update in an exi
 
 **Signature:** `workbench.editing.Editor.link_direct_procedure(name, segment, offset, procedure_index)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1044](../../workbench/editing.py#L1044)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1123](../../workbench/editing.py#L1123)
 
 **Inputs:** name: exact symbol spelling; segment: one-based section number; offset: section-relative byte offset; procedure_index: newly authored LF_PROCEDURE/LF_MFUNCTION TypeIndex.
 
@@ -1582,7 +1606,7 @@ workbench.editing.Editor.next_indexInspect the TypeIndex that would be allocated
 
 **Signature:** `workbench.editing.Editor.next_index (record class)`
 
-**Kind:** property · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:244](../../workbench/editing.py#L244)
+**Kind:** property · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:260](../../workbench/editing.py#L260)
 
 **Inputs:** No arguments; read property.
 
@@ -1697,7 +1721,7 @@ workbench.editing.ReferenceRequest an lvalue or rvalue reference in a signature.
 
 **Signature:** `workbench.editing.Reference (record class)`
 
-**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:75](../../workbench/editing.py#L75)
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:91](../../workbench/editing.py#L91)
 
 **Constructor:** dataclass fields.
 
@@ -1776,7 +1800,7 @@ workbench.editing.Editor.saveWrite and validate a separate PDB candidate from st
 
 **Signature:** `workbench.editing.Editor.save(output)`
 
-**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1274](../../workbench/editing.py#L1274)
+**Kind:** method · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:1353](../../workbench/editing.py#L1353)
 
 **Inputs:** output: filesystem path distinct from source. Use a new disposable path.
 
@@ -2104,6 +2128,33 @@ workbench.editing.VFuncTabNon-instance LF_VFUNCTAB (0x1409) field-list entry for
 ```python
 tab = editing.VFuncTab(0x1011)
 assert tab.pointer_type == 0x1011
+```
+
+## `workbench.editing.VirtualMethod`
+
+workbench.editing.VirtualMethodNon-instance LF_ONEMETHOD field-list entry for a class virtual method.
+
+**Signature:** `workbench.editing.VirtualMethod (record class)`
+
+**Kind:** class · **Scope:** `reference-scope` · **Implementation:** [workbench/editing.py:75](../../workbench/editing.py#L75)
+
+**Constructor:** dataclass fields.
+
+**Declared fields:** `name: str`, `signature: int | str`, `slot_offset: int | None`, `attributes: int | None`.
+
+**Inputs:** name — method name; signature — an existing LF_MFUNCTION TypeIndex; slot_offset — signed 32-bit vftable slot byte offset (CodeView vbaseoff), emitted only for introducing virtual methods (mprop 4 or 6); attributes — raw CodeView method attribute mask (access bits 0-1, mprop bits 2-4, extra bits 5-9), or None to select 0x7 public virtual, or 0x13 public introducing virtual when slot_offset is given.
+
+**Returns:** VirtualMethod record with those values.
+
+**Errors and limitations:** Requires an existing LF_MFUNCTION signature and a valid attribute mask (mprop 7 rejected). slot_offset is required for introducing virtual attributes (4, 6) and rejected otherwise. Non-instance: no data offset or span; not counted as a layout field. It does not create the LF_MFUNCTION, decide override versus introduction, or certify an ABI.
+
+**Side effects:** Constructs a frozen Python record only; validation happens when submitted to a builder.
+
+**Example:**
+
+```python
+m = editing.VirtualMethod("slot0", 0x1010, 0)
+assert m.slot_offset == 0 and m.attributes is None
 ```
 
 ## `workbench.graph_contract.Edge.writable_candidate`

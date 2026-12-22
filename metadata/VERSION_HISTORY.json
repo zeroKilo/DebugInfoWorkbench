@@ -1,20 +1,20 @@
 {
   "accepted_baseline": {
     "accepted": "2026-12-22",
-    "archive": "DebugInfo_Workbench_v21.280.484_STABLE.zip",
-    "sha256": "bbff9c4995b4e1b5d2de7318110aa6c697280bde17821b9201d3322d4223a42a",
-    "version": "21.280.484"
+    "archive": "DebugInfo_Workbench_v22.281.485_STABLE.zip",
+    "sha256": "e130b47a88ba5ce86b17fe6eff1044fdda005b47152a3392b4dd3cd5ea65768d",
+    "version": "22.281.485"
   },
   "api_version": 1,
-  "change_summary": "V22: WBCR-1 \u2014 LF_VFUNCTAB (0x1409) field-list member writer for typed vtable slot UDT binding: editing.VFuncTab accepts a caller-supplied LF_POINTER TypeIndex to a complete slot UDT or LF_VTSHAPE; non-instance (no offset/span), one per field list; API docs + inventory updated.",
+  "change_summary": "V23: WBCR-2 \u2014 compiler-native vtable shape and virtual-method records: Editor.add_vtshape (LF_VTSHAPE from generic slot kinds, high-nibble-first packing), add_pointer accepts an LF_VTSHAPE referent, editing.VirtualMethod LF_ONEMETHOD writer (existing LF_MFUNCTION signature, slot offset/vbaseoff for introducing virtuals, raw attribute mask); composes with LF_VFUNCTAB and data fields.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
-    "id": "V22_P01",
-    "parent_archive_sha256": "bbff9c4995b4e1b5d2de7318110aa6c697280bde17821b9201d3322d4223a42a",
-    "parent_checkpoint": "V21 21.280.484",
-    "qualification_status": "V22: WBCR-1 LF_VFUNCTAB field-list member writer (editing.VFuncTab; pointer to complete slot UDT or LF_VTSHAPE; non-instance; duplicate/union rejected); LLVM 19.1.7 readback clean; typed vftable address point via canonical data_symbols S_GDATA32 (pointer TypeIndex) also verified. Held: S_PUB32 public composition, corpus qualification of data_symbols, IDA acceptance untested."
+    "id": "V23_P01",
+    "parent_archive_sha256": "e130b47a88ba5ce86b17fe6eff1044fdda005b47152a3392b4dd3cd5ea65768d",
+    "parent_checkpoint": "V22 22.281.485",
+    "qualification_status": "V23: WBCR-2 \u2014 Editor.add_vtshape LF_VTSHAPE constructor (slot kinds 0..5, near64 count), add_pointer accepts LF_VTSHAPE; editing.VirtualMethod LF_ONEMETHOD writer (name, LF_MFUNCTION signature, vbaseoff slot offset for introducing virtuals, attribute mask); LF_VFUNCTAB + LF_ONEMETHOD + data fields coexist; LLVM 19.1.7 readback clean. Held: IDA acceptance external; slot/attribute evidence caller-supplied; no automatic vtable discovery or RTTI synthesis."
   },
-  "distribution_status": "stable: 22.281.485; hosted CI pending (since 2026-12-22); frozen release",
+  "distribution_status": "stable: 23.283.487; hosted CI pending (since 2026-12-22); frozen release",
   "license": "MIT",
-  "version": "22.281.485"
+  "version": "23.283.487"
 }

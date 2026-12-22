@@ -206,6 +206,34 @@
     {
       "fields": [
         {
+          "annotation": "str",
+          "default": null,
+          "name": "name"
+        },
+        {
+          "annotation": "int | str",
+          "default": null,
+          "name": "signature"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "slot_offset"
+        },
+        {
+          "annotation": "int | None",
+          "default": "None",
+          "name": "attributes"
+        }
+      ],
+      "internal": false,
+      "line": 75,
+      "name": "editing.VirtualMethod",
+      "source": "workbench/editing.py"
+    },
+    {
+      "fields": [
+        {
           "annotation": "int | str",
           "default": null,
           "name": "target"
@@ -222,7 +250,7 @@
         }
       ],
       "internal": false,
-      "line": 75,
+      "line": 91,
       "name": "editing.Reference",
       "source": "workbench/editing.py"
     },
@@ -250,7 +278,7 @@
         }
       ],
       "internal": false,
-      "line": 86,
+      "line": 102,
       "name": "editing.Base",
       "source": "workbench/editing.py"
     },
@@ -1514,7 +1542,7 @@
       "schema": "workbench.pdb.metadata.v1"
     }
   ],
-  "runtime_version": "22.281.485",
+  "runtime_version": "23.283.487",
   "schemas": [
     {
       "admission": null,

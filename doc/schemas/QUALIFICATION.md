@@ -1,6 +1,6 @@
 # Current documentation and qualification
 
-The 22.281.485 stable edition builds on immutable 21.280.484 STABLE (accepted 2026-12-22). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V22 adds the WBCR-1 LF_VFUNCTAB (0x1409) field-list member writer for typed vtable slot UDT binding (editing.VFuncTab: pointer to a complete slot UDT or LF_VTSHAPE, non-instance). See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI pending (since 2026-12-22).
+The 23.283.487 stable edition builds on immutable 22.281.485 STABLE (accepted 2026-12-22). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V23 adds the WBCR-2 compiler-native vtable shape: Editor.add_vtshape (LF_VTSHAPE from generic slot kinds, packed nibbles), add_pointer accepting an LF_VTSHAPE referent, and the LF_ONEMETHOD virtual-method writer editing.VirtualMethod (existing LF_MFUNCTION signature, slot offset/vbaseoff, raw attribute mask) — composing LF_VFUNCTAB → LF_POINTER → LF_VTSHAPE with virtual methods and data fields. See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI pending (since 2026-12-22).
 
 ## Active reference coverage
 

@@ -89,6 +89,19 @@ Non-instance LF_VFUNCTAB (0x1409) field-list entry for a class vfptr.
 | --- | --- | --- | --- |
 | `pointer_type` | `int \| str` | Required | LF_POINTER type index (or name) to a complete slot UDT or LF_VTSHAPE |
 
+## editing.VirtualMethod
+
+Non-instance LF_ONEMETHOD field-list entry for a class virtual method.
+
+[Definition](../../workbench/editing.py#L75).
+
+| Field | Annotation | Default | Meaning |
+| --- | --- | --- | --- |
+| `name` | `str` | Required | Method name |
+| `signature` | `int \| str` | Required | Existing LF_MFUNCTION TypeIndex |
+| `slot_offset` | `int \| None` | `None` | Signed 32-bit vftable slot byte offset (vbaseoff); introducing virtuals only |
+| `attributes` | `int \| None` | `None` | Raw CodeView method attribute mask; None selects public virtual / public introducing virtual |
+
 ## editing.Reference
 
 Procedure argument/return type request.

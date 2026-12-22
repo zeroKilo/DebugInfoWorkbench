@@ -72,6 +72,22 @@ class VFuncTab:
     pointer_type: int | str
 
 @dataclass(frozen=True)
+class VirtualMethod:
+    """Non-instance LF_ONEMETHOD field-list entry for a class virtual method.
+
+    `signature` is an existing LF_MFUNCTION type index. `slot_offset` is the
+    CodeView vbaseoff (vftable slot byte offset) emitted only for introducing
+    virtual methods (mprop 4 or 6); it must be None otherwise. `attributes`
+    is the raw CodeView method attribute mask (access bits 0-1, mprop bits 2-4,
+    extra bits 5-9); None selects public virtual (0x7), or public introducing
+    virtual (0x13) when slot_offset is given.
+    """
+    name: str
+    signature: int | str
+    slot_offset: int | None = None
+    attributes: int | None = None
+
+@dataclass(frozen=True)
 class Reference:
     """Unambiguous procedure argument/return T& or T&& specification.
 
@@ -302,11 +318,47 @@ class Editor:
         return idx == 3
 
     def add_pointer(self,pointee,*,const=False):
-        """Append a Windows x64 (8-byte) LF_POINTER record; returns new TPI index."""
-        idx,_=self._resolve(pointee,allow_forward=True)
+        """Append a Windows x64 (8-byte) LF_POINTER record; returns new TPI index.
+
+        Besides value types, an LF_VTSHAPE index is accepted as the referent.
+        """
+        if (isinstance(pointee,int) and not isinstance(pointee,bool) and
+                pointee in self.by_index and self.by_index[pointee].kind==codeview.LF_VTSHAPE):
+            idx=pointee
+        else:
+            idx,_=self._resolve(pointee,allow_forward=True)
         attr=0x1000c | (0x400 if const else 0)
         result=self._add(encode_record(LF_POINTER,struct.pack('<II',idx,attr)))
         self.operations.append({'action':'add_pointer','index':result,'to':idx})
+        return result
+
+    def add_vtshape(self,slots):
+        """Append an LF_VTSHAPE (0x000a) record from generic slot kinds.
+
+        slots is a sequence of slot-kind integers: 0 near, 1 far, 2 near32,
+        3 far32, 4 unused, 5 near64. A single integer means that many near64
+        slots. Descriptors are packed two per byte, first slot in the high nibble.
+        """
+        if isinstance(slots,bool):
+            raise PdbError('VTSHAPE slots must be integers 0..5')
+        if isinstance(slots,int):
+            slots=[5]*slots
+        if isinstance(slots,(str,bytes)):
+            raise PdbError('VTSHAPE slots must be integers 0..5')
+        try:
+            slots=list(slots)
+        except TypeError:
+            raise PdbError('VTSHAPE slots must be integers 0..5')
+        if not slots:
+            raise PdbError('VTSHAPE requires at least one slot')
+        for s in slots:
+            if type(s) is not int or not 0<=s<=5:
+                raise PdbError('VTSHAPE slot kind must be 0..5')
+        payload=struct.pack('<H',len(slots))
+        for i in range(0,len(slots),2):
+            payload+=bytes([(slots[i]<<4)|(slots[i+1] if i+1<len(slots) else 0)])
+        result=self._add(encode_record(codeview.LF_VTSHAPE,payload))
+        self.operations.append({'action':'add_vtshape','index':result,'slots':list(slots)})
         return result
 
     def add_callable_pointer(self, signature_index: int, *, pointer_width: int = 8) -> int:
@@ -463,6 +515,33 @@ class Editor:
             spans.append(Span('base 0x%x'%idx,base.offset,width))
         vfunctab=False
         for field in fields:
+            if isinstance(field,VirtualMethod):
+                from . import procedures
+                _text(field.name)
+                if field.name in seen:raise PdbError('Duplicate member name: '+field.name)
+                seen.add(field.name)
+                if type(field.signature) is not int:
+                    raise PdbError('VirtualMethod signature must be an LF_MFUNCTION type index')
+                method=self.by_index.get(field.signature)
+                if method is None or method.kind!=procedures.LF_MFUNCTION:
+                    raise PdbError('VirtualMethod signature must reference an LF_MFUNCTION')
+                attr=field.attributes
+                if attr is None:
+                    attr=0x13 if field.slot_offset is not None else 0x7
+                if type(attr) is not int or attr<0 or attr>0x3ff:
+                    raise PdbError('Invalid method attribute mask')
+                mprop=(attr>>2)&7
+                if mprop==7:
+                    raise PdbError('Invalid method attribute mask')
+                if mprop in (4,6):
+                    if type(field.slot_offset) is not int or not -0x80000000<=field.slot_offset<=0x7fffffff:
+                        raise PdbError('Introducing virtual method requires a signed 32-bit slot_offset')
+                elif field.slot_offset is not None:
+                    raise PdbError('slot_offset requires an introducing virtual method attribute')
+                raw=struct.pack('<HHI',codeview.LF_ONEMETHOD,attr,field.signature)
+                if mprop in (4,6):raw+=struct.pack('<i',field.slot_offset)
+                items.append(raw+_text(field.name))
+                continue
             if isinstance(field,VFuncTab):
                 if vfunctab:raise PdbError('Duplicate LF_VFUNCTAB member')
                 value=field.pointer_type

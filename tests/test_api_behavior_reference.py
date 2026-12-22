@@ -79,7 +79,7 @@ def test_documented_type_construction_and_all_fragments():
     namespace = runpy.run_path(str(ROOT / 'examples/api_reference_type_construction.py'))
     def check_snippets(values):
         fragments = list(namespace['construction_fragments']())
-        assert len(fragments) == 32
+        assert len(fragments) == 34
         for name, snippet in fragments:
             exec(compile(snippet, name, 'exec'), dict(values))
     namespace['main'](check_snippets=check_snippets)
@@ -234,7 +234,7 @@ def test_fragment_selectors_partition_the_inventory():
         selected.extend(name for name, _ in namespace[selector]())
     inventory = json.loads((ROOT / 'doc/api/inventory.json').read_text())
     assert Counter(selected) == Counter(row['api'] for row in inventory['entries'])
-    assert len(selected) == 496
+    assert len(selected) == 498
 
 def test_documented_unified_builder_fragments():
     import runpy
