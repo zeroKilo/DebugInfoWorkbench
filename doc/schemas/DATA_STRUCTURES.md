@@ -79,6 +79,16 @@ Native bitfield storage declaration; bit position is relative to the storage uni
 | `bit_position` | `int` | Required | Bit position in storage |
 | `access` | `str` | `'public'` | Native access spelling |
 
+## editing.VFuncTab
+
+Non-instance LF_VFUNCTAB (0x1409) field-list entry for a class vfptr.
+
+[Definition](../../workbench/editing.py#L65).
+
+| Field | Annotation | Default | Meaning |
+| --- | --- | --- | --- |
+| `pointer_type` | `int \| str` | Required | LF_POINTER type index (or name) to a complete slot UDT or LF_VTSHAPE |
+
 ## editing.Reference
 
 Procedure argument/return type request.

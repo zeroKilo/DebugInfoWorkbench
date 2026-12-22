@@ -28,7 +28,7 @@ Other importable declarations are implementation details or not yet classified f
 | [PE](PE.md) | 26 |
 | [Progress](Progress.md) | 3 |
 | [Reports](Reports.md) | 3 |
-| [Types](Types.md) | 82 |
+| [Types](Types.md) | 83 |
 | [Utilities](Utilities.md) | 12 |
 | [Validation](Validation.md) | 12 |
 

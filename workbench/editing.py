@@ -62,6 +62,16 @@ class BitField:
     access: str = 'public'
 
 @dataclass(frozen=True)
+class VFuncTab:
+    """Non-instance LF_VFUNCTAB (0x1409) field-list entry for a class vfptr.
+
+    `pointer_type` is an existing LF_POINTER type index (or a name) whose referent
+    is a complete struct/class (e.g. a caller-authored slot UDT) or an LF_VTSHAPE.
+    The entry has no offset and occupies no instance storage.
+    """
+    pointer_type: int | str
+
+@dataclass(frozen=True)
 class Reference:
     """Unambiguous procedure argument/return T& or T&& specification.
 
@@ -451,7 +461,25 @@ class Editor:
             if not isinstance(base.offset,int) or base.offset<0 or width<=0:raise PdbError('Invalid base offset/size')
             items.append(struct.pack('<HHI',codeview.LF_BCLASS,native_access_bits(base.access),idx)+numeric(base.offset))
             spans.append(Span('base 0x%x'%idx,base.offset,width))
+        vfunctab=False
         for field in fields:
+            if isinstance(field,VFuncTab):
+                if vfunctab:raise PdbError('Duplicate LF_VFUNCTAB member')
+                value=field.pointer_type
+                if isinstance(value,int) and not isinstance(value,bool) and value in self.by_index:
+                    idx=value
+                else:
+                    idx,_=self._resolve(value)
+                ptr=self.by_index.get(idx)
+                if ptr is None or ptr.kind!=LF_POINTER or len(ptr.payload)!=8:
+                    raise PdbError('LF_VFUNCTAB requires an LF_POINTER type')
+                target=self.by_index.get(struct.unpack_from('<I',ptr.payload)[0])
+                if target is None or not (target.kind==codeview.LF_VTSHAPE or
+                        (target.kind in (codeview.LF_STRUCTURE,codeview.LF_CLASS) and not target.forward)):
+                    raise PdbError('LF_VFUNCTAB pointer must reference a complete struct/class or LF_VTSHAPE')
+                items.append(struct.pack('<HHI',codeview.LF_VFUNCTAB,0,idx))
+                vfunctab=True
+                continue
             if not isinstance(field,(Field,BitField)):raise PdbError('Members must be Field or BitField instances')
             _text(field.name)
             native_access_bits(field.access)

@@ -495,6 +495,7 @@
 | [`workbench.errors.ValidationError`](Utilities.md#workbencherrorsvalidationerror) | Utilities | reference-scope |
 | [`workbench.archive.Archive.verify`](Files.md#workbencharchivearchiveverify) | Files | reference-scope |
 | [`workbench.pdb_builder.PDBBuilder.verify_companion`](PDB.md#workbenchpdb_builderpdbbuilderverify_companion) | PDB | reference-scope |
+| [`workbench.editing.VFuncTab`](Types.md#workbencheditingvfunctab) | Types | reference-scope |
 | [`workbench.errors.WorkbenchError`](Utilities.md#workbencherrorsworkbencherror) | Utilities | reference-scope |
 | [`workbench.graph_contract.Edge.writable_candidate`](Types.md#workbenchgraph_contractedgewritable_candidate) | Types | reference-scope |
 | [`workbench.seed_audit.write_audit`](Validation.md#workbenchseed_auditwrite_audit) | Validation | reference-scope |

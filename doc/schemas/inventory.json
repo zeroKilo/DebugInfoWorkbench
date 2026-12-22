@@ -195,6 +195,19 @@
         {
           "annotation": "int | str",
           "default": null,
+          "name": "pointer_type"
+        }
+      ],
+      "internal": false,
+      "line": 65,
+      "name": "editing.VFuncTab",
+      "source": "workbench/editing.py"
+    },
+    {
+      "fields": [
+        {
+          "annotation": "int | str",
+          "default": null,
           "name": "target"
         },
         {
@@ -209,7 +222,7 @@
         }
       ],
       "internal": false,
-      "line": 65,
+      "line": 75,
       "name": "editing.Reference",
       "source": "workbench/editing.py"
     },
@@ -237,7 +250,7 @@
         }
       ],
       "internal": false,
-      "line": 76,
+      "line": 86,
       "name": "editing.Base",
       "source": "workbench/editing.py"
     },
@@ -1501,7 +1514,7 @@
       "schema": "workbench.pdb.metadata.v1"
     }
   ],
-  "runtime_version": "21.280.484",
+  "runtime_version": "22.281.485",
   "schemas": [
     {
       "admission": null,

@@ -1,6 +1,6 @@
 # DebugInfo Workbench — Known limitations and development backlog
 
-Historical table: V17 P09 release candidate, 2026-12-15. V18 development status is appended below; current accepted baseline 21.280.484 STABLE (immutable 20.277.481).
+Historical table: V17 P09 release candidate, 2026-12-15. V18 development status is appended below; current accepted baseline 22.281.485 STABLE (immutable 21.280.484).
 
 This is an initial consolidated register of open limitations identified in the V17 plan, disposition reports, public qualification notes, current public-append source and P07D qualification. It is not an exhaustive audit of every API or historical release. IDs are proposed stable tracking identifiers. Priority/order and future version assignment are proposals, not approved scope. Existing qualified legacy functionality must be preserved until equivalent coverage exists. An implementation limit is not a format limit. Evidence-backed rejection of unsupported inputs is intentional; expand admission only with independent verification. No runtime or accepted checkpoint is changed by this register.
 
@@ -222,3 +222,7 @@ A `data_symbols` declaration adds one S_GDATA32 record per row to the shared sym
 ## V21 P01 — MSVC module-procedure audit closure (read-only)
 
 The read-only module audit now accepts the MSVC scope vocabulary: S_SEPCODE (0x1132), S_INLINESITE 0x114d / S_INLINESITE2 0x115d closed by S_INLINESITE_END 0x114e, S_THUNK32 (0x1102); C13 line blocks may be wider than a code range (containment check; 42 MSVC compiler-generated special members have no line block and are counted), 0xf6 InlineeSourceLineEx signature 1, 0xf7 CROSSSCOPEIMPORTS, 0xf8 CROSSSCOPEEXPORTS; read-only sparse first-start TPI inspection; decode_type(..., readonly_profile=True) for x86 conventions / variadic count encoding / static members. Audit result: modules 2 -> 60/62 accepted_read_only; the 2 zlib full pairs stay MODULE_AUDIT_STREAM_ROLE (no module streams). Writer paths keep strict defaults.
+
+## V22 P01 — WBCR-1: LF_VFUNCTAB field-list member writer
+
+`editing.VFuncTab(pointer_type)` may be placed in the fields of `Editor.add_structure` / `complete_forward`: it emits the non-instance LF_VFUNCTAB leaf (0x1409, reserved 0, LF_POINTER TypeIndex) whose referent is a complete struct/class or an LF_VTSHAPE. No offset/span; at most one per field list; unions reject it; the vfptr area is uncovered unless declared otherwise (allow_gaps). A typed vftable address point is added through the canonical existing-PDB editor data_symbols (S_GDATA32 with the pointer TypeIndex at the vftable address) after the VFuncTab candidate is saved. Held: S_PUB32 public composition in the same plan, corpus qualification of data_symbols on real PDBs, IDA acceptance untested, no LF_ONEMETHOD/RTTI synthesis.

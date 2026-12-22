@@ -1,20 +1,20 @@
 {
   "accepted_baseline": {
-    "accepted": "2026-12-21",
-    "archive": "DebugInfo_Workbench_v20.277.481_STABLE.zip",
-    "sha256": "446a2b7937c3e426525ff2eac3d1d3950f66905cd557e245d5c1af3e5e5da10b",
-    "version": "20.277.481"
+    "accepted": "2026-12-22",
+    "archive": "DebugInfo_Workbench_v21.280.484_STABLE.zip",
+    "sha256": "bbff9c4995b4e1b5d2de7318110aa6c697280bde17821b9201d3322d4223a42a",
+    "version": "21.280.484"
   },
   "api_version": 1,
-  "change_summary": "V21: MSVC module-procedure audit closure (60/62 read-only accepted); continuation phase 2 (editing compiler-continued field lists); data-symbol phase 2 (kinds gdata32/ldata32/gthread32, own data_symbol_rows budget, composition with TPI-only edits, DBI section-map address checks).",
+  "change_summary": "V22: WBCR-1 \u2014 LF_VFUNCTAB (0x1409) field-list member writer for typed vtable slot UDT binding: editing.VFuncTab accepts a caller-supplied LF_POINTER TypeIndex to a complete slot UDT or LF_VTSHAPE; non-instance (no offset/span), one per field list; API docs + inventory updated.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
-    "id": "V21_P04",
-    "parent_archive_sha256": "446a2b7937c3e426525ff2eac3d1d3950f66905cd557e245d5c1af3e5e5da10b",
-    "parent_checkpoint": "V20 20.277.481",
-    "qualification_status": "V21: module-procedure audit 60/62 accepted_read_only (2 zlib STREAM_ROLE held); continuation phase 2 complete (edit existing continued field list + growth past 65,536 bytes via LF_INDEX chain; both LLVM verified; continued growth held); data-symbol phase 2 partial (3 kinds, own budget, TPI-only composition, section-map address bounds; publics/procedure composition held)."
+    "id": "V22_P01",
+    "parent_archive_sha256": "bbff9c4995b4e1b5d2de7318110aa6c697280bde17821b9201d3322d4223a42a",
+    "parent_checkpoint": "V21 21.280.484",
+    "qualification_status": "V22: WBCR-1 LF_VFUNCTAB field-list member writer (editing.VFuncTab; pointer to complete slot UDT or LF_VTSHAPE; non-instance; duplicate/union rejected); LLVM 19.1.7 readback clean; typed vftable address point via canonical data_symbols S_GDATA32 (pointer TypeIndex) also verified. Held: S_PUB32 public composition, corpus qualification of data_symbols, IDA acceptance untested."
   },
-  "distribution_status": "stable: 21.280.484; hosted CI pending (since 2026-12-21); frozen release",
+  "distribution_status": "stable: 22.281.485; hosted CI pending (since 2026-12-22); frozen release",
   "license": "MIT",
-  "version": "21.280.484"
+  "version": "22.281.485"
 }

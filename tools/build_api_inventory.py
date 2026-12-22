@@ -36,7 +36,7 @@ DIRECT = {
     'codeview': ('CodeView', 'Record Public Member numeric_leaf decode_type parse_tpi count_symbols parse_symbols parse_fieldlist parse_methodlist'),
     'types': ('Types', 'TypeIndex'),
     'symbols': ('PDB', 'SymbolIndex'),
-    'editing': ('Types', 'Field BitField Reference Base Editor edit'),
+    'editing': ('Types', 'Field BitField VFuncTab Reference Base Editor edit'),
     'pdb_builder': ('PDB', 'PDBBuilder'),
     'pdb_editor': ('PDB', 'PDBEditor'),
     'dwarf_builder': ('ELF-DWARF', 'DWARFBuilder'),

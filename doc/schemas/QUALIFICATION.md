@@ -1,6 +1,6 @@
 # Current documentation and qualification
 
-The 21.280.484 stable edition builds on immutable 20.277.481 STABLE (accepted 2026-12-21). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V21 closes the MSVC module-procedure audit (60/62 read-only accepted), adds editing of compiler-continued field lists and growth past 65,536 bytes via LF_INDEX chains, and extends data symbols (kinds gdata32/ldata32/gthread32, own data_symbol_rows budget, composition with TPI-only edits, DBI section-map address bounds). See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI pending (since 2026-12-21).
+The 22.281.485 stable edition builds on immutable 21.280.484 STABLE (accepted 2026-12-22). Historical DWARF generation paths and transitional capability gates have been removed; existing-PDB editing has one public canonical contract. V22 adds the WBCR-1 LF_VFUNCTAB (0x1409) field-list member writer for typed vtable slot UDT binding (editing.VFuncTab: pointer to a complete slot UDT or LF_VTSHAPE, non-instance). See [public test results](../release/PUBLIC_TEST_RESULTS.md) for current qualification, and the historical sections below for prior PDB qualification. Hosted CI pending (since 2026-12-22).
 
 ## Active reference coverage
 

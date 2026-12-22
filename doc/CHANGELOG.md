@@ -1,11 +1,15 @@
 # Changelog
 
+## 22.281.485 — stable (2026-12-22; WBCR-1 LF_VFUNCTAB field-list member writer)
+
+- WBCR-1: `editing.VFuncTab(pointer_type)` accepted in `Editor.add_structure` / `complete_forward` fields. Emits the non-instance LF_VFUNCTAB leaf (0x1409, reserved 0, caller-supplied LF_POINTER TypeIndex) whose referent is a complete struct/class (e.g. a caller-authored slot UDT) or an LF_VTSHAPE. At most one per field list; unions reject it; no offset and no layout span. Docs: Types.md section, DATA_STRUCTURES row, API inventory 495 → 496. Tests: tests/test_edit_vfunctab.py (6). Typed vftable address-point symbol via canonical data_symbols: S_GDATA32 with the pointer TypeIndex (e.g. `??_7ExampleClass@@6B@`, type ExampleClassVTable*, addr 0001:0040) added on the vfunctab candidate after Editor.save (test test_typed_vftable_address_point_symbol). LLVM 19.1.7 readback clean. Still held: S_PUB32 public composition in the same plan, corpus qualification of data_symbols on real PDBs; IDA acceptance untested. Hosted CI pending (since 2026-12-22).
+
 ## 21.280.484 — stable (2026-12-21; module audit closure, continued field-list edits, data-symbol phase 2)
 
 - MSVC module-procedure audit closure (read-only): S_SEPCODE, S_INLINESITE/S_INLINESITE2 with S_INLINESITE_END, S_THUNK32; C13 coverage rule (wider line blocks, 42 no-line special members); 0xf6 signature 1, 0xf7 CROSSSCOPEIMPORTS, 0xf8 CROSSSCOPEEXPORTS; sparse first-start TPI read-only; decode_type readonly_profile. Modules 2 → 60/62 accepted_read_only; 2 zlib STREAM_ROLE held.
 - Continuation phase 2: editing an existing compiler-continued field list — chain pins, per-fragment rebuild in place, independent chain oracle; dense-x86 0x1009→0x1008 edit saved + LLVM readback clean; growth past 65,536 bytes — a single-record field list grown by one member splits into an LF_INDEX chain (468×128-name struct: 0x100C→0x100E, LLVM readback clean). Continued growth of an already-continued owner remains held; growth fragments may compose with additions/completions.
 - Data-symbol phase 2 (partial): kinds S_LDATA32/S_GTHREAD32 in addition to S_GDATA32, own data_symbol_rows budget, composition with TPI-only edits, DBI section-map address bounds, address-reuse observations. Composition with publics/procedure remains held.
-- Still held: P02b growth, P04 publics/procedure composition, and the V20 holds (by-value nested UDTs, unions, bitfields, VMT, non-GDATA data semantics). Hosted CI pending (since 2026-12-21).
+- Still held: P02b growth, P04 publics/procedure composition, and the V20 holds (by-value nested UDTs, unions, bitfields, VMT, non-GDATA data semantics). Hosted CI green: Python 3.10 + 3.13 (2026-12-22).
 
 ## 20.277.481 — stable (2026-12-21; producer closure, continuation writing, derived-type members and data symbols)
 

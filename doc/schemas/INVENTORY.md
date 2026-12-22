@@ -1,6 +1,6 @@
 # Schema and record inventory
 
-Source-pinned inventory for runtime 21.280.484. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
+Source-pinned inventory for runtime 22.281.485. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
 
 [Machine-readable inventory](inventory.json) · [Data contract roadmap](CONTRACT_COVERAGE.md)
 
@@ -58,8 +58,9 @@ These are Python record definitions, not necessarily public APIs or serializable
 | `codeview.Member` | 6 | [source](../../workbench/codeview.py#L188) |
 | `editing.Field` | 5 | [source](../../workbench/editing.py#L47) |
 | `editing.BitField` | 6 | [source](../../workbench/editing.py#L55) |
-| `editing.Reference` | 3 | [source](../../workbench/editing.py#L65) |
-| `editing.Base` | 4 | [source](../../workbench/editing.py#L76) |
+| `editing.VFuncTab` | 1 | [source](../../workbench/editing.py#L65) |
+| `editing.Reference` | 3 | [source](../../workbench/editing.py#L75) |
+| `editing.Base` | 4 | [source](../../workbench/editing.py#L86) |
 | `elf.ElfInventory` | 10 | [source](../../workbench/elf.py#L40) |
 | `generic_edit_plan.EditIntent` | 3 | [source](../../workbench/generic_edit_plan.py#L190) |
 | `generic_edit_plan.EditPlan` | 2 | [source](../../workbench/generic_edit_plan.py#L212) |
