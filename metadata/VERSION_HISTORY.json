@@ -14,7 +14,7 @@
     "parent_checkpoint": "V24 24.284.488",
     "qualification_status": "V25: WBCR-4 module-procedure `this` local \u2014 Editor.associate_verified_procedure (this_register/this_offset) inserts S_REGREL32 `this` for a newly authored non-static member LF_MFUNCTION with module/S_PROCREF/DBI cbSyms fixups; public insert_this_local, adjust_procref_module_offsets, adjust_dbi_module_cbuf_syms; byte-exact validation. LLVM 19.1.7 readback clean (fixture Editor path 3 this locals; W37 public-helper candidate 1 this local, 4,756 refs preserved). IDA 7.7 SP1 confirmed the W37 public-helper candidate: get_type='bool __fastcall(UActorComponent *this)'. Held: already-typed module procedures cannot be re-typed through the hook; register/offset caller-supplied; no S_FRAMEPROC."
   },
-  "distribution_status": "stable: 25.285.489; hosted CI pending (since 2026-12-22); frozen release",
+  "distribution_status": "stable: 25.285.489; hosted CI green (Python 3.10 + 3.13, 2026-12-23); frozen release",
   "license": "MIT",
   "version": "25.285.489"
 }
