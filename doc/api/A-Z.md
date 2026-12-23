@@ -21,6 +21,8 @@
 | [`workbench.editing.Editor.add_reference`](Types.md#workbencheditingeditoradd_reference) | Types | reference-scope |
 | [`workbench.editing.Editor.add_structure`](Types.md#workbencheditingeditoradd_structure) | Types | reference-scope |
 | [`workbench.editing.Editor.add_vtshape`](Types.md#workbencheditingeditoradd_vtshape) | Types | reference-scope |
+| [`workbench.module_symbols.adjust_dbi_module_cbuf_syms`](CodeView.md#workbenchmodule_symbolsadjust_dbi_module_cbuf_syms) | CodeView | reference-scope |
+| [`workbench.module_symbols.adjust_procref_module_offsets`](CodeView.md#workbenchmodule_symbolsadjust_procref_module_offsets) | CodeView | reference-scope |
 | [`ctx.progress.advance`](Progress.md#ctxprogressadvance) | Progress | reference-scope |
 | [`workbench.research.DependencyIndex.affected`](Database.md#workbenchresearchdependencyindexaffected) | Database | reference-scope |
 | [`workbench.symbols.SymbolIndex.aliases`](PDB.md#workbenchsymbolssymbolindexaliases) | PDB | reference-scope |
@@ -206,6 +208,7 @@
 | [`workbench.database.Database.indexes`](Database.md#workbenchdatabasedatabaseindexes) | Database | reference-scope |
 | [`workbench.pdb.PDB.info`](PDB.md#workbenchpdbpdbinfo) | PDB | reference-scope |
 | [`ctx.input`](Context.md#ctxinput) | Context | reference-scope |
+| [`workbench.module_symbols.insert_this_local`](CodeView.md#workbenchmodule_symbolsinsert_this_local) | CodeView | reference-scope |
 | [`ctx.elf.inspect`](ELF-DWARF.md#ctxelfinspect) | ELF-DWARF | reference-scope |
 | [`workbench.elf.inspect`](ELF-DWARF.md#workbenchelfinspect) | ELF-DWARF | reference-scope |
 | [`workbench.type_record_views.TypeRecordViews.inspect`](Types.md#workbenchtype_record_viewstyperecordviewsinspect) | Types | reference-scope |

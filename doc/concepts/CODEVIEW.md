@@ -64,4 +64,8 @@ Do not infer original module ownership, linkage or a complete signature from a p
 
 These record descriptions are general orientation, not a list of all supported writer forms. Consult the profile-specific guides. The [CodeView reader](../../workbench/codeview.py) and [type lookup](../../workbench/types.py) implement the corresponding Workbench operations.
 
+## Module-procedure member `this` locals
+
+A module procedure's LF_MFUNCTION type alone did not make IDA 7.7 apply an implicit `this`: its PDB plugin looks for a `this` data child inside the procedure scope. `Editor.associate_verified_procedure(..., this_register=..., this_offset=...)` inserts an `S_REGREL32` `this` record before the procedure's `S_END` for a newly authored non-static member LF_MFUNCTION and uses the caller-verified local location (MSVC x64 zero-argument control: register 0x14f = RSP, offset 8); the record's type is the LF_MFUNCTION this-pointer type. The insertion grows the module stream, so following scope pParent/pEnd/pNext references, the same module's S_PROCREF/S_LPROCREF module offsets and that module's DBI cbSyms shift together. The lower-level steps are public as `module_symbols.insert_this_local`, `adjust_procref_module_offsets` (pass `module_index` for multi-module symbol streams) and `adjust_dbi_module_cbuf_syms`. The hook only patches an existing untyped module procedure slot; already-typed procedures cannot be re-typed. Register, offset and this type remain caller-supplied evidence and no S_FRAMEPROC is written.
+
 References: [LLVM type records](https://llvm.org/docs/PDB/CodeViewTypes.html), [LLVM symbol records](https://llvm.org/docs/PDB/CodeViewSymbols.html), [TPI and IPI](https://llvm.org/docs/PDB/TpiStream.html).

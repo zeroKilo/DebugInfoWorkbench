@@ -1542,7 +1542,7 @@
       "schema": "workbench.pdb.metadata.v1"
     }
   ],
-  "runtime_version": "23.283.487",
+  "runtime_version": "25.285.489",
   "schemas": [
     {
       "admission": null,

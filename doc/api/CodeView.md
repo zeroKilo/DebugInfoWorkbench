@@ -6,13 +6,78 @@ Entries are alphabetical by qualified API name. Code fragments use the imports a
 
 Read [PDB concepts](../concepts/PDB.md), [CodeView records](../concepts/CODEVIEW.md), [ABI](../concepts/ABI.md) and [type layout](../concepts/TYPE_LAYOUT.md). Preserve original TypeIndices and physical symbol identities; decoding is not proof of semantic completeness.
 
+## `workbench.module_symbols.adjust_dbi_module_cbuf_syms`
+
+workbench.module_symbols.adjust_dbi_module_cbuf_symsAdd delta to one DBI module record's cbSyms (symbol_bytes) field.
+
+**Signature:** `workbench.module_symbols.adjust_dbi_module_cbuf_syms(dbi, module_index, delta)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:433](../../workbench/module_symbols.py#L433)
+
+**Inputs:** dbi: raw stream 3 bytes; module_index: zero-based DBI module ordinal; delta: nonnegative inserted symbol byte count.
+
+**Returns:** Copy of the DBI bytes with only that module record's cbSyms field increased by delta.
+
+**Errors and limitations:** PdbError for an invalid index/delta, a short or truncated DBI module info substream or an unknown module ordinal. Only cbSyms is shifted; the matching module-stream insertion and S_PROCREF module offsets remain the caller's responsibility.
+
+**Side effects:** In-memory computation only; no file changes.
+
+**Example:**
+
+```python
+probe_dbi = bytearray(64)
+struct.pack_into('<i', probe_dbi, 0, -1)
+probe_mod = bytearray(64)
+struct.pack_into('<H', probe_mod, 34, 11)
+struct.pack_into('<I', probe_mod, 36, 570976)
+probe_names = b'm.obj\x00obj\x00'
+probe_payload = bytes(probe_mod) + probe_names + b'\x00' * ((-len(probe_names)) % 4)
+struct.pack_into('<I', probe_dbi, 24, len(probe_payload))
+probe_out = ms.adjust_dbi_module_cbuf_syms(bytes(probe_dbi) + probe_payload, 0, 20)
+assert struct.unpack_from('<I', probe_out, 64 + 36)[0] == 570996
+```
+
+
+## `workbench.module_symbols.adjust_procref_module_offsets`
+
+workbench.module_symbols.adjust_procref_module_offsetsShift S_PROCREF/S_LPROCREF module offsets at or after an insertion point.
+
+**Signature:** `workbench.module_symbols.adjust_procref_module_offsets(symbols, inserted_at, delta, *, module_index=None)`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:401](../../workbench/module_symbols.py#L401)
+
+**Inputs:** symbols: raw global symbol stream; inserted_at: original module-stream offset of the insertion; delta: inserted byte count; module_index: optional zero-based DBI module ordinal restricting the shift to references whose one-based imod addresses that module.
+
+**Returns:** Copy of symbols with the matching S_PROCREF/S_LPROCREF module offset fields at/after inserted_at increased by delta.
+
+**Errors and limitations:** PdbError for an invalid insertion point, delta or module index, or malformed symbol framing. Module offsets are per-module coordinates: without module_index every matching reference at/after inserted_at shifts (the single-module case). Reference targets are not validated here.
+
+**Side effects:** In-memory computation only; no file changes.
+
+**Example:**
+
+```python
+def probe_ref(kind, modoff, imod):
+    probe_body = struct.pack('<IIH', 0, modoff, imod) + b'f\x00'
+    probe_raw = bytearray(struct.pack('<HH', 2 + len(probe_body), kind) + probe_body)
+    probe_raw += b'\x00' * ((-len(probe_raw)) % 4)
+    struct.pack_into('<H', probe_raw, 0, len(probe_raw) - 2)
+    return bytes(probe_raw)
+probe_syms = (probe_ref(0x1125, 0x10, 1) + probe_ref(0x1125, 0x200, 1)
+              + probe_ref(0x1127, 0x200, 2) + probe_ref(0x1127, 0x300, 1))
+probe_shifted = ms.adjust_procref_module_offsets(probe_syms, 0x100, 20, module_index=0)
+assert [struct.unpack_from('<I', probe_shifted, off + 8)[0]
+        for off in (0, 16, 32, 48)] == [0x10, 0x214, 0x200, 0x314]
+```
+
+
 ## `workbench.module_symbols.association_candidates`
 
 workbench.module_symbols.association_candidatesReturn existing reference-backed procedure identities with a required exact public match.
 
 **Signature:** `workbench.module_symbols.association_candidates(pdb, identity=None)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:313](../../workbench/module_symbols.py#L313)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:312](../../workbench/module_symbols.py#L312)
 
 **Inputs:** pdb: open PDB; identity: optional (name, section, offset) triple.
 
@@ -207,6 +272,44 @@ assert isinstance(pr.direct_records(direct_bytes)[0], pr.DirectProcedure)
 ```
 
 
+## `workbench.module_symbols.insert_this_local`
+
+workbench.module_symbols.insert_this_localInsert an S_REGREL32 `this` child before one module procedure's closing S_END.
+
+**Signature:** `workbench.module_symbols.insert_this_local(stream, symbol_bytes, procedure_offset, *, type_index, register, offset=0, name='this')`
+
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:337](../../workbench/module_symbols.py#L337)
+
+**Inputs:** stream: raw module stream; symbol_bytes: that module's current DBI cbSyms (including the 4-byte signature); procedure_offset: stream offset of the S_GPROC32/S_LPROC32 record; type_index: this-pointer type (the LF_MFUNCTION payload field at offset 8); register/offset: caller-verified local location (MSVC x64 zero-argument control: register 0x14f = RSP, offset 8); name: local name, default `this`.
+
+**Returns:** `(new_stream, delta)`: the module stream with a 4-byte-aligned S_REGREL32 record inserted before the procedure's S_END (scope pParent/pEnd/pNext references at/after the insertion shifted) and the inserted byte count.
+
+**Errors and limitations:** PdbError for invalid stream/symbol bounds/type/register/offset/name, a non-procedure offset, malformed framing or a mismatched scope terminator. Only the module stream changes; the caller must also apply adjust_procref_module_offsets for the same module and adjust_dbi_module_cbuf_syms and pass those streams to save. A `this` local is what IDA's PDB plugin requires for its implicit member `this`; the caller supplies the verified register/offset and type index.
+
+**Side effects:** In-memory computation only; no file changes.
+
+**Example:**
+
+```python
+def probe_rec(kind, probe_body):
+    probe_raw = bytearray(struct.pack('<HH', 2 + len(probe_body), kind) + probe_body)
+    probe_raw += b'\x00' * ((-len(probe_raw)) % 4)
+    struct.pack_into('<H', probe_raw, 0, len(probe_raw) - 2)
+    return bytes(probe_raw)
+def probe_proc(stop):
+    probe_body = (struct.pack('<8I', 0, stop, 0, 8, 0, 0, 0x1004, 0x10)
+                  + struct.pack('<HB', 1, 0) + b'f\x00')
+    return probe_rec(0x1110, probe_body)
+probe_stop = 4 + len(probe_proc(0))
+probe_stream = struct.pack('<I', 4) + probe_proc(probe_stop) + probe_rec(0x0006, b'')
+probe_new, probe_delta = ms.insert_this_local(probe_stream, len(probe_stream), 4,
+                                              type_index=0x1009, register=0x14f, offset=8)
+assert probe_delta == 20
+assert struct.unpack_from('<H', probe_new, probe_stop + 2)[0] == 0x1111
+assert struct.unpack_from('<I', probe_new, 4 + 8)[0] == probe_stop + 20
+```
+
+
 ## `workbench.codeview.Member`
 
 workbench.codeview.MemberRepresent a field-list subrecord (not always an instance field).
@@ -283,7 +386,7 @@ workbench.module_symbols.modulesRead DBI module records and validate stream boun
 
 **Signature:** `workbench.module_symbols.modules(pdb)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:71](../../workbench/module_symbols.py#L71)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:70](../../workbench/module_symbols.py#L70)
 
 **Inputs:** pdb: open PDB instance with DBI stream.
 
@@ -561,7 +664,7 @@ workbench.module_symbols.referencesResolve existing S_PROCREF records to existin
 
 **Signature:** `workbench.module_symbols.references(pdb, *, require_public=False)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:264](../../workbench/module_symbols.py#L264)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/module_symbols.py:263](../../workbench/module_symbols.py#L263)
 
 **Inputs:** pdb: open PDB; require_public: if True require matching physical public name, section and offset.
 

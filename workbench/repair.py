@@ -74,7 +74,7 @@ def _check_vtshape_uses(records,by):
                     # Valid pointer-to-shape, but object/vtable geometry not encoded.
                     continue
 
-def dependency_users(records, target):
+def dependency_users(records, target, *, allow_nested_by_value=False):
     """Enumerate direct/transitive by-value UDT users, fail on unknown leaves.
 
     A target behind LF_POINTER is pointer-only. LF_MODIFIER retains value
@@ -145,7 +145,8 @@ def dependency_users(records, target):
         for m in members:
             if m.kind in (codeview.LF_MEMBER,codeview.LF_BCLASS,codeview.LF_VBCLASS,codeview.LF_IVBCLASS):
                 if m.type_index in direct_owner_indices:
-                    raise PdbError('nested_by_value_owner_geometry_unsupported')
+                    if not allow_nested_by_value:
+                        raise PdbError('nested_by_value_owner_geometry_unsupported')
     # Guard other by-value type uses: procedure signatures/arglists, for which
     # replacing or downgrading a complete UDT requires separate ABI certification.
     for r in records:

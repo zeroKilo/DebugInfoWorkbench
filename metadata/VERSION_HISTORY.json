@@ -1,20 +1,20 @@
 {
   "accepted_baseline": {
     "accepted": "2026-12-22",
-    "archive": "DebugInfo_Workbench_v22.281.485_STABLE.zip",
-    "sha256": "e130b47a88ba5ce86b17fe6eff1044fdda005b47152a3392b4dd3cd5ea65768d",
-    "version": "22.281.485"
+    "archive": "DebugInfo_Workbench_v24.284.488_STABLE.zip",
+    "sha256": "c1356dd9679bd4ec3488e733eae8a34a08629c8d026ba630e3c3acd5f647756c",
+    "version": "24.284.488"
   },
   "api_version": 1,
-  "change_summary": "V23: WBCR-2 \u2014 compiler-native vtable shape and virtual-method records: Editor.add_vtshape (LF_VTSHAPE from generic slot kinds, high-nibble-first packing), add_pointer accepts an LF_VTSHAPE referent, editing.VirtualMethod LF_ONEMETHOD writer (existing LF_MFUNCTION signature, slot offset/vbaseoff for introducing virtuals, raw attribute mask); composes with LF_VFUNCTAB and data fields.",
+  "change_summary": "V25: WBCR-4 \u2014 module-procedure IDA `this` typing: Editor.associate_verified_procedure accepts a caller-supplied this_register/this_offset for newly authored non-static member LF_MFUNCTIONs and inserts an S_REGREL32 `this` local (LF_MFUNCTION this type) before the procedure S_END with byte-exact module/S_PROCREF/DBI cbSyms fixups; public module_symbols.insert_this_local, adjust_procref_module_offsets(module_index-scoped, S_PROCREF+S_LPROCREF) and adjust_dbi_module_cbuf_syms; validation accepts only the authorized insertion.",
   "development_checkpoint": {
     "candidate_runtime_ledger": "metadata/RUNTIME_HASHES.json",
-    "id": "V23_P01",
-    "parent_archive_sha256": "e130b47a88ba5ce86b17fe6eff1044fdda005b47152a3392b4dd3cd5ea65768d",
-    "parent_checkpoint": "V22 22.281.485",
-    "qualification_status": "V23: WBCR-2 \u2014 Editor.add_vtshape LF_VTSHAPE constructor (slot kinds 0..5, near64 count), add_pointer accepts LF_VTSHAPE; editing.VirtualMethod LF_ONEMETHOD writer (name, LF_MFUNCTION signature, vbaseoff slot offset for introducing virtuals, attribute mask); LF_VFUNCTAB + LF_ONEMETHOD + data fields coexist; LLVM 19.1.7 readback clean. Held: IDA acceptance external; slot/attribute evidence caller-supplied; no automatic vtable discovery or RTTI synthesis."
+    "id": "V25_P01",
+    "parent_archive_sha256": "c1356dd9679bd4ec3488e733eae8a34a08629c8d026ba630e3c3acd5f647756c",
+    "parent_checkpoint": "V24 24.284.488",
+    "qualification_status": "V25: WBCR-4 module-procedure `this` local \u2014 Editor.associate_verified_procedure (this_register/this_offset) inserts S_REGREL32 `this` for a newly authored non-static member LF_MFUNCTION with module/S_PROCREF/DBI cbSyms fixups; public insert_this_local, adjust_procref_module_offsets, adjust_dbi_module_cbuf_syms; byte-exact validation. LLVM 19.1.7 readback clean (fixture Editor path 3 this locals; W37 public-helper candidate 1 this local, 4,756 refs preserved). IDA 7.7 SP1 confirmed the W37 public-helper candidate: get_type='bool __fastcall(UActorComponent *this)'. Held: already-typed module procedures cannot be re-typed through the hook; register/offset caller-supplied; no S_FRAMEPROC."
   },
-  "distribution_status": "stable: 23.283.487; hosted CI pending (since 2026-12-22); frozen release",
+  "distribution_status": "stable: 25.285.489; hosted CI pending (since 2026-12-22); frozen release",
   "license": "MIT",
-  "version": "23.283.487"
+  "version": "25.285.489"
 }

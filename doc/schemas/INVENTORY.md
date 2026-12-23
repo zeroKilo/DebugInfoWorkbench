@@ -1,6 +1,6 @@
 # Schema and record inventory
 
-Source-pinned inventory for runtime 23.283.487. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
+Source-pinned inventory for runtime 25.285.489. This is a navigation map, not a JSON Schema implementation or an admission guarantee. The source validators remain authoritative. Profiles below are exact case-sensitive values. A dash means no top-level profile is declared in this input contract; output labels are not input profiles.
 
 [Machine-readable inventory](inventory.json) · [Data contract roadmap](CONTRACT_COVERAGE.md)
 

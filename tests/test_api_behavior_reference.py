@@ -58,7 +58,7 @@ def test_documented_formats_example_and_all_fragments():
                 exec(compile(snippet, f'{category} example {i+1}', 'exec'), dict(values))
 
     namespace['main'](check_snippets=check_snippets)
-    assert counts == {'ELF-DWARF': 25, 'CodeView': 22, 'Utilities': 12}
+    assert counts == {'ELF-DWARF': 25, 'CodeView': 25, 'Utilities': 12}
 
 def test_documented_type_inspection_and_all_fragments():
     import runpy
@@ -234,7 +234,7 @@ def test_fragment_selectors_partition_the_inventory():
         selected.extend(name for name, _ in namespace[selector]())
     inventory = json.loads((ROOT / 'doc/api/inventory.json').read_text())
     assert Counter(selected) == Counter(row['api'] for row in inventory['entries'])
-    assert len(selected) == 498
+    assert len(selected) == 501
 
 def test_documented_unified_builder_fragments():
     import runpy

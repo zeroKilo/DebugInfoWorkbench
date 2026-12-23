@@ -41,7 +41,7 @@ DIRECT = {
     'pdb_editor': ('PDB', 'PDBEditor'),
     'dwarf_builder': ('ELF-DWARF', 'DWARFBuilder'),
     'procedures': ('CodeView', 'Prototype DirectProcedure ReferenceType decode_modifier decode_reference decode_type direct_records'),
-    'module_symbols': ('CodeView', 'ModuleInfo ProcedureReference modules references association_candidates'),
+    'module_symbols': ('CodeView', 'ModuleInfo ProcedureReference modules references association_candidates insert_this_local adjust_procref_module_offsets adjust_dbi_module_cbuf_syms'),
     'signatures': ('Types', 'Signature decode_member decode_extended classify review_decompiler'),
     'type_record_views': ('Types', 'TypeRecordViews'),
     'enum_diagnostics': ('Types', 'decode_enum_header audit_type_fields'),

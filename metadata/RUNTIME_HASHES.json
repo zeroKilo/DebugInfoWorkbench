@@ -3,7 +3,7 @@
   "scope": "V18 P06C development checkpoint",
   "source_hashes": {
     "workbench.py": "7009061ed25d49c9593f23d34ef0009a51c47334d9f91e59b789cc99b6092abf",
-    "workbench/__init__.py": "0b74c657824a42aa437c8cc0a04cffd63bbab958a63bce20942280ffee0c92d6",
+    "workbench/__init__.py": "79b81df79d25468d2ba1bbbf03b339e9f1686ee569f547f842014f8a6a594b16",
     "workbench/_dwarf_model/__init__.py": "9947cd0702051c84b2a0d788ad4777f82bc995c288537a55e472006ee0372c2f",
     "workbench/_dwarf_model/admission.py": "adc70d8d7cd45ba2acd304c40c69e92e5d59d6fe4583f3d333c247c5058e952f",
     "workbench/_dwarf_model/contract.py": "c19634324cb92d1640509ade3dfb85f88a55d8d8f0105041f71f3ef2c1ee16ec",
@@ -58,7 +58,7 @@
     "workbench/disposable_forward_format.py": "4be485381a2f8165d3d72804815ea2948adfddb5c1f69d30a0b8ee54d8ccbe2b",
     "workbench/dwarf_builder.py": "543d7bb25570c2c8d5b5fcf0a0c299cd913a3deee2d696f5ddde15cdda6cdb0b",
     "workbench/dwarf_encoding.py": "9e2d21fc556a0f5dbb7afa92a7daaa2f54135e44f080d62279e8086bd6b0a4fb",
-    "workbench/editing.py": "3523a3c6c919be066595b77d12b56794104421387cbce1bb6dcca519992e0316",
+    "workbench/editing.py": "af50a51bb7416842bf29c15cf9d4fb3d8b9ab81e5efa859365f1049f95760cd8",
     "workbench/elf.py": "5750c276572e7175b601b4a6a608074ac5e9516c2f8571d5346de43c891c0ea6",
     "workbench/elf_build_id.py": "a0e371a6a057f8bf1db13663fb4915860fa7620364945f5549232f0a43d55a5b",
     "workbench/elf_companion_packer.py": "4f1ddbdc53ecaaa7deb2eafadfbf9b2eca85e7b4c59dad11601af4b3162a5b39",
@@ -94,7 +94,7 @@
     "workbench/member_type_transaction.py": "a8fd9fc964291060e24f95fda2025484a476e0cb6c1e42fa79d28da719ee4453",
     "workbench/metadata_primitives.py": "acb06960c81423d1243e6a191da5afa3abb4f2d344fd32f6195dc829dc82ea37",
     "workbench/module_reference_compat.py": "6d4239059cd352d07c8459fcd21b5888b2f167ef23260c0dcaca934b832b76b7",
-    "workbench/module_symbols.py": "36c5498d5d5461b2149d8cd1a65380883f77cbfe7c4a6df8672661cfa1c49c53",
+    "workbench/module_symbols.py": "70316f367c67e2a871fe4e16c8d9c88ed5320a72664739eb22ae95412249c8c3",
     "workbench/msf.py": "c0b2bfcf078a2d12df5bef8f08d7a41a4e78e3cb0bf52d0f0049ae85c916be4c",
     "workbench/namespace_replacement.py": "6c1f33a071d3e906610c3163f7ec87c009c39c150737a70e06b3b4801381f3ab",
     "workbench/native_inheritance_oracle.py": "71043deaa1db2ce335882a7e1c97d135a105181a26d6a7f22ae12d78c8b3be9e",
@@ -146,7 +146,7 @@
     "workbench/reference_impact.py": "af021799cbedd0d360c6aca92ef586fee6c2f28cf5c73dfc92546f095e972f7d",
     "workbench/reference_preconditions.py": "38746e879bc0933036682e2e228d066be57bcfb7a7c8c1801f0c690fd57607e0",
     "workbench/reference_validator.py": "7fac5403525b7611f0be5c968404eeb1a739ec1963914f39ccc523776322ad74",
-    "workbench/repair.py": "be48b1c358b7942491052216361b7006fcc94464c3e0d9fb726fdcd1f08db63f",
+    "workbench/repair.py": "be98a9a514b07e90c9d23fe3cf84fefad13262eb6d86edb57a3cac86bc73eece",
     "workbench/research.py": "549baab7863ca0854b9ef646e15b41415c67d093f8a5ac268b76bcbff16dd39d",
     "workbench/resource_envelope.py": "78570504d1798b7529bc118a4fa7a2eb70d7ddc281eb8df63b821da6dff865b5",
     "workbench/runner.py": "632cb37732660de06261433bad3951899f41afb0f1bdc82a2a185f0fbebd36dc",
@@ -184,7 +184,7 @@
     "workbench/udt_tail_growth.py": "b720a7b5f0f04e078547cbf0edbe13f2e8bc39f9d6d7e76b4206e8ce4cdd8d17",
     "workbench/udt_tail_growth_differential.py": "23805f5cfd1d4e717766e150a211bf225dce8f90cb12506d8ef27a405c5c8895",
     "workbench/util.py": "3484fd499e8473ce638a943e89799097f05e15e03351e2f0eccb9ae4d7d501ee",
-    "workbench/validation.py": "dfe8d88fa18e44b4e110156a9f5eec317edddc26b24c0490983d92dd9824a69c"
+    "workbench/validation.py": "0f6fc3d3456ff730e88126c2e777ec6e73f7c02f4a52ad8a127c66753f5419f3"
   },
-  "version": "23.283.487"
+  "version": "25.285.489"
 }

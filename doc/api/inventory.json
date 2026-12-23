@@ -248,15 +248,48 @@
       "constructor_note": "dataclass fields"
     },
     {
+      "api": "workbench.module_symbols.adjust_dbi_module_cbuf_syms",
+      "category": "CodeView",
+      "surface": "direct",
+      "kind": "function",
+      "status": "reference-scope",
+      "source": "workbench/module_symbols.py",
+      "line": 433,
+      "implementation": "workbench.module_symbols.adjust_dbi_module_cbuf_syms",
+      "signature": "(dbi, module_index, delta)"
+    },
+    {
+      "api": "workbench.module_symbols.adjust_procref_module_offsets",
+      "category": "CodeView",
+      "surface": "direct",
+      "kind": "function",
+      "status": "reference-scope",
+      "source": "workbench/module_symbols.py",
+      "line": 401,
+      "implementation": "workbench.module_symbols.adjust_procref_module_offsets",
+      "signature": "(symbols, inserted_at, delta, *, module_index=None)"
+    },
+    {
       "api": "workbench.module_symbols.association_candidates",
       "category": "CodeView",
       "surface": "direct",
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 313,
+      "line": 312,
       "implementation": "workbench.module_symbols.association_candidates",
       "signature": "(pdb, identity=None)"
+    },
+    {
+      "api": "workbench.module_symbols.insert_this_local",
+      "category": "CodeView",
+      "surface": "direct",
+      "kind": "function",
+      "status": "reference-scope",
+      "source": "workbench/module_symbols.py",
+      "line": 337,
+      "implementation": "workbench.module_symbols.insert_this_local",
+      "signature": "(stream, symbol_bytes, procedure_offset, *, type_index, register, offset=0, name='this')"
     },
     {
       "api": "workbench.module_symbols.ModuleInfo",
@@ -307,7 +340,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 71,
+      "line": 70,
       "implementation": "workbench.module_symbols.modules",
       "signature": "(pdb)"
     },
@@ -395,7 +428,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/module_symbols.py",
-      "line": 264,
+      "line": 263,
       "implementation": "workbench.module_symbols.references",
       "signature": "(pdb, *, require_public=False)"
     },
@@ -5145,7 +5178,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1408,
+      "line": 1536,
       "implementation": "workbench.editing.edit",
       "signature": "(source)"
     },
@@ -5189,7 +5222,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 463,
+      "line": 464,
       "implementation": "workbench.editing.Editor.add_array",
       "signature": "(element, count, *, index_type='uint32')"
     },
@@ -5200,7 +5233,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 364,
+      "line": 365,
       "implementation": "workbench.editing.Editor.add_callable_pointer",
       "signature": "(signature_index: int, *, pointer_width: int=8) -> int"
     },
@@ -5211,7 +5244,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 726,
+      "line": 727,
       "implementation": "workbench.editing.Editor.add_enum",
       "signature": "(name, values, *, underlying='int32', unique_name=None, exact_cv=False, explicit_empty_fieldlist=False)"
     },
@@ -5222,7 +5255,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 711,
+      "line": 712,
       "implementation": "workbench.editing.Editor.add_enum_forward",
       "signature": "(name, *, underlying='int32', unique_name=None, exact_cv=False)"
     },
@@ -5233,7 +5266,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 488,
+      "line": 489,
       "implementation": "workbench.editing.Editor.add_forward",
       "signature": "(name, *, kind='struct')"
     },
@@ -5244,7 +5277,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 399,
+      "line": 400,
       "implementation": "workbench.editing.Editor.add_modifier",
       "signature": "(target, *, const=False, volatile=False, _fresh_void=False)"
     },
@@ -5255,7 +5288,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 320,
+      "line": 321,
       "implementation": "workbench.editing.Editor.add_pointer",
       "signature": "(pointee, *, const=False)"
     },
@@ -5266,7 +5299,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1011,
+      "line": 1079,
       "implementation": "workbench.editing.Editor.add_procedure_type",
       "signature": "(return_type, parameters=(), *, owner=None, this_const=False, is_static=False, evidence=(), _allow_staged_forward=False, _fresh_static_member=False, _forward_static_member=False, function_options=0, option_evidence=(), variadic=False, variadic_evidence=())"
     },
@@ -5277,7 +5310,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 415,
+      "line": 416,
       "implementation": "workbench.editing.Editor.add_reference",
       "signature": "(referent, *, const=False, rvalue=False)"
     },
@@ -5288,7 +5321,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 645,
+      "line": 646,
       "implementation": "workbench.editing.Editor.add_structure",
       "signature": "(name, size, fields=(), *, bases=(), kind='struct', allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())"
     },
@@ -5299,7 +5332,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 335,
+      "line": 336,
       "implementation": "workbench.editing.Editor.add_vtshape",
       "signature": "(slots)"
     },
@@ -5310,7 +5343,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 935,
+      "line": 1003,
       "implementation": "workbench.editing.Editor.apply_type_repair_batch",
       "signature": "(plan)"
     },
@@ -5321,7 +5354,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1154,
+      "line": 1222,
       "implementation": "workbench.editing.Editor.assess_procedure_association",
       "signature": "(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)"
     },
@@ -5332,7 +5365,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1226,
+      "line": 1350,
       "implementation": "workbench.editing.Editor.assess_public_procedure_association",
       "signature": "(name, segment, offset, procedure_index, *, length=None, module_index=None, evidence=None)"
     },
@@ -5343,7 +5376,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1244,
+      "line": 1368,
       "implementation": "workbench.editing.Editor.assess_public_procedure_batch",
       "signature": "(requests)"
     },
@@ -5354,7 +5387,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 842,
+      "line": 905,
       "implementation": "workbench.editing.Editor.assess_type_repair_batch",
       "signature": "(plan)"
     },
@@ -5365,7 +5398,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1237,
+      "line": 1361,
       "implementation": "workbench.editing.Editor.associate_public_procedure",
       "signature": "(name, segment, offset, procedure_index, *, length, module_index, evidence)"
     },
@@ -5376,7 +5409,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1307,
+      "line": 1431,
       "implementation": "workbench.editing.Editor.associate_public_procedure_batch",
       "signature": "(requests)"
     },
@@ -5387,9 +5420,9 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1198,
+      "line": 1266,
       "implementation": "workbench.editing.Editor.associate_verified_procedure",
-      "signature": "(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False)"
+      "signature": "(name, segment, offset, procedure_index, *, evidence=(), targeted_public=False, this_register=None, this_offset=None)"
     },
     {
       "api": "workbench.editing.Editor.build_tpi",
@@ -5398,7 +5431,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1336,
+      "line": 1460,
       "implementation": "workbench.editing.Editor.build_tpi",
       "signature": "()"
     },
@@ -5409,7 +5442,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 742,
+      "line": 743,
       "implementation": "workbench.editing.Editor.complete_enum_forward",
       "signature": "(name, enumerators, underlying, evidence)"
     },
@@ -5420,7 +5453,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 796,
+      "line": 797,
       "implementation": "workbench.editing.Editor.complete_enum_unknown_underlying_forward",
       "signature": "(name, enumerators, underlying, *, evidence, owners)"
     },
@@ -5431,7 +5464,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 660,
+      "line": 661,
       "implementation": "workbench.editing.Editor.complete_forward",
       "signature": "(name, size, fields=(), *, bases=(), allow_gaps=False, overlap_pairs=None, udt_properties=0, property_evidence=())"
     },
@@ -5442,7 +5475,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1123,
+      "line": 1191,
       "implementation": "workbench.editing.Editor.link_direct_procedure",
       "signature": "(name, segment, offset, procedure_index)"
     },
@@ -5453,7 +5486,7 @@
       "kind": "property",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 260,
+      "line": 261,
       "implementation": "workbench.editing.Editor.next_index",
       "signature": null,
       "annotation": null
@@ -5465,7 +5498,7 @@
       "kind": "method",
       "status": "reference-scope",
       "source": "workbench/editing.py",
-      "line": 1353,
+      "line": 1477,
       "implementation": "workbench.editing.Editor.save",
       "signature": "(output)"
     },
@@ -6872,7 +6905,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/validation.py",
-      "line": 274,
+      "line": 318,
       "implementation": "workbench.validation.certified_type_regression",
       "signature": "(source, candidate, type_names, *, expected_publics=None)"
     },
@@ -6905,7 +6938,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/validation.py",
-      "line": 263,
+      "line": 307,
       "implementation": "workbench.validation.require_metrics",
       "signature": "(actual, expected)"
     },
@@ -6916,7 +6949,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/validation.py",
-      "line": 302,
+      "line": 346,
       "implementation": "workbench.validation.validate_procedure_candidate",
       "signature": "(source, candidate, *, allow_changed_indices=(), direct_links=(), module_links=(), allowed_repairs=None)"
     },
@@ -6927,7 +6960,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/validation.py",
-      "line": 402,
+      "line": 446,
       "implementation": "workbench.validation.validate_public_procedure_batch_candidate",
       "signature": "(source, candidate, links, *, allowed_repairs=None)"
     },
@@ -6938,7 +6971,7 @@
       "kind": "function",
       "status": "reference-scope",
       "source": "workbench/validation.py",
-      "line": 312,
+      "line": 356,
       "implementation": "workbench.validation.validate_public_procedure_candidate",
       "signature": "(source, candidate, link)"
     },
@@ -6956,8 +6989,8 @@
   ],
   "discovery": {
     "modules": 153,
-    "named_declarations": 706,
-    "selected_declarations": 497,
+    "named_declarations": 709,
+    "selected_declarations": 500,
     "unclassified_declarations": 209,
     "excluded_names_sha256": "dc80b625df76e17a8f9a86544c8d48493cbc4131596205096ffed4646c520d61"
   },

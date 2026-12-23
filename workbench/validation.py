@@ -89,14 +89,15 @@ def validate_type_candidate(source,candidate,allow_changed_indices=(),allowed_sy
                 if candidate_hash!=from_hash:
                     errors.append('Indexed TPI hash/offset metadata did not round-trip')
                 allowed_streams.add(source_hash_index)
+            symbol_index=old.dbi()['symbol_stream']
+            expected_symbols=None
             if allowed_symbol_patches:
                 from . import procedures
                 import struct
-                sym_index=old.dbi()['symbol_stream']
-                if new.dbi()['symbol_stream']!=sym_index:
+                if new.dbi()['symbol_stream']!=symbol_index:
                     errors.append('DBI symbol-stream index changed')
-                before_symbols=old.msf.read_stream(sym_index)
-                after_symbols=new.msf.read_stream(sym_index)
+                before_symbols=old.msf.read_stream(symbol_index)
+                after_symbols=new.msf.read_stream(symbol_index)
                 expected=bytearray(before_symbols)
                 identities={(r.name,r.segment,r.offset):r for r in procedures.direct_records(before_symbols)}
                 for item in allowed_symbol_patches:
@@ -107,9 +108,7 @@ def validate_type_candidate(source,candidate,allow_changed_indices=(),allowed_sy
                     if struct.unpack_from('<I',expected,off)[0]!=0:
                         errors.append('Original procedure type was not empty: '+str(identity));continue
                     struct.pack_into('<I',expected,off,idx)
-                if bytes(expected)!=after_symbols:
-                    errors.append('Unexpected symbol stream bytes modified')
-                else:allowed_streams.add(sym_index)
+                expected_symbols=bytes(expected)
                 after_direct={(r.name,r.segment,r.offset):r for r in procedures.direct_records(after_symbols)}
                 for item in allowed_symbol_patches:
                     record=after_direct.get(item['identity'])
@@ -137,26 +136,71 @@ def validate_type_candidate(source,candidate,allow_changed_indices=(),allowed_sy
                         errors.append('Module procedure source identity mismatch: '+str(key));continue
                     if later.type_index!=item['type_index']:
                         errors.append('Module procedure type failed reference round-trip: '+str(key))
-                    patches=patched_streams.setdefault(ref.module_stream,[])
-                    patches.append((ref.type_field_offset,item['type_index']))
-                for sid,patches in patched_streams.items():
-                    orig=old.msf.read_stream(sid)
-                    expected=bytearray(orig)
-                    occupied=set()
-                    for off,idx in patches:
-                        if off in occupied or struct.unpack_from('<I',expected,off)[0]!=0:
+                    this_local=item.get('this_local')
+                    if this_local is not None:
+                        if (not isinstance(this_local,dict) or
+                                set(this_local)-{'type_index','register','offset','name'} or
+                                type(this_local.get('type_index')) is not int or
+                                type(this_local.get('register')) is not int or
+                                type(this_local.get('offset',0)) is not int or
+                                not isinstance(this_local.get('name','this'),str)):
+                            errors.append('Invalid module this-local authorization: '+str(key));continue
+                    patched_streams.setdefault(ref.module_stream,[]).append((ref,item))
+                old_modules=old.modules()
+                insertions=[]
+                for sid,pairs in patched_streams.items():
+                    module_row=next((m for m in old_modules if m.stream==sid),None)
+                    if module_row is None:
+                        errors.append('Module stream has no DBI descriptor: '+str(sid));continue
+                    expected=old.msf.read_stream(sid)
+                    symbol_bytes=module_row.symbol_bytes
+                    for ref,item in sorted(pairs,key=lambda pair:pair[0].module_offset,reverse=True):
+                        off=ref.type_field_offset
+                        if struct.unpack_from('<I',expected,off)[0]!=0:
                             errors.append('Duplicate/previously typed module procedure slot');continue
-                        occupied.add(off)
-                        struct.pack_into('<I',expected,off,idx)
-                    if bytes(expected)!=new.msf.read_stream(sid):
+                        patched=bytearray(expected)
+                        struct.pack_into('<I',patched,off,item['type_index'])
+                        expected=bytes(patched)
+                        this_local=item.get('this_local')
+                        if this_local is not None:
+                            try:
+                                expected,delta=module_symbols.insert_this_local(
+                                    expected,symbol_bytes,ref.module_offset,
+                                    type_index=this_local['type_index'],register=this_local['register'],
+                                    offset=this_local.get('offset',0),name=this_local.get('name','this'))
+                            except PdbError as exc:
+                                errors.append('Module this-local authorization failed: '+str(exc));break
+                            symbol_bytes+=delta
+                            insertions.append((ref.record_end,delta,ref.module_index))
+                    if expected!=new.msf.read_stream(sid):
                         errors.append('Unexpected module procedure stream bytes modified')
                     else:
                         allowed_streams.add(sid)
+                base_symbols=(expected_symbols if expected_symbols is not None
+                              else old.msf.read_stream(symbol_index))
+                expected_symbols=bytearray(base_symbols)
+                expected_dbi=old.msf.read_stream(3)
+                for point,delta,module_index in sorted(insertions,key=lambda row:row[0],reverse=True):
+                    expected_symbols=bytearray(module_symbols.adjust_procref_module_offsets(
+                        bytes(expected_symbols),point,delta,module_index=module_index))
+                    expected_dbi=module_symbols.adjust_dbi_module_cbuf_syms(expected_dbi,module_index,delta)
+                expected_symbols=bytes(expected_symbols)
+                if new.msf.read_stream(3)!=expected_dbi:
+                    errors.append('Unexpected DBI module symbol counts modified')
+                else:
+                    allowed_streams.add(3)
                 for key,before_ref in before_by_key.items():
                     after_ref=after_by_key.get(key)
                     if (after_ref is not None and (before_ref.type_index != after_ref.type_index) and
                             not any(key == (*item['identity'],item['reference_offset']) for item in allowed_module_patches)):
                         errors.append('Unapproved module procedure type changed')
+            if allowed_symbol_patches or allowed_module_patches:
+                if expected_symbols is None:
+                    errors.append('Symbol stream expectation was not constructed')
+                elif new.msf.read_stream(symbol_index)!=expected_symbols:
+                    errors.append('Unexpected symbol stream bytes modified')
+                else:
+                    allowed_streams.add(symbol_index)
             if set(changed)-allowed_streams:errors.append('Unexpected stream changes: '+str(changed))
             before=old.tpi();after=new.tpi()
             if before['first_index']!=after['first_index']:errors.append('TPI index base changed')

@@ -34,7 +34,7 @@ workbench.validation.certified_type_regressionCheck preservation of selected uni
 
 **Signature:** `workbench.validation.certified_type_regression(source, candidate, type_names, *, expected_publics=None)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:274](../../workbench/validation.py#L274)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:318](../../workbench/validation.py#L318)
 
 **Inputs:** source, candidate, type_names iterable; optional expected_publics count. Names must identify unique complete definitions in both files.
 
@@ -158,7 +158,7 @@ workbench.validation.require_metricsCheck caller-provided expected metrics again
 
 **Signature:** `workbench.validation.require_metrics(actual, expected)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:263](../../workbench/validation.py#L263)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:307](../../workbench/validation.py#L307)
 
 **Inputs:** actual, expected dictionaries; expected keys should be sortable string names.
 
@@ -182,7 +182,7 @@ workbench.validation.validate_procedure_candidateApply the type-candidate guard 
 
 **Signature:** `workbench.validation.validate_procedure_candidate(source, candidate, *, allow_changed_indices=(), direct_links=(), module_links=(), allowed_repairs=None)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:302](../../workbench/validation.py#L302)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:346](../../workbench/validation.py#L346)
 
 **Inputs:** source, candidate; allow_changed_indices, direct_links, module_links, allowed_repairs. Link dictionaries come from the corresponding Editor transaction; do not infer allowed offsets from the candidate alone.
 
@@ -206,7 +206,7 @@ workbench.validation.validate_public_procedure_batch_candidateValidate saved can
 
 **Signature:** `workbench.validation.validate_public_procedure_batch_candidate(source, candidate, links, *, allowed_repairs=None)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:402](../../workbench/validation.py#L402)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:446](../../workbench/validation.py#L446)
 
 **Inputs:** source, candidate, links: nonempty exact Editor.public_links sequence; allowed_repairs: optional specific historical type actions.
 
@@ -230,7 +230,7 @@ workbench.validation.validate_public_procedure_candidateCheck a saved single can
 
 **Signature:** `workbench.validation.validate_public_procedure_candidate(source, candidate, link)`
 
-**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:312](../../workbench/validation.py#L312)
+**Kind:** function · **Scope:** `reference-scope` · **Implementation:** [workbench/validation.py:356](../../workbench/validation.py#L356)
 
 **Inputs:** source, candidate, link: single-link build report from public_procedures.build (includes staged expected stream bytes); the batch Editor.public_links rows alone lack those bytes.
 

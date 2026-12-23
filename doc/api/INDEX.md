@@ -17,7 +17,7 @@ Other importable declarations are implementation details or not yet classified f
 | Category | Entries |
 | --- | ---: |
 | [Cache](Cache.md) | 2 |
-| [CodeView](CodeView.md) | 22 |
+| [CodeView](CodeView.md) | 25 |
 | [Context](Context.md) | 8 |
 | [Database](Database.md) | 31 |
 | [ELF-DWARF](ELF-DWARF.md) | 25 |

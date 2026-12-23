@@ -42,7 +42,6 @@ class ProcedureReference:
     record_kind: int
     record_end: int
 
-
 def decode_imod(raw_imod, module_count):
     """Decode a raw one-based S_PROCREF imod to a zero-based DBI ordinal.
 
@@ -330,3 +329,132 @@ def patch_module_type(stream, reference, new_type):
     updated = bytearray(stream)
     struct.pack_into('<I', updated, reference.type_field_offset, new_type)
     return bytes(updated)
+
+
+S_REGREL32 = 0x1111
+_SCOPE_RECORD_KINDS = {0x110f, 0x1110, 0x1103, 0x1132, 0x114d, 0x115d, 0x1102}
+
+def insert_this_local(stream, symbol_bytes, procedure_offset, *, type_index, register,
+                      offset=0, name='this'):
+    """Insert an S_REGREL32 `this` child before one module procedure's closing S_END.
+
+    `type_index` is the member function's this-pointer type (LF_MFUNCTION payload
+    offset 8), `register`/`offset` describe the caller's verified local location
+    (MSVC x64: register 0x14f/RSP, offset 8) and `name` is the local's spelling.
+    Only the module stream is changed. The caller must also shift S_PROCREF module
+    offsets for the same module (adjust_procref_module_offsets) and that module's
+    DBI cbSyms (adjust_dbi_module_cbuf_syms) by the returned delta.
+    Returns (new_stream, delta).
+    """
+    from . import procedures
+    if not isinstance(stream, (bytes, bytearray)):
+        raise PdbError('Invalid module stream')
+    if type(symbol_bytes) is not int or not 4 <= symbol_bytes <= len(stream):
+        raise PdbError('Invalid module symbol region')
+    if type(procedure_offset) is not int or procedure_offset < 4:
+        raise PdbError('Invalid module procedure offset')
+    if type(type_index) is not int or type_index < 0x1000:
+        raise PdbError('Invalid this-local type index')
+    if type(register) is not int or register < 0 or register > 0xffff:
+        raise PdbError('Invalid this-local register')
+    if type(offset) is not int or not -0x80000000 <= offset <= 0x7fffffff:
+        raise PdbError('Invalid this-local offset')
+    if not isinstance(name, str) or not name or '\x00' in name:
+        raise PdbError('Invalid this-local name')
+    spans = [(s + 4, e + 4, k) for s, e, k in procedures._raw_spans(stream[4:symbol_bytes], 1)]
+    start = next((i for i, (s, e, k) in enumerate(spans) if s == procedure_offset), None)
+    if start is None or spans[start][2] not in (procedures.S_GPROC32, procedures.S_LPROC32):
+        raise PdbError('this_local_requires_framed_module_procedure')
+    stack = []
+    end = None
+    for s, e, k in spans[start:]:
+        if k in _SCOPE_RECORD_KINDS:
+            stack.append(S_INLINESITE_END if k in (S_INLINESITE, S_INLINESITE2) else S_END)
+        elif k in (S_END, S_INLINESITE_END):
+            if not stack or stack[-1] != k:
+                raise PdbError('this_local_scope_terminator_mismatch')
+            stack.pop()
+            if not stack:
+                end = s
+                break
+    if end is None:
+        raise PdbError('this_local_scope_end_not_found')
+    nb = name.encode('utf-8') + b'\x00'
+    body = struct.pack('<IIH', offset, type_index, register) + nb
+    pad = (-(4 + len(body))) % 4
+    record = struct.pack('<HH', 2 + len(body) + pad, S_REGREL32) + body + b'\x00' * pad
+    delta = len(record)
+    new = bytearray(stream[:end] + record + stream[end:])
+    for s, e, k in spans:
+        if k not in _SCOPE_RECORD_KINDS:
+            continue
+        ns = s + delta if s >= end else s
+        positions = [ns + 4, ns + 8]
+        if k in (procedures.S_GPROC32, procedures.S_LPROC32, S_THUNK32):
+            positions.append(ns + 12)
+        for pos in positions:
+            value = struct.unpack_from('<I', new, pos)[0]
+            if value and value >= end:
+                struct.pack_into('<I', new, pos, value + delta)
+    return bytes(new), delta
+
+def adjust_procref_module_offsets(symbols, inserted_at, delta, *, module_index=None):
+    """Shift S_PROCREF/S_LPROCREF module offsets at or after an insertion point.
+
+    S_PROCREF/S_LPROCREF module offsets are relative to their own DBI module
+    stream, so pass the zero-based `module_index` of the edited module whenever
+    the symbol stream names more than one module. With `module_index=None` every
+    matching reference record at/after `inserted_at` is shifted (the single-module
+    case, and the behavior of the previously private helper).
+    """
+    from . import procedures
+    if type(inserted_at) is not int or inserted_at < 0:
+        raise PdbError('Invalid module insertion point')
+    if type(delta) is not int or delta < 0:
+        raise PdbError('Invalid module offset delta')
+    if module_index is not None and (type(module_index) is not int or not 0 <= module_index < 0xffff):
+        raise PdbError('Invalid S_PROCREF module index')
+    try:
+        spans = procedures._raw_spans(symbols, 1)
+    except PdbError:
+        spans = procedures._raw_spans(symbols, 4)
+    out = bytearray(symbols)
+    for s, e, k in spans:
+        if k in (S_PROCREF, S_LPROCREF):
+            if module_index is not None:
+                imod = struct.unpack_from('<H', out, s + 12)[0]
+                if imod != encode_imod(module_index):
+                    continue
+            value = struct.unpack_from('<I', out, s + 8)[0]
+            if value >= inserted_at:
+                struct.pack_into('<I', out, s + 8, value + delta)
+    return bytes(out)
+
+def adjust_dbi_module_cbuf_syms(dbi, module_index, delta):
+    """Add delta to one DBI module record's cbSyms (symbol_bytes) field."""
+    if type(module_index) is not int or module_index < 0:
+        raise PdbError('Invalid DBI module index')
+    if type(delta) is not int or delta < 0:
+        raise PdbError('Invalid DBI symbol byte delta')
+    if len(dbi) < 64:
+        raise PdbError('DBI too short')
+    mod_size = struct.unpack_from('<I', dbi, 24)[0]
+    pos = 64
+    stop = 64 + mod_size
+    mi = 0
+    while pos < stop:
+        if pos + 64 > stop:
+            raise PdbError('Truncated DBI module info record')
+        name, cursor = _cstring(dbi, pos + 64, stop)
+        objname, cursor = _cstring(dbi, cursor, stop)
+        end = (cursor + 3) & ~3
+        if end > stop:
+            raise PdbError('DBI module info length mismatch')
+        if mi == module_index:
+            value = struct.unpack_from('<I', dbi, pos + 36)[0]
+            out = bytearray(dbi)
+            struct.pack_into('<I', out, pos + 36, value + delta)
+            return bytes(out)
+        pos = end
+        mi += 1
+    raise PdbError('module_index_not_found_in_dbi')

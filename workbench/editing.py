@@ -3,7 +3,7 @@
 Same-index complete UDT repair is opt-in, tightly bounded and externally evidenced.
 No type-index relocation or general namespace replacement is supported.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import struct
 import re
@@ -251,7 +251,8 @@ class Editor:
             if r.name:self.by_name.setdefault(r.name,[]).append(r)
         self.appends=[];self.replacements={};self.operations=[];self.completed_staged=set()
         self.direct_links=[];self._symbol_data=None;self._symbol_stream_idx=None
-        self.module_links=[];self._module_data={}
+        self.module_links=[];self._module_data={};self._module_symbol_bytes={};self._module_insertions={}
+        self._dbi_data=None
         self.public_links=[];self._public_updates={};self._assessed_public=None
         self._original_count=len(self.records)
         self._first_index=self.header['first_index']
@@ -839,6 +840,68 @@ class Editor:
             'status':'CANDIDATE_ONLY'})
         return old.index
 
+    def _check_same_layout_vfptr_repair(self,record,entries,layout):
+        """Admit only a layout-identical vfptr re-expression for replace_complete."""
+        old=self.by_index.get(record.field_list)
+        if old is None or old.kind!=LF_FIELDLIST:
+            raise PdbError('same_layout_vfptr_repair_requires_original_fieldlist')
+        old_members,ok=codeview.parse_fieldlist(old.payload,allow_nested=False)
+        if not ok:
+            raise PdbError('same_layout_vfptr_repair_original_fieldlist_unparsed')
+        if entries:
+            new_members,ok=codeview.parse_fieldlist(_fieldlist(entries)[4:],allow_nested=False)
+            if not ok:
+                raise PdbError('same_layout_vfptr_repair_new_fieldlist_unparsed')
+        else:
+            new_members=[]
+        layout_kinds=(codeview.LF_MEMBER,codeview.LF_BCLASS,codeview.LF_VBCLASS,codeview.LF_IVBCLASS)
+        def signature(m):
+            return (m.kind,m.name,m.offset,m.type_index,m.attributes)
+        old_layout=[signature(m) for m in old_members if m.kind in layout_kinds]
+        new_layout=[signature(m) for m in new_members if m.kind in layout_kinds]
+        removed=[];i=0
+        for item in old_layout:
+            if i<len(new_layout) and new_layout[i]==item:
+                i+=1
+            else:
+                removed.append(item)
+        if i!=len(new_layout) or len(removed)!=1:
+            raise PdbError('same_layout_vfptr_repair_layout_changed')
+        kind,removed_name,removed_offset,removed_type,removed_attrs=removed[0]
+        if kind!=codeview.LF_MEMBER:
+            raise PdbError('same_layout_vfptr_repair_removed_member_not_data_field')
+        pointer=self.by_index.get(removed_type)
+        if pointer is None or pointer.kind!=LF_POINTER:
+            raise PdbError('same_layout_vfptr_repair_removed_field_not_pointer')
+        if not any(m.kind==codeview.LF_VFUNCTAB for m in new_members):
+            raise PdbError('same_layout_vfptr_repair_requires_vfunctab')
+        if not any(m.kind==codeview.LF_ONEMETHOD for m in new_members):
+            raise PdbError('same_layout_vfptr_repair_requires_onemethod')
+        if not layout.get('within_bounds',False) or layout.get('overlaps'):
+            raise PdbError('same_layout_vfptr_repair_layout_invalid')
+        _,width=self._resolve(removed_type)
+        if width is None:
+            raise PdbError('same_layout_vfptr_repair_pointer_width_unknown')
+        if layout.get('gaps')!=[{'offset':removed_offset,'size':width}]:
+            raise PdbError('same_layout_vfptr_repair_coverage_changed')
+        bound=None
+        for m in new_members:
+            if m.kind!=codeview.LF_VFUNCTAB:
+                continue
+            ptr=self.by_index.get(m.type_index)
+            if ptr is None or ptr.kind!=LF_POINTER:
+                continue
+            target=self.by_index.get(struct.unpack_from('<I',ptr.payload)[0])
+            if target is not None and target.kind==codeview.LF_VTSHAPE:
+                bound=struct.unpack_from('<H',target.payload)[0]*8
+        if bound is not None:
+            for m in new_members:
+                if m.kind!=codeview.LF_ONEMETHOD:
+                    continue
+                vbase=(m.details or {}).get('vbase_offset')
+                if vbase is not None and not 0<=vbase<bound:
+                    raise PdbError('same_layout_vfptr_repair_slot_offset_out_of_range')
+
     def assess_type_repair_batch(self,plan):
         """Fail-closed pure assessment of bounded same-index UDT repair/downgrade."""
         from . import repair,enum_diagnostics
@@ -869,6 +932,9 @@ class Editor:
                     raise PdbError('existing_type_already_staged')
                 if any(x['index']==r.index for x in staged):raise PdbError('duplicate_repair_target:'+name)
                 if mode not in ('replace_complete','downgrade_forward'):raise PdbError('unsupported_repair_action')
+                same_layout=item.get('same_layout_vfptr_repair',False)
+                if type(same_layout) is not bool:raise PdbError('invalid_same_layout_vfptr_repair_flag')
+                if same_layout and mode!='replace_complete':raise PdbError('same_layout_vfptr_repair_requires_replace_complete')
                 old_props=struct.unpack_from('<H',r.payload,2)[0]
                 if old_props not in (0,0x200):raise PdbError('unsupported_existing_udt_properties')
                 unique=None
@@ -897,7 +963,7 @@ class Editor:
                         identities.append(candidate.payload[end+1:finish].decode('utf-8','strict'))
                     if identities.count(unique)!=1:
                         raise PdbError('duplicate_complete_unique_identity_not_distinct')
-                refs=repair.dependency_users(old_records,r.index)
+                refs=repair.dependency_users(old_records,r.index,allow_nested_by_value=same_layout)
                 if mode=='downgrade_forward':
                     # IPI can carry indirect source/type associations. Without a
                     # verified cross-stream reference scan we cannot downgrade.
@@ -915,9 +981,11 @@ class Editor:
                     if type(item.get('size'))!=int or item['size']!=r.size:
                         raise PdbError('same_index_repair_requires_original_size')
                     allow_gaps=bool(item.get('allow_gaps',False))
-                    if allow_gaps and not item['evidence'].get('gap_source'):
+                    if same_layout:allow_gaps=True
+                    elif allow_gaps and not item['evidence'].get('gap_source'):
                         raise PdbError('unverified_layout_gaps')
                     entries,layout,extra=self._prepare_fields(item.get('fields',()),item.get('bases',()),r.size,allow_gaps,next_index)
+                    if same_layout:self._check_same_layout_vfptr_repair(r,entries,layout)
                     field_idx=next_index+len(extra) if entries else 0
                     raw=_structure(name,r.size,field_idx,len(entries),r.kind,unique_name=unique,options=old_props)
                     staged.append({'index':r.index,'name':name,'action':mode,'raw':raw,
@@ -1195,33 +1263,89 @@ class Editor:
             return {'status':'unsupported','reason':'backing_procedure_already_staged'}
         return {'status':'ready_to_link','reference':ref}
 
-    def associate_verified_procedure(self,name,segment,offset,procedure_index,*,evidence=(),targeted_public=False):
+    def associate_verified_procedure(self,name,segment,offset,procedure_index,*,evidence=(),targeted_public=False,
+                                     this_register=None,this_offset=None):
         """Stage one type-slot patch through an exact existing S_PROCREF.
 
         The caller owns evidence and native-ABI certification. The workbench
         performs structural validation only, never authorizes promotion.
+        For a newly authored non-static member LF_MFUNCTION the caller may supply
+        the verified `this` local location (this_register, this_offset, e.g. the
+        MSVC x64 zero-argument control register 0x14f/RSP at offset 8). Then an
+        S_REGREL32 "this" child with the LF_MFUNCTION this type is inserted before
+        the procedure's S_END, and the module stream, S_PROCREF module offsets and
+        the DBI module cbSyms are shifted together and authorized in module_links.
+        Without this_register the previous type-slot-only behavior is unchanged.
         """
-        from . import module_symbols
+        from . import module_symbols, procedures
+        if this_register is None and this_offset is not None:
+            raise PdbError('this_offset requires this_register')
+        if this_register is not None:
+            if type(this_register) is not int or not 0<=this_register<=0xffff:
+                raise PdbError('Invalid this-local register')
+            if this_offset is not None and (type(this_offset) is not int or
+                                            not -0x80000000<=this_offset<=0x7fffffff):
+                raise PdbError('Invalid this-local offset')
+            if this_offset is None:this_offset=0
         status=self.assess_procedure_association(name,segment,offset,procedure_index,evidence=evidence,targeted_public=targeted_public)
         if status['status']!='ready_to_link':
             raise PdbError('%s: %s'%(status['status'],status['reason']))
         ref=status['reference']
-        if ref.module_stream not in self._module_data:
-            from .pdb import PDB
+        record=self.by_index.get(procedure_index)
+        this_type=0
+        if record is not None and record.kind==procedures.LF_MFUNCTION and len(record.payload)==24:
+            this_type=struct.unpack_from('<I',record.payload,8)[0]
+        if this_register is not None and not this_type:
+            raise PdbError('this_register requires a newly authored non-static member LF_MFUNCTION')
+        stream_idx=ref.module_stream
+        from .pdb import PDB
+        if stream_idx not in self._module_data:
             with PDB(self.source) as db:
-                self._module_data[ref.module_stream]=db.msf.read_stream(ref.module_stream)
-        self._module_data[ref.module_stream]=module_symbols.patch_module_type(
-            self._module_data[ref.module_stream],ref,procedure_index)
+                self._module_data[stream_idx]=db.msf.read_stream(stream_idx)
+        if stream_idx not in self._module_symbol_bytes:
+            with PDB(self.source) as db:
+                module_row=next((m for m in module_symbols.modules(db) if m.stream==stream_idx),None)
+            if module_row is None:
+                raise PdbError('module_stream_not_in_dbi')
+            self._module_symbol_bytes[stream_idx]=module_row.symbol_bytes
+        insertions=self._module_insertions.get(stream_idx,())
+        shift=sum(delta for point,delta in insertions if point<=ref.module_offset)
+        current_ref=replace(ref,module_offset=ref.module_offset+shift,type_field_offset=ref.type_field_offset+shift)
+        patched=module_symbols.patch_module_type(self._module_data[stream_idx],current_ref,procedure_index)
         item={'identity':(name,segment,offset),'type_index':procedure_index,
-              'module_stream':ref.module_stream,'field_offset':ref.type_field_offset,
+              'module_stream':stream_idx,'field_offset':ref.type_field_offset,
               'module_index':ref.module_index,'module_offset':ref.module_offset,
               'reference_offset':ref.reference_offset,'original_type':ref.type_index}
+        if this_register is not None:
+            current_symbol_bytes=self._module_symbol_bytes[stream_idx]
+            patched,delta=module_symbols.insert_this_local(
+                patched,current_symbol_bytes,current_ref.module_offset,type_index=this_type,
+                register=this_register,offset=this_offset,name='this')
+            current_end=ref.record_end+shift
+            if self._symbol_data is None:
+                with PDB(self.source) as db:
+                    self._symbol_stream_idx=db.dbi()['symbol_stream']
+                    self._symbol_data=db.msf.read_stream(self._symbol_stream_idx)
+            self._symbol_data=module_symbols.adjust_procref_module_offsets(
+                self._symbol_data,current_end,delta,module_index=ref.module_index)
+            if self._dbi_data is None:
+                with PDB(self.source) as db:
+                    self._dbi_data=db.msf.read_stream(3)
+            self._dbi_data=module_symbols.adjust_dbi_module_cbuf_syms(self._dbi_data,ref.module_index,delta)
+            self._module_symbol_bytes[stream_idx]=current_symbol_bytes+delta
+            self._module_insertions.setdefault(stream_idx,[]).append((ref.record_end,delta))
+            item['this_local']={'type_index':this_type,'register':this_register,'offset':this_offset,'name':'this'}
+        self._module_data[stream_idx]=patched
         self.module_links.append(item)
-        self.operations.append({'action':'associate_verified_procedure','identity':item['identity'],
-                                'index':procedure_index,'module_stream':ref.module_stream,
-                                'status':'CANDIDATE_ONLY','evidence':sorted(set(evidence))})
-        return {'status':'linked','candidate_only':True,'module_stream':ref.module_stream,
+        operation={'action':'associate_verified_procedure','identity':item['identity'],
+                   'index':procedure_index,'module_stream':stream_idx,
+                   'status':'CANDIDATE_ONLY','evidence':sorted(set(evidence))}
+        if this_register is not None:operation['this_local']=item['this_local']
+        self.operations.append(operation)
+        result={'status':'linked','candidate_only':True,'module_stream':stream_idx,
                 'type_index':procedure_index,'identity':item['identity']}
+        if this_register is not None:result['this_local']=item['this_local']
+        return result
 
     def assess_public_procedure_association(self,name,segment,offset,procedure_index,*,
                                              length=None,module_index=None,evidence=None):
@@ -1363,7 +1487,11 @@ class Editor:
             checked_tpi,hash_stream=indexed_tpi.build(self.original_stream,self._indexed_hash_stream,rows,self.replacements.keys())
             if checked_tpi!=tpi:raise PdbError('Indexed TPI build differs from planned candidate')
             replacements[self.indexed_metadata['hash_stream_index']]=hash_stream
-        if self.direct_links:replacements[self._symbol_stream_idx]=self._symbol_data
+        if self.direct_links or self._symbol_data is not None:
+            replacements[self._symbol_stream_idx]=self._symbol_data
+        if self._dbi_data is not None:
+            if 3 in replacements:raise PdbError('Conflicting stream edits')
+            replacements[3]=self._dbi_data
         for stream_index,data in self._module_data.items():
             if stream_index in replacements:raise PdbError('Conflicting stream edits')
             replacements[stream_index]=data
